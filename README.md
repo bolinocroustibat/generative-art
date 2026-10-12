@@ -52,6 +52,7 @@ With the development server running, you can also add `?algorithm=<name>` to the
 All algorithms support the following keyboard controls:
 - **Space**: Generate a new variation with a random seed
 - **S**: Save the current canvas as a PNG image in `output/<algorithm>/`
+- **V**: Record an 8-second MP4 of the animation. The browser downloads it, so it lands in your downloads folder rather than in `output/`. It needs a browser that can encode MP4 video (WebCodecs); while it records, a counter shows progress and the other keys are ignored.
 
 ## Configuration
 
@@ -91,7 +92,12 @@ generative-art/
 │   ├── colorUtils.ts        # Color manipulation utilities
 │   ├── index.ts             # Central export file for all helpers
 │   ├── keyboardControls.ts  # Keyboard interaction utilities
-│   └── saveImage.ts         # Image saving utilities
+│   ├── moviesPalettesApi.ts # Palettes from the movies palettes API
+│   ├── outputPath.ts        # File names for saved images and videos
+│   ├── processingShader.ts  # Processing texture shaders as p5 filters
+│   ├── recordAnimation.ts   # MP4 recording of an animation
+│   ├── saveImage.ts         # Image saving utilities
+│   └── simplexNoise.ts      # Simplex noise matching toxiclibs
 ├── settings.ts              # Global settings (algorithm selection, canvas dimensions, palette)
 ├── main.ts                  # Main entry point that loads the selected algorithm
 ├── index.html               # Main HTML entry point
