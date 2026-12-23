@@ -5159,7 +5159,8 @@
 		"piece": "circlesDarknes",
 		"target": "circlesdarknes",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Regenerates every 40 frames. The number of shapes scales with the canvas aspect ratio."
 	},
 	{
 		"source": "processing/2017/Generativos/circlesincircles",
@@ -5260,7 +5261,8 @@
 		"piece": "erosion",
 		"target": "erosion",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original waited for the 'e' key; one erosion pass of 100000 drops now runs after each generation, over several frames. 'e' erodes again and 'i' inverts."
 	},
 	{
 		"source": "processing/2017/Generativos/esquinas",
@@ -5367,7 +5369,8 @@
 		"piece": "gusanitos",
 		"target": "gusanitos",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn on a square the size of the longer side so the canvas stays covered after rotating."
 	},
 	{
 		"source": "processing/2017/Generativos/gusanos",
@@ -5458,7 +5461,8 @@
 		"piece": "pcb",
 		"target": "pcb",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Component placement gives up after 100000 attempts, where the original could loop forever. Its own grey and cream colors are kept."
 	},
 	{
 		"source": "processing/2017/Generativos/pelos",
@@ -5549,7 +5553,8 @@
 		"piece": "sand",
 		"target": "sand",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with a top-left translate so the per-vertex gradient fills are kept, in one QUADS batch."
 	},
 	{
 		"source": "processing/2017/Generativos/sphhhh",
@@ -5644,7 +5649,8 @@
 		"piece": "trianglesLines",
 		"target": "triangleslines",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Up to about a million lines, drawn straight to the 2D context over several frames."
 	},
 	{
 		"source": "processing/2017/Generativos/trianglesLines2",
@@ -6674,7 +6680,8 @@
 		"piece": "cross2",
 		"target": "cross2",
 		"tags": ["image:kevin.png", "font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The font is only in commented code. kevin.png is copied for brightness sampling. Drawn over several frames."
 	},
 	{
 		"source": "processing/2016/Generativos/formitas",
@@ -6765,7 +6772,8 @@
 		"piece": "ThePiper",
 		"target": "thepiper",
 		"tags": ["image:tapa.jpg", "font", "data-file"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "tapa.jpg and songs.json are copied. Playfair Display is not bundled, so Georgia stands in. Some songs have empty lyrics, as in the original."
 	},
 	{
 		"source": "processing/2016/Generativos/triangleRamp",
