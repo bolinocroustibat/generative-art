@@ -5236,7 +5236,8 @@
 		"piece": "dotTriangles",
 		"target": "dottriangles",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn over several frames because there are millions of dots. The palette is unused in the original."
 	},
 	{
 		"source": "processing/2017/Generativos/dricula",
@@ -5342,7 +5343,8 @@
 		"piece": "grids",
 		"target": "grids2017",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex gradient fills drawn in one WebGL2 batch (quadBatch.ts, a copy of framed/stripRenderer.ts)."
 	},
 	{
 		"source": "processing/2017/Generativos/grill",
@@ -5432,7 +5434,8 @@
 		"piece": "pajaritos",
 		"target": "pajaritos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL so the per-vertex fills of the darkened corner work. The background color is drawn from the seed; the original picked it before seeding."
 	},
 	{
 		"source": "processing/2017/Generativos/palta",
@@ -5522,7 +5525,8 @@
 		"piece": "remove",
 		"target": "remove",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original's subdivision count is 0, so it draws a single full-canvas rectangle, as the original does."
 	},
 	{
 		"source": "processing/2017/Generativos/repeat",
@@ -5616,7 +5620,8 @@
 		"piece": "tevebe",
 		"target": "tevebe",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Animated, as in the original."
 	},
 	{
 		"source": "processing/2017/Generativos/torus",
@@ -6645,7 +6650,8 @@
 		"piece": "circlesquads",
 		"target": "circlesquads",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original calls background(0) after drawing its quads and circles, so the final image is only faint white arcs on black: faithfully sparse, the smoke check calls it blank."
 	},
 	{
 		"source": "processing/2016/Generativos/colorRamp",
@@ -6735,7 +6741,8 @@
 		"piece": "rosita",
 		"target": "rosita",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "tint() brush stamps become pre-tinted brush canvases stamped with globalAlpha. Drawn over several frames."
 	},
 	{
 		"source": "processing/2016/Generativos/textureGridText",
