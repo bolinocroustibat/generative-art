@@ -2,6 +2,8 @@
 // Usage: bun scripts/smoke.ts <algorithm> [<algorithm> ...]
 // Thumbnails go to output/_smoke/<algorithm>.png.
 // Set SMOKE_URL to reuse a running dev server instead of starting one.
+// A sketch that draws over several frames sets canvas.dataset.done = "false" while drawing
+// and "true" when finished; the check then waits up to SMOKE_MAX_WAIT_MS for it.
 
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
@@ -10,6 +12,7 @@ import { chromium } from "playwright"
 import { createServer } from "vite"
 
 const RENDER_WAIT_MS = Number(process.env.SMOKE_WAIT_MS ?? 2500)
+const MAX_PROGRESSIVE_WAIT_MS = Number(process.env.SMOKE_MAX_WAIT_MS ?? 180000)
 const MIN_FOREGROUND_RATIO = 0.005
 
 type Result = { name: string; ok: boolean; reason?: string }
@@ -76,6 +79,14 @@ const check = async (name: string): Promise<Result> => {
 		const canvas = page.locator("canvas").first()
 		await canvas.waitFor({ timeout: 10000 })
 		await page.waitForTimeout(RENDER_WAIT_MS)
+		// Sketches that draw over several frames set canvas.dataset.done to "false", then "true".
+		if ((await canvas.getAttribute("data-done")) === "false") {
+			await page.waitForFunction(
+				() => document.querySelector("canvas")?.dataset.done !== "false",
+				undefined,
+				{ timeout: MAX_PROGRESSIVE_WAIT_MS },
+			)
+		}
 		const png = await canvas.screenshot()
 		await writeFile(
 			path.join(outputDir, `${name.replaceAll("/", "__")}.png`),
