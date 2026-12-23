@@ -1,0 +1,25 @@
+export default {
+	patio: ["#272928", "#2DC3BA", "#BCEBD2", "#F9F77A", "#F8BDD3"],
+	patio_alt1: [
+		"#FACD00",
+		"#FB4F00",
+		"#F277C5",
+		"#7D57C6",
+		"#00B187",
+		"#3DC1CD",
+	],
+	patio_alt2: ["#F19617", "#251207", "#15727F", "#CEAB81", "#BD3E36"],
+	patio_alt3: [
+		"#FFDA05",
+		"#E01C54",
+		"#E92B1E",
+		"#E94F17",
+		"#125FA4",
+		"#6F84C5",
+		"#54A18C",
+		"#F9AB9D",
+		"#FFEA9F",
+		"#131423",
+	],
+	patio_alt4: ["#5C9FD3", "#F19DA2", "#FEED2D", "#9DC82C", "#33227E"],
+} satisfies Record<string, string[]>
