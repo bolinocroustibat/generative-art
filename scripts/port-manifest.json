@@ -5814,7 +5814,8 @@
 		"piece": "circulosdete",
 		"target": "circulosdete",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The manoloide tea.plt palette (signed int colors) became the palette file."
 	},
 	{
 		"source": "processing/2014/Generativos/circulosFormas",
@@ -5919,7 +5920,8 @@
 		"piece": "enfermita",
 		"target": "enfermita",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Sizes scale with the area ratio to the original 600x800."
 	},
 	{
 		"source": "processing/2014/Generativos/Esferas",
@@ -6056,7 +6058,8 @@
 		"piece": "mapaRecorrible",
 		"target": "maparecorrible",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "A noise map panned by dragging; without input it drifts on its own."
 	},
 	{
 		"source": "processing/2014/Generativos/marcos",
@@ -6186,7 +6189,8 @@
 		"piece": "perurumrum",
 		"target": "perurumrum",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The Joons/Sunflow ray-traced Cornell box became a p5 WEBGL scene with ambient and point lights: same room, 10 spheres with 30 cubes each. No global illumination."
 	},
 	{
 		"source": "processing/2014/Generativos/pilares",
@@ -6300,7 +6304,8 @@
 		"piece": "Tildo",
 		"target": "tildo",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original was a resizable 200x200 window, so the layout follows the canvas."
 	},
 	{
 		"source": "processing/2014/Generativos/triangulitos",
@@ -6340,7 +6345,8 @@
 		"piece": "amoaluciana",
 		"target": "amoaluciana",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Circle and cross counts grow with canvas area."
 	},
 	{
 		"source": "processing/2015/Generativos/arcosCampestres",
@@ -6532,7 +6538,8 @@
 		"piece": "ParticulasFanny",
 		"target": "particulasfanny",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "A noise-driven virtual cursor sprays while there is no input."
 	},
 	{
 		"source": "processing/2015/Generativos/pelosss_rever",
@@ -6651,7 +6658,8 @@
 		"piece": "uiFuturistGrid",
 		"target": "uifuturistgrid",
 		"tags": ["P3D", "shader:frag.glsl", "font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "frag.glsl became frag.frag with vertTexCoord. The .vlw fonts are only in commented code. Colors from the original's own HSB scheme."
 	},
 	{
 		"source": "processing/2016/Generativos/arcss",
