@@ -5077,7 +5077,8 @@
 		"piece": "bahu",
 		"target": "bahu",
 		"tags": ["font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Chivo-Light.otf copied. The hex grid covers the full canvas."
 	},
 	{
 		"source": "processing/2017/Generativos/boxes",
@@ -5118,7 +5119,8 @@
 		"piece": "celular2",
 		"target": "celular2",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Declared P3D but draws flat 2D, so P2D. Same 100k-attempt capsule packing, with a bounding-circle pre-check."
 	},
 	{
 		"source": "processing/2017/Generativos/chinasseForms",
@@ -5211,7 +5213,7 @@
 		"piece": "datamov",
 		"target": "datamov",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2017/Generativos/datatata",
@@ -5319,7 +5321,8 @@
 		"piece": "forms",
 		"target": "forms2017",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Regenerates every 30 frames like the original, keeping its cc/ccc loop bug. Colour retries are capped so small palettes cannot hang."
 	},
 	{
 		"source": "processing/2017/Generativos/gradients",
@@ -5403,7 +5406,8 @@
 		"piece": "lineTextures2",
 		"target": "linetextures2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "1920 px design scaled to the longer side."
 	},
 	{
 		"source": "processing/2017/Generativos/minimal",
@@ -5496,7 +5500,8 @@
 		"piece": "quadDiag",
 		"target": "quaddiag",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The root square covers the longer side of the canvas."
 	},
 	{
 		"source": "processing/2017/Generativos/quadDiag2",
@@ -5589,7 +5594,8 @@
 		"piece": "studio",
 		"target": "studio",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The scatter radius uses the longer side. Colour retries are capped."
 	},
 	{
 		"source": "processing/2017/Generativos/subBox",
@@ -5686,7 +5692,8 @@
 		"piece": "vapo",
 		"target": "vapo",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Keeps the lost first vertex (from the double beginShape). Colour-exclusion loops are capped so small palettes cannot hang."
 	},
 	{
 		"source": "processing/2017/Generativos/walking_gradient",
@@ -6625,7 +6632,8 @@
 		"piece": "arcss",
 		"target": "arcss",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "ColorRamp colours kept in code. Short arcs use fewer vertices at the same spacing, to avoid a setup timeout."
 	},
 	{
 		"source": "processing/2016/Generativos/blendCircles",
@@ -6718,7 +6726,8 @@
 		"piece": "linesBox",
 		"target": "linesbox",
 		"tags": ["P3D", "shader:post.glsl"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "filter(post) is commented out in the original, so no shader. The exit() after 3600 frames is dropped. It builds up over minutes from a few faint lines, so the smoke check calls it blank."
 	},
 	{
 		"source": "processing/2016/Generativos/materialDesign/material00",
