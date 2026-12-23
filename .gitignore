@@ -70,3 +70,4 @@ dmypy.json
 data/pictures
 data/videos
 processing/
+output/_smoke/
