@@ -1,0 +1,7650 @@
+[
+	{
+		"source": "processing/2018/Generativos/aakk",
+		"year": "2018",
+		"piece": "aakk",
+		"target": "aakk",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/abstracactact",
+		"year": "2018",
+		"piece": "abstracactact",
+		"target": "abstracactact",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/abstracactact existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/acui",
+		"year": "2018",
+		"piece": "acui",
+		"target": "acui",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/acum001",
+		"year": "2018",
+		"piece": "acum001",
+		"target": "acum001",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/ailan",
+		"year": "2018",
+		"piece": "ailan",
+		"target": "ailan",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/aires",
+		"year": "2018",
+		"piece": "aires",
+		"target": "aires",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/alfombra",
+		"year": "2018",
+		"piece": "alfombra",
+		"target": "alfombra",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/alfombra existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/antipi",
+		"year": "2018",
+		"piece": "antipi",
+		"target": "antipi",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/antipi existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/arabe",
+		"year": "2018",
+		"piece": "arabe",
+		"target": "arabe",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/arabe existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/araniaaas",
+		"year": "2018",
+		"piece": "araniaaas",
+		"target": "araniaaas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/arbolito",
+		"year": "2018",
+		"piece": "arbolito",
+		"target": "arbolito",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/arbolito2",
+		"year": "2018",
+		"piece": "arbolito2",
+		"target": "arbolito2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/arbolito3",
+		"year": "2018",
+		"piece": "arbolito3",
+		"target": "arbolito3",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/arbolito4",
+		"year": "2018",
+		"piece": "arbolito4",
+		"target": "arbolito4",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/arc",
+		"year": "2018",
+		"piece": "arc",
+		"target": "arc",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/azulejos",
+		"year": "2018",
+		"piece": "azulejos",
+		"target": "azulejos",
+		"tags": ["font"],
+		"status": "ported",
+		"reason": "algorithms/azulejos existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/ba_o",
+		"year": "2018",
+		"piece": "ba_o",
+		"target": "ba_o",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/baclares",
+		"year": "2018",
+		"piece": "baclares",
+		"target": "baclares",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/balls",
+		"year": "2018",
+		"piece": "balls",
+		"target": "balls",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/barab",
+		"year": "2018",
+		"piece": "barab",
+		"target": "barab",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/basic",
+		"year": "2018",
+		"piece": "basic",
+		"target": "basic",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/bbballs",
+		"year": "2018",
+		"piece": "bbballs",
+		"target": "bbballs",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/bbnn",
+		"year": "2018",
+		"piece": "bbnn",
+		"target": "bbnn",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/blobs",
+		"year": "2018",
+		"piece": "blobs",
+		"target": "blobs",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/bordis",
+		"year": "2018",
+		"piece": "bordis",
+		"target": "bordis",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/botons",
+		"year": "2018",
+		"piece": "botons",
+		"target": "botons",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/bububu",
+		"year": "2018",
+		"piece": "bububu",
+		"target": "bububu",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cactus",
+		"year": "2018",
+		"piece": "cactus",
+		"target": "cactus",
+		"tags": ["P3D", "lib:peasy"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cactus2d",
+		"year": "2018",
+		"piece": "cactus2d",
+		"target": "cactus2d",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/candela",
+		"year": "2018",
+		"piece": "candela",
+		"target": "candela",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/candy",
+		"year": "2018",
+		"piece": "candy",
+		"target": "candy",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/candy existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/capas",
+		"year": "2018",
+		"piece": "capas",
+		"target": "capas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/capasAni",
+		"year": "2018",
+		"piece": "capasAni",
+		"target": "capasani",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/caramel",
+		"year": "2018",
+		"piece": "caramel",
+		"target": "caramel",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/caramelo",
+		"year": "2018",
+		"piece": "caramelo",
+		"target": "caramelo",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cardu",
+		"year": "2018",
+		"piece": "cardu",
+		"target": "cardu",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/caritas",
+		"year": "2018",
+		"piece": "caritas",
+		"target": "caritas",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/carnaza",
+		"year": "2018",
+		"piece": "carnaza",
+		"target": "carnaza",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/carto001",
+		"year": "2018",
+		"piece": "carto001",
+		"target": "carto001",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/carto002",
+		"year": "2018",
+		"piece": "carto002",
+		"target": "carto002",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/carto003",
+		"year": "2018",
+		"piece": "carto003",
+		"target": "carto003",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/carto004",
+		"year": "2018",
+		"piece": "carto004",
+		"target": "carto004",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/castles",
+		"year": "2018",
+		"piece": "castles",
+		"target": "castles",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/ccss",
+		"year": "2018",
+		"piece": "ccss",
+		"target": "ccss",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cells",
+		"year": "2018",
+		"piece": "cells",
+		"target": "cells",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/chea",
+		"year": "2018",
+		"piece": "chea",
+		"target": "chea",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/chea existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/chea02",
+		"year": "2018",
+		"piece": "chea02",
+		"target": "chea02",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/chea03",
+		"year": "2018",
+		"piece": "chea03",
+		"target": "chea03",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/chea04",
+		"year": "2018",
+		"piece": "chea04",
+		"target": "chea04",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/chea05",
+		"year": "2018",
+		"piece": "chea05",
+		"target": "chea05",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/chime",
+		"year": "2018",
+		"piece": "chime",
+		"target": "chime",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/chime existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/cintas",
+		"year": "2018",
+		"piece": "cintas",
+		"target": "cintas",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/cintas existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/circir",
+		"year": "2018",
+		"piece": "circir",
+		"target": "circir",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/circity",
+		"year": "2018",
+		"piece": "circity",
+		"target": "circity",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/circity existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/circity2",
+		"year": "2018",
+		"piece": "circity2",
+		"target": "circity2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/circle_quad",
+		"year": "2018",
+		"piece": "circle_quad",
+		"target": "circle_quad",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/circles",
+		"year": "2018",
+		"piece": "circles",
+		"target": "circles",
+		"tags": ["shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/circles003",
+		"year": "2018",
+		"piece": "circles003",
+		"target": "circles003",
+		"tags": ["P3D", "shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/circles004",
+		"year": "2018",
+		"piece": "circles004",
+		"target": "circles004",
+		"tags": ["P3D", "shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/circles005",
+		"year": "2018",
+		"piece": "circles005",
+		"target": "circles005",
+		"tags": ["P3D", "shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/citydatacity",
+		"year": "2018",
+		"piece": "citydatacity",
+		"target": "citydatacity",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/citydatacity2",
+		"year": "2018",
+		"piece": "citydatacity2",
+		"target": "citydatacity2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/citylab",
+		"year": "2018",
+		"piece": "citylab",
+		"target": "citylab",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/citypop",
+		"year": "2018",
+		"piece": "citypop",
+		"target": "citypop",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/citypop02",
+		"year": "2018",
+		"piece": "citypop02",
+		"target": "citypop02",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/citys",
+		"year": "2018",
+		"piece": "citys",
+		"target": "citys",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/clima",
+		"year": "2018",
+		"piece": "clima",
+		"target": "clima",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cnotc",
+		"year": "2018",
+		"piece": "cnotc",
+		"target": "cnotc",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cocirco",
+		"year": "2018",
+		"piece": "cocirco",
+		"target": "cocirco",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/colasUnicorneo",
+		"year": "2018",
+		"piece": "colasUnicorneo",
+		"target": "colasunicorneo",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/conecttions",
+		"year": "2018",
+		"piece": "conecttions",
+		"target": "conecttions",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/conitos",
+		"year": "2018",
+		"piece": "conitos",
+		"target": "conitos",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cuadris",
+		"year": "2018",
+		"piece": "cuadris",
+		"target": "cuadris",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cubeGrid",
+		"year": "2018",
+		"piece": "cubeGrid",
+		"target": "cubegrid",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cubeNoises",
+		"year": "2018",
+		"piece": "cubeNoises",
+		"target": "cubenoises",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cubidata",
+		"year": "2018",
+		"piece": "cubidata",
+		"target": "cubidata",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cubitos",
+		"year": "2018",
+		"piece": "cubitos",
+		"target": "cubitos",
+		"tags": ["P3D", "lib:peasy"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cuda",
+		"year": "2018",
+		"piece": "cuda",
+		"target": "cuda",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/cumo",
+		"year": "2018",
+		"piece": "cumo",
+		"target": "cumo",
+		"tags": ["P3D", "lib:peasy"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/curvespace",
+		"year": "2018",
+		"piece": "curvespace",
+		"target": "curvespace",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/curvinoise",
+		"year": "2018",
+		"piece": "curvinoise",
+		"target": "curvinoise",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/dacu",
+		"year": "2018",
+		"piece": "dacu",
+		"target": "dacu",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/dada",
+		"year": "2018",
+		"piece": "dada",
+		"target": "dada",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/dados",
+		"year": "2018",
+		"piece": "dados",
+		"target": "dados",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/dapo",
+		"year": "2018",
+		"piece": "dapo",
+		"target": "dapo",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/darlyn",
+		"year": "2018",
+		"piece": "darlyn",
+		"target": "darlyn",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/databol",
+		"year": "2018",
+		"piece": "databol",
+		"target": "databol",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/datata",
+		"year": "2018",
+		"piece": "datata",
+		"target": "datata",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/datitos",
+		"year": "2018",
+		"piece": "datitos",
+		"target": "datitos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/ddcc",
+		"year": "2018",
+		"piece": "ddcc",
+		"target": "ddcc",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/desert",
+		"year": "2018",
+		"piece": "desert",
+		"target": "desert",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/desertSpace",
+		"year": "2018",
+		"piece": "desertSpace",
+		"target": "desertspace",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/design",
+		"year": "2018",
+		"piece": "design",
+		"target": "design",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/desplaza",
+		"year": "2018",
+		"piece": "desplaza",
+		"target": "desplaza",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/diags",
+		"year": "2018",
+		"piece": "diags",
+		"target": "diags",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/diags existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/diario",
+		"year": "2018",
+		"piece": "diario",
+		"target": "diario",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/digisand",
+		"year": "2018",
+		"piece": "digisand",
+		"target": "digisand",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/enredaderas",
+		"year": "2018",
+		"piece": "enredaderas",
+		"target": "enredaderas",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/enredaderas existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/escaleritas",
+		"year": "2018",
+		"piece": "escaleritas",
+		"target": "escaleritas",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/estanco",
+		"year": "2018",
+		"piece": "estanco",
+		"target": "estanco",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/Eyes/eyes_004",
+		"year": "2018",
+		"piece": "Eyes",
+		"target": "eyes",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/eyes existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/eyesGrid",
+		"year": "2018",
+		"piece": "eyesGrid",
+		"target": "eyesgrid",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/fabri",
+		"year": "2018",
+		"piece": "fabri",
+		"target": "fabri",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/fachada",
+		"year": "2018",
+		"piece": "fachada",
+		"target": "fachada",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/fachada2",
+		"year": "2018",
+		"piece": "fachada2",
+		"target": "fachada2",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/ffttfftt",
+		"year": "2018",
+		"piece": "ffttfftt",
+		"target": "ffttfftt",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/ffttfftt2",
+		"year": "2018",
+		"piece": "ffttfftt2",
+		"target": "ffttfftt2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/firezone",
+		"year": "2018",
+		"piece": "firezone",
+		"target": "firezone",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/flat",
+		"year": "2018",
+		"piece": "flat",
+		"target": "flat",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/floflo",
+		"year": "2018",
+		"piece": "floflo",
+		"target": "floflo",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/flofloflo",
+		"year": "2018",
+		"piece": "flofloflo",
+		"target": "flofloflo",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/florecitas",
+		"year": "2018",
+		"piece": "florecitas",
+		"target": "florecitas",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/floripanos",
+		"year": "2018",
+		"piece": "floripanos",
+		"target": "floripanos",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/flowers",
+		"year": "2018",
+		"piece": "flowers",
+		"target": "flowers",
+		"tags": [
+			"shader:aberration.glsl",
+			"shader:mirror.glsl",
+			"shader:mosaico.glsl",
+			"image:images/fran.png",
+			"missing-image:images/flower0",
+			"data-file"
+		],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/flowwers/flowwers_001",
+		"year": "2018",
+		"piece": "flowwers",
+		"target": "flowwers/flowwers_001",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/flowwers/flowwers_002",
+		"year": "2018",
+		"piece": "flowwers",
+		"target": "flowwers/flowwers_002",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/flowwers/flowwers_003",
+		"year": "2018",
+		"piece": "flowwers",
+		"target": "flowwers",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/forest",
+		"year": "2018",
+		"piece": "forest",
+		"target": "forest",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/Forms/forms001",
+		"year": "2018",
+		"piece": "Forms",
+		"target": "forms/forms001",
+		"tags": ["image:../forms.png"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/Forms/forms002",
+		"year": "2018",
+		"piece": "Forms",
+		"target": "forms/forms002",
+		"tags": ["image:../forms.png"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/Forms/forms002b",
+		"year": "2018",
+		"piece": "Forms",
+		"target": "forms/forms002b",
+		"tags": ["image:../forms.png"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/Forms/forms002c",
+		"year": "2018",
+		"piece": "Forms",
+		"target": "forms/forms002c",
+		"tags": ["image:../forms.png"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/Forms/forms002d",
+		"year": "2018",
+		"piece": "Forms",
+		"target": "forms/forms002d",
+		"tags": ["image:../forms.png"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/Forms/forms003",
+		"year": "2018",
+		"piece": "Forms",
+		"target": "forms/forms003",
+		"tags": ["image:../forms.png"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/Forms/forms004",
+		"year": "2018",
+		"piece": "Forms",
+		"target": "forms",
+		"tags": ["image:../forms.png"],
+		"status": "ported",
+		"reason": "algorithms/forms existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/formsbirds",
+		"year": "2018",
+		"piece": "formsbirds",
+		"target": "formsbirds",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/funester",
+		"year": "2018",
+		"piece": "funester",
+		"target": "funester",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/futurismo",
+		"year": "2018",
+		"piece": "futurismo",
+		"target": "futurismo",
+		"tags": ["P3D", "shader:post.glsl", "lib:peasy"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/galpon",
+		"year": "2018",
+		"piece": "galpon",
+		"target": "galpon",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/gaming",
+		"year": "2018",
+		"piece": "gaming",
+		"target": "gaming",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/gamingo",
+		"year": "2018",
+		"piece": "gamingo",
+		"target": "gamingo",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/geogeo",
+		"year": "2018",
+		"piece": "geogeo",
+		"target": "geogeo",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/giragira",
+		"year": "2018",
+		"piece": "giragira",
+		"target": "giragira",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/golden",
+		"year": "2018",
+		"piece": "golden",
+		"target": "golden",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/golden existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/gotas",
+		"year": "2018",
+		"piece": "gotas",
+		"target": "gotas",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/gotas existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/gradarg",
+		"year": "2018",
+		"piece": "gradarg",
+		"target": "gradarg",
+		"tags": ["P3D", "shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/gradgrad",
+		"year": "2018",
+		"piece": "gradgrad",
+		"target": "gradgrad",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/gradientWalkers",
+		"year": "2018",
+		"piece": "gradientWalkers",
+		"target": "gradientwalkers",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/grids",
+		"year": "2018",
+		"piece": "grids",
+		"target": "grids",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/griiiids",
+		"year": "2018",
+		"piece": "griiiids",
+		"target": "griiiids",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/grit",
+		"year": "2018",
+		"piece": "grit",
+		"target": "grit",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/grita",
+		"year": "2018",
+		"piece": "grita",
+		"target": "grita",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/gtgt",
+		"year": "2018",
+		"piece": "gtgt",
+		"target": "gtgt",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/guasanos",
+		"year": "2018",
+		"piece": "guasanos",
+		"target": "guasanos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/gusi",
+		"year": "2018",
+		"piece": "gusi",
+		"target": "gusi",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/hembras",
+		"year": "2018",
+		"piece": "hembras",
+		"target": "hembras",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/hembras existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/hexa",
+		"year": "2018",
+		"piece": "hexa",
+		"target": "hexa",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/hexa existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/hombros",
+		"year": "2018",
+		"piece": "hombros",
+		"target": "hombros",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/hori01",
+		"year": "2018",
+		"piece": "hori01",
+		"target": "hori01",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/hori02",
+		"year": "2018",
+		"piece": "hori02",
+		"target": "hori02",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/hori03",
+		"year": "2018",
+		"piece": "hori03",
+		"target": "hori03",
+		"tags": ["P3D", "shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/horizontes",
+		"year": "2018",
+		"piece": "horizontes",
+		"target": "horizontes",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/huevo",
+		"year": "2018",
+		"piece": "huevo",
+		"target": "huevo",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/ice_citys",
+		"year": "2018",
+		"piece": "ice_citys",
+		"target": "ice_citys",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/iidd",
+		"year": "2018",
+		"piece": "iidd",
+		"target": "iidd",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/III",
+		"year": "2018",
+		"piece": "III",
+		"target": "iii",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/iii existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/insitu",
+		"year": "2018",
+		"piece": "insitu",
+		"target": "insitu",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/inthewordl",
+		"year": "2018",
+		"piece": "inthewordl",
+		"target": "inthewordl",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/irtri",
+		"year": "2018",
+		"piece": "irtri",
+		"target": "irtri",
+		"tags": ["shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/isogrid",
+		"year": "2018",
+		"piece": "isogrid",
+		"target": "isogrid",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/iuuio",
+		"year": "2018",
+		"piece": "iuuio",
+		"target": "iuuio",
+		"tags": ["P3D", "shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/juice",
+		"year": "2018",
+		"piece": "juice",
+		"target": "juice",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/kidmi",
+		"year": "2018",
+		"piece": "kidmi",
+		"target": "kidmi",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/kidmito",
+		"year": "2018",
+		"piece": "kidmito",
+		"target": "kidmito",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/labial",
+		"year": "2018",
+		"piece": "labial",
+		"target": "labial",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/labios",
+		"year": "2018",
+		"piece": "labios",
+		"target": "labios",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/lebo",
+		"year": "2018",
+		"piece": "lebo",
+		"target": "lebo",
+		"tags": ["shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/letterCity",
+		"year": "2018",
+		"piece": "letterCity",
+		"target": "lettercity",
+		"tags": ["P3D", "lib:geomerative"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/lightLines",
+		"year": "2018",
+		"piece": "lightLines",
+		"target": "lightlines",
+		"tags": ["P3D", "shader:post.glsl", "lib:peasy"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/linesNoise",
+		"year": "2018",
+		"piece": "linesNoise",
+		"target": "linesnoise",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/linesOrderNoise",
+		"year": "2018",
+		"piece": "linesOrderNoise",
+		"target": "linesordernoise",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/linesRects",
+		"year": "2018",
+		"piece": "linesRects",
+		"target": "linesrects",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/linesspacerects",
+		"year": "2018",
+		"piece": "linesspacerects",
+		"target": "linesspacerects",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/linesssll",
+		"year": "2018",
+		"piece": "linesssll",
+		"target": "linesssll",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/lockpo",
+		"year": "2018",
+		"piece": "lockpo",
+		"target": "lockpo",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/macha001",
+		"year": "2018",
+		"piece": "macha001",
+		"target": "macha001",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/machititas",
+		"year": "2018",
+		"piece": "machititas",
+		"target": "machititas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/magik",
+		"year": "2018",
+		"piece": "magik",
+		"target": "magik",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/magik2",
+		"year": "2018",
+		"piece": "magik2",
+		"target": "magik2",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/magik3",
+		"year": "2018",
+		"piece": "magik3",
+		"target": "magik3",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/magik4",
+		"year": "2018",
+		"piece": "magik4",
+		"target": "magik4",
+		"tags": ["shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mansada",
+		"year": "2018",
+		"piece": "mansada",
+		"target": "mansada",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mantas",
+		"year": "2018",
+		"piece": "mantas",
+		"target": "mantas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mantel",
+		"year": "2018",
+		"piece": "mantel",
+		"target": "mantel",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mapFly",
+		"year": "2018",
+		"piece": "mapFly",
+		"target": "mapfly",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/marca",
+		"year": "2018",
+		"piece": "marca",
+		"target": "marca",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mares",
+		"year": "2018",
+		"piece": "mares",
+		"target": "mares",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mayo",
+		"year": "2018",
+		"piece": "mayo",
+		"target": "mayo",
+		"tags": ["image:mayonesa.png"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/metemete",
+		"year": "2018",
+		"piece": "metemete",
+		"target": "metemete",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/meteorito",
+		"year": "2018",
+		"piece": "meteorito",
+		"target": "meteorito",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/micro",
+		"year": "2018",
+		"piece": "micro",
+		"target": "micro",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/miedo",
+		"year": "2018",
+		"piece": "miedo",
+		"target": "miedo",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/minerales",
+		"year": "2018",
+		"piece": "minerales",
+		"target": "minerales",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mmggmm",
+		"year": "2018",
+		"piece": "mmggmm",
+		"target": "mmggmm",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mmxxmm",
+		"year": "2018",
+		"piece": "mmxxmm",
+		"target": "mmxxmm",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/moley",
+		"year": "2018",
+		"piece": "moley",
+		"target": "moley",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/montains",
+		"year": "2018",
+		"piece": "montains",
+		"target": "montains",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/montains existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/mosaic",
+		"year": "2018",
+		"piece": "mosaic",
+		"target": "mosaic",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mosaic02",
+		"year": "2018",
+		"piece": "mosaic02",
+		"target": "mosaic02",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mosaic03",
+		"year": "2018",
+		"piece": "mosaic03",
+		"target": "mosaic03",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/moscas",
+		"year": "2018",
+		"piece": "moscas",
+		"target": "moscas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mountain",
+		"year": "2018",
+		"piece": "mountain",
+		"target": "mountain",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mountain2",
+		"year": "2018",
+		"piece": "mountain2",
+		"target": "mountain2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mountain3",
+		"year": "2018",
+		"piece": "mountain3",
+		"target": "mountain3",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mountain4",
+		"year": "2018",
+		"piece": "mountain4",
+		"target": "mountain4",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/mtn",
+		"year": "2018",
+		"piece": "mtn",
+		"target": "mtn",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/muritos",
+		"year": "2018",
+		"piece": "muritos",
+		"target": "muritos",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/naifSelva",
+		"year": "2018",
+		"piece": "naifSelva",
+		"target": "naifselva",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/navs",
+		"year": "2018",
+		"piece": "navs",
+		"target": "navs",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/NeoGeo",
+		"year": "2018",
+		"piece": "NeoGeo",
+		"target": "neogeo",
+		"tags": ["lib:svg"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/neonlights",
+		"year": "2018",
+		"piece": "neonlights",
+		"target": "neonlights",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/neopla",
+		"year": "2018",
+		"piece": "neopla",
+		"target": "neopla",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/niponFLower",
+		"year": "2018",
+		"piece": "niponFLower",
+		"target": "niponflower",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/nodines",
+		"year": "2018",
+		"piece": "nodines",
+		"target": "nodines",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/noiseGrads",
+		"year": "2018",
+		"piece": "noiseGrads",
+		"target": "noisegrads",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/noisub/noisub001",
+		"year": "2018",
+		"piece": "noisub",
+		"target": "noisub/noisub001",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/noisub/noisub002",
+		"year": "2018",
+		"piece": "noisub",
+		"target": "noisub/noisub002",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/noisub/noisub003",
+		"year": "2018",
+		"piece": "noisub",
+		"target": "noisub/noisub003",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/noisub/noisub004",
+		"year": "2018",
+		"piece": "noisub",
+		"target": "noisub/noisub004",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/noisub/noisub005",
+		"year": "2018",
+		"piece": "noisub",
+		"target": "noisub",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/noisub002",
+		"year": "2018",
+		"piece": "noisub002",
+		"target": "noisub002",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/notdata",
+		"year": "2018",
+		"piece": "notdata",
+		"target": "notdata",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/numbers",
+		"year": "2018",
+		"piece": "numbers",
+		"target": "numbers",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/oilan",
+		"year": "2018",
+		"piece": "oilan",
+		"target": "oilan",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/oleone",
+		"year": "2018",
+		"piece": "oleone",
+		"target": "oleone",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/oleone existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/onduwave",
+		"year": "2018",
+		"piece": "onduwave",
+		"target": "onduwave",
+		"tags": ["P3D", "shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/OP/op_011",
+		"year": "2018",
+		"piece": "OP",
+		"target": "op/op_011",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/OP/op_012",
+		"year": "2018",
+		"piece": "OP",
+		"target": "op/op_012",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/OP/op_013",
+		"year": "2018",
+		"piece": "OP",
+		"target": "op/op_013",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/OP/op_014",
+		"year": "2018",
+		"piece": "OP",
+		"target": "op/op_014",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/OP/op_015",
+		"year": "2018",
+		"piece": "OP",
+		"target": "op/op_015",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/OP/op_016",
+		"year": "2018",
+		"piece": "OP",
+		"target": "op/op_016",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/OP/op_prob1",
+		"year": "2018",
+		"piece": "OP",
+		"target": "op",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/opop",
+		"year": "2018",
+		"piece": "opop",
+		"target": "opop",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/order",
+		"year": "2018",
+		"piece": "order",
+		"target": "order",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/order existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/ostracity",
+		"year": "2018",
+		"piece": "ostracity",
+		"target": "ostracity",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/ostracity02",
+		"year": "2018",
+		"piece": "ostracity02",
+		"target": "ostracity02",
+		"tags": ["P3D", "shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/ostras",
+		"year": "2018",
+		"piece": "ostras",
+		"target": "ostras",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/palpal",
+		"year": "2018",
+		"piece": "palpal",
+		"target": "palpal",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/papariri",
+		"year": "2018",
+		"piece": "papariri",
+		"target": "papariri",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/paper",
+		"year": "2018",
+		"piece": "paper",
+		"target": "paper",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/paper existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/pastisales",
+		"year": "2018",
+		"piece": "pastisales",
+		"target": "pastisales",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pathfinder",
+		"year": "2018",
+		"piece": "pathfinder",
+		"target": "pathfinder",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/patio",
+		"year": "2018",
+		"piece": "patio",
+		"target": "patio",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/patopato",
+		"year": "2018",
+		"piece": "patopato",
+		"target": "patopato",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/paz",
+		"year": "2018",
+		"piece": "paz",
+		"target": "paz",
+		"tags": ["P3D", "shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/paz002",
+		"year": "2018",
+		"piece": "paz002",
+		"target": "paz002",
+		"tags": ["P3D", "shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/peces",
+		"year": "2018",
+		"piece": "peces",
+		"target": "peces",
+		"tags": ["shader:blur.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pecuce",
+		"year": "2018",
+		"piece": "pecuce",
+		"target": "pecuce",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/peligths",
+		"year": "2018",
+		"piece": "peligths",
+		"target": "peligths",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pelines",
+		"year": "2018",
+		"piece": "pelines",
+		"target": "pelines",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pelines3d",
+		"year": "2018",
+		"piece": "pelines3d",
+		"target": "pelines3d",
+		"tags": ["P3D", "lib:peasy"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pelines3d002",
+		"year": "2018",
+		"piece": "pelines3d002",
+		"target": "pelines3d002",
+		"tags": ["P3D", "shader:fogLines.glsl", "lib:peasy"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pelines3d003",
+		"year": "2018",
+		"piece": "pelines3d003",
+		"target": "pelines3d003",
+		"tags": ["P3D", "shader:fogLines.glsl", "lib:peasy"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pelolos",
+		"year": "2018",
+		"piece": "pelolos",
+		"target": "pelolos",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/pelolos existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/pelolos002",
+		"year": "2018",
+		"piece": "pelolos002",
+		"target": "pelolos002",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pelones",
+		"year": "2018",
+		"piece": "pelones",
+		"target": "pelones",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pelotas",
+		"year": "2018",
+		"piece": "pelotas",
+		"target": "pelotas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pely",
+		"year": "2018",
+		"piece": "pely",
+		"target": "pely",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pencilData",
+		"year": "2018",
+		"piece": "pencilData",
+		"target": "pencildata",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/peni",
+		"year": "2018",
+		"piece": "peni",
+		"target": "peni",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/peni existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/pepi",
+		"year": "2018",
+		"piece": "pepi",
+		"target": "pepi",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pera",
+		"year": "2018",
+		"piece": "pera",
+		"target": "pera",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/perla",
+		"year": "2018",
+		"piece": "perla",
+		"target": "perla",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/persons",
+		"year": "2018",
+		"piece": "persons",
+		"target": "persons",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/persons02",
+		"year": "2018",
+		"piece": "persons02",
+		"target": "persons02",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/persons03",
+		"year": "2018",
+		"piece": "persons03",
+		"target": "persons03",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/persons04",
+		"year": "2018",
+		"piece": "persons04",
+		"target": "persons04",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/persons05",
+		"year": "2018",
+		"piece": "persons05",
+		"target": "persons05",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/persons06",
+		"year": "2018",
+		"piece": "persons06",
+		"target": "persons06",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pesis",
+		"year": "2018",
+		"piece": "pesis",
+		"target": "pesis",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/petalos",
+		"year": "2018",
+		"piece": "petalos",
+		"target": "petalos",
+		"tags": ["shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/piel",
+		"year": "2018",
+		"piece": "piel",
+		"target": "piel",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/piopio",
+		"year": "2018",
+		"piece": "piopio",
+		"target": "piopio",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pipi",
+		"year": "2018",
+		"piece": "pipi",
+		"target": "pipi",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/piso",
+		"year": "2018",
+		"piece": "piso",
+		"target": "piso",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/piso2",
+		"year": "2018",
+		"piece": "piso2",
+		"target": "piso2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/planetes",
+		"year": "2018",
+		"piece": "planetes",
+		"target": "planetes",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/planetes existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/planos",
+		"year": "2018",
+		"piece": "planos",
+		"target": "planos",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/plasma",
+		"year": "2018",
+		"piece": "plasma",
+		"target": "plasma",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/plasma002",
+		"year": "2018",
+		"piece": "plasma002",
+		"target": "plasma002",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/plasma003",
+		"year": "2018",
+		"piece": "plasma003",
+		"target": "plasma003",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/plasma004",
+		"year": "2018",
+		"piece": "plasma004",
+		"target": "plasma004",
+		"tags": ["shader:addfrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/plasma005",
+		"year": "2018",
+		"piece": "plasma005",
+		"target": "plasma005",
+		"tags": ["shader:addfrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/plasma006",
+		"year": "2018",
+		"piece": "plasma006",
+		"target": "plasma006",
+		"tags": ["shader:addfrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/plasma007",
+		"year": "2018",
+		"piece": "plasma007",
+		"target": "plasma007",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/plasma008",
+		"year": "2018",
+		"piece": "plasma008",
+		"target": "plasma008",
+		"tags": ["shader:addfrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/playstop",
+		"year": "2018",
+		"piece": "playstop",
+		"target": "playstop",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/pliegues",
+		"year": "2018",
+		"piece": "pliegues",
+		"target": "pliegues",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/pliegues existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/poda",
+		"year": "2018",
+		"piece": "poda",
+		"target": "poda",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/poop",
+		"year": "2018",
+		"piece": "poop",
+		"target": "poop",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/popop",
+		"year": "2018",
+		"piece": "popop",
+		"target": "popop",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/popote",
+		"year": "2018",
+		"piece": "popote",
+		"target": "popote",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/portals",
+		"year": "2018",
+		"piece": "portals",
+		"target": "portals",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/postis",
+		"year": "2018",
+		"piece": "postis",
+		"target": "postis",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/process_01",
+		"year": "2018",
+		"piece": "process_01",
+		"target": "process_01",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/process_02",
+		"year": "2018",
+		"piece": "process_02",
+		"target": "process_02",
+		"tags": ["P3D", "shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/puda",
+		"year": "2018",
+		"piece": "puda",
+		"target": "puda",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/puda02",
+		"year": "2018",
+		"piece": "puda02",
+		"target": "puda02",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/puda03",
+		"year": "2018",
+		"piece": "puda03",
+		"target": "puda03",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/puntis",
+		"year": "2018",
+		"piece": "puntis",
+		"target": "puntis",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/puntis2",
+		"year": "2018",
+		"piece": "puntis2",
+		"target": "puntis2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/puntis3",
+		"year": "2018",
+		"piece": "puntis3",
+		"target": "puntis3",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/puntis4",
+		"year": "2018",
+		"piece": "puntis4",
+		"target": "puntis4",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/puntis5",
+		"year": "2018",
+		"piece": "puntis5",
+		"target": "puntis5",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/puntis6",
+		"year": "2018",
+		"piece": "puntis6",
+		"target": "puntis6",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/puntis7",
+		"year": "2018",
+		"piece": "puntis7",
+		"target": "puntis7",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/quadis",
+		"year": "2018",
+		"piece": "quadis",
+		"target": "quadis",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/quadis_ani",
+		"year": "2018",
+		"piece": "quadis_ani",
+		"target": "quadis_ani",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/quadis4",
+		"year": "2018",
+		"piece": "quadis4",
+		"target": "quadis4",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/quadis5",
+		"year": "2018",
+		"piece": "quadis5",
+		"target": "quadis5",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/quadShadow",
+		"year": "2018",
+		"piece": "quadShadow",
+		"target": "quadshadow",
+		"tags": ["shader:ToonFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/qudis",
+		"year": "2018",
+		"piece": "qudis",
+		"target": "qudis",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/rayos",
+		"year": "2018",
+		"piece": "rayos",
+		"target": "rayos",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/rayos existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/rectssss",
+		"year": "2018",
+		"piece": "rectssss",
+		"target": "rectssss",
+		"tags": ["P3D", "lib:peasy"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/repasador",
+		"year": "2018",
+		"piece": "repasador",
+		"target": "repasador",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/reretete",
+		"year": "2018",
+		"piece": "reretete",
+		"target": "reretete",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/reretete2",
+		"year": "2018",
+		"piece": "reretete2",
+		"target": "reretete2",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/reretete2b",
+		"year": "2018",
+		"piece": "reretete2b",
+		"target": "reretete2b",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/reretete3",
+		"year": "2018",
+		"piece": "reretete3",
+		"target": "reretete3",
+		"tags": ["P3D", "shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/revel",
+		"year": "2018",
+		"piece": "revel",
+		"target": "revel",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/revel2",
+		"year": "2018",
+		"piece": "revel2",
+		"target": "revel2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/rhombus",
+		"year": "2018",
+		"piece": "rhombus",
+		"target": "rhombus",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/rosas",
+		"year": "2018",
+		"piece": "rosas",
+		"target": "rosas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/rositas",
+		"year": "2018",
+		"piece": "rositas",
+		"target": "rositas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/s90s",
+		"year": "2018",
+		"piece": "s90s",
+		"target": "s90s",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/salchis",
+		"year": "2018",
+		"piece": "salchis",
+		"target": "salchis",
+		"tags": ["shader:noiseShadowFrag.glsl", "font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/sandi",
+		"year": "2018",
+		"piece": "sandi",
+		"target": "sandi",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/seaa",
+		"year": "2018",
+		"piece": "seaa",
+		"target": "seaa",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/serrras",
+		"year": "2018",
+		"piece": "serrras",
+		"target": "serrras",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/sheldon",
+		"year": "2018",
+		"piece": "sheldon",
+		"target": "sheldon",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/sogri",
+		"year": "2018",
+		"piece": "sogri",
+		"target": "sogri",
+		"tags": ["shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/sogrid",
+		"year": "2018",
+		"piece": "sogrid",
+		"target": "sogrid",
+		"tags": ["P3D", "shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/sogrido",
+		"year": "2018",
+		"piece": "sogrido",
+		"target": "sogrido",
+		"tags": ["P3D", "shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/sogridor",
+		"year": "2018",
+		"piece": "sogridor",
+		"target": "sogridor",
+		"tags": ["P3D", "shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/solebo",
+		"year": "2018",
+		"piece": "solebo",
+		"target": "solebo",
+		"tags": ["shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/soles",
+		"year": "2018",
+		"piece": "soles",
+		"target": "soles",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/soles existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/sorna",
+		"year": "2018",
+		"piece": "sorna",
+		"target": "sorna",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/spiral",
+		"year": "2018",
+		"piece": "spiral",
+		"target": "spiral",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/spiral existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/starmod",
+		"year": "2018",
+		"piece": "starmod",
+		"target": "starmod",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/subdivivi",
+		"year": "2018",
+		"piece": "subdivivi",
+		"target": "subdivivi",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/tabla",
+		"year": "2018",
+		"piece": "tabla",
+		"target": "tabla",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/tablab",
+		"year": "2018",
+		"piece": "tablab",
+		"target": "tablab",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/tang",
+		"year": "2018",
+		"piece": "tang",
+		"target": "tang",
+		"tags": ["shader:noiseShadowFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/temor",
+		"year": "2018",
+		"piece": "temor",
+		"target": "temor",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/tennis",
+		"year": "2018",
+		"piece": "tennis",
+		"target": "tennis",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/thepaper",
+		"year": "2018",
+		"piece": "thepaper",
+		"target": "thepaper",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/toalla",
+		"year": "2018",
+		"piece": "toalla",
+		"target": "toalla",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/torta",
+		"year": "2018",
+		"piece": "torta",
+		"target": "torta",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/totop",
+		"year": "2018",
+		"piece": "totop",
+		"target": "totop",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/toys",
+		"year": "2018",
+		"piece": "toys",
+		"target": "toys",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/triquadtri",
+		"year": "2018",
+		"piece": "triquadtri",
+		"target": "triquadtri",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/tris",
+		"year": "2018",
+		"piece": "tris",
+		"target": "tris",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/tris existed before the bulk port"
+	},
+	{
+		"source": "processing/2018/Generativos/trisintris",
+		"year": "2018",
+		"piece": "trisintris",
+		"target": "trisintris",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/tristin",
+		"year": "2018",
+		"piece": "tristin",
+		"target": "tristin",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/tritt",
+		"year": "2018",
+		"piece": "tritt",
+		"target": "tritt",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/tteett",
+		"year": "2018",
+		"piece": "tteett",
+		"target": "tteett",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/ttttt",
+		"year": "2018",
+		"piece": "ttttt",
+		"target": "ttttt",
+		"tags": ["P3D", "shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/tutela",
+		"year": "2018",
+		"piece": "tutela",
+		"target": "tutela",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/venas",
+		"year": "2018",
+		"piece": "venas",
+		"target": "venas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/virus",
+		"year": "2018",
+		"piece": "virus",
+		"target": "virus",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/vomito",
+		"year": "2018",
+		"piece": "vomito",
+		"target": "vomito",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/win",
+		"year": "2018",
+		"piece": "win",
+		"target": "win",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/zapping",
+		"year": "2018",
+		"piece": "zapping",
+		"target": "zapping",
+		"tags": ["shader:blur.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2018/Generativos/zzpptt",
+		"year": "2018",
+		"piece": "zzpptt",
+		"target": "zzpptt",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/aquaman",
+		"year": "2019",
+		"piece": "aquaman",
+		"target": "aquaman",
+		"tags": ["shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/arau",
+		"year": "2019",
+		"piece": "arau",
+		"target": "arau",
+		"tags": ["missing-image:image.jpg"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/arau002",
+		"year": "2019",
+		"piece": "arau002",
+		"target": "arau002",
+		"tags": ["missing-image:image.jpg"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/arau003",
+		"year": "2019",
+		"piece": "arau003",
+		"target": "arau003",
+		"tags": ["missing-image:image.jpg"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/arbarb",
+		"year": "2019",
+		"piece": "arbarb",
+		"target": "arbarb",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/arcCir",
+		"year": "2019",
+		"piece": "arcCir",
+		"target": "arccir",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/arcTtt",
+		"year": "2019",
+		"piece": "arcTtt",
+		"target": "arcttt",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/aure001",
+		"year": "2019",
+		"piece": "aure001",
+		"target": "aure001",
+		"tags": ["missing-image:image.jpg", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/aure002",
+		"year": "2019",
+		"piece": "aure002",
+		"target": "aure002",
+		"tags": ["missing-image:image.jpg", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/aure003",
+		"year": "2019",
+		"piece": "aure003",
+		"target": "aure003",
+		"tags": ["missing-image:image.jpg", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/bab",
+		"year": "2019",
+		"piece": "bab",
+		"target": "bab",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/bababa",
+		"year": "2019",
+		"piece": "bababa",
+		"target": "bababa",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/balco",
+		"year": "2019",
+		"piece": "balco",
+		"target": "balco",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/bebo",
+		"year": "2019",
+		"piece": "bebo",
+		"target": "bebo",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/berlin001",
+		"year": "2019",
+		"piece": "berlin001",
+		"target": "berlin001",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/blando",
+		"year": "2019",
+		"piece": "blando",
+		"target": "blando",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/blue",
+		"year": "2019",
+		"piece": "blue",
+		"target": "blue",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/bluevel",
+		"year": "2019",
+		"piece": "bluevel",
+		"target": "bluevel",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/boludo",
+		"year": "2019",
+		"piece": "boludo",
+		"target": "boludo",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/bord",
+		"year": "2019",
+		"piece": "bord",
+		"target": "bord",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/brotes",
+		"year": "2019",
+		"piece": "brotes",
+		"target": "brotes",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/buibui001",
+		"year": "2019",
+		"piece": "buibui001",
+		"target": "buibui001",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/buibui002",
+		"year": "2019",
+		"piece": "buibui002",
+		"target": "buibui002",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/buibui002b",
+		"year": "2019",
+		"piece": "buibui002b",
+		"target": "buibui002b",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/buibui003",
+		"year": "2019",
+		"piece": "buibui003",
+		"target": "buibui003",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/buiiin",
+		"year": "2019",
+		"piece": "buiiin",
+		"target": "buiiin",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/buo",
+		"year": "2019",
+		"piece": "buo",
+		"target": "buo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/caritas",
+		"year": "2019",
+		"piece": "caritas",
+		"target": "caritas2019",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/caritas002",
+		"year": "2019",
+		"piece": "caritas002",
+		"target": "caritas002",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/caritas003",
+		"year": "2019",
+		"piece": "caritas003",
+		"target": "caritas003",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/casca",
+		"year": "2019",
+		"piece": "casca",
+		"target": "casca",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/cascada",
+		"year": "2019",
+		"piece": "cascada",
+		"target": "cascada",
+		"tags": ["missing-image:gradient.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/casis",
+		"year": "2019",
+		"piece": "casis",
+		"target": "casis",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/ccshd",
+		"year": "2019",
+		"piece": "ccshd",
+		"target": "ccshd",
+		"tags": ["shader:noiseFrag.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/cece",
+		"year": "2019",
+		"piece": "cece",
+		"target": "cece",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/chanels",
+		"year": "2019",
+		"piece": "chanels",
+		"target": "chanels",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/cirbuil",
+		"year": "2019",
+		"piece": "cirbuil",
+		"target": "cirbuil",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/circNoi",
+		"year": "2019",
+		"piece": "circNoi",
+		"target": "circnoi",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/cirnoi",
+		"year": "2019",
+		"piece": "cirnoi",
+		"target": "cirnoi",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/cirsis",
+		"year": "2019",
+		"piece": "cirsis",
+		"target": "cirsis",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/ciscis",
+		"year": "2019",
+		"piece": "ciscis",
+		"target": "ciscis",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/ciscis002",
+		"year": "2019",
+		"piece": "ciscis002",
+		"target": "ciscis002",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/ciscity",
+		"year": "2019",
+		"piece": "ciscity",
+		"target": "ciscity",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/ciserp",
+		"year": "2019",
+		"piece": "ciserp",
+		"target": "ciserp",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/cocola",
+		"year": "2019",
+		"piece": "cocola",
+		"target": "cocola",
+		"tags": ["missing-image:image.jpg", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/colidion",
+		"year": "2019",
+		"piece": "colidion",
+		"target": "colidion",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/consta",
+		"year": "2019",
+		"piece": "consta",
+		"target": "consta",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/corbata",
+		"year": "2019",
+		"piece": "corbata",
+		"target": "corbata",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/corbata2",
+		"year": "2019",
+		"piece": "corbata2",
+		"target": "corbata2",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/crb",
+		"year": "2019",
+		"piece": "crb",
+		"target": "crb",
+		"tags": ["image:quique.jpg", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/cubit",
+		"year": "2019",
+		"piece": "cubit",
+		"target": "cubit",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/cucu",
+		"year": "2019",
+		"piece": "cucu",
+		"target": "cucu",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/cuerpos",
+		"year": "2019",
+		"piece": "cuerpos",
+		"target": "cuerpos",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/culebra",
+		"year": "2019",
+		"piece": "culebra",
+		"target": "culebra",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/culebra02",
+		"year": "2019",
+		"piece": "culebra02",
+		"target": "culebra02",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/culebra02_169",
+		"year": "2019",
+		"piece": "culebra02_169",
+		"target": "culebra02_169",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/culin",
+		"year": "2019",
+		"piece": "culin",
+		"target": "culin",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/curvinas",
+		"year": "2019",
+		"piece": "curvinas",
+		"target": "curvinas",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/dadano",
+		"year": "2019",
+		"piece": "dadano",
+		"target": "dadano",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/dadatata",
+		"year": "2019",
+		"piece": "dadatata",
+		"target": "dadatata",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/demolision",
+		"year": "2019",
+		"piece": "demolision",
+		"target": "demolision",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/distancia",
+		"year": "2019",
+		"piece": "distancia",
+		"target": "distancia",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/dondon",
+		"year": "2019",
+		"piece": "dondon",
+		"target": "dondon",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/dondon002",
+		"year": "2019",
+		"piece": "dondon002",
+		"target": "dondon002",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/dondon003",
+		"year": "2019",
+		"piece": "dondon003",
+		"target": "dondon003",
+		"tags": ["P3D", "font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/duros",
+		"year": "2019",
+		"piece": "duros",
+		"target": "duros",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/escaleras",
+		"year": "2019",
+		"piece": "escaleras",
+		"target": "escaleras",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/espo",
+		"year": "2019",
+		"piece": "espo",
+		"target": "espo",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/espodi",
+		"year": "2019",
+		"piece": "espodi",
+		"target": "espodi",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/festin",
+		"year": "2019",
+		"piece": "festin",
+		"target": "festin",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/fibra",
+		"year": "2019",
+		"piece": "fibra",
+		"target": "fibra",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/fields",
+		"year": "2019",
+		"piece": "fields",
+		"target": "fields",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/finas",
+		"year": "2019",
+		"piece": "finas",
+		"target": "finas",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/floflores",
+		"year": "2019",
+		"piece": "floflores",
+		"target": "floflores",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/flofloresb",
+		"year": "2019",
+		"piece": "flofloresb",
+		"target": "flofloresb",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/floreros",
+		"year": "2019",
+		"piece": "floreros",
+		"target": "floreros",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/flowers",
+		"year": "2019",
+		"piece": "flowers",
+		"target": "flowers2019",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/flowwers",
+		"year": "2019",
+		"piece": "flowwers",
+		"target": "flowwers2019",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/galon",
+		"year": "2019",
+		"piece": "galon",
+		"target": "galon",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/gaton",
+		"year": "2019",
+		"piece": "gaton",
+		"target": "gaton",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/globologia",
+		"year": "2019",
+		"piece": "globologia",
+		"target": "globologia",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/gova",
+		"year": "2019",
+		"piece": "gova",
+		"target": "gova",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/gradd",
+		"year": "2019",
+		"piece": "gradd",
+		"target": "gradd",
+		"tags": ["P3D", "image:gradient.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/grillo",
+		"year": "2019",
+		"piece": "grillo",
+		"target": "grillo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/grills",
+		"year": "2019",
+		"piece": "grills",
+		"target": "grills",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/grillsss",
+		"year": "2019",
+		"piece": "grillsss",
+		"target": "grillsss",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/griton",
+		"year": "2019",
+		"piece": "griton",
+		"target": "griton",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/guagua",
+		"year": "2019",
+		"piece": "guagua",
+		"target": "guagua",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/hexagonal",
+		"year": "2019",
+		"piece": "hexagonal",
+		"target": "hexagonal",
+		"tags": ["shader:noiseFrag.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/hogar",
+		"year": "2019",
+		"piece": "hogar",
+		"target": "hogar",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/hor001",
+		"year": "2019",
+		"piece": "hor001",
+		"target": "hor001",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/humo",
+		"year": "2019",
+		"piece": "humo",
+		"target": "humo",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/inside",
+		"year": "2019",
+		"piece": "inside",
+		"target": "inside",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/intercep",
+		"year": "2019",
+		"piece": "intercep",
+		"target": "intercep",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/japon",
+		"year": "2019",
+		"piece": "japon",
+		"target": "japon",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/laditos",
+		"year": "2019",
+		"piece": "laditos",
+		"target": "laditos",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lains",
+		"year": "2019",
+		"piece": "lains",
+		"target": "lains",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lalalan",
+		"year": "2019",
+		"piece": "lalalan",
+		"target": "lalalan",
+		"tags": ["shader:noiseTextureFrag.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lalan",
+		"year": "2019",
+		"piece": "lalan",
+		"target": "lalan",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lasser",
+		"year": "2019",
+		"piece": "lasser",
+		"target": "lasser",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lavita",
+		"year": "2019",
+		"piece": "lavita",
+		"target": "lavita",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lavita02",
+		"year": "2019",
+		"piece": "lavita02",
+		"target": "lavita02",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lavita03",
+		"year": "2019",
+		"piece": "lavita03",
+		"target": "lavita03",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/leles",
+		"year": "2019",
+		"piece": "leles",
+		"target": "leles",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lelex",
+		"year": "2019",
+		"piece": "lelex",
+		"target": "lelex",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lightcity",
+		"year": "2019",
+		"piece": "lightcity",
+		"target": "lightcity",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lightcityLines",
+		"year": "2019",
+		"piece": "lightcityLines",
+		"target": "lightcitylines",
+		"tags": ["P3D", "lib:svg"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lilililinn",
+		"year": "2019",
+		"piece": "lilililinn",
+		"target": "lilililinn",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/limo",
+		"year": "2019",
+		"piece": "limo",
+		"target": "limo",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/limo002",
+		"year": "2019",
+		"piece": "limo002",
+		"target": "limo002",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/linescurvis",
+		"year": "2019",
+		"piece": "linescurvis",
+		"target": "linescurvis",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lislis",
+		"year": "2019",
+		"piece": "lislis",
+		"target": "lislis",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/llgg",
+		"year": "2019",
+		"piece": "llgg",
+		"target": "llgg",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/lulu",
+		"year": "2019",
+		"piece": "lulu",
+		"target": "lulu",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/magik5",
+		"year": "2019",
+		"piece": "magik5",
+		"target": "magik5",
+		"tags": ["shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/maja",
+		"year": "2019",
+		"piece": "maja",
+		"target": "maja",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/mala",
+		"year": "2019",
+		"piece": "mala",
+		"target": "mala",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/malandra",
+		"year": "2019",
+		"piece": "malandra",
+		"target": "malandra",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/mantad",
+		"year": "2019",
+		"piece": "mantad",
+		"target": "mantad",
+		"tags": ["shader:noiseFrag.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/mante",
+		"year": "2019",
+		"piece": "mante",
+		"target": "mante",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/mapes",
+		"year": "2019",
+		"piece": "mapes",
+		"target": "mapes",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/margaritas",
+		"year": "2019",
+		"piece": "margaritas",
+		"target": "margaritas",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/martol",
+		"year": "2019",
+		"piece": "martol",
+		"target": "martol",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/metro",
+		"year": "2019",
+		"piece": "metro",
+		"target": "metro",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/moisai",
+		"year": "2019",
+		"piece": "moisai",
+		"target": "moisai",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/momito",
+		"year": "2019",
+		"piece": "momito",
+		"target": "momito",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/momote",
+		"year": "2019",
+		"piece": "momote",
+		"target": "momote",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/montanon",
+		"year": "2019",
+		"piece": "montanon",
+		"target": "montanon",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/monto",
+		"year": "2019",
+		"piece": "monto",
+		"target": "monto",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/mosaic",
+		"year": "2019",
+		"piece": "mosaic",
+		"target": "mosaic2019",
+		"tags": ["shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/mosaic002",
+		"year": "2019",
+		"piece": "mosaic002",
+		"target": "mosaic002",
+		"tags": ["shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/nana",
+		"year": "2019",
+		"piece": "nana",
+		"target": "nana",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/nanaba",
+		"year": "2019",
+		"piece": "nanaba",
+		"target": "nanaba",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/nata",
+		"year": "2019",
+		"piece": "nata",
+		"target": "nata",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/natalaba",
+		"year": "2019",
+		"piece": "natalaba",
+		"target": "natalaba",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/natalata",
+		"year": "2019",
+		"piece": "natalata",
+		"target": "natalata",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/natan",
+		"year": "2019",
+		"piece": "natan",
+		"target": "natan",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/neja",
+		"year": "2019",
+		"piece": "neja",
+		"target": "neja",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/neto",
+		"year": "2019",
+		"piece": "neto",
+		"target": "neto",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/noicir",
+		"year": "2019",
+		"piece": "noicir",
+		"target": "noicir",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/nosenose",
+		"year": "2019",
+		"piece": "nosenose",
+		"target": "nosenose",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/ojosss",
+		"year": "2019",
+		"piece": "ojosss",
+		"target": "ojosss",
+		"tags": ["P3D", "missing-image:image.jpg"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/orderco",
+		"year": "2019",
+		"piece": "orderco",
+		"target": "orderco",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/orderco03",
+		"year": "2019",
+		"piece": "orderco03",
+		"target": "orderco03",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/orderCurve",
+		"year": "2019",
+		"piece": "orderCurve",
+		"target": "ordercurve",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/orderCurveOp",
+		"year": "2019",
+		"piece": "orderCurveOp",
+		"target": "ordercurveop",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/orderLines",
+		"year": "2019",
+		"piece": "orderLines",
+		"target": "orderlines",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/oscoscosc",
+		"year": "2019",
+		"piece": "oscoscosc",
+		"target": "oscoscosc",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/ositos",
+		"year": "2019",
+		"piece": "ositos",
+		"target": "ositos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/paraisooscuro",
+		"year": "2019",
+		"piece": "paraisooscuro",
+		"target": "paraisooscuro",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/parapara",
+		"year": "2019",
+		"piece": "parapara",
+		"target": "parapara",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/patada",
+		"year": "2019",
+		"piece": "patada",
+		"target": "patada",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/pathss",
+		"year": "2019",
+		"piece": "pathss",
+		"target": "pathss",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/patulin",
+		"year": "2019",
+		"piece": "patulin",
+		"target": "patulin",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/pechitos",
+		"year": "2019",
+		"piece": "pechitos",
+		"target": "pechitos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/pelalos",
+		"year": "2019",
+		"piece": "pelalos",
+		"target": "pelalos",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/pelican",
+		"year": "2019",
+		"piece": "pelican",
+		"target": "pelican",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/penas",
+		"year": "2019",
+		"piece": "penas",
+		"target": "penas",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/pepe",
+		"year": "2019",
+		"piece": "pepe",
+		"target": "pepe",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/petis",
+		"year": "2019",
+		"piece": "petis",
+		"target": "petis",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/pilones",
+		"year": "2019",
+		"piece": "pilones",
+		"target": "pilones",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/pirisporis",
+		"year": "2019",
+		"piece": "pirisporis",
+		"target": "pirisporis",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/pirisporisto",
+		"year": "2019",
+		"piece": "pirisporisto",
+		"target": "pirisporisto",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/plalla",
+		"year": "2019",
+		"piece": "plalla",
+		"target": "plalla",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/planas",
+		"year": "2019",
+		"piece": "planas",
+		"target": "planas",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/planaso",
+		"year": "2019",
+		"piece": "planaso",
+		"target": "planaso",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/plapla",
+		"year": "2019",
+		"piece": "plapla",
+		"target": "plapla",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/plaplo",
+		"year": "2019",
+		"piece": "plaplo",
+		"target": "plaplo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/plata",
+		"year": "2019",
+		"piece": "plata",
+		"target": "plata",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/ploplo",
+		"year": "2019",
+		"piece": "ploplo",
+		"target": "ploplo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/pluma",
+		"year": "2019",
+		"piece": "pluma",
+		"target": "pluma",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/points",
+		"year": "2019",
+		"piece": "points",
+		"target": "points",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/polos",
+		"year": "2019",
+		"piece": "polos",
+		"target": "polos",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/popo",
+		"year": "2019",
+		"piece": "popo",
+		"target": "popo",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/pppttt",
+		"year": "2019",
+		"piece": "pppttt",
+		"target": "pppttt",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/qqqud",
+		"year": "2019",
+		"piece": "qqqud",
+		"target": "qqqud",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/qqqudes",
+		"year": "2019",
+		"piece": "qqqudes",
+		"target": "qqqudes",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/qudes",
+		"year": "2019",
+		"piece": "qudes",
+		"target": "qudes",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/ramitales",
+		"year": "2019",
+		"piece": "ramitales",
+		"target": "ramitales",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/razon",
+		"year": "2019",
+		"piece": "razon",
+		"target": "razon",
+		"tags": ["lib:toxi", "lib:geomerative"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/razones",
+		"year": "2019",
+		"piece": "razones",
+		"target": "razones",
+		"tags": ["lib:toxi", "lib:geomerative"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/rectis",
+		"year": "2019",
+		"piece": "rectis",
+		"target": "rectis",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/rima",
+		"year": "2019",
+		"piece": "rima",
+		"target": "rima",
+		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/sandilas",
+		"year": "2019",
+		"piece": "sandilas",
+		"target": "sandilas",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/sandilas2",
+		"year": "2019",
+		"piece": "sandilas2",
+		"target": "sandilas2",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/sandsea",
+		"year": "2019",
+		"piece": "sandsea",
+		"target": "sandsea",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/sandsean",
+		"year": "2019",
+		"piece": "sandsean",
+		"target": "sandsean",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/sansa",
+		"year": "2019",
+		"piece": "sansa",
+		"target": "sansa",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/sansiedad",
+		"year": "2019",
+		"piece": "sansiedad",
+		"target": "sansiedad",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/serpenti",
+		"year": "2019",
+		"piece": "serpenti",
+		"target": "serpenti",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/serpes",
+		"year": "2019",
+		"piece": "serpes",
+		"target": "serpes",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/sha",
+		"year": "2019",
+		"piece": "sha",
+		"target": "sha",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/shap",
+		"year": "2019",
+		"piece": "shap",
+		"target": "shap",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/sol",
+		"year": "2019",
+		"piece": "sol",
+		"target": "sol",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/solele",
+		"year": "2019",
+		"piece": "solele",
+		"target": "solele",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/sorte",
+		"year": "2019",
+		"piece": "sorte",
+		"target": "sorte",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/spacee",
+		"year": "2019",
+		"piece": "spacee",
+		"target": "spacee",
+		"tags": ["missing-image:image.jpg"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/stamp",
+		"year": "2019",
+		"piece": "stamp",
+		"target": "stamp",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/stamp02",
+		"year": "2019",
+		"piece": "stamp02",
+		"target": "stamp02",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/stats",
+		"year": "2019",
+		"piece": "stats",
+		"target": "stats",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tata",
+		"year": "2019",
+		"piece": "tata",
+		"target": "tata",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tela",
+		"year": "2019",
+		"piece": "tela",
+		"target": "tela",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/telab",
+		"year": "2019",
+		"piece": "telab",
+		"target": "telab",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tesse/tesse001",
+		"year": "2019",
+		"piece": "tesse",
+		"target": "tesse/tesse001",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tesse/tesse002",
+		"year": "2019",
+		"piece": "tesse",
+		"target": "tesse/tesse002",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tesse/tesse003",
+		"year": "2019",
+		"piece": "tesse",
+		"target": "tesse/tesse003",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tesse/tesse004",
+		"year": "2019",
+		"piece": "tesse",
+		"target": "tesse/tesse004",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tesse/tesse005",
+		"year": "2019",
+		"piece": "tesse",
+		"target": "tesse/tesse005",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tesse/tesse006",
+		"year": "2019",
+		"piece": "tesse",
+		"target": "tesse/tesse006",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tesse/tesse007",
+		"year": "2019",
+		"piece": "tesse",
+		"target": "tesse",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tetan",
+		"year": "2019",
+		"piece": "tetan",
+		"target": "tetan",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tinas",
+		"year": "2019",
+		"piece": "tinas",
+		"target": "tinas",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/titas",
+		"year": "2019",
+		"piece": "titas",
+		"target": "titas",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/totes",
+		"year": "2019",
+		"piece": "totes",
+		"target": "totes",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/totin",
+		"year": "2019",
+		"piece": "totin",
+		"target": "totin",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/traer",
+		"year": "2019",
+		"piece": "traer",
+		"target": "traer",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/traera",
+		"year": "2019",
+		"piece": "traera",
+		"target": "traera",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tratra",
+		"year": "2019",
+		"piece": "tratra",
+		"target": "tratra",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tratrab",
+		"year": "2019",
+		"piece": "tratrab",
+		"target": "tratrab",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/tristes",
+		"year": "2019",
+		"piece": "tristes",
+		"target": "tristes",
+		"tags": ["shader:noiseFrag.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/trups",
+		"year": "2019",
+		"piece": "trups",
+		"target": "trups",
+		"tags": ["missing-image:image.jpg"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/vaina",
+		"year": "2019",
+		"piece": "vaina",
+		"target": "vaina",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/venalas",
+		"year": "2019",
+		"piece": "venalas",
+		"target": "venalas",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/venas",
+		"year": "2019",
+		"piece": "venas",
+		"target": "venas2019",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/vitamina",
+		"year": "2019",
+		"piece": "vitamina",
+		"target": "vitamina",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2019/generativos/zozo",
+		"year": "2019",
+		"piece": "zozo",
+		"target": "zozo",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/aci2",
+		"year": "2017",
+		"piece": "aci2",
+		"target": "aci2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/acid",
+		"year": "2017",
+		"piece": "acid",
+		"target": "acid",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/aros",
+		"year": "2017",
+		"piece": "aros",
+		"target": "aros",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/bahu",
+		"year": "2017",
+		"piece": "bahu",
+		"target": "bahu",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/boxes",
+		"year": "2017",
+		"piece": "boxes",
+		"target": "boxes",
+		"tags": ["shader:hue.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/burbujas",
+		"year": "2017",
+		"piece": "burbujas",
+		"target": "burbujas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/burbujas_ani",
+		"year": "2017",
+		"piece": "burbujas_ani",
+		"target": "burbujas_ani",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/celular",
+		"year": "2017",
+		"piece": "celular",
+		"target": "celular",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/celular2",
+		"year": "2017",
+		"piece": "celular2",
+		"target": "celular2",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/chinasseForms",
+		"year": "2017",
+		"piece": "chinasseForms",
+		"target": "chinasseforms",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/cilindros",
+		"year": "2017",
+		"piece": "cilindros",
+		"target": "cilindros",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/circlesAlpha",
+		"year": "2017",
+		"piece": "circlesAlpha",
+		"target": "circlesalpha",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/circlescirclescircles",
+		"year": "2017",
+		"piece": "circlescirclescircles",
+		"target": "circlescirclescircles",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/circlesDarknes",
+		"year": "2017",
+		"piece": "circlesDarknes",
+		"target": "circlesdarknes",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/circlesincircles",
+		"year": "2017",
+		"piece": "circlesincircles",
+		"target": "circlesincircles",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/Circo",
+		"year": "2017",
+		"piece": "Circo",
+		"target": "circo",
+		"tags": ["P3D"],
+		"status": "ported",
+		"reason": "algorithms/circo existed before the bulk port"
+	},
+	{
+		"source": "processing/2017/Generativos/cuadraditos",
+		"year": "2017",
+		"piece": "cuadraditos",
+		"target": "cuadraditos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/Cuadricula",
+		"year": "2017",
+		"piece": "Cuadricula",
+		"target": "cuadricula",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/cybergrids",
+		"year": "2017",
+		"piece": "cybergrids",
+		"target": "cybergrids",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/cybergrids existed before the bulk port"
+	},
+	{
+		"source": "processing/2017/Generativos/datamov",
+		"year": "2017",
+		"piece": "datamov",
+		"target": "datamov",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/datatata",
+		"year": "2017",
+		"piece": "datatata",
+		"target": "datatata",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/datatata_animation",
+		"year": "2017",
+		"piece": "datatata_animation",
+		"target": "datatata_animation",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/deformBall",
+		"year": "2017",
+		"piece": "deformBall",
+		"target": "deformball",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/dotTriangles",
+		"year": "2017",
+		"piece": "dotTriangles",
+		"target": "dottriangles",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/dricula",
+		"year": "2017",
+		"piece": "dricula",
+		"target": "dricula",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/erosion",
+		"year": "2017",
+		"piece": "erosion",
+		"target": "erosion",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/esquinas",
+		"year": "2017",
+		"piece": "esquinas",
+		"target": "esquinas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/Eyes/eyes001",
+		"year": "2017",
+		"piece": "Eyes",
+		"target": "eyes2017/eyes001",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/Eyes/eyes002",
+		"year": "2017",
+		"piece": "Eyes",
+		"target": "eyes2017/eyes002",
+		"tags": ["image:eye.png"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/Eyes/eyes003",
+		"year": "2017",
+		"piece": "Eyes",
+		"target": "eyes2017",
+		"tags": ["missing-image:eye"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/fieeee",
+		"year": "2017",
+		"piece": "fieeee",
+		"target": "fieeee",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/fields",
+		"year": "2017",
+		"piece": "fields",
+		"target": "fields2017",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/forms",
+		"year": "2017",
+		"piece": "forms",
+		"target": "forms2017",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/gradients",
+		"year": "2017",
+		"piece": "gradients",
+		"target": "gradients",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/gricula",
+		"year": "2017",
+		"piece": "gricula",
+		"target": "gricula",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/griddssssdsd",
+		"year": "2017",
+		"piece": "griddssssdsd",
+		"target": "griddssssdsd",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/grids",
+		"year": "2017",
+		"piece": "grids",
+		"target": "grids2017",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/grill",
+		"year": "2017",
+		"piece": "grill",
+		"target": "grill",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/gusanitos",
+		"year": "2017",
+		"piece": "gusanitos",
+		"target": "gusanitos",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/gusanos",
+		"year": "2017",
+		"piece": "gusanos",
+		"target": "gusanos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/intersecCirclesGrid",
+		"year": "2017",
+		"piece": "intersecCirclesGrid",
+		"target": "interseccirclesgrid",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/lineTextures",
+		"year": "2017",
+		"piece": "lineTextures",
+		"target": "linetextures",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/lineTextures2",
+		"year": "2017",
+		"piece": "lineTextures2",
+		"target": "linetextures2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/minimal",
+		"year": "2017",
+		"piece": "minimal",
+		"target": "minimal",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/naif",
+		"year": "2017",
+		"piece": "naif",
+		"target": "naif",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/neonLights",
+		"year": "2017",
+		"piece": "neonLights",
+		"target": "neonlights2017",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/nipon",
+		"year": "2017",
+		"piece": "nipon",
+		"target": "nipon",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/pajaritos",
+		"year": "2017",
+		"piece": "pajaritos",
+		"target": "pajaritos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/palta",
+		"year": "2017",
+		"piece": "palta",
+		"target": "palta",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/pcb",
+		"year": "2017",
+		"piece": "pcb",
+		"target": "pcb",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/pelos",
+		"year": "2017",
+		"piece": "pelos",
+		"target": "pelos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/perlinTextures",
+		"year": "2017",
+		"piece": "perlinTextures",
+		"target": "perlintextures",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/puntas",
+		"year": "2017",
+		"piece": "puntas",
+		"target": "puntas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/quadDiag",
+		"year": "2017",
+		"piece": "quadDiag",
+		"target": "quaddiag",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/quadDiag2",
+		"year": "2017",
+		"piece": "quadDiag2",
+		"target": "quaddiag2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/quadiiies",
+		"year": "2017",
+		"piece": "quadiiies",
+		"target": "quadiiies",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/quadInQuads",
+		"year": "2017",
+		"piece": "quadInQuads",
+		"target": "quadinquads",
+		"tags": ["shader:repeat.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/radigrafff",
+		"year": "2017",
+		"piece": "radigrafff",
+		"target": "radigrafff",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/remove",
+		"year": "2017",
+		"piece": "remove",
+		"target": "remove",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/repeat",
+		"year": "2017",
+		"piece": "repeat",
+		"target": "repeat",
+		"tags": ["shader:repeat.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/sand",
+		"year": "2017",
+		"piece": "sand",
+		"target": "sand",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/sphhhh",
+		"year": "2017",
+		"piece": "sphhhh",
+		"target": "sphhhh",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/spiral",
+		"year": "2017",
+		"piece": "spiral",
+		"target": "spiral2017",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/spiral2",
+		"year": "2017",
+		"piece": "spiral2",
+		"target": "spiral2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/studio",
+		"year": "2017",
+		"piece": "studio",
+		"target": "studio",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/subBox",
+		"year": "2017",
+		"piece": "subBox",
+		"target": "subbox",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/subdivisionRect",
+		"year": "2017",
+		"piece": "subdivisionRect",
+		"target": "subdivisionrect",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/subsbusbu",
+		"year": "2017",
+		"piece": "subsbusbu",
+		"target": "subsbusbu",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/terrainCollage",
+		"year": "2017",
+		"piece": "terrainCollage",
+		"target": "terraincollage",
+		"tags": [
+			"missing-image:sand",
+			"missing-image:forest",
+			"missing-image:water"
+		],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/tevebe",
+		"year": "2017",
+		"piece": "tevebe",
+		"target": "tevebe",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/torus",
+		"year": "2017",
+		"piece": "torus",
+		"target": "torus",
+		"tags": ["P3D", "lib:peasy"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/trianglesLines",
+		"year": "2017",
+		"piece": "trianglesLines",
+		"target": "triangleslines",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/trianglesLines2",
+		"year": "2017",
+		"piece": "trianglesLines2",
+		"target": "triangleslines2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/triangularGradient",
+		"year": "2017",
+		"piece": "triangularGradient",
+		"target": "triangulargradient",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/trisSub",
+		"year": "2017",
+		"piece": "trisSub",
+		"target": "trissub",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/vapo",
+		"year": "2017",
+		"piece": "vapo",
+		"target": "vapo",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2017/Generativos/walking_gradient",
+		"year": "2017",
+		"piece": "walking_gradient",
+		"target": "walking_gradient",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/Arboles",
+		"year": "2014",
+		"piece": "Arboles",
+		"target": "arboles",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/arboles existed before the bulk port"
+	},
+	{
+		"source": "processing/2014/Generativos/Arcos",
+		"year": "2014",
+		"piece": "Arcos",
+		"target": "arcos",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/arcos existed before the bulk port"
+	},
+	{
+		"source": "processing/2014/Generativos/Arcos2",
+		"year": "2014",
+		"piece": "Arcos2",
+		"target": "arcos2",
+		"tags": [],
+		"status": "skipped",
+		"reason": "no setup or draw (library or helper code)"
+	},
+	{
+		"source": "processing/2014/Generativos/cables",
+		"year": "2014",
+		"piece": "cables",
+		"target": "cables",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/cables existed before the bulk port"
+	},
+	{
+		"source": "processing/2014/Generativos/caretonga",
+		"year": "2014",
+		"piece": "caretonga",
+		"target": "caretonga",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/caretonga existed before the bulk port"
+	},
+	{
+		"source": "processing/2014/Generativos/circulos",
+		"year": "2014",
+		"piece": "circulos",
+		"target": "circulos",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/circulos existed before the bulk port"
+	},
+	{
+		"source": "processing/2014/Generativos/circulos2",
+		"year": "2014",
+		"piece": "circulos2",
+		"target": "circulos2",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/circulosdentrocirculos",
+		"year": "2014",
+		"piece": "circulosdentrocirculos",
+		"target": "circulosdentrocirculos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/circulosdentrocirculos2",
+		"year": "2014",
+		"piece": "circulosdentrocirculos2",
+		"target": "circulosdentrocirculos2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/circulosdete",
+		"year": "2014",
+		"piece": "circulosdete",
+		"target": "circulosdete",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/circulosFormas",
+		"year": "2014",
+		"piece": "circulosFormas",
+		"target": "circulosformas",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/cosasfeas",
+		"year": "2014",
+		"piece": "cosasfeas",
+		"target": "cosasfeas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/cosita1",
+		"year": "2014",
+		"piece": "cosita1",
+		"target": "cosita1",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/cositocoson",
+		"year": "2014",
+		"piece": "cositocoson",
+		"target": "cositocoson",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/cosoLenguajeAna",
+		"year": "2014",
+		"piece": "cosoLenguajeAna",
+		"target": "cosolenguajeana",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/crucesitas",
+		"year": "2014",
+		"piece": "crucesitas",
+		"target": "crucesitas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/cuadraditos",
+		"year": "2014",
+		"piece": "cuadraditos",
+		"target": "cuadraditos2014",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/curdiculasdecuadrados",
+		"year": "2014",
+		"piece": "curdiculasdecuadrados",
+		"target": "curdiculasdecuadrados",
+		"tags": [],
+		"status": "ported",
+		"reason": "algorithms/curdiculasdecuadrados existed before the bulk port"
+	},
+	{
+		"source": "processing/2014/Generativos/Curvas/prueba1",
+		"year": "2014",
+		"piece": "Curvas",
+		"target": "curvas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/degradefeo",
+		"year": "2014",
+		"piece": "degradefeo",
+		"target": "degradefeo",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/Discos",
+		"year": "2014",
+		"piece": "Discos",
+		"target": "discos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/edificios",
+		"year": "2014",
+		"piece": "edificios",
+		"target": "edificios",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/enfermita",
+		"year": "2014",
+		"piece": "enfermita",
+		"target": "enfermita",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/Esferas",
+		"year": "2014",
+		"piece": "Esferas",
+		"target": "esferas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/esferitas",
+		"year": "2014",
+		"piece": "esferitas",
+		"target": "esferitas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/espirales",
+		"year": "2014",
+		"piece": "espirales",
+		"target": "espirales",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/flores",
+		"year": "2014",
+		"piece": "flores",
+		"target": "flores",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/floresTriangulos",
+		"year": "2014",
+		"piece": "floresTriangulos",
+		"target": "florestriangulos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/Forms/forms1",
+		"year": "2014",
+		"piece": "Forms",
+		"target": "forms2014/forms1",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/Forms/forms2",
+		"year": "2014",
+		"piece": "Forms",
+		"target": "forms2014",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/googleImagenes",
+		"year": "2014",
+		"piece": "googleImagenes",
+		"target": "googleimagenes",
+		"tags": ["data-file"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/gradienteees",
+		"year": "2014",
+		"piece": "gradienteees",
+		"target": "gradienteees",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/helados/helados",
+		"year": "2014",
+		"piece": "helados",
+		"target": "helados",
+		"tags": ["font"],
+		"status": "ported",
+		"reason": "algorithms/helados existed before the bulk port"
+	},
+	{
+		"source": "processing/2014/Generativos/Helvetica/helve1",
+		"year": "2014",
+		"piece": "Helvetica",
+		"target": "helvetica",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/HotPoints/prueba2",
+		"year": "2014",
+		"piece": "HotPoints",
+		"target": "hotpoints",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/hsbsdde",
+		"year": "2014",
+		"piece": "hsbsdde",
+		"target": "hsbsdde",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/lovetrigonometri",
+		"year": "2014",
+		"piece": "lovetrigonometri",
+		"target": "lovetrigonometri",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/Luces",
+		"year": "2014",
+		"piece": "Luces",
+		"target": "luces",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/lugares",
+		"year": "2014",
+		"piece": "lugares",
+		"target": "lugares",
+		"tags": ["font", "data-file"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/mapaRecorrible",
+		"year": "2014",
+		"piece": "mapaRecorrible",
+		"target": "maparecorrible",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/marcos",
+		"year": "2014",
+		"piece": "marcos",
+		"target": "marcos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/mensajeAutopistas",
+		"year": "2014",
+		"piece": "mensajeAutopistas",
+		"target": "mensajeautopistas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/Minim/arcos",
+		"year": "2014",
+		"piece": "Minim",
+		"target": "minim/arcos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/Minim/arcos/arcos_pde",
+		"year": "2014",
+		"piece": "Minim",
+		"target": "minim",
+		"tags": ["lib:sound"],
+		"status": "skipped",
+		"reason": "needs lib:sound"
+	},
+	{
+		"source": "processing/2014/Generativos/minimalCirculines",
+		"year": "2014",
+		"piece": "minimalCirculines",
+		"target": "minimalcirculines",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/mouse",
+		"year": "2014",
+		"piece": "mouse",
+		"target": "mouse",
+		"tags": ["lib:video"],
+		"status": "skipped",
+		"reason": "needs lib:video"
+	},
+	{
+		"source": "processing/2014/Generativos/neonCircles",
+		"year": "2014",
+		"piece": "neonCircles",
+		"target": "neoncircles",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/noiseCheto",
+		"year": "2014",
+		"piece": "noiseCheto",
+		"target": "noisecheto",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/organico",
+		"year": "2014",
+		"piece": "organico",
+		"target": "organico",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/palabrasAleatorias",
+		"year": "2014",
+		"piece": "palabrasAleatorias",
+		"target": "palabrasaleatorias",
+		"tags": ["font", "data-file"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/palabrasyfuentes",
+		"year": "2014",
+		"piece": "palabrasyfuentes",
+		"target": "palabrasyfuentes",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/papota",
+		"year": "2014",
+		"piece": "papota",
+		"target": "papota",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/pastelines",
+		"year": "2014",
+		"piece": "pastelines",
+		"target": "pastelines",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/pelosss",
+		"year": "2014",
+		"piece": "pelosss",
+		"target": "pelosss",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/pelotitas",
+		"year": "2014",
+		"piece": "pelotitas",
+		"target": "pelotitas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/perurumrum",
+		"year": "2014",
+		"piece": "perurumrum",
+		"target": "perurumrum",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/pilares",
+		"year": "2014",
+		"piece": "pilares",
+		"target": "pilares",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/polys",
+		"year": "2014",
+		"piece": "polys",
+		"target": "polys",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/prueba1",
+		"year": "2014",
+		"piece": "prueba1",
+		"target": "prueba1",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/prueba2",
+		"year": "2014",
+		"piece": "prueba2",
+		"target": "prueba2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/prueba2b",
+		"year": "2014",
+		"piece": "prueba2b",
+		"target": "prueba2b",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/prueba2c",
+		"year": "2014",
+		"piece": "prueba2c",
+		"target": "prueba2c",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/prueba2video",
+		"year": "2014",
+		"piece": "prueba2video",
+		"target": "prueba2video",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/quadds",
+		"year": "2014",
+		"piece": "quadds",
+		"target": "quadds",
+		"tags": ["data-file"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/quadFeos",
+		"year": "2014",
+		"piece": "quadFeos",
+		"target": "quadfeos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/quadFlotantes",
+		"year": "2014",
+		"piece": "quadFlotantes",
+		"target": "quadflotantes",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/quadFlotantesAnimados",
+		"year": "2014",
+		"piece": "quadFlotantesAnimados",
+		"target": "quadflotantesanimados",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/rotaciones",
+		"year": "2014",
+		"piece": "rotaciones",
+		"target": "rotaciones",
+		"tags": [
+			"missing-image:http://fondos10.com/wp-content/uploads/images/60/bosques.jpg"
+		],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/texturasPuntitos",
+		"year": "2014",
+		"piece": "texturasPuntitos",
+		"target": "texturaspuntitos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/Tildo",
+		"year": "2014",
+		"piece": "Tildo",
+		"target": "tildo",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/triangulitos",
+		"year": "2014",
+		"piece": "triangulitos",
+		"target": "triangulitos",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/violetica",
+		"year": "2014",
+		"piece": "violetica",
+		"target": "violetica",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2014/Generativos/Zonas/zonas1",
+		"year": "2014",
+		"piece": "Zonas",
+		"target": "zonas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/acuarelitas",
+		"year": "2015",
+		"piece": "acuarelitas",
+		"target": "acuarelitas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/amoaluciana",
+		"year": "2015",
+		"piece": "amoaluciana",
+		"target": "amoaluciana",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/arcosCampestres",
+		"year": "2015",
+		"piece": "arcosCampestres",
+		"target": "arcoscampestres",
+		"tags": ["lib:pdf"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/bolaPantone",
+		"year": "2015",
+		"piece": "bolaPantone",
+		"target": "bolapantone",
+		"tags": ["image:image.jpg"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/bolaParticulas",
+		"year": "2015",
+		"piece": "bolaParticulas",
+		"target": "bolaparticulas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/bolasPeludas",
+		"year": "2015",
+		"piece": "bolasPeludas",
+		"target": "bolaspeludas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/caritas",
+		"year": "2015",
+		"piece": "caritas",
+		"target": "caritas2015",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/circuloss",
+		"year": "2015",
+		"piece": "circuloss",
+		"target": "circuloss",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/cityPink3d",
+		"year": "2015",
+		"piece": "cityPink3d",
+		"target": "citypink3d",
+		"tags": ["P3D", "shader:frag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/cubitos",
+		"year": "2015",
+		"piece": "cubitos",
+		"target": "cubitos2015",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/dataBall",
+		"year": "2015",
+		"piece": "dataBall",
+		"target": "databall",
+		"tags": ["P3D", "shader:data/post.glsl", "font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/FFt/fft_prueba1",
+		"year": "2015",
+		"piece": "FFt",
+		"target": "fft/fft_prueba1",
+		"tags": ["P3D", "shader:post.glsl", "lib:sound"],
+		"status": "skipped",
+		"reason": "needs lib:sound"
+	},
+	{
+		"source": "processing/2015/Generativos/FFt/prueba2",
+		"year": "2015",
+		"piece": "FFt",
+		"target": "fft/prueba2",
+		"tags": [
+			"shader:bloom.glsl",
+			"shader:blur.glsl",
+			"shader:glow.glsl",
+			"shader:vignette.glsl",
+			"lib:sound"
+		],
+		"status": "skipped",
+		"reason": "needs lib:sound"
+	},
+	{
+		"source": "processing/2015/Generativos/FFt/prueba3",
+		"year": "2015",
+		"piece": "FFt",
+		"target": "fft/prueba3",
+		"tags": [
+			"P3D",
+			"shader:glow.glsl",
+			"shader:vignette.glsl",
+			"font",
+			"lib:sound"
+		],
+		"status": "skipped",
+		"reason": "needs lib:sound"
+	},
+	{
+		"source": "processing/2015/Generativos/FFt/prueba4",
+		"year": "2015",
+		"piece": "FFt",
+		"target": "fft",
+		"tags": ["P3D", "lib:sound"],
+		"status": "skipped",
+		"reason": "needs lib:sound"
+	},
+	{
+		"source": "processing/2015/Generativos/gridsCircles",
+		"year": "2015",
+		"piece": "gridsCircles",
+		"target": "gridscircles",
+		"tags": ["shader:data/post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/Kaiovodo/kaiovodo00",
+		"year": "2015",
+		"piece": "Kaiovodo",
+		"target": "kaiovodo/kaiovodo00",
+		"tags": ["lib:pdf"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/Kaiovodo/kaiovodo01",
+		"year": "2015",
+		"piece": "Kaiovodo",
+		"target": "kaiovodo",
+		"tags": ["lib:pdf"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/linesCirculares",
+		"year": "2015",
+		"piece": "linesCirculares",
+		"target": "linescirculares",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/lutFirst",
+		"year": "2015",
+		"piece": "lutFirst",
+		"target": "lutfirst",
+		"tags": ["data-file"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/mandalitas",
+		"year": "2015",
+		"piece": "mandalitas",
+		"target": "mandalitas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/naves/naves00",
+		"year": "2015",
+		"piece": "naves",
+		"target": "naves/naves00",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/naves/naves01",
+		"year": "2015",
+		"piece": "naves",
+		"target": "naves",
+		"tags": ["P3D"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/ParticulasFanny",
+		"year": "2015",
+		"piece": "ParticulasFanny",
+		"target": "particulasfanny",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/pelosss_rever",
+		"year": "2015",
+		"piece": "pelosss_rever",
+		"target": "pelosss_rever",
+		"tags": ["lib:pdf"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/pelosss_rever2",
+		"year": "2015",
+		"piece": "pelosss_rever2",
+		"target": "pelosss_rever2",
+		"tags": ["lib:pdf"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/planetProblem",
+		"year": "2015",
+		"piece": "planetProblem",
+		"target": "planetproblem",
+		"tags": ["P3D", "shader:data/post.glsl", "shader:data/vert.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/planets3d",
+		"year": "2015",
+		"piece": "planets3d",
+		"target": "planets3d",
+		"tags": [
+			"P3D",
+			"shader:displaceFrag.glsl",
+			"shader:textureMixFrag.glsl",
+			"shader:post.glsl"
+		],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/quadis2",
+		"year": "2015",
+		"piece": "quadis2",
+		"target": "quadis2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/radius",
+		"year": "2015",
+		"piece": "radius",
+		"target": "radius",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/superCross",
+		"year": "2015",
+		"piece": "superCross",
+		"target": "supercross",
+		"tags": [
+			"missing-image:https://fbcdn-sphotos-e-a.akamaihd.net/hphotos-ak-frc3/v/t1.0-9/10411984_10204289879348359_1144123301449970042_n.jpg?oh=f2933d12f4ddb0d2add569b36b5c2de8&oe=56CFC00F&__gda__=1452884489_6841b02fe803bbf1668d34ee6df85199"
+		],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/taptap",
+		"year": "2015",
+		"piece": "taptap",
+		"target": "taptap",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/texturasPencil",
+		"year": "2015",
+		"piece": "texturasPencil",
+		"target": "texturaspencil",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/tramas",
+		"year": "2015",
+		"piece": "tramas",
+		"target": "tramas",
+		"tags": ["missing-image:ref2.jpg"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/triangulitos",
+		"year": "2015",
+		"piece": "triangulitos",
+		"target": "triangulitos2015",
+		"tags": ["shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/trianguloSSS",
+		"year": "2015",
+		"piece": "trianguloSSS",
+		"target": "triangulosss",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/uiFuturist",
+		"year": "2015",
+		"piece": "uiFuturist",
+		"target": "uifuturist",
+		"tags": ["P3D", "shader:frag.glsl", "font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2015/Generativos/uiFuturistGrid",
+		"year": "2015",
+		"piece": "uiFuturistGrid",
+		"target": "uifuturistgrid",
+		"tags": ["P3D", "shader:frag.glsl", "font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/arcss",
+		"year": "2016",
+		"piece": "arcss",
+		"target": "arcss",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/blendCircles",
+		"year": "2016",
+		"piece": "blendCircles",
+		"target": "blendcircles",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/boxDepth",
+		"year": "2016",
+		"piece": "boxDepth",
+		"target": "boxdepth",
+		"tags": ["P3D", "shader:data/post.glsl", "shader:depthFrag.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/celular",
+		"year": "2016",
+		"piece": "celular",
+		"target": "celular2016",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/circlesAndGrids",
+		"year": "2016",
+		"piece": "circlesAndGrids",
+		"target": "circlesandgrids",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/circlesquads",
+		"year": "2016",
+		"piece": "circlesquads",
+		"target": "circlesquads",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/colorRamp",
+		"year": "2016",
+		"piece": "colorRamp",
+		"target": "colorramp",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/cross2",
+		"year": "2016",
+		"piece": "cross2",
+		"target": "cross2",
+		"tags": ["image:kevin.png", "font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/formitas",
+		"year": "2016",
+		"piece": "formitas",
+		"target": "formitas",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/forms2",
+		"year": "2016",
+		"piece": "forms2",
+		"target": "forms2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/gridAndPoints",
+		"year": "2016",
+		"piece": "gridAndPoints",
+		"target": "gridandpoints",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/linesBox",
+		"year": "2016",
+		"piece": "linesBox",
+		"target": "linesbox",
+		"tags": ["P3D", "shader:post.glsl"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/materialDesign/material00",
+		"year": "2016",
+		"piece": "materialDesign",
+		"target": "materialdesign",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/noiseGrids",
+		"year": "2016",
+		"piece": "noiseGrids",
+		"target": "noisegrids",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/pelosColores",
+		"year": "2016",
+		"piece": "pelosColores",
+		"target": "peloscolores",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/pelosNoise2",
+		"year": "2016",
+		"piece": "pelosNoise2",
+		"target": "pelosnoise2",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/rosita",
+		"year": "2016",
+		"piece": "rosita",
+		"target": "rosita",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/textureGridText",
+		"year": "2016",
+		"piece": "textureGridText",
+		"target": "texturegridtext",
+		"tags": ["font"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/ThePiper",
+		"year": "2016",
+		"piece": "ThePiper",
+		"target": "thepiper",
+		"tags": ["image:tapa.jpg", "font", "data-file"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/triangleRamp",
+		"year": "2016",
+		"piece": "triangleRamp",
+		"target": "triangleramp",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2016/Generativos/triangulosMalditos",
+		"year": "2016",
+		"piece": "triangulosMalditos",
+		"target": "triangulosmalditos",
+		"tags": [],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/aca",
+		"year": "2020",
+		"piece": "aca",
+		"target": "aca",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/arbolbox",
+		"year": "2020",
+		"piece": "arbolbox",
+		"target": "arbolbox",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/arena",
+		"year": "2020",
+		"piece": "arena",
+		"target": "arena",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/balcon",
+		"year": "2020",
+		"piece": "balcon",
+		"target": "balcon",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/belzo",
+		"year": "2020",
+		"piece": "belzo",
+		"target": "belzo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/bluurrr",
+		"year": "2020",
+		"piece": "bluurrr",
+		"target": "bluurrr",
+		"tags": ["shader:blur.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/brotes",
+		"year": "2020",
+		"piece": "brotes",
+		"target": "brotes2020",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/byes",
+		"year": "2020",
+		"piece": "byes",
+		"target": "byes",
+		"tags": [
+			"shader:blur.glsl",
+			"missing-image:eye",
+			"image:brush.png",
+			"lib:toxi"
+		],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/cafa",
+		"year": "2020",
+		"piece": "cafa",
+		"target": "cafa",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/casitarbol",
+		"year": "2020",
+		"piece": "casitarbol",
+		"target": "casitarbol",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/cc",
+		"year": "2020",
+		"piece": "cc",
+		"target": "cc",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/cccxnn",
+		"year": "2020",
+		"piece": "cccxnn",
+		"target": "cccxnn",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/chicos",
+		"year": "2020",
+		"piece": "chicos",
+		"target": "chicos",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/chinchin",
+		"year": "2020",
+		"piece": "chinchin",
+		"target": "chinchin",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/circulus",
+		"year": "2020",
+		"piece": "circulus",
+		"target": "circulus",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/cirpo",
+		"year": "2020",
+		"piece": "cirpo",
+		"target": "cirpo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/cirtex",
+		"year": "2020",
+		"piece": "cirtex",
+		"target": "cirtex",
+		"tags": ["missing-image:brush/brush0", "image:forms.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/cirtexrot",
+		"year": "2020",
+		"piece": "cirtexrot",
+		"target": "cirtexrot",
+		"tags": ["missing-image:brush/brush0", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/ciruela",
+		"year": "2020",
+		"piece": "ciruela",
+		"target": "ciruela",
+		"tags": [
+			"shader:blur.glsl",
+			"missing-image:brush/brush0",
+			"image:brush2.png",
+			"lib:toxi"
+		],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/cirul",
+		"year": "2020",
+		"piece": "cirul",
+		"target": "cirul",
+		"tags": [
+			"shader:blur.glsl",
+			"missing-image:brush/brush0",
+			"image:brush2.png",
+			"lib:toxi"
+		],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/clim",
+		"year": "2020",
+		"piece": "clim",
+		"target": "clim",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/colcha",
+		"year": "2020",
+		"piece": "colcha",
+		"target": "colcha",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/comun",
+		"year": "2020",
+		"piece": "comun",
+		"target": "comun",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/crayon",
+		"year": "2020",
+		"piece": "crayon",
+		"target": "crayon",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/curves_str",
+		"year": "2020",
+		"piece": "curves_str",
+		"target": "curves_str",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/daaa",
+		"year": "2020",
+		"piece": "daaa",
+		"target": "daaa",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/damino",
+		"year": "2020",
+		"piece": "damino",
+		"target": "damino",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/datido",
+		"year": "2020",
+		"piece": "datido",
+		"target": "datido",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/defRect",
+		"year": "2020",
+		"piece": "defRect",
+		"target": "defrect",
+		"tags": ["shader:noiseShadowFrag.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/depa",
+		"year": "2020",
+		"piece": "depa",
+		"target": "depa",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/dientes",
+		"year": "2020",
+		"piece": "dientes",
+		"target": "dientes",
+		"tags": ["missing-image:diente.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/dieta",
+		"year": "2020",
+		"piece": "dieta",
+		"target": "dieta",
+		"tags": ["missing-image:diente.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/diez",
+		"year": "2020",
+		"piece": "diez",
+		"target": "diez",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/disppp",
+		"year": "2020",
+		"piece": "disppp",
+		"target": "disppp",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/el_arlequin_y_la_zebra",
+		"year": "2020",
+		"piece": "el_arlequin_y_la_zebra",
+		"target": "el_arlequin_y_la_zebra",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/elbol",
+		"year": "2020",
+		"piece": "elbol",
+		"target": "elbol",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/fffrrr",
+		"year": "2020",
+		"piece": "fffrrr",
+		"target": "fffrrr",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/ficall",
+		"year": "2020",
+		"piece": "ficall",
+		"target": "ficall",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/fieldop",
+		"year": "2020",
+		"piece": "fieldop",
+		"target": "fieldop",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/fil",
+		"year": "2020",
+		"piece": "fil",
+		"target": "fil",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/florchi",
+		"year": "2020",
+		"piece": "florchi",
+		"target": "florchi",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/fractal001",
+		"year": "2020",
+		"piece": "fractal001",
+		"target": "fractal001",
+		"tags": ["shader:shader.glsl", "image:pal.png"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/gatin",
+		"year": "2020",
+		"piece": "gatin",
+		"target": "gatin",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/gemss",
+		"year": "2020",
+		"piece": "gemss",
+		"target": "gemss",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/girrol",
+		"year": "2020",
+		"piece": "girrol",
+		"target": "girrol",
+		"tags": ["missing-image:brush/brush0", "image:forms.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/gradcity",
+		"year": "2020",
+		"piece": "gradcity",
+		"target": "gradcity",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/gradd",
+		"year": "2020",
+		"piece": "gradd",
+		"target": "gradd2020",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/gradds",
+		"year": "2020",
+		"piece": "gradds",
+		"target": "gradds",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/grado",
+		"year": "2020",
+		"piece": "grado",
+		"target": "grado",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/grados",
+		"year": "2020",
+		"piece": "grados",
+		"target": "grados",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/gratos",
+		"year": "2020",
+		"piece": "gratos",
+		"target": "gratos",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/gridop",
+		"year": "2020",
+		"piece": "gridop",
+		"target": "gridop",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/grosores",
+		"year": "2020",
+		"piece": "grosores",
+		"target": "grosores",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/gusaaaa",
+		"year": "2020",
+		"piece": "gusaaaa",
+		"target": "gusaaaa",
+		"tags": ["missing-image:diente.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/gusi",
+		"year": "2020",
+		"piece": "gusi",
+		"target": "gusi2020",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/houjun",
+		"year": "2020",
+		"piece": "houjun",
+		"target": "houjun",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/humus",
+		"year": "2020",
+		"piece": "humus",
+		"target": "humus",
+		"tags": ["P3D", "image:colors2.jpg", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/lamida",
+		"year": "2020",
+		"piece": "lamida",
+		"target": "lamida",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/lana",
+		"year": "2020",
+		"piece": "lana",
+		"target": "lana",
+		"tags": ["missing-image:brush/brush0", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/late",
+		"year": "2020",
+		"piece": "late",
+		"target": "late",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/lilacs",
+		"year": "2020",
+		"piece": "lilacs",
+		"target": "lilacs",
+		"tags": ["missing-image:sprites.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/machitas",
+		"year": "2020",
+		"piece": "machitas",
+		"target": "machitas",
+		"tags": ["missing-image:brush/brush0", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/manchis",
+		"year": "2020",
+		"piece": "manchis",
+		"target": "manchis",
+		"tags": [
+			"shader:blur.glsl",
+			"missing-image:eye",
+			"image:brush.png",
+			"lib:toxi"
+		],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/manchist",
+		"year": "2020",
+		"piece": "manchist",
+		"target": "manchist",
+		"tags": ["shader:blur.glsl", "missing-image:eye", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/mantra",
+		"year": "2020",
+		"piece": "mantra",
+		"target": "mantra",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/mientes",
+		"year": "2020",
+		"piece": "mientes",
+		"target": "mientes",
+		"tags": ["missing-image:diente.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/mmmta",
+		"year": "2020",
+		"piece": "mmmta",
+		"target": "mmmta",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/moje",
+		"year": "2020",
+		"piece": "moje",
+		"target": "moje",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/monta",
+		"year": "2020",
+		"piece": "monta",
+		"target": "monta",
+		"tags": ["shader:noiseShadowFrag.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/mota",
+		"year": "2020",
+		"piece": "mota",
+		"target": "mota",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/muerte",
+		"year": "2020",
+		"piece": "muerte",
+		"target": "muerte",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/nabta",
+		"year": "2020",
+		"piece": "nabta",
+		"target": "nabta",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/nando",
+		"year": "2020",
+		"piece": "nando",
+		"target": "nando",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/noi",
+		"year": "2020",
+		"piece": "noi",
+		"target": "noi",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/noide",
+		"year": "2020",
+		"piece": "noide",
+		"target": "noide",
+		"tags": ["lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/noiiiii",
+		"year": "2020",
+		"piece": "noiiiii",
+		"target": "noiiiii",
+		"tags": ["lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/papa/noiiiii",
+		"year": "2020",
+		"piece": "noiiiii",
+		"target": "noiiiii/noiiiii",
+		"tags": ["lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/nomames",
+		"year": "2020",
+		"piece": "nomames",
+		"target": "nomames",
+		"tags": ["P3D", "shader:noiseShadowFrag.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/nomate",
+		"year": "2020",
+		"piece": "nomate",
+		"target": "nomate",
+		"tags": ["P3D", "shader:noiseShadowFrag.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/nomaten",
+		"year": "2020",
+		"piece": "nomaten",
+		"target": "nomaten",
+		"tags": ["shader:noiseShadowFrag.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/nude",
+		"year": "2020",
+		"piece": "nude",
+		"target": "nude",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/opena",
+		"year": "2020",
+		"piece": "opena",
+		"target": "opena",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/opop",
+		"year": "2020",
+		"piece": "opop",
+		"target": "opop2020",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/panaderos",
+		"year": "2020",
+		"piece": "panaderos",
+		"target": "panaderos",
+		"tags": ["missing-image:diente.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/papa",
+		"year": "2020",
+		"piece": "papa",
+		"target": "papa",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/papalon",
+		"year": "2020",
+		"piece": "papalon",
+		"target": "papalon",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/papaspas",
+		"year": "2020",
+		"piece": "papaspas",
+		"target": "papaspas",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/perlinas",
+		"year": "2020",
+		"piece": "perlinas",
+		"target": "perlinas",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/popi",
+		"year": "2020",
+		"piece": "popi",
+		"target": "popi",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/popo",
+		"year": "2020",
+		"piece": "popo",
+		"target": "popo2020",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/poses",
+		"year": "2020",
+		"piece": "poses",
+		"target": "poses",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/pptt01",
+		"year": "2020",
+		"piece": "pptt01",
+		"target": "pptt01",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/pptt02",
+		"year": "2020",
+		"piece": "pptt02",
+		"target": "pptt02",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/pptt03",
+		"year": "2020",
+		"piece": "pptt03",
+		"target": "pptt03",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/qudis",
+		"year": "2020",
+		"piece": "qudis",
+		"target": "qudis2020",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/rabia",
+		"year": "2020",
+		"piece": "rabia",
+		"target": "rabia",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/repa",
+		"year": "2020",
+		"piece": "repa",
+		"target": "repa",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/repa_01",
+		"year": "2020",
+		"piece": "repa_01",
+		"target": "repa_01",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/rgblur",
+		"year": "2020",
+		"piece": "rgblur",
+		"target": "rgblur",
+		"tags": ["shader:blur.glsl", "image:brush.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/rosas",
+		"year": "2020",
+		"piece": "rosas",
+		"target": "rosas2020",
+		"tags": ["missing-image:diente.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/roscas",
+		"year": "2020",
+		"piece": "roscas",
+		"target": "roscas",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/rotas",
+		"year": "2020",
+		"piece": "rotas",
+		"target": "rotas",
+		"tags": ["P3D", "image:plumas.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/rots",
+		"year": "2020",
+		"piece": "rots",
+		"target": "rots",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/rotsnoise",
+		"year": "2020",
+		"piece": "rotsnoise",
+		"target": "rotsnoise",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/ruben",
+		"year": "2020",
+		"piece": "ruben",
+		"target": "ruben",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/ruben002",
+		"year": "2020",
+		"piece": "ruben002",
+		"target": "ruben002",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/09_12/ruben003",
+		"year": "2020",
+		"piece": "ruben003",
+		"target": "ruben003",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/ruso",
+		"year": "2020",
+		"piece": "ruso",
+		"target": "ruso",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/sabanas",
+		"year": "2020",
+		"piece": "sabanas",
+		"target": "sabanas",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/saturnos",
+		"year": "2020",
+		"piece": "saturnos",
+		"target": "saturnos",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/scicirgold",
+		"year": "2020",
+		"piece": "scicirgold",
+		"target": "scicirgold",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/shatree",
+		"year": "2020",
+		"piece": "shatree",
+		"target": "shatree",
+		"tags": ["P3D", "missing-image:brush/brush0", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/skys",
+		"year": "2020",
+		"piece": "skys",
+		"target": "skys",
+		"tags": ["shader:blur.glsl", "image:brush.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/spiedo",
+		"year": "2020",
+		"piece": "spiedo",
+		"target": "spiedo",
+		"tags": ["P3D", "lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/spirit",
+		"year": "2020",
+		"piece": "spirit",
+		"target": "spirit",
+		"tags": ["lib:peasy", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/suelo",
+		"year": "2020",
+		"piece": "suelo",
+		"target": "suelo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/sundi",
+		"year": "2020",
+		"piece": "sundi",
+		"target": "sundi",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/tano",
+		"year": "2020",
+		"piece": "tano",
+		"target": "tano",
+		"tags": ["missing-image:diente.png", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/tata",
+		"year": "2020",
+		"piece": "tata",
+		"target": "tata2020",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/tatado",
+		"year": "2020",
+		"piece": "tatado",
+		"target": "tatado",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/telfi",
+		"year": "2020",
+		"piece": "telfi",
+		"target": "telfi",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/tetas",
+		"year": "2020",
+		"piece": "tetas",
+		"target": "tetas",
+		"tags": ["missing-image:brush/brush0", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/tider",
+		"year": "2020",
+		"piece": "tider",
+		"target": "tider",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/tiger",
+		"year": "2020",
+		"piece": "tiger",
+		"target": "tiger",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/tipitos",
+		"year": "2020",
+		"piece": "tipitos",
+		"target": "tipitos",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/tokioo",
+		"year": "2020",
+		"piece": "tokioo",
+		"target": "tokioo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/toner",
+		"year": "2020",
+		"piece": "toner",
+		"target": "toner",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/tractrac",
+		"year": "2020",
+		"piece": "tractrac",
+		"target": "tractrac",
+		"tags": [
+			"shader:blur.glsl",
+			"missing-image:eye",
+			"image:brush.png",
+			"lib:toxi"
+		],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/trastos",
+		"year": "2020",
+		"piece": "trastos",
+		"target": "trastos",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/trespapeles",
+		"year": "2020",
+		"piece": "trespapeles",
+		"target": "trespapeles",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/triste",
+		"year": "2020",
+		"piece": "triste",
+		"target": "triste",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/tristeb",
+		"year": "2020",
+		"piece": "tristeb",
+		"target": "tristeb",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/tristris",
+		"year": "2020",
+		"piece": "tristris",
+		"target": "tristris",
+		"tags": ["lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/troil",
+		"year": "2020",
+		"piece": "troil",
+		"target": "troil",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/troilo",
+		"year": "2020",
+		"piece": "troilo",
+		"target": "troilo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/valval",
+		"year": "2020",
+		"piece": "valval",
+		"target": "valval",
+		"tags": ["shader:blur.glsl", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/vaop",
+		"year": "2020",
+		"piece": "vaop",
+		"target": "vaop",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/vavo",
+		"year": "2020",
+		"piece": "vavo",
+		"target": "vavo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/veve",
+		"year": "2020",
+		"piece": "veve",
+		"target": "veve",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/vivoris",
+		"year": "2020",
+		"piece": "vivoris",
+		"target": "vivoris",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/vovo",
+		"year": "2020",
+		"piece": "vovo",
+		"target": "vovo",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/05_08/wabi",
+		"year": "2020",
+		"piece": "wabi",
+		"target": "wabi",
+		"tags": ["P3D", "lib:toxi"],
+		"status": "todo"
+	},
+	{
+		"source": "processing/2020/generative/01_04/water",
+		"year": "2020",
+		"piece": "water",
+		"target": "water",
+		"tags": ["missing-image:brush/brush0", "image:forms.png", "lib:toxi"],
+		"status": "todo"
+	}
+]

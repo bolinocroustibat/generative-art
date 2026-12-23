@@ -8,4 +8,6 @@ export * from "./canvasDimensions"
 // Re-export everything from individual helper files
 export * from "./colorUtils"
 export * from "./keyboardControls"
+export * from "./processingShader"
 export * from "./saveImage"
+export * from "./simplexNoise"
