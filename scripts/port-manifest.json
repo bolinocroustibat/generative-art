@@ -5142,7 +5142,8 @@
 		"piece": "circlescirclescircles",
 		"target": "circlescirclescircles",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL, one batch of triangles with a color per vertex, to keep the per-vertex gradients. Circles off the canvas or under a pixel are skipped, but their random draws still happen."
 	},
 	{
 		"source": "processing/2017/Generativos/circlesDarknes",
@@ -5240,7 +5241,8 @@
 		"piece": "dricula",
 		"target": "dricula",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The quadtree root square uses the longer side of the canvas."
 	},
 	{
 		"source": "processing/2017/Generativos/erosion",
@@ -5344,7 +5346,8 @@
 		"piece": "grill",
 		"target": "grill",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Row height follows the canvas height instead of the width of the square original."
 	},
 	{
 		"source": "processing/2017/Generativos/gusanitos",
@@ -5432,7 +5435,8 @@
 		"piece": "palta",
 		"target": "palta",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Only back[] is drawn, so it is the palta key; the unused colors[] is palta_alt1."
 	},
 	{
 		"source": "processing/2017/Generativos/pcb",
@@ -5520,7 +5524,8 @@
 		"piece": "repeat",
 		"target": "repeat",
 		"tags": ["shader:repeat.glsl"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "repeat.glsl copied as repeat.frag and run through createProcessingFilter. Draws only grays: the hue-shifted palette is built but never used. The feedback through the filtered frame is kept."
 	},
 	{
 		"source": "processing/2017/Generativos/sand",
@@ -5612,7 +5617,8 @@
 		"piece": "torus",
 		"target": "torus",
 		"tags": ["P3D", "lib:peasy"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "PeasyCam replaced by a fixed camera plus orbitControl. Ribbons drawn as one batch of triangles with a color per vertex."
 	},
 	{
 		"source": "processing/2017/Generativos/trianglesLines",
@@ -6639,7 +6645,8 @@
 		"piece": "colorRamp",
 		"target": "colorramp",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Random RGB ramp, as in the original, so no palette file. For speed, the noise field is sampled every 4 px and interpolated, and the grain uses a small seeded generator."
 	},
 	{
 		"source": "processing/2016/Generativos/cross2",
@@ -6727,7 +6734,8 @@
 		"piece": "textureGridText",
 		"target": "texturegridtext",
 		"tags": ["font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Chivo-Bold is missing from the sketch folder, so Chivo-Bold.ttf is copied from processing/2019/NAVE/nave005/fonts. The 9x9 letter grid grows to fill the canvas. HSB colors as in the original."
 	},
 	{
 		"source": "processing/2016/Generativos/ThePiper",
