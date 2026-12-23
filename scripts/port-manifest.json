@@ -5132,7 +5132,8 @@
 		"piece": "chinasseForms",
 		"target": "chinasseforms",
 		"tags": ["font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Zilap.ttf copied next to the port."
 	},
 	{
 		"source": "processing/2017/Generativos/cilindros",
@@ -5226,7 +5227,8 @@
 		"piece": "datatata",
 		"target": "datatata",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 360k single-quad shapes are transformed in JS and drawn in one raw WebGL2 call with Processing's default camera and the sketch's random perspective."
 	},
 	{
 		"source": "processing/2017/Generativos/datatata_animation",
@@ -5287,7 +5289,8 @@
 		"piece": "Eyes",
 		"target": "eyes2017/eyes001",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Each 6-argument bezierVertex becomes three p5 2.x bezierVertex calls."
 	},
 	{
 		"source": "processing/2017/Generativos/Eyes/eyes002",
@@ -5295,7 +5298,8 @@
 		"piece": "Eyes",
 		"target": "eyes2017/eyes002",
 		"tags": ["image:eye.png"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "tint() replaced by globalAlpha on direct drawImage, because p5 tint froze the page with 36k stamps. Each regenerate paints over the last, as in the original."
 	},
 	{
 		"source": "processing/2017/Generativos/Eyes/eyes003",
@@ -5303,7 +5307,8 @@
 		"piece": "Eyes",
 		"target": "eyes2017",
 		"tags": ["missing-image:eye"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "eye1-18.png exist in data/ despite the tag; copied and loaded with import.meta.glob."
 	},
 	{
 		"source": "processing/2017/Generativos/fieeee",
@@ -5338,7 +5343,8 @@
 		"piece": "gradients",
 		"target": "gradients",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Cells are 0.5 px wider than the grid step so there are no antialiasing seams."
 	},
 	{
 		"source": "processing/2017/Generativos/gricula",
@@ -5425,7 +5431,8 @@
 		"piece": "minimal",
 		"target": "minimal",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL for the per-vertex alpha of the shadow stripes. Distinct-color loops are guarded so small palettes cannot hang."
 	},
 	{
 		"source": "processing/2017/Generativos/naif",
@@ -5521,7 +5528,8 @@
 		"piece": "quadDiag2",
 		"target": "quaddiag2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex fills through framed/stripRenderer.ts. The root square covers the long side."
 	},
 	{
 		"source": "processing/2017/Generativos/quadiiies",
@@ -5618,7 +5626,7 @@
 		"piece": "subBox",
 		"target": "subbox",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2017/Generativos/subdivisionRect",
@@ -5719,7 +5727,8 @@
 		"piece": "walking_gradient",
 		"target": "walking_gradient",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Grid extended to cover a non-square canvas."
 	},
 	{
 		"source": "processing/2014/Generativos/Arboles",
@@ -6659,7 +6668,8 @@
 		"piece": "blendCircles",
 		"target": "blendcircles",
 		"tags": ["font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Chivo Light from algorithms/huds. Label text is filled with the disc color (the original had noFill at that point)."
 	},
 	{
 		"source": "processing/2016/Generativos/boxDepth",
@@ -6756,7 +6766,8 @@
 		"piece": "materialDesign",
 		"target": "materialdesign",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Colors from the sketch's own Material Design table (material.ts)."
 	},
 	{
 		"source": "processing/2016/Generativos/noiseGrids",
