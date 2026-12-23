@@ -5060,7 +5060,8 @@
 		"piece": "acid",
 		"target": "acid",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-pixel fbm drawn over several frames into an ImageData buffer. p5's noise is inlined (same seeded table and values) for speed. Colors are shuffled with p.random instead of the original's unseeded java.util.Random."
 	},
 	{
 		"source": "processing/2017/Generativos/aros",
@@ -5092,7 +5093,8 @@
 		"piece": "burbujas",
 		"target": "burbujas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Bubble sizes follow the short side; the dot and cross grids span the long side so they cover the canvas after rotation."
 	},
 	{
 		"source": "processing/2017/Generativos/burbujas_ani",
@@ -5165,7 +5167,8 @@
 		"piece": "circlesincircles",
 		"target": "circlesincircles",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Up to about 325k arcs, drawn straight through ctx.arc for speed."
 	},
 	{
 		"source": "processing/2017/Generativos/Circo",
@@ -5264,7 +5267,8 @@
 		"piece": "esquinas",
 		"target": "esquinas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex alpha bevels become canvas linear gradients. The root square covers the long side, so wide canvases crop top and bottom."
 	},
 	{
 		"source": "processing/2017/Generativos/Eyes/eyes001",
@@ -5369,7 +5373,8 @@
 		"piece": "gusanos",
 		"target": "gusanos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "curveVertex is replaced by a local Catmull-Rom sampler matching Processing."
 	},
 	{
 		"source": "processing/2017/Generativos/intersecCirclesGrid",
@@ -5458,7 +5463,8 @@
 		"piece": "pelos",
 		"target": "pelos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "About 1.4M hair strokes drawn over several frames, each cell clipped like its PGraphics. Faithfully dark."
 	},
 	{
 		"source": "processing/2017/Generativos/perlinTextures",
@@ -5547,7 +5553,8 @@
 		"piece": "sphhhh",
 		"target": "sphhhh",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Up to 1.28M flat quads drawn through a small raw-WebGL batch with Processing's perspective and eye."
 	},
 	{
 		"source": "processing/2017/Generativos/spiral",
@@ -5640,7 +5647,8 @@
 		"piece": "trianglesLines2",
 		"target": "triangleslines2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL so the per-vertex alpha triangles render; everything goes in one TRIANGLES shape."
 	},
 	{
 		"source": "processing/2017/Generativos/triangularGradient",
@@ -6668,7 +6676,8 @@
 		"piece": "formitas",
 		"target": "formitas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Keeps its code-built HSB palette, so no palette file."
 	},
 	{
 		"source": "processing/2016/Generativos/forms2",
@@ -6757,7 +6766,8 @@
 		"piece": "triangleRamp",
 		"target": "triangleramp",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Only the branch that actually runs (random(1) > 1 is never true) is ported. No palette file (random RGB ramp)."
 	},
 	{
 		"source": "processing/2016/Generativos/triangulosMalditos",
