@@ -5100,7 +5100,7 @@
 		"piece": "burbujas_ani",
 		"target": "burbujas_ani",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2017/Generativos/celular",
@@ -5186,7 +5186,7 @@
 		"piece": "cuadraditos",
 		"target": "cuadraditos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2017/Generativos/Cuadricula",
@@ -5305,7 +5305,8 @@
 		"piece": "fieeee",
 		"target": "fieeee",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Up to about 2.8M column quads go through a local WebGL2 batch. The camera often ends up inside a column, as in the original."
 	},
 	{
 		"source": "processing/2017/Generativos/fields",
@@ -5391,7 +5392,8 @@
 		"piece": "intersecCirclesGrid",
 		"target": "interseccirclesgrid",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Rendered over several frames because the polygon intersections are slow in JS."
 	},
 	{
 		"source": "processing/2017/Generativos/lineTextures",
@@ -5486,7 +5488,8 @@
 		"piece": "perlinTextures",
 		"target": "perlintextures",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Hundreds of ADD layers saturate to near-white, as with the original palette: faithful, and the smoke check calls it blank."
 	},
 	{
 		"source": "processing/2017/Generativos/puntas",
@@ -5582,7 +5585,8 @@
 		"piece": "spiral",
 		"target": "spiral2017",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flat P3D drawing on a 2D canvas."
 	},
 	{
 		"source": "processing/2017/Generativos/spiral2",
@@ -5682,7 +5686,8 @@
 		"piece": "triangularGradient",
 		"target": "triangulargradient",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "A local Bowyer-Watson Delaunay replaces the Triangulate library. WEBGL keeps the per-vertex gradient."
 	},
 	{
 		"source": "processing/2017/Generativos/trisSub",
@@ -6718,7 +6723,8 @@
 		"piece": "forms2",
 		"target": "forms2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "post.glsl is never used by the sketch, so it is not ported. The grain texture covers the whole canvas."
 	},
 	{
 		"source": "processing/2016/Generativos/gridAndPoints",
@@ -6814,7 +6820,8 @@
 		"piece": "triangulosMalditos",
 		"target": "triangulosmalditos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Greys only. Processing's default grey 204 background is set explicitly."
 	},
 	{
 		"source": "processing/2020/generative/05_08/aca",
