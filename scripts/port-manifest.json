@@ -5069,7 +5069,8 @@
 		"piece": "aros",
 		"target": "aros",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Animated. The noise-colored ring is built once per seed with buildGeometry and rotated under lights()."
 	},
 	{
 		"source": "processing/2017/Generativos/bahu",
@@ -5111,7 +5112,8 @@
 		"piece": "celular",
 		"target": "celular",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P2D: the P3D original only draws 2D shapes. A bounding-box pre-check speeds up the 50k-attempt collision loop with the same result."
 	},
 	{
 		"source": "processing/2017/Generativos/celular2",
@@ -5196,7 +5198,8 @@
 		"piece": "Cuadricula",
 		"target": "cuadricula",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with the default perspective camera; all quads in a single QUADS shape."
 	},
 	{
 		"source": "processing/2017/Generativos/cybergrids",
@@ -5313,7 +5316,8 @@
 		"piece": "fields",
 		"target": "fields2017",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P2D: the 3% corner shading is a flat fill. Regenerating paints over the previous image, like the original."
 	},
 	{
 		"source": "processing/2017/Generativos/forms",
@@ -5398,7 +5402,8 @@
 		"piece": "lineTextures",
 		"target": "linetextures",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "White on black only; the colors[] array is unused in the original."
 	},
 	{
 		"source": "processing/2017/Generativos/lineTextures2",
@@ -5492,7 +5497,8 @@
 		"piece": "puntas",
 		"target": "puntas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 8x8 tile grid is a centered square of 0.9 x the short side."
 	},
 	{
 		"source": "processing/2017/Generativos/quadDiag",
@@ -5586,7 +5592,8 @@
 		"piece": "spiral2",
 		"target": "spiral2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with batched triangles so the per-vertex shadow gradient renders."
 	},
 	{
 		"source": "processing/2017/Generativos/studio",
@@ -5684,7 +5691,8 @@
 		"piece": "trisSub",
 		"target": "trissub",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with per-vertex noise colors in one TRIANGLES batch. Swap-remove instead of ArrayList.remove: different order, same statistics."
 	},
 	{
 		"source": "processing/2017/Generativos/vapo",
@@ -6718,7 +6726,8 @@
 		"piece": "gridAndPoints",
 		"target": "gridandpoints",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses the CPU INVERT filter, because p5's WebGL filter blurred the edges. Seeded."
 	},
 	{
 		"source": "processing/2016/Generativos/linesBox",
