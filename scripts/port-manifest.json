@@ -5,7 +5,7 @@
 		"piece": "aakk",
 		"target": "aakk",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2018/Generativos/abstracactact",
@@ -22,7 +22,7 @@
 		"piece": "acui",
 		"target": "acui",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2018/Generativos/acum001",
@@ -30,7 +30,7 @@
 		"piece": "acum001",
 		"target": "acum001",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2018/Generativos/ailan",
@@ -38,7 +38,7 @@
 		"piece": "ailan",
 		"target": "ailan",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2018/Generativos/aires",
@@ -46,7 +46,7 @@
 		"piece": "aires",
 		"target": "aires",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2018/Generativos/alfombra",
@@ -81,7 +81,7 @@
 		"piece": "araniaaas",
 		"target": "araniaaas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2018/Generativos/arbolito",
@@ -89,7 +89,7 @@
 		"piece": "arbolito",
 		"target": "arbolito",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2018/Generativos/arbolito2",
@@ -97,7 +97,7 @@
 		"piece": "arbolito2",
 		"target": "arbolito2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2018/Generativos/arbolito3",
