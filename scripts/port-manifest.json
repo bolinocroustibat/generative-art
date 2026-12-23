@@ -5046,7 +5046,8 @@
 		"piece": "aci2",
 		"target": "aci2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The per-pixel field is computed on every device pixel, in units of the 960 px original."
 	},
 	{
 		"source": "processing/2017/Generativos/acid",
@@ -5081,7 +5082,8 @@
 		"piece": "boxes",
 		"target": "boxes",
 		"tags": ["shader:hue.glsl"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL so the per-vertex color gradients survive. The hue.glsl filter runs after each of the 10 layers."
 	},
 	{
 		"source": "processing/2017/Generativos/burbujas",
@@ -5140,7 +5142,7 @@
 		"piece": "circlesAlpha",
 		"target": "circlesalpha",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2017/Generativos/circlescirclescircles",
@@ -5234,7 +5236,8 @@
 		"piece": "deformBall",
 		"target": "deformball",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn over several frames, because one frame timed out."
 	},
 	{
 		"source": "processing/2017/Generativos/dotTriangles",
@@ -5344,7 +5347,7 @@
 		"piece": "griddssssdsd",
 		"target": "griddssssdsd",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2017/Generativos/grids",
@@ -5430,7 +5433,7 @@
 		"piece": "neonLights",
 		"target": "neonlights2017",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2017/Generativos/nipon",
@@ -5525,7 +5528,8 @@
 		"piece": "quadInQuads",
 		"target": "quadinquads",
 		"tags": ["shader:repeat.glsl"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "repeat.frag uses texture coordinates and flips y, matching Processing's output: one quadrant zoomed 2x and mirrored."
 	},
 	{
 		"source": "processing/2017/Generativos/radigrafff",
@@ -5620,7 +5624,8 @@
 		"piece": "subsbusbu",
 		"target": "subsbusbu",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL for the per-vertex gradient fills. Seeded (the original never seeded its random calls)."
 	},
 	{
 		"source": "processing/2017/Generativos/terrainCollage",
@@ -6659,7 +6664,8 @@
 		"piece": "celular",
 		"target": "celular2016",
 		"tags": ["font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The font is loaded but never drawn. Random RGB colors built in code. The radial blur runs over several frames. Seeded (the original had none)."
 	},
 	{
 		"source": "processing/2016/Generativos/circlesAndGrids",
@@ -6754,7 +6760,8 @@
 		"piece": "pelosColores",
 		"target": "peloscolores",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original drew nothing until a key press; the port generates at start. About 2M lines drawn row by row over many frames (about 1 min headless)."
 	},
 	{
 		"source": "processing/2016/Generativos/pelosNoise2",
