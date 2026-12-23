@@ -5429,7 +5429,8 @@
 		"piece": "nipon",
 		"target": "nipon",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The colors[] array is unused in the original. DARKEST blend kept."
 	},
 	{
 		"source": "processing/2017/Generativos/pajaritos",
@@ -5521,7 +5522,8 @@
 		"piece": "radigrafff",
 		"target": "radigrafff",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL for Processing's SUBTRACT blend. Scribble arcs become short polylines batched by stroke weight."
 	},
 	{
 		"source": "processing/2017/Generativos/remove",
@@ -5617,7 +5619,8 @@
 			"missing-image:forest",
 			"missing-image:water"
 		],
-		"status": "todo"
+		"status": "ported",
+		"reason": "All 9 jpgs exist despite the tag and are copied. Scrap count scales with canvas area."
 	},
 	{
 		"source": "processing/2017/Generativos/tevebe",
@@ -6648,7 +6651,8 @@
 		"piece": "circlesAndGrids",
 		"target": "circlesandgrids",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Four fixed colors built in code. The grid continues with square cells on non-square canvases."
 	},
 	{
 		"source": "processing/2016/Generativos/circlesquads",
@@ -6740,7 +6744,8 @@
 		"piece": "pelosNoise2",
 		"target": "pelosnoise2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original exported 3 frames of a loop; this loops continuously. The ~360k translucent hairs per frame are raw WebGL lines on an offscreen canvas, copied into the P2D canvas."
 	},
 	{
 		"source": "processing/2016/Generativos/rosita",
