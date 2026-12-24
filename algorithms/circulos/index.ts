@@ -41,9 +41,14 @@ const sketch = (p: p5) => {
 	const createTexture = (w: number, h: number, col: p5.Color): p5.Image => {
 		const aux = p.createImage(w, h)
 		aux.loadPixels()
-		for (let i = 0; i < aux.pixels.length; i++) {
+		// Write the pixel array directly: Image.set() with a p5.Color needs the
+		// global p5 in p5 2.x, which instance mode does not have.
+		for (let i = 0; i < aux.pixels.length; i += 4) {
 			const c = p.lerpColor(col, p.color(p.random(80, 256)), 0.03)
-			aux.set(i % w, Math.floor(i / w), c)
+			aux.pixels[i] = p.red(c)
+			aux.pixels[i + 1] = p.green(c)
+			aux.pixels[i + 2] = p.blue(c)
+			aux.pixels[i + 3] = 255
 		}
 		aux.updatePixels()
 		return aux

@@ -1,4 +1,4 @@
-import type p5 from "p5"
+import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
@@ -86,4 +86,4 @@ const sketch = (p: p5) => {
 	})
 }
 
-export default sketch
+new p5(sketch)
