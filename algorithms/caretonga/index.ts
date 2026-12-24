@@ -33,12 +33,17 @@ const sketch = (p: p5) => {
 		p.background(getRandomColor(p, colors))
 		p.noStroke()
 
-		p.fill(colorWithAlpha(1))
+		// 200k dots: drawn on the 2D context directly, as p.ellipse() is too slow
+		// for this count and blocks the page for many seconds.
+		const ctx = p.drawingContext as CanvasRenderingContext2D
+		ctx.fillStyle = colorWithAlpha(1).toString()
 		for (let i = 0; i < 200000; i++) {
 			const x = p.random(p.width)
 			const y = p.random(p.height)
 			const tam = p.map(y, 0, p.height, 1, 3)
-			p.ellipse(x, y, tam, tam)
+			ctx.beginPath()
+			ctx.arc(x, y, tam / 2, 0, p.TWO_PI)
+			ctx.fill()
 		}
 
 		p.fill(colorWithAlpha(20))

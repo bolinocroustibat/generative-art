@@ -87,7 +87,10 @@ const sketch = (p: p5) => {
 			for (let i = 0; i < cant; i++) {
 				const auxang =
 					ang +
-					this.desang * (i - cant / 2 + (p.random(1) < 0.5 ? 0 : 0.5)) * 80
+					this.desang *
+						// cant / 2 is an integer division in the Java original
+						(i - Math.trunc(cant / 2) + (p.random(1) < 0.5 ? 0 : 0.5)) *
+						80
 				this.rama(x, y, rama, auxang, des)
 			}
 		}
