@@ -3909,7 +3909,8 @@
 		"piece": "floreros",
 		"target": "floreros",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Redraws each frame in the original but never changes, so it is drawn once; depth test off to keep drawing order; drawn in a 960 space scaled to the shorter side"
 	},
 	{
 		"source": "processing/2019/generativos/flowers",
@@ -3917,7 +3918,8 @@
 		"piece": "flowers",
 		"target": "flowers2019",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "PeasyCam became a fixed camera at distance 400 plus orbitControl; the spiral fills the frame as in the original close-up"
 	},
 	{
 		"source": "processing/2019/generativos/flowwers",
@@ -3925,7 +3927,8 @@
 		"piece": "flowwers",
 		"target": "flowwers2019",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Random rotations now pivot around the view center, not the top-left corner (corner pivot left most seeds blank); oscillation time fixed at 1 s; colors are hard-coded black/white/orange/pink, so no palette file"
 	},
 	{
 		"source": "processing/2019/generativos/galon",
@@ -3933,7 +3936,8 @@
 		"piece": "galon",
 		"target": "galon",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with depth test off for painter order, additive blending kept"
 	},
 	{
 		"source": "processing/2019/generativos/gaton",
@@ -3941,7 +3945,8 @@
 		"piece": "gaton",
 		"target": "gaton",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Halo segments capped at 2000 per ring"
 	},
 	{
 		"source": "processing/2019/generativos/globologia",
@@ -3949,7 +3954,8 @@
 		"piece": "globologia",
 		"target": "globologia",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Canvas 2D, additive ('lighter'), progressive one seed point per frame; Delaunay triangles filled flat with the mean of their three vertex colors instead of a per-vertex gradient"
 	},
 	{
 		"source": "processing/2019/generativos/gova",
@@ -3957,7 +3963,8 @@
 		"piece": "gova",
 		"target": "gova",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "960x320 strip: canvas is the largest 3:1 rectangle in the window, drawn in a 960x320 space scaled to it; fixed sky colors kept"
 	},
 	{
 		"source": "processing/2019/generativos/gradd",
@@ -3965,7 +3972,8 @@
 		"piece": "gradd",
 		"target": "gradd",
 		"tags": ["P3D", "image:gradient.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P2D canvas (flat 2D drawing), progressive render; for speed every 4th stroke drawn at 4x alpha, noise sampled every 8 steps with lerp, vertex every 4 steps (~57 s smoke). gradient.png unused by the sketch, not copied"
 	},
 	{
 		"source": "processing/2019/generativos/grillo",
@@ -3973,7 +3981,8 @@
 		"piece": "grillo",
 		"target": "grillo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P2D canvas; pixel offsets scaled from 960"
 	},
 	{
 		"source": "processing/2019/generativos/grills",
@@ -3981,7 +3990,8 @@
 		"piece": "grills",
 		"target": "grills",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex alpha fades drawn with canvas linear/radial gradients; degenerate noise curve (all vertices identical, invisible) dropped; 960 space scaled to cover"
 	},
 	{
 		"source": "processing/2019/generativos/grillsss",
@@ -3989,7 +3999,8 @@
 		"piece": "grillsss",
 		"target": "grillsss",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "960 space scaled to cover the canvas; LINES pairs kept (dashed look)"
 	},
 	{
 		"source": "processing/2019/generativos/griton",
@@ -3997,7 +4008,8 @@
 		"piece": "griton",
 		"target": "griton",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flat 2D drawing on a WEBGL canvas so the fading quads keep per-vertex alpha gradients"
 	},
 	{
 		"source": "processing/2019/generativos/guagua",
@@ -4005,7 +4017,8 @@
 		"piece": "guagua",
 		"target": "guagua",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Grid extended to fill non-square canvases"
 	},
 	{
 		"source": "processing/2019/generativos/hexagonal",
@@ -4013,7 +4026,8 @@
 		"piece": "hexagonal",
 		"target": "hexagonal",
 		"tags": ["shader:noiseFrag.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "noiseFrag.glsl is a geometry color shader, not a filter pass, so it became noise.frag + noise.vert used via createShader (same approach as ccshd), not a filter shader"
 	},
 	{
 		"source": "processing/2019/generativos/hogar",
@@ -4021,7 +4035,7 @@
 		"piece": "hogar",
 		"target": "hogar",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/hor001",
@@ -4029,7 +4043,8 @@
 		"piece": "hor001",
 		"target": "hor001",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P2D canvas (flat drawing); sky gradient band drawn with a canvas linear gradient"
 	},
 	{
 		"source": "processing/2019/generativos/humo",
@@ -4037,7 +4052,8 @@
 		"piece": "humo",
 		"target": "humo",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex alpha ring gradients drawn as canvas radial gradients."
 	},
 	{
 		"source": "processing/2019/generativos/inside",
@@ -4045,7 +4061,8 @@
 		"piece": "inside",
 		"target": "inside",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Millions of speckle points drawn progressively (done flag); first smoke run timed out under load, passed alone."
 	},
 	{
 		"source": "processing/2019/generativos/intercep",
@@ -4053,7 +4070,8 @@
 		"piece": "intercep",
 		"target": "intercep",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "1920 x 1080 space scaled to canvas height, width follows the canvas; per-vertex gradient quads drawn as canvas linear gradients."
 	},
 	{
 		"source": "processing/2019/generativos/japon",
@@ -4061,7 +4079,8 @@
 		"piece": "japon",
 		"target": "japon",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Dotted discs blended directly into the pixel buffer with a local seeded generator (point-by-point drawing took >12 s headless); drawing runs in the first frame with a done flag. Triangle shading as linear gradients."
 	},
 	{
 		"source": "processing/2019/generativos/laditos",
@@ -4069,7 +4088,8 @@
 		"piece": "laditos",
 		"target": "laditos",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex gradients as canvas linear gradients."
 	},
 	{
 		"source": "processing/2019/generativos/lains",
@@ -4077,7 +4097,8 @@
 		"piece": "lains",
 		"target": "lains",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Rays fading toward each disc use canvas linear gradients; logical space extends along the longer side"
 	},
 	{
 		"source": "processing/2019/generativos/lalalan",
@@ -4085,7 +4106,8 @@
 		"piece": "lalalan",
 		"target": "lalalan",
 		"tags": ["shader:noiseTextureFrag.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "noiseTextureFrag colors the shapes as they are drawn, not as a filter pass, so it became a baseColorShader().modify getFinalColor hook (noiseTexture.frag) instead of a filter shader"
 	},
 	{
 		"source": "processing/2019/generativos/lalan",
@@ -4093,7 +4115,8 @@
 		"piece": "lalan",
 		"target": "lalan",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Grid extended along the longer side, dot count scaled to fill it"
 	},
 	{
 		"source": "processing/2019/generativos/lasser",
@@ -4101,7 +4124,8 @@
 		"piece": "lasser",
 		"target": "lasser",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P2D; the fading side shadows use canvas linear gradients"
 	},
 	{
 		"source": "processing/2019/generativos/lavita",
