@@ -3238,7 +3238,8 @@
 		"piece": "aquaman",
 		"target": "aquaman",
 		"tags": ["shader:post.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "post.glsl is loaded but never applied (filter call commented out), so no shader was ported; drawn progressively over frames (200 x 1000 dots)"
 	},
 	{
 		"source": "processing/2019/generativos/arau",
@@ -3246,7 +3247,8 @@
 		"piece": "arau",
 		"target": "arau",
 		"tags": ["missing-image:image.jpg"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "image.jpg load is commented out in the sketch, nothing to substitute; drawn progressively through the 2D context (curve() as equivalent Bezier); heavy render, one smoke screenshot timeout under machine load, ok on rerun"
 	},
 	{
 		"source": "processing/2019/generativos/arau002",
@@ -3254,7 +3256,8 @@
 		"piece": "arau002",
 		"target": "arau002",
 		"tags": ["missing-image:image.jpg"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "image.jpg unused (commented out); 200k specks + 800 plants drawn progressively; smoke screenshot timed out once under load, ok on rerun"
 	},
 	{
 		"source": "processing/2019/generativos/arau003",
@@ -3262,7 +3265,8 @@
 		"piece": "arau003",
 		"target": "arau003",
 		"tags": ["missing-image:image.jpg"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "image.jpg unused (commented out); unused back() helper not ported"
 	},
 	{
 		"source": "processing/2019/generativos/arbarb",
@@ -3270,7 +3274,8 @@
 		"piece": "arbarb",
 		"target": "arbarb",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D with default camera and flat drawing, ported as P2D; palette defined but never used, so no palette file; sparse black-on-grey by design"
 	},
 	{
 		"source": "processing/2019/generativos/arcCir",
@@ -3278,7 +3283,8 @@
 		"piece": "arcCir",
 		"target": "arccir",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "per-vertex alpha ring quads drawn as canvas radial gradients; grid laid out in a centered square on non-square canvases"
 	},
 	{
 		"source": "processing/2019/generativos/arcTtt",
@@ -3286,7 +3292,8 @@
 		"piece": "arcTtt",
 		"target": "arcttt",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex alpha fades (arc2) drawn as canvas radial gradients over annular sectors (same look). Drawn in a 960 space scaled to cover the canvas."
 	},
 	{
 		"source": "processing/2019/generativos/aure001",
@@ -3294,7 +3301,8 @@
 		"piece": "aure001",
 		"target": "aure001",
 		"tags": ["missing-image:image.jpg", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "image.jpg missing: replaced by a generated head-and-shoulders silhouette brightness mask. 200k strokes drawn progressively (20k per frame)."
 	},
 	{
 		"source": "processing/2019/generativos/aure002",
@@ -3302,7 +3310,8 @@
 		"piece": "aure002",
 		"target": "aure002",
 		"tags": ["missing-image:image.jpg", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "image.jpg missing: same generated silhouette mask as aure001. 400k strokes drawn progressively. Smoke had one 'Element is not attached' flake, ok on rerun."
 	},
 	{
 		"source": "processing/2019/generativos/aure003",
@@ -3310,7 +3319,8 @@
 		"piece": "aure003",
 		"target": "aure003",
 		"tags": ["missing-image:image.jpg", "lib:toxi"],
-		"status": "todo"
+		"status": "skipped",
+		"reason": "Byte-identical duplicate of aure002."
 	},
 	{
 		"source": "processing/2019/generativos/bab",
@@ -3318,7 +3328,7 @@
 		"piece": "bab",
 		"target": "bab",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/bababa",
@@ -3326,7 +3336,8 @@
 		"piece": "bababa",
 		"target": "bababa",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Was P3D but purely 2D: ported to P2D with ADD blend. Per-vertex stroke colors approximated by 12-vertex chunks colored at their first vertex (color drifts slowly). Added randomSeed/noiseSeed so seeds reproduce."
 	},
 	{
 		"source": "processing/2019/generativos/balco",
@@ -3334,7 +3345,8 @@
 		"piece": "balco",
 		"target": "balco",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL canvas for the per-vertex gradient quads; 960 space scaled to cover the canvas"
 	},
 	{
 		"source": "processing/2019/generativos/bebo",
@@ -3342,7 +3354,7 @@
 		"piece": "bebo",
 		"target": "bebo",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/berlin001",
@@ -3350,7 +3362,8 @@
 		"piece": "berlin001",
 		"target": "berlin001",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Depth test hint replaced by clearDepth() before the 3D flowers; explicit 60 degree perspective. The petal size formula (ss*k*ss) makes petals far larger than the canvas, so the 3D flowers dominate the picture as in the original code"
 	},
 	{
 		"source": "processing/2019/generativos/blando",
@@ -3358,7 +3371,8 @@
 		"piece": "blando",
 		"target": "blando",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P2D canvas (only flat rects and ellipses)"
 	},
 	{
 		"source": "processing/2019/generativos/blue",
@@ -3366,7 +3380,8 @@
 		"piece": "blue",
 		"target": "blue",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Unused gradient.png not copied"
 	},
 	{
 		"source": "processing/2019/generativos/bluevel",
@@ -3374,7 +3389,8 @@
 		"piece": "bluevel",
 		"target": "bluevel",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Unused gradient.png not copied; ribbons drawn without stroke (the source only disables stroke after the first draw, so the first frame had black edges)"
 	},
 	{
 		"source": "processing/2019/generativos/boludo",
@@ -3382,7 +3398,8 @@
 		"piece": "boludo",
 		"target": "boludo",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Multi-file sketch merged (grid, globos, main; unused points() dropped; 'Copia de boludo.pde' is an identical duplicate). Triangulation drawn as stroked triangle outlines via triangulatePoints; WEBGL with depth test off for the gradient bands"
 	},
 	{
 		"source": "processing/2019/generativos/bord",
@@ -3390,7 +3407,8 @@
 		"piece": "bord",
 		"target": "bord",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Still regenerates every 120 frames. The unused desform/arc2 helpers, and so the toxiclibs noise, were dropped. The 960 grid is centered on the canvas."
 	},
 	{
 		"source": "processing/2019/generativos/brotes",
@@ -3398,7 +3416,8 @@
 		"piece": "brotes",
 		"target": "brotes",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Generated once instead of every frame (the seed was fixed, so the image is the same). Draws one tree per frame (30 frames) and sets canvas.dataset.done. Segments are drawn with 2D-canvas gradients; ADD blending became 'lighter'."
 	},
 	{
 		"source": "processing/2019/generativos/buibui001",
@@ -3406,7 +3425,8 @@
 		"piece": "buibui001",
 		"target": "buibui001",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "All frustums are batched into one QUADS shape with computed normals, and all grid and crosshair lines into one LINES shape."
 	},
 	{
 		"source": "processing/2019/generativos/buibui002",
@@ -3414,7 +3434,8 @@
 		"piece": "buibui002",
 		"target": "buibui002",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Noise 'screens' are pixel-accumulated into p5.Image textures (ADD over 240-alpha black, approximated as an alpha-240 texture). Screens are drawn before the lights are set. The depth-mask hint for the front poles was dropped. Lines are batched."
 	},
 	{
 		"source": "processing/2019/generativos/buibui002b",
@@ -3422,7 +3443,8 @@
 		"piece": "buibui002b",
 		"target": "buibui002b",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Same code as buibui002 with a different CONFIG block (copied, not imported)."
 	},
 	{
 		"source": "processing/2019/generativos/buibui003",
@@ -3430,7 +3452,8 @@
 		"piece": "buibui003",
 		"target": "buibui003",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flat scene with depth test off: the perspective is replaced by an exact uniform 2D zoom (0.76) on a P2D canvas, using direct fillRect for about 100k+ rects."
 	},
 	{
 		"source": "processing/2019/generativos/buiiin",
