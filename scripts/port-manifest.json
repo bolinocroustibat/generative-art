@@ -7813,7 +7813,8 @@
 		"piece": "noiiiii",
 		"target": "noiiiii",
 		"tags": ["lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Static (redrawn identically every frame in the original). Uniform scale by height; strips span the full canvas width."
 	},
 	{
 		"source": "processing/2020/generative/01_04/papa/noiiiii",
@@ -7821,7 +7822,8 @@
 		"piece": "noiiiii",
 		"target": "noiiiii/noiiiii",
 		"tags": ["lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "skipped",
+		"reason": "identical duplicate of processing/2020/generative/01_04/noiiiii (same .pde)"
 	},
 	{
 		"source": "processing/2020/generative/01_04/nomames",
@@ -7829,7 +7831,8 @@
 		"piece": "nomames",
 		"target": "nomames",
 		"tags": ["P3D", "shader:noiseShadowFrag.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Grain shader and gradient rings shared in helpers/noiseShadow.ts (shader inlined as GLSL strings, same as algorithms/defrect's copy) for nomames, nomate, nomaten"
 	},
 	{
 		"source": "processing/2020/generative/01_04/nomate",
@@ -7837,7 +7840,8 @@
 		"piece": "nomate",
 		"target": "nomate",
 		"tags": ["P3D", "shader:noiseShadowFrag.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Dead square branch dropped (its random() calls are kept); uses helpers/noiseShadow.ts"
 	},
 	{
 		"source": "processing/2020/generative/01_04/nomaten",
@@ -7845,7 +7849,8 @@
 		"piece": "nomaten",
 		"target": "nomaten",
 		"tags": ["shader:noiseShadowFrag.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses helpers/noiseShadow.ts; ADD blending"
 	},
 	{
 		"source": "processing/2020/generative/05_08/nude",
@@ -7853,7 +7858,8 @@
 		"piece": "nude",
 		"target": "nude",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Initial seed kept at 404532. The rays' spline is sampled with the shared curvePoint helper."
 	},
 	{
 		"source": "processing/2020/generative/01_04/opena",
@@ -7861,7 +7867,8 @@
 		"piece": "opena",
 		"target": "opena",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Black-and-white only; palette file holds the unused original colors"
 	},
 	{
 		"source": "processing/2020/generative/01_04/opop",
@@ -7869,7 +7876,8 @@
 		"piece": "opop",
 		"target": "opop2020",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "target opop2020; packing and spanning tree in shared helpers/packedTree.ts (grid-accelerated packing, O(n^2) Prim giving the same tree); additive blending via 2D canvas 'lighter'"
 	},
 	{
 		"source": "processing/2020/generative/05_08/panaderos",
@@ -7877,7 +7885,8 @@
 		"piece": "panaderos",
 		"target": "panaderos",
 		"tags": ["missing-image:diente.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "diente.png is missing, so the teeth use the shared stand-in drawDiente from helpers/dientes.ts. The large teeth are white because the sketch sets fill(), which does not tint images. Rendered once instead of every frame. The million placement tries use a grid for small teeth; the result is the same."
 	},
 	{
 		"source": "processing/2020/generative/01_04/papa",
@@ -7885,7 +7894,8 @@
 		"piece": "papa",
 		"target": "papa",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Animated: regenerated every frame from the clock as in the original. Depth test disabled through the GL context. Uses helpers triangulatePoints and simplexNoise."
 	},
 	{
 		"source": "processing/2020/generative/01_04/papalon",
@@ -7893,7 +7903,8 @@
 		"piece": "papalon",
 		"target": "papalon",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Static, ADD blend. Uses helpers triangulatePoints and simplexNoise."
 	},
 	{
 		"source": "processing/2020/generative/01_04/papaspas",
@@ -7901,7 +7912,7 @@
 		"piece": "papaspas",
 		"target": "papaspas",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/01_04/perlinas",
@@ -7909,7 +7920,8 @@
 		"piece": "perlinas",
 		"target": "perlinas",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "drawn progressively over frames (millions of points) with data-done flag"
 	},
 	{
 		"source": "processing/2020/generative/01_04/popi",
@@ -7917,7 +7929,8 @@
 		"piece": "popi",
 		"target": "popi",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "animated, squares accumulate forever; 'c' clear key dropped"
 	},
 	{
 		"source": "processing/2020/generative/01_04/popo",
@@ -7925,7 +7938,8 @@
 		"piece": "popo",
 		"target": "popo2020",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "target popo2020; uses helpers/packedTree.ts"
 	},
 	{
 		"source": "processing/2020/generative/05_08/poses",
@@ -7933,7 +7947,8 @@
 		"piece": "poses",
 		"target": "poses",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The stick figure is shared with rabia in the new file helpers/poses.ts."
 	},
 	{
 		"source": "processing/2020/generative/01_04/pptt01",
@@ -7941,7 +7956,8 @@
 		"piece": "pptt01",
 		"target": "pptt01",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "shared helpers/pptt.ts; strips drawn progressively as 2D-canvas polygons; strips extended to cover non-square canvases"
 	},
 	{
 		"source": "processing/2020/generative/01_04/pptt02",
@@ -7949,7 +7965,8 @@
 		"piece": "pptt02",
 		"target": "pptt02",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "shared helpers/pptt.ts (swirl option); smoke once failed with 'Element is not attached' under load, ok on rerun"
 	},
 	{
 		"source": "processing/2020/generative/01_04/pptt03",
@@ -7957,7 +7974,8 @@
 		"piece": "pptt03",
 		"target": "pptt03",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "shared helpers/pptt.ts; per-vertex color gradient along strips approximated with 4-unit flat-colored pieces"
 	},
 	{
 		"source": "processing/2020/generative/01_04/qudis",
@@ -7965,7 +7983,8 @@
 		"piece": "qudis",
 		"target": "qudis2020",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Target qudis2020 (qudis exists). 2D canvas; 960 space scaled non-uniformly to fill the frame."
 	},
 	{
 		"source": "processing/2020/generative/05_08/rabia",
@@ -7973,7 +7992,8 @@
 		"piece": "rabia",
 		"target": "rabia",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses helpers/poses.ts."
 	},
 	{
 		"source": "processing/2020/generative/01_04/repa",
@@ -7981,7 +8001,8 @@
 		"piece": "repa",
 		"target": "repa",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "6M sub-pixel dots blended straight into ImageData, rendered progressively (150k per frame, about 40 frames); perspective of the z lift applied by hand. Sampling shared with repa_01 in helpers/repa.ts."
 	},
 	{
 		"source": "processing/2020/generative/01_04/repa_01",
@@ -7989,7 +8010,8 @@
 		"piece": "repa_01",
 		"target": "repa_01",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "SUBTRACT blend + INVERT rendered as its exact equivalent: additive ('lighter') squares on the inverted background (5). Sampling shared in helpers/repa.ts."
 	},
 	{
 		"source": "processing/2020/generative/01_04/rgblur",
@@ -7997,7 +8019,8 @@
 		"piece": "rgblur",
 		"target": "rgblur",
 		"tags": ["shader:blur.glsl", "image:brush.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "brush.png has different bytes from every data/images/brush2020 brush, so it is copied next to the port. blur.glsl is rewritten as a p5 filter shader with a per-channel mask; the unused noise code is removed. DARKEST strokes are drawn as solid tint-colored rectangles: the min blend ignores alpha and the brush's transparent pixels are white, so the original gives the same rectangles. The smoke check once reported 'Element is not attached'; it passed when rerun alone."
 	},
 	{
 		"source": "processing/2020/generative/05_08/rosas",
@@ -8005,7 +8028,8 @@
 		"piece": "rosas",
 		"target": "rosas2020",
 		"tags": ["missing-image:diente.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Target is rosas2020. diente.png is missing, so it uses drawDiente from helpers/dientes.ts. The missing brush width becomes DIENTE_SIZE (300)."
 	},
 	{
 		"source": "processing/2020/generative/05_08/roscas",
