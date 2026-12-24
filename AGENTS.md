@@ -5,8 +5,10 @@ TypeScript sketches with p5.js. One piece per folder under `algorithms/`. Shared
 ## Commands
 
 - `bun install`
-- `bun run dev` — Vite dev server
+- `bun run dev` — Vite dev server. `?algorithm=<name>` in the URL overrides `CURRENT_ALGORITHM`.
 - `bun run check` — format and lint with Biome (`biome check --write .`)
+- `bun scripts/smoke.ts <name> [<name> ...]` — renders each algorithm headless, fails on page errors or a blank canvas, and writes a thumbnail to `output/_smoke/`. Run it after changing an algorithm or a helper.
+- Python tools live in `tools/` (own `pyproject.toml`): `uv run --project tools tools/<tool>/main.py` from the repository root. Ruff runs with its defaults (import sorting included).
 
 Compiler flags live in `tsconfig.json`. Do not copy them into instructions.
 
@@ -20,6 +22,11 @@ Code, comments, names, and commit messages are in English.
 - Import shared helpers from that file's relative path to `helpers` (often `../../helpers`): `getCanvasDimensions`, `getColorPalette`, `getRandomColor`, `setupKeyboardControls`.
 - `index.ts` is the main port. A variant, including an animation, is another file in the same folder (`order/order3Motion.ts`). Do not add a new top-level folder for an animation.
 - Original Processing sketches live in `processing/`, a local gitignored clone. Do not copy a `.pde` into `algorithms/`.
+- Only generative art is ported: the `Generativos` folders of `processing/<year>/`. Games, interfaces, tools, and visuals made for other projects stay out.
+- Folder names are lowercase letters and digits (`cactus2d`), and `algorithmName` in `setupKeyboardControls` equals the folder name.
+- An entry file must end with `new p5(sketch)`; a file that only exports the sketch never starts.
+- Code used by more than one algorithm goes in `helpers/`. Do not copy it between folders, and do not import from another algorithm's folder.
+- Comments describe the code as it is, not the Processing original (write "drawn in a 960 x 960 space", not "the Processing sketch was 960 x 960"). The goal is a repository with no Processing left in it.
 
 Colors come from `getColorPalette()` in setup and `getRandomColor(p, colors)` while drawing. Every sketch follows this shape:
 
@@ -56,6 +63,28 @@ const sketch = (p: p5) => {
 
 new p5(sketch)
 ```
+
+## p5.js 2.x pitfalls
+
+- In instance mode, `image.set(x, y, color)` with a `p5.Color` throws `p5 is not defined`. Write `image.pixels` directly between `loadPixels()` and `updatePixels()`.
+- Hundreds of thousands of `p.ellipse()` calls block the page for seconds. Draw such dots on `p.drawingContext` (2D canvas) instead.
+- Integer division in Java (`cant / 2` on ints) must become `Math.trunc(cant / 2)`; plain `/` changes the result.
+
+## Checking a change
+
+- The smoke check flags sparse pictures as blank (below 0.5% foreground pixels). Look at the thumbnail before treating it as a bug.
+- Under load the smoke check can time out or report "Element is not attached". Rerun the failing names alone before debugging.
+- To prove a refactor does not change a picture, render before and after with `Math.random` replaced by a fixed-seed generator (Playwright `page.addInitScript`) and compare the PNGs. Render the baseline twice: a sketch that differs between two baseline runs cannot be compared this way.
+
+## Output and documentation
+
+- `s` saves a PNG through the dev server into `output/<folder>/`; `v` records an 8-second MP4 that the browser downloads as `<folder>_<time>.mp4`.
+- The README talks about the algorithms only: no years, no porting. It links to the gallery, `docs/gallery/README.md`: one page with every algorithm sorted by name, without years or porting.
+- The README credits Manoloide's AllSketchs and quotes its MIT license in full. Keep both: the license requires the notice.
+
+## Shell
+
+The default shell is zsh: an unquoted `$VAR` holding several words is not split into arguments. Use an array, `$(...)`, or `bash -c` before passing a list to `cp`, `rm`, or `git`.
 
 ## Skills
 
