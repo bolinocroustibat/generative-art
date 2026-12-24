@@ -8,8 +8,10 @@ from numpy.typing import NDArray
 from tqdm import tqdm
 
 # Settings
-VIDEO_PATH = Path("data/videos/japan_buildings")  # Can be a file or directory
-OUTPUT_PATH = Path("data/pictures/japan_buildings")
+# Paths are relative to the repository root
+ROOT = Path(__file__).resolve().parents[2]
+VIDEO_PATH = ROOT / "data/videos/japan_buildings"  # Can be a file or directory
+OUTPUT_PATH = ROOT / "data/pictures/japan_buildings"
 FRAME_POSITION = 0.5  # Extract frame at 50% of the video duration
 FORCE_ROTATION = 270  # Force rotation angle (0, 90, 180, 270) or None to use metadata
 VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv"}  # Supported video formats

@@ -12,7 +12,9 @@ from tqdm import tqdm
 # https://www.geeksforgeeks.org/extract-dominant-colors-of-an-image-using-python/
 
 # Settings
-IMAGE_PATH = Path("data/pictures/PXL_20230320_125859497-01.jpeg")
+# Paths are relative to the repository root
+ROOT = Path(__file__).resolve().parents[2]
+IMAGE_PATH = ROOT / "data/pictures/PXL_20230320_125859497-01.jpeg"
 N_DOMINANT_COLORS = 4
 
 
