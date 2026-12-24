@@ -5794,7 +5794,8 @@
 		"piece": "circulos2",
 		"target": "circulos2",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Processing's default perspective camera; face textures packed into one atlas. Faithful placement leaves most of the frame as background; drag rotates."
 	},
 	{
 		"source": "processing/2014/Generativos/circulosdentrocirculos",
@@ -5845,7 +5846,8 @@
 		"piece": "cosita1",
 		"target": "cosita1",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The dot grid stays 600-design-sized and centered."
 	},
 	{
 		"source": "processing/2014/Generativos/cositocoson",
@@ -5869,7 +5871,7 @@
 		"piece": "crucesitas",
 		"target": "crucesitas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2014/Generativos/cuadraditos",
@@ -5902,7 +5904,8 @@
 		"piece": "degradefeo",
 		"target": "degradefeo",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Animated; stops once all scanners leave the canvas, space restarts. Hardcoded gradient colors."
 	},
 	{
 		"source": "processing/2014/Generativos/Discos",
@@ -5952,7 +5955,8 @@
 		"piece": "espirales",
 		"target": "espirales",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Space redraws; Enter adds a spiral and f veils in white, as in the original."
 	},
 	{
 		"source": "processing/2014/Generativos/flores",
@@ -5976,7 +5980,8 @@
 		"piece": "Forms",
 		"target": "forms2014/forms1",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Keeps the original's leftover band fill tint."
 	},
 	{
 		"source": "processing/2014/Generativos/Forms/forms2",
@@ -5984,7 +5989,8 @@
 		"piece": "Forms",
 		"target": "forms2014",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The palette fill was always overwritten by gray in the original. Space clears before redrawing."
 	},
 	{
 		"source": "processing/2014/Generativos/googleImagenes",
@@ -5992,7 +5998,8 @@
 		"piece": "googleImagenes",
 		"target": "googleimagenes",
 		"tags": ["data-file"],
-		"status": "todo"
+		"status": "skipped",
+		"reason": "Network test: fetches a Google Images page and prints it; nothing is drawn."
 	},
 	{
 		"source": "processing/2014/Generativos/gradienteees",
@@ -6025,7 +6032,8 @@
 		"piece": "HotPoints",
 		"target": "hotpoints",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Adds a trail every 2 frames up to 120 (the original needed a key press per trail)."
 	},
 	{
 		"source": "processing/2014/Generativos/hsbsdde",
@@ -6049,7 +6057,7 @@
 		"piece": "Luces",
 		"target": "luces",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2014/Generativos/lugares",
@@ -6108,7 +6116,8 @@
 		"piece": "minimalCirculines",
 		"target": "minimalcirculines",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Faithfully sparse: three dashed circles."
 	},
 	{
 		"source": "processing/2014/Generativos/mouse",
@@ -6141,7 +6150,8 @@
 		"piece": "organico",
 		"target": "organico",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "A million rings on a CPU-backed 2D context."
 	},
 	{
 		"source": "processing/2014/Generativos/palabrasAleatorias",
@@ -6165,7 +6175,8 @@
 		"piece": "papota",
 		"target": "papota",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Keeps the random RGB base color and the original's integer-division bug."
 	},
 	{
 		"source": "processing/2014/Generativos/pastelines",
@@ -6207,7 +6218,8 @@
 		"piece": "pilares",
 		"target": "pilares",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Gradient textures become per-vertex colors under the same lights. The zoom holds after 90 s instead of exiting."
 	},
 	{
 		"source": "processing/2014/Generativos/polys",
@@ -6240,7 +6252,8 @@
 		"piece": "prueba2b",
 		"target": "prueba2b",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Animated; fills in from empty and no longer exits at frame 600."
 	},
 	{
 		"source": "processing/2014/Generativos/prueba2c",
@@ -6264,7 +6277,8 @@
 		"piece": "quadds",
 		"target": "quadds",
 		"tags": ["data-file"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The COLOURlovers palette becomes the active palette; its two commented palettes are kept."
 	},
 	{
 		"source": "processing/2014/Generativos/quadFeos",
@@ -6288,7 +6302,8 @@
 		"piece": "quadFlotantesAnimados",
 		"target": "quadflotantesanimados",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Animated, drawn on the raw 2D context."
 	},
 	{
 		"source": "processing/2014/Generativos/rotaciones",
@@ -6340,7 +6355,8 @@
 		"piece": "Zonas",
 		"target": "zonas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The grid fills the canvas width with 30 px columns. Processing's random(low, high) edge case is reproduced."
 	},
 	{
 		"source": "processing/2015/Generativos/acuarelitas",
@@ -6391,7 +6407,8 @@
 		"piece": "bolasPeludas",
 		"target": "bolaspeludas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Strokes drawn on a CPU-backed 2D context. Hardcoded grays."
 	},
 	{
 		"source": "processing/2015/Generativos/caritas",
@@ -6415,7 +6432,8 @@
 		"piece": "cityPink3d",
 		"target": "citypink3d",
 		"tags": ["P3D", "shader:frag.glsl"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "frag.glsl as frag.frag with vertTexCoord. The depth buffer is cleared after the backdrop, standing in for hint(DISABLE_DEPTH_TEST)."
 	},
 	{
 		"source": "processing/2015/Generativos/cubitos",
@@ -6487,7 +6505,8 @@
 		"piece": "gridsCircles",
 		"target": "gridscircles",
 		"tags": ["shader:data/post.glsl"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "post.glsl as post.frag with vertTexCoord. Random RGB colors."
 	},
 	{
 		"source": "processing/2015/Generativos/Kaiovodo/kaiovodo00",
@@ -6561,7 +6580,8 @@
 		"piece": "pelosss_rever",
 		"target": "pelosss_rever",
 		"tags": ["lib:pdf"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "PDF recording dropped. Progressive drawing; arrows step the seed."
 	},
 	{
 		"source": "processing/2015/Generativos/pelosss_rever2",
@@ -6599,7 +6619,8 @@
 		"piece": "quadis2",
 		"target": "quadis2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Some seeds are nearly empty gray, as in the original."
 	},
 	{
 		"source": "processing/2015/Generativos/radius",
@@ -6625,7 +6646,7 @@
 		"piece": "taptap",
 		"target": "taptap",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2015/Generativos/texturasPencil",
@@ -6649,7 +6670,8 @@
 		"piece": "triangulitos",
 		"target": "triangulitos2015",
 		"tags": ["shader:post.glsl"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL so per-vertex fills interpolate. filter(post) was commented out in the original."
 	},
 	{
 		"source": "processing/2015/Generativos/trianguloSSS",
