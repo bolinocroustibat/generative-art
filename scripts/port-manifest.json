@@ -5836,7 +5836,8 @@
 		"piece": "cosasfeas",
 		"target": "cosasfeas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Palette generated in code (random color plus HSB shifts)."
 	},
 	{
 		"source": "processing/2014/Generativos/cosita1",
@@ -5943,7 +5944,7 @@
 		"piece": "esferitas",
 		"target": "esferitas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2014/Generativos/espirales",
@@ -6082,7 +6083,7 @@
 		"piece": "mensajeAutopistas",
 		"target": "mensajeautopistas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2014/Generativos/Minim/arcos",
@@ -6214,7 +6215,8 @@
 		"piece": "polys",
 		"target": "polys",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Animated: shapes drift on noise. Space acts like the original 'g' key."
 	},
 	{
 		"source": "processing/2014/Generativos/prueba1",
@@ -6330,7 +6332,7 @@
 		"piece": "violetica",
 		"target": "violetica",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2014/Generativos/Zonas/zonas1",
@@ -6372,7 +6374,8 @@
 		"piece": "bolaPantone",
 		"target": "bolapantone",
 		"tags": ["image:image.jpg"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "image.jpg copied; its colors are the palette. Drawn over several frames on a CPU-backed canvas with pre-drawn shadow rings."
 	},
 	{
 		"source": "processing/2015/Generativos/bolaParticulas",
@@ -6566,7 +6569,8 @@
 		"piece": "pelosss_rever2",
 		"target": "pelosss_rever2",
 		"tags": ["lib:pdf"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "PDF recording dropped. Draws at start with a random seed (the original waited for a key, seed 8). Several frames on a CPU-backed canvas."
 	},
 	{
 		"source": "processing/2015/Generativos/planetProblem",
