@@ -8261,7 +8261,8 @@
 		"piece": "tokioo",
 		"target": "tokioo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn with a local raw WebGL triangle batch (cubes plus additive window grids) through a hand-built perspective camera. Blocks outside the view are skipped. Lighting is computed per face on the CPU. Only the roof and front faces are drawn, as in the original, where the later faces fall outside beginShape."
 	},
 	{
 		"source": "processing/2020/generative/05_08/toner",
@@ -8269,7 +8270,7 @@
 		"piece": "toner",
 		"target": "toner",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/05_08/tractrac",
@@ -8282,7 +8283,8 @@
 			"image:brush.png",
 			"lib:toxi"
 		],
-		"status": "todo"
+		"status": "ported",
+		"reason": "eye1.png was in the sketch's data folder but differs from data/images/eye2020, so it is copied as tractrac/eye.png. The blur pass and brush are commented out in the original and not ported. The ground is Processing's default gray (204). The first seed is fixed at 58621."
 	},
 	{
 		"source": "processing/2020/generative/01_04/trastos",
@@ -8290,7 +8292,7 @@
 		"piece": "trastos",
 		"target": "trastos",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/01_04/trespapeles",
@@ -8298,7 +8300,8 @@
 		"piece": "trespapeles",
 		"target": "trespapeles",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The three hardcoded sheet colors became the palette. The graph paper is extended to cover non-square canvases."
 	},
 	{
 		"source": "processing/2020/generative/05_08/triste",
@@ -8306,7 +8309,8 @@
 		"piece": "triste",
 		"target": "triste",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "2D canvas, rendered over several frames with dataset.done. A one-frame version failed smoke on timeouts. The first seed is fixed at 94436."
 	},
 	{
 		"source": "processing/2020/generative/05_08/tristeb",
@@ -8314,7 +8318,8 @@
 		"piece": "tristeb",
 		"target": "tristeb",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "2D canvas (flat, no depth test), rendered over several frames. The original's fixed #FFB0D0 background is kept."
 	},
 	{
 		"source": "processing/2020/generative/01_04/tristris",
@@ -8322,7 +8327,8 @@
 		"piece": "tristris",
 		"target": "tristris",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original sets no background; a gray (200) is added."
 	},
 	{
 		"source": "processing/2020/generative/01_04/troil",
@@ -8330,7 +8336,8 @@
 		"piece": "troil",
 		"target": "troil",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P2D. The arc branch never runs in the original. Corner shapes are shared with troilo in helpers/troil.ts."
 	},
 	{
 		"source": "processing/2020/generative/01_04/troilo",
@@ -8338,7 +8345,8 @@
 		"piece": "troilo",
 		"target": "troilo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P2D, uses helpers/troil.ts."
 	},
 	{
 		"source": "processing/2020/generative/01_04/valval",
@@ -8346,7 +8354,8 @@
 		"piece": "valval",
 		"target": "valval",
 		"tags": ["shader:blur.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "blur.glsl is rewritten as a native p5 filter shader (blur.frag)."
 	},
 	{
 		"source": "processing/2020/generative/01_04/vaop",
@@ -8354,7 +8363,8 @@
 		"piece": "vaop",
 		"target": "vaop",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original has a syntax error, (val+)%2, read as (val+0)%2. The grid is extended for non-square canvases."
 	},
 	{
 		"source": "processing/2020/generative/05_08/vavo",
@@ -8362,7 +8372,8 @@
 		"piece": "vavo",
 		"target": "vavo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "sky.pde is never called, so it is not ported."
 	},
 	{
 		"source": "processing/2020/generative/01_04/veve",
@@ -8370,7 +8381,8 @@
 		"piece": "veve",
 		"target": "veve",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Local raw WebGL quad batch, because there are hundreds of thousands of quads."
 	},
 	{
 		"source": "processing/2020/generative/01_04/vivoris",
@@ -8378,7 +8390,8 @@
 		"piece": "vivoris",
 		"target": "vivoris",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "2D canvas (the original is flat, with the depth test off)."
 	},
 	{
 		"source": "processing/2020/generative/05_08/vovo",
@@ -8386,7 +8399,8 @@
 		"piece": "vovo",
 		"target": "vovo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "2D canvas; z was always 0."
 	},
 	{
 		"source": "processing/2020/generative/05_08/wabi",
@@ -8394,7 +8408,8 @@
 		"piece": "wabi",
 		"target": "wabi",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original redraws the same fixed seed every frame, so it is a still. 2.8M points are projected by hand into the pixel buffer with normal alpha, which pointBatch does not offer."
 	},
 	{
 		"source": "processing/2020/generative/01_04/water",
@@ -8402,6 +8417,7 @@
 		"piece": "water",
 		"target": "water",
 		"tags": ["missing-image:brush/brush0", "image:forms.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Reuses helpers/brush2020.ts (512px versions of the same 4 brushes, compared by eye only). forms.png is unused by the original and not copied. No palette file: the sketch uses gray tints only."
 	}
 ]

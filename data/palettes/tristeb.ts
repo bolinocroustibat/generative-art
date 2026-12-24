@@ -1,0 +1,25 @@
+export default {
+	tristeb: [
+		"#FFFFFF",
+		"#FFB0D0",
+		"#F7DE20",
+		"#245C0E",
+		"#EB6117",
+		"#F72C11",
+		"#C6356B",
+		"#953DC4",
+		"#003399",
+		"#02060D",
+	],
+	tristeb_alt1: [
+		"#272932",
+		"#4D7EA8",
+		"#828489",
+		"#9E90A2",
+		"#B6C2D9",
+		"#2FE6DE",
+		"#18F2B2",
+		"#FFFBFF",
+		"#FEFEFF",
+	],
+} satisfies Record<string, string[]>
