@@ -7143,7 +7143,8 @@
 		"piece": "aca",
 		"target": "aca",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flat sketch drawn on a 2D canvas over several frames. The second loop's lines never show because the stroke is turned off, so that pass only draws dots, as in the original."
 	},
 	{
 		"source": "processing/2020/generative/01_04/arbolbox",
@@ -7151,7 +7152,8 @@
 		"piece": "arbolbox",
 		"target": "arbolbox",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flat sketch drawn on a 2D canvas, one box at a time. The additive points are added straight into the pixels of each box. Peasy dropped."
 	},
 	{
 		"source": "processing/2020/generative/01_04/arena",
@@ -7159,7 +7161,8 @@
 		"piece": "arena",
 		"target": "arena",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Grayscale only, since the original computes a palette color and then overwrites it, so there is no palette file. About 11M additive points go into a light buffer over several frames, which takes about 30-60 s under load. The result is mostly bright (white-saturated), which matches the original math."
 	},
 	{
 		"source": "processing/2020/generative/05_08/balcon",
@@ -7167,7 +7170,8 @@
 		"piece": "balcon",
 		"target": "balcon",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Walls drawn in p5 WEBGL with the same camera and wide perspective. The 800k points are projected on the CPU, sorted far to near and drawn with a small local raw-WebGL point program, because the shared PointBatch only does add and darkest blending, not normal blending. Its draw loop only redrew the same seed, so the image is static."
 	},
 	{
 		"source": "processing/2020/generative/01_04/belzo",
@@ -7175,7 +7179,8 @@
 		"piece": "belzo",
 		"target": "belzo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The quad strips are 1/8 unit long, so every 8 of them are merged into one polygon on a 2D canvas. Their small z wobble is dropped. Drawn one flower at a time."
 	},
 	{
 		"source": "processing/2020/generative/01_04/bluurrr",
@@ -7183,7 +7188,8 @@
 		"piece": "bluurrr",
 		"target": "bluurrr",
 		"tags": ["shader:blur.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "blur.glsl rewritten as a p5 filter shader (WEBGL canvas)"
 	},
 	{
 		"source": "processing/2020/generative/05_08/brotes",
@@ -7191,7 +7197,8 @@
 		"piece": "brotes",
 		"target": "brotes2020",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "static (original redraws the same seed every frame); forms.png unused by the sketch, not copied"
 	},
 	{
 		"source": "processing/2020/generative/01_04/byes",
@@ -7204,7 +7211,8 @@
 			"image:brush.png",
 			"lib:toxi"
 		],
-		"status": "todo"
+		"status": "ported",
+		"reason": "eye1..18.png were present and copied; brush.png unused, not copied; mask blur shader as p5 filter shader with a mask uniform"
 	},
 	{
 		"source": "processing/2020/generative/05_08/cafa",
@@ -7212,7 +7220,8 @@
 		"piece": "cafa",
 		"target": "cafa",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "6M points projected by hand into an ImageData buffer, drawn progressively; static like the original"
 	},
 	{
 		"source": "processing/2020/generative/01_04/casitarbol",
@@ -7220,7 +7229,8 @@
 		"piece": "casitarbol",
 		"target": "casitarbol",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "no-depth-test 3D scene projected by hand onto a 2D canvas (screen-width strokes), drawn progressively; heavy (~100 s in smoke), first smoke run timed out under load, rerun ok"
 	},
 	{
 		"source": "processing/2020/generative/01_04/cc",
@@ -7228,7 +7238,8 @@
 		"piece": "cc",
 		"target": "cc",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn on a 2D canvas over several frames (noise-warped grid lines); faithfully sparse, light grey lines on grey."
 	},
 	{
 		"source": "processing/2020/generative/01_04/cccxnn",
@@ -7236,7 +7247,7 @@
 		"piece": "cccxnn",
 		"target": "cccxnn",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/05_08/chicos",
@@ -7244,7 +7255,8 @@
 		"piece": "chicos",
 		"target": "chicos",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Catmull-Rom blobs sampled with the shared curvePoint helper, per-vertex colors interpolated; per-pixel grain grading uses Math.random (not seeded)."
 	},
 	{
 		"source": "processing/2020/generative/05_08/chinchin",
@@ -7252,7 +7264,7 @@
 		"piece": "chinchin",
 		"target": "chinchin",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/01_04/circulus",
@@ -7260,7 +7272,8 @@
 		"piece": "circulus",
 		"target": "circulus",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "PeasyCam dropped; 3D transforms projected by hand onto a 2D canvas, drawn over several frames (~90-140 s under load). The 16 whisker lines of each step are batched into one path. First smoke run timed out under load; the rerun was ok."
 	},
 	{
 		"source": "processing/2020/generative/01_04/cirpo",
@@ -7268,7 +7281,8 @@
 		"piece": "cirpo",
 		"target": "cirpo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flat 2D drawing in WEBGL with a top-left origin; grid rows extend to fill non-square canvases."
 	},
 	{
 		"source": "processing/2020/generative/01_04/cirtex",
@@ -7276,7 +7290,8 @@
 		"piece": "cirtex",
 		"target": "cirtex",
 		"tags": ["missing-image:brush/brush0", "image:forms.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Brush images were present (brush01-04 copied). forms.png is not used by the sketch and was not copied. The 100k brush stamps are drawn over several frames (dataset.done)."
 	},
 	{
 		"source": "processing/2020/generative/05_08/cirtexrot",
@@ -7284,7 +7299,8 @@
 		"piece": "cirtexrot",
 		"target": "cirtexrot",
 		"tags": ["missing-image:brush/brush0", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Brush images were present (brush01-02 copied). Additive tinted brush stamps; the commented-out passes are not ported."
 	},
 	{
 		"source": "processing/2020/generative/01_04/ciruela",
@@ -7297,7 +7313,8 @@
 			"image:brush2.png",
 			"lib:toxi"
 		],
-		"status": "todo"
+		"status": "ported",
+		"reason": "blur.glsl rewritten as a p5 filter shader; pow(noi, 0.1) uses abs(noi) because a negative base is undefined in GLSL. The 40 blur passes run one per frame (dataset.done); a single-frame version failed the smoke run with a detached canvas. The mask stays unseeded, as in the original. Strong moire rings come from the shader (dis*800)."
 	},
 	{
 		"source": "processing/2020/generative/01_04/cirul",
@@ -7310,7 +7327,8 @@
 			"image:brush2.png",
 			"lib:toxi"
 		],
-		"status": "todo"
+		"status": "ported",
+		"reason": "blur.glsl rewritten as a p5 filter shader. Starts on the original fixed seed 58621; the mask is now seeded too, so each seed gives the same image."
 	},
 	{
 		"source": "processing/2020/generative/01_04/clim",
@@ -7318,7 +7336,8 @@
 		"piece": "clim",
 		"target": "clim",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Grass keeps its fixed in-code colors; flowers use the active palette. Drawn progressively over frames (canvas.dataset.done)."
 	},
 	{
 		"source": "processing/2020/generative/01_04/colcha",
@@ -7326,7 +7345,8 @@
 		"piece": "colcha",
 		"target": "colcha",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Grid extended to cover non-square canvases."
 	},
 	{
 		"source": "processing/2020/generative/05_08/comun",
@@ -7334,7 +7354,8 @@
 		"piece": "comun",
 		"target": "comun",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Original satellite-dot loop never terminated (k never incremented) and drew at doubled coordinates; ported as the evident intent (one 100-dot cluster per satellite, at its position). Drawn as 2D (P2D), progressively; dot count scales with canvas width."
 	},
 	{
 		"source": "processing/2020/generative/05_08/crayon",
@@ -7342,7 +7363,8 @@
 		"piece": "crayon",
 		"target": "crayon",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Faithfully sparse point-lines on a light background."
 	},
 	{
 		"source": "processing/2020/generative/01_04/curves_str",
@@ -7350,7 +7372,8 @@
 		"piece": "curves_str",
 		"target": "curves_str",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Strip resolution reduced from 8 to 2 vertices per unit for speed; drawn progressively into a framebuffer so the depth weaving survives across frames."
 	},
 	{
 		"source": "processing/2020/generative/01_04/daaa",

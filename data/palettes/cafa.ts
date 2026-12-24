@@ -1,0 +1,21 @@
+export default {
+	cafa: [
+		"#FFFFFF",
+		"#FFB0D0",
+		"#FAC261",
+		"#F7DE20",
+		"#B8BF34",
+		"#D87623",
+		"#F72C11",
+		"#953DC4",
+		"#003399",
+		"#02060D",
+	],
+	cafa_alt1: ["#021408", "#375585", "#9FBF96", "#1D551B", "#E6C5CD"],
+	cafa_alt2: ["#B25DF5", "#004CDD", "#F8E8F1"],
+	cafa_alt3: ["#21CFF2", "#003BBB", "#F6E9F1", "#F994F3"],
+	cafa_alt4: ["#7C61FF", "#0527FF", "#F6F0FC", "#E5D1FE"],
+	cafa_alt5: ["#18002E", "#001DDB", "#E5D1FE", "#F6F0FC", "#E51C06"],
+	cafa_alt6: ["#18002E", "#001BCC", "#E6D4FC", "#F5F2F8", "#E73504"],
+	cafa_alt7: ["#060606", "#534A3B", "#6A4224", "#AC7849", "#EEE7DE"],
+} satisfies Record<string, string[]>
