@@ -1048,7 +1048,8 @@
 		"piece": "Forms",
 		"target": "forms/forms001",
 		"tags": ["image:../forms.png"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Tiles come from a 4096x512 downscale of the two rows of forms.png the sketch uses (formsTiles.png). The 960 space is scaled to cover the canvas, so non-square canvases crop it."
 	},
 	{
 		"source": "processing/2018/Generativos/Forms/forms002",
@@ -1056,7 +1057,8 @@
 		"piece": "Forms",
 		"target": "forms/forms002",
 		"tags": ["image:../forms.png"],
-		"status": "todo"
+		"status": "skipped",
+		"reason": "Byte-identical duplicate of forms001."
 	},
 	{
 		"source": "processing/2018/Generativos/Forms/forms002b",
@@ -1064,7 +1066,8 @@
 		"piece": "Forms",
 		"target": "forms/forms002b",
 		"tags": ["image:../forms.png"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The O(n^2) spacing check is replaced by an equivalent spatial grid."
 	},
 	{
 		"source": "processing/2018/Generativos/Forms/forms002c",
@@ -1072,7 +1075,8 @@
 		"piece": "Forms",
 		"target": "forms/forms002c",
 		"tags": ["image:../forms.png"],
-		"status": "todo"
+		"status": "skipped",
+		"reason": "Work-in-progress test: the tile drawing is commented out, and all that remains is a grid of arcs under 1 px wide, bunched near one corner because of a reused variable. Nothing visible to port."
 	},
 	{
 		"source": "processing/2018/Generativos/Forms/forms002d",
@@ -1080,7 +1084,7 @@
 		"piece": "Forms",
 		"target": "forms/forms002d",
 		"tags": ["image:../forms.png"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2018/Generativos/Forms/forms003",
@@ -1088,7 +1092,8 @@
 		"piece": "Forms",
 		"target": "forms/forms003",
 		"tags": ["image:../forms.png"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses WEBGL with GPU tint and progressive drawing (4000 shapes per frame, dataset.done), because tinting 50k shapes one by one on a 2D canvas timed out. Smoke passed on the second try after the WEBGL change."
 	},
 	{
 		"source": "processing/2018/Generativos/Forms/forms004",
