@@ -5804,7 +5804,8 @@
 		"piece": "circulosdentrocirculos2",
 		"target": "circulosdentrocirculos2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Scaled so the rings reach the canvas diagonal."
 	},
 	{
 		"source": "processing/2014/Generativos/circulosdete",
@@ -5910,7 +5911,8 @@
 		"piece": "edificios",
 		"target": "edificios",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "A block lands every 60 frames up to 12 (the original added one per key press); 'b' adds one."
 	},
 	{
 		"source": "processing/2014/Generativos/enfermita",
@@ -6048,7 +6050,8 @@
 		"piece": "lugares",
 		"target": "lugares",
 		"tags": ["font", "data-file"],
-		"status": "todo"
+		"status": "skipped",
+		"reason": "API client: Google Static Maps tile and Geocoding place names fetched with an API key."
 	},
 	{
 		"source": "processing/2014/Generativos/mapaRecorrible",
@@ -6179,7 +6182,8 @@
 		"piece": "pelotitas",
 		"target": "pelotitas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The weighted 5-color scheme uses palette indices modulo the palette length."
 	},
 	{
 		"source": "processing/2014/Generativos/perurumrum",
@@ -6294,7 +6298,8 @@
 		"piece": "texturasPuntitos",
 		"target": "texturaspuntitos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Faithfully, only the lower-right quarter of the dot grid shows (the grid is centered on the top-left corner)."
 	},
 	{
 		"source": "processing/2014/Generativos/Tildo",
@@ -6335,7 +6340,8 @@
 		"piece": "acuarelitas",
 		"target": "acuarelitas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 20-ribbon wander that ran on a key press also runs at start. Mouse-drag painting kept."
 	},
 	{
 		"source": "processing/2015/Generativos/amoaluciana",
@@ -6512,7 +6518,8 @@
 		"piece": "mandalitas",
 		"target": "mandalitas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Progressive (10 mandalas per frame) with Path2D on the 2D context. Heavy: about a minute under load."
 	},
 	{
 		"source": "processing/2015/Generativos/naves/naves00",
@@ -6648,7 +6655,8 @@
 		"piece": "uiFuturist",
 		"target": "uifuturist",
 		"tags": ["P3D", "shader:frag.glsl", "font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "frag.glsl as post.frag with vertTexCoord. micro12.vlw becomes a 9 px system monospace."
 	},
 	{
 		"source": "processing/2015/Generativos/uiFuturistGrid",
