@@ -217,3 +217,14 @@ export const colorPalettes: Record<string, string[]> = Object.assign(
 	handMadePalettes,
 	...Object.values(piecePalettes),
 )
+
+// Each algorithm's own palettes, keyed by its folder name (data/palettes/<folder>.ts)
+export const algorithmPalettes: Record<
+	string,
+	Record<string, string[]>
+> = Object.fromEntries(
+	Object.entries(piecePalettes).map(([file, palettes]) => [
+		file.replace(/^\.\/palettes\//, "").replace(/\.ts$/, ""),
+		palettes,
+	]),
+)

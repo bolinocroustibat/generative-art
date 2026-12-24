@@ -1,7 +1,8 @@
 import type p5 from "p5"
-import { colorPalettes } from "../data/colorsPalettes.ts"
-import { COLOR_PALETTE } from "../settings.ts"
+import { algorithmPalettes, colorPalettes } from "../data/colorsPalettes.ts"
+import * as settings from "../settings.ts"
 import { getMoviePalette } from "./moviesPalettesApi"
+import { pageAlgorithm } from "./outputPath.ts"
 
 export const rgbToHex = (rgb: [number, number, number]): string => {
 	return `#${rgb
@@ -12,33 +13,49 @@ export const rgbToHex = (rgb: [number, number, number]): string => {
 		.join("")}`
 }
 
+// COLOR_PALETTE in settings.ts is optional: commented out, each algorithm uses its own palette
+const configuredPalette = (): string | undefined => {
+	const value = (settings as { COLOR_PALETTE?: string }).COLOR_PALETTE
+	return value || undefined
+}
+
+// The palette of the algorithm on screen: data/palettes/<folder>.ts, under the variant's
+// file name for a variant, else under the folder name
+const algorithmPalette = (): string[] | undefined => {
+	const [folder, variant] = pageAlgorithm().split("/")
+	const palettes = folder ? algorithmPalettes[folder] : undefined
+	if (!palettes) return undefined
+	return (variant ? palettes[variant] : undefined) ?? palettes[folder]
+}
+
 /**
- * Returns the color palette specified in settings or a specified one
- * @param paletteName - Optional name of the palette to use (overrides the setting)
- * @returns Array of color strings
- * @throws Error if palette doesn't exist locally and can't be fetched from the API
+ * Returns the palette to draw with, in this order: the name passed in, COLOR_PALETTE from
+ * settings.ts, the palette of the algorithm on screen, then the "default" palette.
+ * A name that is not a local palette is looked up in the movies palettes API.
+ * @throws Error if a named palette is neither local nor in the movies API
  */
 export const getColorPalette = async (
 	paletteName?: string,
 ): Promise<string[]> => {
-	// Use the provided palette name or the COLOR_PALETTE from settings
-	const paletteToUse = paletteName || COLOR_PALETTE
-
-	// Check if the requested palette exists locally
-	if (colorPalettes[paletteToUse]) {
-		console.log(`Using local color palette: "${paletteToUse}"`)
-		return colorPalettes[paletteToUse]
+	const name = paletteName || configuredPalette()
+	if (!name) {
+		const own = algorithmPalette()
+		if (own) return own
+		console.log('No palette for this algorithm, using "default"')
+		return colorPalettes.default
 	}
 
-	console.log(`Local palette "${paletteToUse}" not found, trying movies API...`)
+	if (colorPalettes[name]) {
+		console.log(`Using local color palette: "${name}"`)
+		return colorPalettes[name]
+	}
+
+	console.log(`Local palette "${name}" not found, trying movies API...`)
 	try {
-		// Try to fetch from the movies API as a fallback
-		const moviePalette = await getMoviePalette(paletteToUse)
-		return moviePalette
+		return await getMoviePalette(name)
 	} catch (error) {
-		// If both local and API attempts fail, throw an error with all available local palettes
 		throw new Error(
-			`Color palette "${paletteToUse}" not found locally or in movies API. Available local palettes: ${Object.keys(colorPalettes).join(", ")}`,
+			`Color palette "${name}" not found locally or in movies API. Available local palettes: ${Object.keys(colorPalettes).join(", ")}`,
 		)
 	}
 }

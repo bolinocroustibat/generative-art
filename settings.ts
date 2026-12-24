@@ -9,9 +9,9 @@ export const CANVAS_HEIGHT = 960
 // Examples: "paper" (uses paper/index.ts) or "paper/paper2" (uses paper/paper2.ts)
 export const CURRENT_ALGORITHM = "oleone/oleoneMotion"
 
-// Color palette to use
-// This is completely independent from the algorithm
-export const COLOR_PALETTE = "eyes001"
+// Color palette to use everywhere, overriding each algorithm's own palette.
+// Commented out, each algorithm uses its palette from data/palettes/<algorithm>.ts.
+// export const COLOR_PALETTE = "eyes001"
 
 export const MOVIES_PALETTES_API_URL =
 	"https://cinematheque.adriencarpentier.com/api"

@@ -22,7 +22,8 @@ const fileTimestamp = (sketch: p5): string => {
 	)
 }
 
-const pageAlgorithm = (fallback?: string): string => {
+// The algorithm on screen: ?algorithm= in the URL, then CURRENT_ALGORITHM
+export const pageAlgorithm = (fallback?: string): string => {
 	if (typeof window !== "undefined") {
 		const value = new URLSearchParams(window.location.search).get("algorithm")
 		if (value && !value.includes("..") && ALGORITHM_ID.test(value)) return value
