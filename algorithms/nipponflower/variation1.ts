@@ -69,7 +69,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "nippon-flower/variation1",
+		algorithmName: "nipponflower/variation1",
 	})
 }
 

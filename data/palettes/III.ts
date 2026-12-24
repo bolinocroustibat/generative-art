@@ -1,5 +1,5 @@
 export default {
-	III: [
+	iii: [
 		"#2B3F3E",
 		"#312A3B",
 		"#F25532",
