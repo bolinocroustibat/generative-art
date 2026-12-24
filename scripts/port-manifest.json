@@ -4802,7 +4802,8 @@
 		"piece": "qqqud",
 		"target": "qqqud",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex color fills drawn as canvas linear gradients (helpers/qudes.ts)"
 	},
 	{
 		"source": "processing/2019/generativos/qqqudes",
@@ -4810,7 +4811,8 @@
 		"piece": "qqqudes",
 		"target": "qqqudes",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex two-color quads drawn as linear gradients"
 	},
 	{
 		"source": "processing/2019/generativos/qudes",
@@ -4818,7 +4820,8 @@
 		"piece": "qudes",
 		"target": "qudes",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex fills drawn as linear gradients"
 	},
 	{
 		"source": "processing/2019/generativos/ramitales",
@@ -4826,7 +4829,8 @@
 		"piece": "ramitales",
 		"target": "ramitales",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flat P3D drawn on a 2D canvas; ribbons as thick polylines changing color every 20 steps; progressive; now seeded"
 	},
 	{
 		"source": "processing/2019/generativos/razon",
@@ -4834,7 +4838,8 @@
 		"piece": "razon",
 		"target": "razon",
 		"tags": ["lib:toxi", "lib:geomerative"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Text code was never called, so the font was not copied; shares helpers/qudes.ts"
 	},
 	{
 		"source": "processing/2019/generativos/razones",
@@ -4842,7 +4847,8 @@
 		"piece": "razones",
 		"target": "razones",
 		"tags": ["lib:toxi", "lib:geomerative"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Text code was never called, so the font was not copied"
 	},
 	{
 		"source": "processing/2019/generativos/rectis",
@@ -4850,7 +4856,8 @@
 		"piece": "rectis",
 		"target": "rectis",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flat 3D scene drawn on a 2D canvas"
 	},
 	{
 		"source": "processing/2019/generativos/rima",
@@ -4858,7 +4865,8 @@
 		"piece": "rima",
 		"target": "rima",
 		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "2D canvas, progressive; fan triangles use linear gradients; unused wire triangulation and post shader dropped"
 	},
 	{
 		"source": "processing/2019/generativos/sandilas",
@@ -4866,7 +4874,8 @@
 		"piece": "sandilas",
 		"target": "sandilas",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Shares createSandilas in helpers/sansa.ts"
 	},
 	{
 		"source": "processing/2019/generativos/sandilas2",
@@ -4874,7 +4883,8 @@
 		"piece": "sandilas2",
 		"target": "sandilas2",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Shares createSandilas in helpers/sansa.ts"
 	},
 	{
 		"source": "processing/2019/generativos/sandsea",
@@ -4882,7 +4892,8 @@
 		"piece": "sandsea",
 		"target": "sandsea",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Ignored the conflicted-copy .pde; particles blended into a CPU splat buffer over several frames (helpers/sandsea.ts); particle count scales with canvas area"
 	},
 	{
 		"source": "processing/2019/generativos/sandsean",
@@ -4890,7 +4901,8 @@
 		"piece": "sandsean",
 		"target": "sandsean",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "8M grains via the CPU splat buffer, progressive (slowest); second palette under key sandsean_mask"
 	},
 	{
 		"source": "processing/2019/generativos/sansa",
@@ -4898,7 +4910,8 @@
 		"piece": "sansa",
 		"target": "sansa",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "About 110k rays drawn on a CPU-backed offscreen canvas; smoke failed 3 times under load/GPU freeze before this fix, then ok"
 	},
 	{
 		"source": "processing/2019/generativos/sansiedad",
@@ -4906,7 +4919,8 @@
 		"piece": "sansiedad",
 		"target": "sansiedad",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "2D canvas with hand-computed 60° perspective; additive 'lighter' blending; progressive"
 	},
 	{
 		"source": "processing/2019/generativos/serpenti",
@@ -4914,7 +4928,8 @@
 		"piece": "serpenti",
 		"target": "serpenti",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Added randomSeed/noiseSeed"
 	},
 	{
 		"source": "processing/2019/generativos/serpes",
@@ -4922,7 +4937,8 @@
 		"piece": "serpes",
 		"target": "serpes",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "DARKEST blending with opaque discs (the original ignores alpha); progressive"
 	},
 	{
 		"source": "processing/2019/generativos/sha",
@@ -4930,7 +4946,8 @@
 		"piece": "sha",
 		"target": "sha",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Isometric ortho with the depth test off"
 	},
 	{
 		"source": "processing/2019/generativos/shap",
@@ -4938,7 +4955,8 @@
 		"piece": "shap",
 		"target": "shap",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Points capped at 6M (alpha raised to compensate), PointBatch, progressive"
 	},
 	{
 		"source": "processing/2019/generativos/sol",
@@ -4946,7 +4964,8 @@
 		"piece": "sol",
 		"target": "sol",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "7 .pde files merged into one; colors fixed in code, so no palette file; vertex gradients drawn as canvas gradients; progressive"
 	},
 	{
 		"source": "processing/2019/generativos/solele",
@@ -4954,7 +4973,8 @@
 		"piece": "solele",
 		"target": "solele",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "2D canvas, hand-projected 60° perspective, additive blending, progressive; colors fixed in code"
 	},
 	{
 		"source": "processing/2019/generativos/sorte",
@@ -4962,7 +4982,8 @@
 		"piece": "sorte",
 		"target": "sorte",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "CPU-projected about 530k additive round points instead of tilted 3D ellipses"
 	},
 	{
 		"source": "processing/2019/generativos/spacee",
@@ -4970,7 +4991,8 @@
 		"piece": "spacee",
 		"target": "spacee",
 		"tags": ["missing-image:image.jpg"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The image.jpg load is commented out in the sketch, so no stand-in was needed"
 	},
 	{
 		"source": "processing/2019/generativos/stamp",
@@ -4978,7 +5000,8 @@
 		"piece": "stamp",
 		"target": "stamp",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Fixed seed 773004 kept for the first render; 5-color sub-palette; helpers/stamp.ts"
 	},
 	{
 		"source": "processing/2019/generativos/stamp02",
@@ -4986,7 +5009,8 @@
 		"piece": "stamp02",
 		"target": "stamp02",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Weighted sub-palette of 30-50 colors"
 	},
 	{
 		"source": "processing/2019/generativos/stats",
@@ -4994,7 +5018,8 @@
 		"piece": "stats",
 		"target": "stats",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex triangle colors drawn as linear gradients"
 	},
 	{
 		"source": "processing/2019/generativos/tata",
