@@ -10,7 +10,7 @@ Most of these algorithms are p5.js versions of [Manoloide](https://github.com/ma
 
 Each algorithm creates its own kind of visual pattern or composition, and draws a new variation from a random seed every time it runs. Each one lives in its own folder under `algorithms/`, with an `index.ts` entry point. Some folders also hold variants as other files (`algorithms/paper/paper2.ts`).
 
-[Browse all the algorithms on the canvas](https://claude.ai/artifact/CWKGhcd1wArLSgRzLmgsaP). Each thumbnail is labeled with the name that runs it (see [Choosing an algorithm](#choosing-an-algorithm)).
+[Browse all the algorithms in the gallery](docs/ports/README.md). Each thumbnail is labeled with the name that runs it (see [Choosing an algorithm](#choosing-an-algorithm)).
 
 ## Getting Started
 
