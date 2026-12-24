@@ -5830,7 +5830,8 @@
 		"piece": "circulosFormas",
 		"target": "circulosformas",
 		"tags": ["font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The Mohave font was only in commented code."
 	},
 	{
 		"source": "processing/2014/Generativos/cosasfeas",
@@ -5865,7 +5866,8 @@
 		"piece": "cosoLenguajeAna",
 		"target": "cosolenguajeana",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "HSB colors built in code."
 	},
 	{
 		"source": "processing/2014/Generativos/crucesitas",
@@ -5899,7 +5901,8 @@
 		"piece": "Curvas",
 		"target": "curvas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The two commented palettes are kept as curvas_alt1 and curvas_alt2."
 	},
 	{
 		"source": "processing/2014/Generativos/degradefeo",
@@ -5943,7 +5946,8 @@
 		"piece": "Esferas",
 		"target": "esferas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Bar heights clamped so exp(i) stays finite."
 	},
 	{
 		"source": "processing/2014/Generativos/esferitas",
@@ -5977,7 +5981,8 @@
 		"piece": "floresTriangulos",
 		"target": "florestriangulos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Fixed colors; the dot grid fills the canvas."
 	},
 	{
 		"source": "processing/2014/Generativos/Forms/forms1",
@@ -6030,7 +6035,8 @@
 		"piece": "Helvetica",
 		"target": "helvetica",
 		"tags": ["font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The .vlw fonts become a bold Helvetica CSS stack."
 	},
 	{
 		"source": "processing/2014/Generativos/HotPoints/prueba2",
@@ -6056,7 +6062,8 @@
 		"piece": "lovetrigonometri",
 		"target": "lovetrigonometri",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn over several frames."
 	},
 	{
 		"source": "processing/2014/Generativos/Luces",
@@ -6107,7 +6114,8 @@
 		"piece": "Minim",
 		"target": "minim/arcos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Minim replaced: jingle.mp3 decoded with an OfflineAudioContext and a small FFT. Animates silently; a click or space plays the audio. Faithfully small, so the smoke check calls it blank."
 	},
 	{
 		"source": "processing/2014/Generativos/Minim/arcos/arcos_pde",
@@ -6151,7 +6159,8 @@
 		"piece": "noiseCheto",
 		"target": "noisecheto",
 		"tags": ["font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original returns right after the noise field, so the labels after it never ran."
 	},
 	{
 		"source": "processing/2014/Generativos/organico",
@@ -6177,7 +6186,8 @@
 		"piece": "palabrasyfuentes",
 		"target": "palabrasyfuentes",
 		"tags": ["font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Mohave Bold becomes a CSS stack. No background, so each regenerate draws over the last, as in the original."
 	},
 	{
 		"source": "processing/2014/Generativos/papota",
@@ -6202,7 +6212,8 @@
 		"piece": "pelosss",
 		"target": "pelosss",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn over several frames."
 	},
 	{
 		"source": "processing/2014/Generativos/pelotitas",
@@ -6255,7 +6266,8 @@
 		"piece": "prueba2",
 		"target": "prueba2",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "HSB colors with Processing's lerpColor reimplemented."
 	},
 	{
 		"source": "processing/2014/Generativos/prueba2b",
@@ -6281,7 +6293,8 @@
 		"piece": "prueba2video",
 		"target": "prueba2video",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Video-export variant; saveFrame and exit dropped. The first seconds are tiny dots, so the smoke check calls it blank."
 	},
 	{
 		"source": "processing/2014/Generativos/quadds",
@@ -6307,7 +6320,8 @@
 		"piece": "quadFlotantes",
 		"target": "quadflotantes",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Square count scaled by canvas area."
 	},
 	{
 		"source": "processing/2014/Generativos/quadFlotantesAnimados",
@@ -6353,7 +6367,8 @@
 		"piece": "triangulitos",
 		"target": "triangulitos",
 		"tags": ["font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Helvetica Bold via CSS for the text mask. Drawn in stages."
 	},
 	{
 		"source": "processing/2014/Generativos/violetica",
@@ -6414,7 +6429,7 @@
 		"piece": "bolaParticulas",
 		"target": "bolaparticulas",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2015/Generativos/bolasPeludas",
@@ -6440,7 +6455,8 @@
 		"piece": "circuloss",
 		"target": "circuloss",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The mask image becomes an exact point-in-disc test. Keeps the y-uses-x centering bug."
 	},
 	{
 		"source": "processing/2015/Generativos/cityPink3d",
@@ -6466,7 +6482,8 @@
 		"piece": "dataBall",
 		"target": "databall",
 		"tags": ["P3D", "shader:data/post.glsl", "font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with perspective(PI/2). Stockholm Mono becomes a system monospace. post.frag uses vertTexCoord."
 	},
 	{
 		"source": "processing/2015/Generativos/FFt/fft_prueba1",
@@ -6557,7 +6574,8 @@
 		"piece": "lutFirst",
 		"target": "lutfirst",
 		"tags": ["data-file"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 12 .cube LUTs are converted losslessly to small PNGs. Grain, vignette and LUT applied after the simulation."
 	},
 	{
 		"source": "processing/2015/Generativos/mandalitas",
@@ -6574,7 +6592,7 @@
 		"piece": "naves",
 		"target": "naves/naves00",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2015/Generativos/naves/naves01",
@@ -6582,7 +6600,8 @@
 		"piece": "naves",
 		"target": "naves",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Processing's random(low, high) with high <= low is replicated (p5's behavior looped forever)."
 	},
 	{
 		"source": "processing/2015/Generativos/ParticulasFanny",
@@ -6631,7 +6650,8 @@
 			"shader:textureMixFrag.glsl",
 			"shader:post.glsl"
 		],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The displacement and texture-mix shaders become p5 material shader hooks with p5 lights. A virtual cursor moves the lights until the mouse moves; space morphs to the next planet."
 	},
 	{
 		"source": "processing/2015/Generativos/quadis2",
@@ -6659,7 +6679,8 @@
 		"tags": [
 			"missing-image:https://fbcdn-sphotos-e-a.akamaihd.net/hphotos-ak-frc3/v/t1.0-9/10411984_10204289879348359_1144123301449970042_n.jpg?oh=f2933d12f4ddb0d2add569b36b5c2de8&oe=56CFC00F&__gda__=1452884489_6841b02fe803bbf1668d34ee6df85199"
 		],
-		"status": "todo"
+		"status": "ported",
+		"reason": "2560x1440 image drawn progressively; drag pans, wheel zooms, arrows step the seed."
 	},
 	{
 		"source": "processing/2015/Generativos/taptap",
@@ -6684,7 +6705,8 @@
 		"piece": "tramas",
 		"target": "tramas",
 		"tags": ["missing-image:ref2.jpg"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "ref2.jpg is missing; the sketch's own unused palette stands in for its sampled colors."
 	},
 	{
 		"source": "processing/2015/Generativos/triangulitos",
