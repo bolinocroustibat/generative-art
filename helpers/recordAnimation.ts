@@ -110,7 +110,7 @@ const writeAnimation = async (
 		await encoder.flush()
 		if (encoderFailure) throw encoderFailure
 		muxer.finalize()
-		downloadMp4(target.buffer, `${saveStem(sketch, algorithmName)}.mp4`)
+		downloadMp4(target.buffer, downloadName(sketch, algorithmName))
 	} finally {
 		clock.restore()
 		if (encoder && encoder.state !== "closed") encoder.close()
@@ -240,6 +240,12 @@ const isUserDraw = (sketch: p5): boolean => {
 
 const timestampUs = (frameIndex: number): number => {
 	return Math.round((frameIndex * 1_000_000) / RECORD_FPS)
+}
+
+// A download cannot pick a folder: output/paper/<time> becomes paper_<time>.mp4
+const downloadName = (sketch: p5, algorithmName?: string): string => {
+	const stem = saveStem(sketch, algorithmName).replace(/^output\//, "")
+	return `${stem.replaceAll("/", "_")}.mp4`
 }
 
 const downloadMp4 = (buffer: ArrayBuffer, filename: string): void => {

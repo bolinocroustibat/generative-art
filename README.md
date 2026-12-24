@@ -52,7 +52,7 @@ With the development server running, you can also add `?algorithm=<name>` to the
 All algorithms support the following keyboard controls:
 - **Space**: Generate a new variation with a random seed
 - **S**: Save the current canvas as a PNG image in `output/<algorithm>/`
-- **V**: Record an 8-second MP4 of the animation. The browser downloads it, so it lands in your downloads folder rather than in `output/`. It needs a browser that can encode MP4 video (WebCodecs); while it records, a counter shows progress and the other keys are ignored.
+- **V**: Record an 8-second MP4 of the animation. The browser downloads it to your downloads folder, named like `paper_2026-12-24_10-33-17.mp4` (`<algorithm>_<variant>_<time>` for a variant). It needs a browser that can encode MP4 video (WebCodecs); while it records, a counter shows progress and the other keys are ignored.
 
 ## Configuration
 
