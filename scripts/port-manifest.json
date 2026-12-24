@@ -4556,7 +4556,8 @@
 		"piece": "parapara",
 		"target": "parapara",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with the depth test off, for per-vertex gradient colors; ring segments capped at 720; 960 space scaled to cover the canvas, so wide canvases crop the top and bottom"
 	},
 	{
 		"source": "processing/2019/generativos/patada",
@@ -4564,7 +4565,8 @@
 		"piece": "patada",
 		"target": "patada",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn progressively on a 2D canvas with additive ('lighter') blending; the original never seeded its random generator, the port seeds it"
 	},
 	{
 		"source": "processing/2019/generativos/pathss",
@@ -4572,7 +4574,8 @@
 		"piece": "pathss",
 		"target": "pathss",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn progressively on a 2D canvas (about 400k dots) with simplexNoise from helpers"
 	},
 	{
 		"source": "processing/2019/generativos/patulin",
@@ -4580,7 +4583,8 @@
 		"piece": "patulin",
 		"target": "patulin",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with the default perspective and no depth test (boxes in draw order), as in the original"
 	},
 	{
 		"source": "processing/2019/generativos/pechitos",
@@ -4588,7 +4592,8 @@
 		"piece": "pechitos",
 		"target": "pechitos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Starts on the original fixed seed 219798; ring segments capped at 720 (the original formula reached hundreds of thousands); triangulate from helpers"
 	},
 	{
 		"source": "processing/2019/generativos/pelalos",
@@ -4596,7 +4601,8 @@
 		"piece": "pelalos",
 		"target": "pelalos",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flowers drawn progressively; petal outlines capped at 120 vertices; the first flower's depth buffer does not carry over to later frames, so later flowers are not hidden by it (minor difference)"
 	},
 	{
 		"source": "processing/2019/generativos/pelican",
@@ -4604,7 +4610,8 @@
 		"piece": "pelican",
 		"target": "pelican",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Only the second palette is ever drawn (the first is chosen with probability 0), so the palette file holds that one; ring segments capped at 720"
 	},
 	{
 		"source": "processing/2019/generativos/penas",
@@ -4612,7 +4619,8 @@
 		"piece": "penas",
 		"target": "penas",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Dots drawn on the 2D canvas context for speed; local fbm/ridged value noise kept (the sketch's own, not toxiclibs)."
 	},
 	{
 		"source": "processing/2019/generativos/pepe",
@@ -4620,7 +4628,8 @@
 		"piece": "pepe",
 		"target": "pepe",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses fixed white/pink colors, so no palette file. Delaunay from helpers triangulate; WEBGL additive blending."
 	},
 	{
 		"source": "processing/2019/generativos/petis",
@@ -4628,7 +4637,8 @@
 		"piece": "petis",
 		"target": "petis",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "660k ellipses drawn on the 2D canvas context with 'lighter' compositing, progressively (60k per frame, dataset.done)."
 	},
 	{
 		"source": "processing/2019/generativos/pilones",
@@ -4636,7 +4646,8 @@
 		"piece": "pilones",
 		"target": "pilones",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL for per-vertex gradients; gradient rings drawn as triangle strips; Delaunay from helpers."
 	},
 	{
 		"source": "processing/2019/generativos/pirisporis",
@@ -4644,7 +4655,8 @@
 		"piece": "pirisporis",
 		"target": "pirisporis",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Spline uses helpers curvePoint; depth test disabled during the draw like the original."
 	},
 	{
 		"source": "processing/2019/generativos/pirisporisto",
@@ -4652,7 +4664,8 @@
 		"piece": "pirisporisto",
 		"target": "pirisporisto",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Outlines and pyramid faces batched into single shapes with computed normals for speed."
 	},
 	{
 		"source": "processing/2019/generativos/plalla",
@@ -4660,7 +4673,8 @@
 		"piece": "plalla",
 		"target": "plalla",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Cells outside the visible 960 area are skipped (randoms still consumed). Some seeds give large near-black areas from the subtract pass, as in the original."
 	},
 	{
 		"source": "processing/2019/generativos/planas",
@@ -4668,7 +4682,8 @@
 		"piece": "planas",
 		"target": "planas",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Palette only feeds random draws; the picture is black and white as in the original."
 	},
 	{
 		"source": "processing/2019/generativos/planaso",
@@ -4676,7 +4691,7 @@
 		"piece": "planaso",
 		"target": "planaso",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/plapla",
@@ -4684,7 +4699,8 @@
 		"piece": "plapla",
 		"target": "plapla",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL canvas for per-vertex stroke gradients on the line pairs; unused toxiclibs deformation dropped (it was never called)."
 	},
 	{
 		"source": "processing/2019/generativos/plaplo",
@@ -4692,7 +4708,8 @@
 		"piece": "plaplo",
 		"target": "plaplo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Millions of 3D points drawn by a raw-WebGL point batch in helpers/pointBatch.ts with MIN blending for DARKEST; negative stroke weights drawn at their absolute size."
 	},
 	{
 		"source": "processing/2019/generativos/plata",
@@ -4700,7 +4717,8 @@
 		"piece": "plata",
 		"target": "plata",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL canvas so SUBTRACT blending and per-vertex gradient quads work."
 	},
 	{
 		"source": "processing/2019/generativos/ploplo",
@@ -4708,7 +4726,8 @@
 		"piece": "ploplo",
 		"target": "ploplo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Same raw-WebGL point batch as plaplo (helpers/pointBatch.ts)."
 	},
 	{
 		"source": "processing/2019/generativos/pluma",
@@ -4716,7 +4735,8 @@
 		"piece": "pluma",
 		"target": "pluma",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Additive dots via raw-WebGL point batch in helpers/pointBatch.ts; inner dot loop uses a fast seeded generator (seeded from p.random) because p.random was too slow and timed out the smoke test. fbm helpers ported to fbm.ts."
 	},
 	{
 		"source": "processing/2019/generativos/points",
@@ -4724,7 +4744,8 @@
 		"piece": "points",
 		"target": "points",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flat 2D drawing so P2D instead of WEBGL; 1.2M additive dots drawn as tiny rects in 60k chunks per frame. First smoke run failed under load (element detached), rerun alone ok."
 	},
 	{
 		"source": "processing/2019/generativos/polos",
@@ -4732,7 +4753,8 @@
 		"piece": "polos",
 		"target": "polos",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "draw() regenerated the same seeded frame every frame, so rendered once (static). Deformed circles drawn as filled polygons instead of triangle fans."
 	},
 	{
 		"source": "processing/2019/generativos/popo",
@@ -4740,7 +4762,8 @@
 		"piece": "popo",
 		"target": "popo",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Per-vertex alpha gradients of arc2 replaced by canvas radial gradients; 960 space scaled to cover the canvas."
 	},
 	{
 		"source": "processing/2019/generativos/pppttt",
@@ -4748,7 +4771,8 @@
 		"piece": "pppttt",
 		"target": "pppttt",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL for per-vertex triangle colors; triangulatePoints helper; added randomSeed so seed regenerates deterministically."
 	},
 	{
 		"source": "processing/2019/generativos/qqqud",
