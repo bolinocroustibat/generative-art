@@ -7381,7 +7381,7 @@
 		"piece": "daaa",
 		"target": "daaa",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/01_04/damino",
@@ -7389,7 +7389,8 @@
 		"piece": "damino",
 		"target": "damino",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Band segments batched into one triangle shape; discs with fewer than 3 sampled points are skipped (nothing drawn). The fine stripes come from the half-step segments, as in the original."
 	},
 	{
 		"source": "processing/2020/generative/05_08/datido",
@@ -7397,7 +7398,8 @@
 		"piece": "datido",
 		"target": "datido",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Strips drawn as TRIANGLE_STRIP with depth test off; colors precomputed as RGB because creating 90k p5.Color objects left the canvas blank in the smoke check."
 	},
 	{
 		"source": "processing/2020/generative/01_04/defRect",
@@ -7405,7 +7407,8 @@
 		"piece": "defRect",
 		"target": "defrect",
 		"tags": ["shader:noiseShadowFrag.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Grain shader rewritten as a p5 createShader geometry shader (noiseShadow.vert/.frag, premultiplied output, alpha clamped to 1) on a WEBGL canvas; ADD blend kept, so the black outlines stay invisible as in the original."
 	},
 	{
 		"source": "processing/2020/generative/01_04/depa",
@@ -7413,7 +7416,8 @@
 		"piece": "depa",
 		"target": "depa",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Built-in lights replaced by flat per-face shading (ambient + frontal), all faces batched in one shape; side walls only drawn where heights differ; black tile lifted by ww*0.01 instead of 0.001. No palette file: the sketch only uses black and white."
 	},
 	{
 		"source": "processing/2020/generative/05_08/dientes",
@@ -7421,7 +7425,8 @@
 		"piece": "dientes",
 		"target": "dientes",
 		"tags": ["missing-image:diente.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "diente.png missing: replaced by a vector tooth (two roots) drawn with a 2D Path2D, tinted by fill color/alpha, ADD blend as 'lighter'; brush size assumed 300 x 300 in the 960 space. Shared code (tooth brush + palette lerp) in helpers/dientes.ts."
 	},
 	{
 		"source": "processing/2020/generative/05_08/dieta",
@@ -7429,7 +7434,8 @@
 		"piece": "dieta",
 		"target": "dieta",
 		"tags": ["missing-image:diente.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Same vector tooth stand-in from helpers/dientes.ts; spacing test (740 * ...) kept as is, so spacing relative to the stand-in brush may differ from the original."
 	},
 	{
 		"source": "processing/2020/generative/01_04/diez",
@@ -7437,7 +7443,7 @@
 		"piece": "diez",
 		"target": "diez",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/01_04/disppp",
@@ -7445,7 +7451,8 @@
 		"piece": "disppp",
 		"target": "disppp",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D with depth test off drawn as P2D on the 2D context; the 1M-dart overlap test uses a lookup grid (same result, much faster)."
 	},
 	{
 		"source": "processing/2020/generative/01_04/el_arlequin_y_la_zebra",
@@ -7453,7 +7460,7 @@
 		"piece": "el_arlequin_y_la_zebra",
 		"target": "el_arlequin_y_la_zebra",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/01_04/elbol",
@@ -7461,7 +7468,8 @@
 		"piece": "elbol",
 		"target": "elbol",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D with depth test off drawn as P2D; PeasyCam was commented out. Thin tapered branches, faithful."
 	},
 	{
 		"source": "processing/2020/generative/01_04/fffrrr",
@@ -7469,7 +7477,8 @@
 		"piece": "fffrrr",
 		"target": "fffrrr",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P2D, progressive rendering (~2.5 min in smoke under load). Each arc's per-vertex alpha fade is drawn in 4 constant-alpha steps; the tiny additive dots are drawn as squares. Some seeds give near-empty flowers (noise-driven arc spans), as in the original."
 	},
 	{
 		"source": "processing/2020/generative/05_08/ficall",
@@ -7477,7 +7486,8 @@
 		"piece": "ficall",
 		"target": "ficall",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D point cloud (6M points) rendered on a P2D canvas: perspective (fov PI/2.6) projected by hand and points splatted into the pixel buffer with alpha 90; no depth test (painter order, as with blended points). Static, though the original redrew the same seed every frame."
 	},
 	{
 		"source": "processing/2020/generative/01_04/fieldop",
@@ -7485,7 +7495,8 @@
 		"piece": "fieldop",
 		"target": "fieldop",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D quad strips projected by hand with the default perspective onto a P2D canvas (one Path2D per strip); quads behind the near plane are dropped; no depth buffer (draw order). Black/white only, so no palette file; the 'c' clear key is dropped."
 	},
 	{
 		"source": "processing/2020/generative/01_04/fil",
@@ -7493,7 +7504,8 @@
 		"piece": "fil",
 		"target": "fil",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Random-subset polygons with fewer than 3 points are skipped (p5 throws on empty shapes)."
 	},
 	{
 		"source": "processing/2020/generative/01_04/florchi",
@@ -7501,7 +7513,8 @@
 		"piece": "florchi",
 		"target": "florchi",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn on the 2D canvas (millions of specks); the 3D-tilted petals are projected per corner with the same perspective camera. Flowers grow progressively over frames to keep the page responsive. Unused Delaunay import dropped."
 	},
 	{
 		"source": "processing/2020/generative/01_04/fractal001",
@@ -7509,7 +7522,8 @@
 		"piece": "fractal001",
 		"target": "fractal001",
 		"tags": ["shader:shader.glsl", "image:pal.png"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Shader rewritten as a p5 filter shader with pal.png as gradient uniform; the unused time uniform is dropped and the static picture is drawn once. Square view kept centered on non-square canvases. No palette file (colors come from pal.png)."
 	},
 	{
 		"source": "processing/2020/generative/01_04/gatin",
@@ -7517,7 +7531,8 @@
 		"piece": "gatin",
 		"target": "gatin",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Flat P2D port; the odd coarse dot lattice (i*cw) kept as in the source."
 	},
 	{
 		"source": "processing/2020/generative/01_04/gemss",
@@ -7525,7 +7540,8 @@
 		"piece": "gemss",
 		"target": "gemss",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses helpers/boxRenderer.ts; additive blending obtained by temporarily overriding gl.blendFuncSeparate around drawBoxes (the helper hardcodes alpha blending). An optional blend mode in BoxBatch/drawBoxes would remove the override."
 	},
 	{
 		"source": "processing/2020/generative/01_04/girrol",
@@ -7533,7 +7549,8 @@
 		"piece": "girrol",
 		"target": "girrol",
 		"tags": ["missing-image:brush/brush0", "image:forms.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "brush01-04 copied (same files exist in algorithms/cirul: candidate for sharing). forms.png not copied: never used (loadForms is commented out). Tinted brushes cached per quantized color (5 bits per channel) on the 2D canvas for 200k stamps."
 	},
 	{
 		"source": "processing/2020/generative/01_04/gradcity",
@@ -7541,7 +7558,8 @@
 		"piece": "gradcity",
 		"target": "gradcity",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Gradient triangle fans drawn with per-vertex fills on a WEBGL canvas. The unused triangulate and noise imports were dropped."
 	},
 	{
 		"source": "processing/2020/generative/01_04/gradd",
@@ -7549,7 +7567,8 @@
 		"piece": "gradd",
 		"target": "gradd2020",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn progressively with the shared helpers/gradd.ts (CPU-projected perspective, faint lines as quads in raw WebGL). Pixel constants are in a 960-unit space centered on the canvas. Lines thinner than 1 device pixel fade in alpha instead of shrinking."
 	},
 	{
 		"source": "processing/2020/generative/01_04/gradds",
@@ -7557,7 +7576,8 @@
 		"piece": "gradds",
 		"target": "gradds",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "A single two-color vertical gradient, which is what the original draws."
 	},
 	{
 		"source": "processing/2020/generative/01_04/grado",
@@ -7565,7 +7585,8 @@
 		"piece": "grado",
 		"target": "grado",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses helpers/gradd.ts. toxiclibs SimplexNoise becomes the shared simplexNoise. The 5x5 grid uses 960-unit spacing around the canvas center. Per-arc vertex count capped at 4096."
 	},
 	{
 		"source": "processing/2020/generative/01_04/grados",
@@ -7573,7 +7594,8 @@
 		"piece": "grados",
 		"target": "grados",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses helpers/gradd.ts with additive blending on black, 3D rotations through the CPU matrix stack, and near-plane culling. Per-arc vertex count capped at 4096."
 	},
 	{
 		"source": "processing/2020/generative/01_04/gratos",

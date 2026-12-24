@@ -1,0 +1,22 @@
+export default {
+	daaa: ["#7D7FD8", "#F7AA06", "#EA79B7", "#FF0739", "#12315E"],
+	daaa_alt1: ["#FFB401", "#072457", "#EF4C02", "#ADC7C8", "#FE6567"],
+	daaa_alt2: ["#07001C", "#2e0091", "#E2A218", "#D61406"],
+	daaa_alt3: ["#99002B", "#EFA300", "#CED1E2", "#D66953", "#28422E"],
+	daaa_alt4: ["#A1A7F4", "#EA77BA", "#EA0071", "#F70D04", "#301156"],
+	daaa_alt5: ["#FE829C", "#6AFFB8", "#BB6633", "#3B382B", "#DF9BFB"],
+	daaa_alt6: ["#FE829C", "#000000", "#BB6633", "#3B382B", "#DF9BFB", "#113826"],
+	daaa_alt7: ["#99002B", "#CED1E2", "#D66953", "#28422E"],
+	daaa_alt8: ["#EA2E73", "#F7AA06", "#1577D8"],
+	daaa_alt9: ["#0F0F0F", "#7C7C7C", "#4C4C4C"],
+	daaa_alt10: [
+		"#020202",
+		"#020202",
+		"#020202",
+		"#020202",
+		"#020202",
+		"#50ff00",
+		"#ff2050",
+		"#ffffff",
+	],
+} satisfies Record<string, string[]>
