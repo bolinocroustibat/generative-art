@@ -3461,7 +3461,8 @@
 		"piece": "buiiin",
 		"target": "buiiin",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Built on the first draw frame with the done flag (125k+ cubes in one QUADS shape); explicit face normals added for lighting. First smoke run in a batch hit 'Element is not attached' under load, passed alone."
 	},
 	{
 		"source": "processing/2019/generativos/buo",
@@ -3469,7 +3470,8 @@
 		"piece": "buo",
 		"target": "buo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Point light intensity 1200 is clamped by p5, so it is folded into lightFalloff (divided by 1200/255, rescaled for canvas units); image is mostly dark silhouettes, as the falloff values imply."
 	},
 	{
 		"source": "processing/2019/generativos/caritas",
@@ -3477,7 +3479,8 @@
 		"piece": "caritas",
 		"target": "caritas2019",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Version 1 of caritas.ts: each tile is drawn right before its face, 20 subdivisions, older fringe."
 	},
 	{
 		"source": "processing/2019/generativos/caritas002",
@@ -3485,7 +3488,8 @@
 		"piece": "caritas002",
 		"target": "caritas002",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Not a duplicate: 22 subdivisions, tiles drawn before faces, shaded tiles, new fringe. The three caritas pieces share one parameterized caritas.ts, copied into each folder (version 1/2/3). Hair and grain (~15M marks) are blended straight into the canvas pixels (one square dab per vertex) instead of stroked, because canvas strokes were far too slow; drawing runs over several frames."
 	},
 	{
 		"source": "processing/2019/generativos/caritas003",
@@ -3493,7 +3497,8 @@
 		"piece": "caritas003",
 		"target": "caritas003",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Not a duplicate: faces only on black, 10 subdivisions, no grain. Same shared caritas.ts as caritas002."
 	},
 	{
 		"source": "processing/2019/generativos/casca",
@@ -3501,7 +3506,8 @@
 		"piece": "casca",
 		"target": "casca",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The unused triangulate import was dropped. On a non-square canvas the rings stretch with width and height, as the code does."
 	},
 	{
 		"source": "processing/2019/generativos/cascada",
@@ -3509,7 +3515,8 @@
 		"piece": "cascada",
 		"target": "cascada",
 		"tags": ["missing-image:gradient.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "gradient.png was only referenced in commented-out code, so nothing needed replacing. The toxiclibs import was unused. 40000 flow lines are drawn over several frames."
 	},
 	{
 		"source": "processing/2019/generativos/casis",
@@ -3517,7 +3524,8 @@
 		"piece": "casis",
 		"target": "casis",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Only 2D drawing in the source, so ported on a P2D canvas. First smoke run in a batch flaked ('Element is not attached'), passed alone."
 	},
 	{
 		"source": "processing/2019/generativos/ccshd",
@@ -3525,7 +3533,8 @@
 		"piece": "ccshd",
 		"target": "ccshd",
 		"tags": ["shader:noiseFrag.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The grain shader colors geometry, so it is not a filter pass. It is ported as a p5 createShader color shader (noise.vert + noise.frag), not as a filter shader. The shadow quad under each square is not drawn: the original discarded it with a second beginShape. Drawn once at canvas size, not at the 3250 px export size."
 	},
 	{
 		"source": "processing/2019/generativos/cece",
@@ -3533,7 +3542,8 @@
 		"piece": "cece",
 		"target": "cece",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The toxiclibs and triangulate imports were unused. The per-vertex color fade on each building is a canvas linear gradient."
 	},
 	{
 		"source": "processing/2019/generativos/chanels",
@@ -3541,7 +3551,8 @@
 		"piece": "chanels",
 		"target": "chanels",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn on a 2D canvas with additive ('lighter') blending. The perspective plane at z=200 becomes a uniform zoom of about 1.32."
 	},
 	{
 		"source": "processing/2019/generativos/cirbuil",
@@ -3549,7 +3560,8 @@
 		"piece": "cirbuil",
 		"target": "cirbuil",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Empty inner loop of the source dropped; side normals computed per quad."
 	},
 	{
 		"source": "processing/2019/generativos/circNoi",
@@ -3557,7 +3569,8 @@
 		"piece": "circNoi",
 		"target": "circnoi",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Each blob's ring fans are one vertex-colored p5.Geometry with the depth test off. Drawing them vertex by vertex blocked the page for more than 10 s. toxiclibs noise is replaced by the simplexNoise helper."
 	},
 	{
 		"source": "processing/2019/generativos/cirnoi",
@@ -3565,7 +3578,8 @@
 		"piece": "cirnoi",
 		"target": "cirnoi",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "About 1.5M points are blended straight into ImageData on a 2D canvas. The fbm value noise is kept as a local copy."
 	},
 	{
 		"source": "processing/2019/generativos/cirsis",
@@ -3573,7 +3587,7 @@
 		"piece": "cirsis",
 		"target": "cirsis",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/ciscis",
@@ -3581,7 +3595,8 @@
 		"piece": "ciscis",
 		"target": "ciscis",
 		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Seed 100 for the first picture, as in the original. The post shader is not ported: it is commented out in the source and the folder has no data/. The colors are hard-coded, so there is no palette file. Fills are drawn before strokes and points (the original's flush order). The stroke(0, 20) edges look pale gray rather than dark on the pink floor; I did not track down why."
 	},
 	{
 		"source": "processing/2019/generativos/ciscis002",
@@ -3589,7 +3604,8 @@
 		"piece": "ciscis002",
 		"target": "ciscis002",
 		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Raw WebGL2 through linkProgram and multiplyMat4: lit triangles, about 670k instanced windows and GL lines. The helpers boxRenderer was not used because it only draws axis-aligned cubes. Each window's stroked box becomes a dark frame quad with a lit pane in front, and lighting is two-sided. The post shader is not ported because it is commented out in the source."
 	},
 	{
 		"source": "processing/2019/generativos/ciscity",
@@ -3597,7 +3613,8 @@
 		"piece": "ciscity",
 		"target": "ciscity",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Triangulate library replaced by triangulatePoints; ~hundreds of thousands of window squares batched into one QUADS shape; colors are fixed grays (palette unused in source), so no palette file."
 	},
 	{
 		"source": "processing/2019/generativos/ciserp",
@@ -3605,7 +3622,8 @@
 		"piece": "ciserp",
 		"target": "ciserp",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn progressively over frames (~40 s under load); walker count scales with canvas area"
 	},
 	{
 		"source": "processing/2019/generativos/cocola",
@@ -3613,7 +3631,8 @@
 		"piece": "cocola",
 		"target": "cocola",
 		"tags": ["missing-image:image.jpg", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "image.jpg missing but unused: its brightness was overwritten by noise in the original, so no substitute needed; drawn progressively"
 	},
 	{
 		"source": "processing/2019/generativos/colidion",
@@ -3621,7 +3640,8 @@
 		"piece": "colidion",
 		"target": "colidion",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Declared P3D but purely 2D: ported on a P2D canvas; collision search uses a spatial grid (same result as brute force); drawn progressively"
 	},
 	{
 		"source": "processing/2019/generativos/consta",
@@ -3629,7 +3649,7 @@
 		"piece": "consta",
 		"target": "consta",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/corbata",
@@ -3637,7 +3657,8 @@
 		"piece": "corbata",
 		"target": "corbata",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL for per-vertex gradient fills; the stripe fans reproduce the original's quirk (three sides drawn twice, the fourth once); more rings of identical tiles on non-square canvases so corners are covered"
 	},
 	{
 		"source": "processing/2019/generativos/corbata2",
@@ -3645,7 +3666,8 @@
 		"piece": "corbata2",
 		"target": "corbata2",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Same as corbata plus the faint stripe/panel outlines"
 	},
 	{
 		"source": "processing/2019/generativos/crb",
@@ -3653,7 +3675,8 @@
 		"piece": "crb",
 		"target": "crb",
 		"tags": ["image:quique.jpg", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "quique.jpg copied; photo fitted and centered (margins left blank on wide canvases); brightness-matching retry loops capped at 200 tries to avoid hangs; no palette (black strokes only)"
 	},
 	{
 		"source": "processing/2019/generativos/cubit",
