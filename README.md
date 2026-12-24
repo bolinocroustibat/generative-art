@@ -88,8 +88,11 @@ generative-art/
 │   ├── colorsPalettes.ts    # Hand-made color palettes
 │   └── palettes/            # Each algorithm's own palettes
 ├── helpers/                 # Shared utility functions
+│   ├── boxRenderer.ts       # Batched WebGL boxes for very large counts
 │   ├── canvasDimensions.ts  # Canvas sizing utilities
 │   ├── colorUtils.ts        # Color manipulation utilities
+│   ├── curves.ts            # Catmull-Rom curve points
+│   ├── delaunay.ts          # Delaunay triangulation
 │   ├── index.ts             # Central export file for all helpers
 │   ├── keyboardControls.ts  # Keyboard interaction utilities
 │   ├── moviesPalettesApi.ts # Palettes from the movies palettes API
@@ -97,7 +100,8 @@ generative-art/
 │   ├── processingShader.ts  # Processing texture shaders as p5 filters
 │   ├── recordAnimation.ts   # MP4 recording of an animation
 │   ├── saveImage.ts         # Image saving utilities
-│   └── simplexNoise.ts      # Simplex noise matching toxiclibs
+│   ├── simplexNoise.ts      # Simplex noise matching toxiclibs
+│   └── webgl.ts             # Shader compiling and matrix utilities for raw WebGL
 ├── settings.ts              # Global settings (algorithm selection, canvas dimensions, palette)
 ├── main.ts                  # Main entry point that loads the selected algorithm
 ├── index.html               # Main HTML entry point

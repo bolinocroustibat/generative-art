@@ -1,10 +1,10 @@
 import p5 from "p5"
+import { BoxBatch, drawBoxes, type Rgba } from "../../helpers/boxRenderer.ts"
 import {
 	getCanvasDimensions,
 	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
-import { BoxBatch, drawBoxes, type Rgba } from "./boxRenderer.ts"
 
 type Rect = { x: number; y: number; w: number; h: number }
 

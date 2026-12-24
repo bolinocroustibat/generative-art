@@ -1,16 +1,23 @@
 import p5 from "p5"
 import {
+	type DelaunayPoint,
 	getCanvasDimensions,
 	getColorPalette,
 	setupKeyboardControls,
+	triangulatePoints,
 } from "../../helpers/index.ts"
-import { type Point, triangulate } from "./triangulate.ts"
 
 type Rgb = [number, number, number]
 
 // The 960 px original is scaled to the short side of the canvas; counts follow the area.
 // Per-vertex fills become linear gradients (exact for a triangle or for a quad with two flat
 // edges), and the flow lines' per-vertex strokes become one colored segment per step.
+type Point = DelaunayPoint
+type Triangle = { a: Point; b: Point; c: Point }
+
+const triangulate = (points: Point[]): Triangle[] =>
+	triangulatePoints(points).map(([a, b, c]) => ({ a, b, c }))
+
 const sketch = (p: p5) => {
 	let seed: number
 	let palette: Rgb[] = []

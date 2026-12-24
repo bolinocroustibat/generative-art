@@ -1,5 +1,6 @@
 import p5 from "p5"
 import {
+	compileShader,
 	getCanvasDimensions,
 	getColorPalette,
 	setupKeyboardControls,
@@ -81,20 +82,16 @@ const sketch = (p: p5) => {
 		})
 		if (!context) throw new Error("WebGL is not available")
 		gl = context
-		const compile = (type: number, source: string): WebGLShader => {
-			const shader = gl.createShader(type)
-			if (!shader) throw new Error("Cannot create a shader")
-			gl.shaderSource(shader, source)
-			gl.compileShader(shader)
-			return shader
-		}
 		const created = gl.createProgram()
 		const buffer = gl.createBuffer()
 		if (!created || !buffer) throw new Error("Cannot create WebGL objects")
 		program = created
 		glBuffer = buffer
-		gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX_SOURCE))
-		gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT_SOURCE))
+		gl.attachShader(program, compileShader(gl, gl.VERTEX_SHADER, VERTEX_SOURCE))
+		gl.attachShader(
+			program,
+			compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SOURCE),
+		)
 		gl.linkProgram(program)
 		gl.useProgram(program)
 		gl.bindBuffer(gl.ARRAY_BUFFER, glBuffer)

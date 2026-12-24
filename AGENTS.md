@@ -26,6 +26,7 @@ Code, comments, names, and commit messages are in English.
 - Folder names are lowercase letters and digits (`cactus2d`), and `algorithmName` in `setupKeyboardControls` equals the folder name.
 - An entry file must end with `new p5(sketch)`; a file that only exports the sketch never starts.
 - Code used by more than one algorithm goes in `helpers/`. Do not copy it between folders, and do not import from another algorithm's folder.
+  Already shared: `triangulate` and `triangulatePoints` (Delaunay), `curvePoint` (Catmull-Rom), `simplexNoise`, `compileShader`, `linkProgram`, and `multiplyMat4` (raw WebGL), and `helpers/boxRenderer.ts` (batched boxes). A sketch keeps its own copy only when the shared one changes its picture.
 - Comments describe the code as it is, not the Processing original (write "drawn in a 960 x 960 space", not "the Processing sketch was 960 x 960"). The goal is a repository with no Processing left in it.
 
 Colors come from `getColorPalette()` in setup and `getRandomColor(p, colors)` while drawing. Every sketch follows this shape:

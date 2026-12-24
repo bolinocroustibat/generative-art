@@ -1,5 +1,6 @@
 import p5 from "p5"
 import {
+	compileShader,
 	getCanvasDimensions,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
@@ -57,16 +58,9 @@ const sketch = (p: p5) => {
 			premultipliedAlpha: false,
 		})
 		if (!gl) return
-		const compile = (type: number, source: string): WebGLShader | null => {
-			const shader = gl?.createShader(type)
-			if (!gl || !shader) return null
-			gl.shaderSource(shader, source)
-			gl.compileShader(shader)
-			return shader
-		}
 		const program = gl.createProgram()
-		const vs = compile(gl.VERTEX_SHADER, VERTEX)
-		const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT)
+		const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX)
+		const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT)
 		if (!program || !vs || !fs) return
 		gl.attachShader(program, vs)
 		gl.attachShader(program, fs)

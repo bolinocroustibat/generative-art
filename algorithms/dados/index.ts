@@ -1,8 +1,10 @@
 import p5 from "p5"
 import {
+	curvePoint,
 	getCanvasDimensions,
 	getColorPalette,
 	setupKeyboardControls,
+	triangulatePoints,
 } from "../../helpers/index.ts"
 
 type Rgb = [number, number, number]
@@ -10,93 +12,6 @@ type Rgb = [number, number, number]
 type Point = { x: number; y: number; z: number }
 
 type Triangle = [Point, Point, Point]
-
-// Bowyer-Watson Delaunay triangulation (the original used the Triangulate library)
-const triangulate = (input: Point[]): Triangle[] => {
-	const vertices: Point[] = []
-	for (const v of input) {
-		if (!vertices.some((o) => o.x === v.x && o.y === v.y)) vertices.push(v)
-	}
-	if (vertices.length < 3) return []
-	let minX = Number.POSITIVE_INFINITY
-	let minY = Number.POSITIVE_INFINITY
-	let maxX = Number.NEGATIVE_INFINITY
-	let maxY = Number.NEGATIVE_INFINITY
-	for (const v of vertices) {
-		minX = Math.min(minX, v.x)
-		minY = Math.min(minY, v.y)
-		maxX = Math.max(maxX, v.x)
-		maxY = Math.max(maxY, v.y)
-	}
-	const d = Math.max(maxX - minX, maxY - minY) * 20
-	const mx = (minX + maxX) / 2
-	const my = (minY + maxY) / 2
-	const superTriangle: Triangle = [
-		{ x: mx - d, y: my - d, z: 0 },
-		{ x: mx + d, y: my - d, z: 0 },
-		{ x: mx, y: my + d, z: 0 },
-	]
-
-	type Entry = { t: Triangle; cx: number; cy: number; r2: number }
-	const entry = (t: Triangle): Entry => {
-		const [a, b, c] = t
-		const dd = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y))
-		if (Math.abs(dd) < 1e-12) {
-			return { t, cx: a.x, cy: a.y, r2: Number.POSITIVE_INFINITY }
-		}
-		const a2 = a.x * a.x + a.y * a.y
-		const b2 = b.x * b.x + b.y * b.y
-		const c2 = c.x * c.x + c.y * c.y
-		const cx = (a2 * (b.y - c.y) + b2 * (c.y - a.y) + c2 * (a.y - b.y)) / dd
-		const cy = (a2 * (c.x - b.x) + b2 * (a.x - c.x) + c2 * (b.x - a.x)) / dd
-		return { t, cx, cy, r2: (a.x - cx) ** 2 + (a.y - cy) ** 2 }
-	}
-
-	let triangles: Entry[] = [entry(superTriangle)]
-	for (const v of vertices) {
-		const kept: Entry[] = []
-		const edges: [Point, Point][] = []
-		for (const tri of triangles) {
-			if ((v.x - tri.cx) ** 2 + (v.y - tri.cy) ** 2 < tri.r2) {
-				for (let k = 0; k < 3; k++) {
-					const e1 = tri.t[k]
-					const e2 = tri.t[(k + 1) % 3]
-					const shared = edges.findIndex(
-						([o1, o2]) => (o1 === e1 && o2 === e2) || (o1 === e2 && o2 === e1),
-					)
-					if (shared >= 0) edges.splice(shared, 1)
-					else edges.push([e1, e2])
-				}
-			} else {
-				kept.push(tri)
-			}
-		}
-		for (const [e1, e2] of edges) kept.push(entry([e1, e2, v]))
-		triangles = kept
-	}
-	return triangles
-		.map((tri) => tri.t)
-		.filter((t) => !t.some((v) => superTriangle.includes(v)))
-}
-
-// Processing curvePoint with the default tightness (Catmull-Rom)
-const curvePoint = (
-	a: number,
-	b: number,
-	c: number,
-	d: number,
-	t: number,
-): number => {
-	const t2 = t * t
-	const t3 = t2 * t
-	return (
-		0.5 *
-		(2 * b +
-			(-a + c) * t +
-			(2 * a - 5 * b + 4 * c - d) * t2 +
-			(-a + 3 * b - 3 * c + d) * t3)
-	)
-}
 
 const sketch = (p: p5) => {
 	let seed: number
@@ -189,7 +104,7 @@ const sketch = (p: p5) => {
 
 		// The Triangulate library sorts the points by x in place
 		points.sort((a, b) => a.x - b.x)
-		const triangles = triangulate(points)
+		const triangles = triangulatePoints(points)
 		drawMesh(triangles)
 
 		for (let i = 0; i < points.length; i++) {

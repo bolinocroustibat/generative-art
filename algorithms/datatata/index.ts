@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	linkProgram,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -92,30 +93,8 @@ class Affine {
 	}
 }
 
-const compile = (
-	gl: WebGL2RenderingContext,
-	type: number,
-	source: string,
-): WebGLShader => {
-	const shader = gl.createShader(type)
-	if (!shader) throw new Error("Could not create shader")
-	gl.shaderSource(shader, source)
-	gl.compileShader(shader)
-	if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-		throw new Error(gl.getShaderInfoLog(shader) ?? "Shader error")
-	}
-	return shader
-}
-
 const createProgram = (gl: WebGL2RenderingContext): WebGLProgram => {
-	const program = gl.createProgram()
-	if (!program) throw new Error("Could not create program")
-	gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX_SHADER))
-	gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER))
-	gl.linkProgram(program)
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-		throw new Error(gl.getProgramInfoLog(program) ?? "Link error")
-	}
+	const program = linkProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER)
 	return program
 }
 

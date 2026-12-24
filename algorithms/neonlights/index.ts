@@ -1,7 +1,9 @@
 import p5 from "p5"
 import {
+	compileShader,
 	getCanvasDimensions,
 	getColorPalette,
+	multiplyMat4,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -34,18 +36,6 @@ const STRIDE = 7
 const CHUNK = 300000
 
 // Column-major 4x4 product a * b
-const multiply = (a: number[], b: number[]): number[] => {
-	const out = new Array<number>(16).fill(0)
-	for (let col = 0; col < 4; col++) {
-		for (let row = 0; row < 4; row++) {
-			let sum = 0
-			for (let k = 0; k < 4; k++) sum += a[k * 4 + row] * b[col * 4 + k]
-			out[col * 4 + row] = sum
-		}
-	}
-	return out
-}
-
 // The scene has hundreds of thousands of translucent quads with a color per
 // vertex: it is drawn with raw WebGL on an offscreen canvas, then copied onto p5.
 const createRenderer = (width: number, height: number, density: number) => {
@@ -60,19 +50,12 @@ const createRenderer = (width: number, height: number, density: number) => {
 	})
 	if (!gl) throw new Error("WebGL is not available")
 
-	const compile = (type: number, source: string): WebGLShader => {
-		const shader = gl.createShader(type)
-		if (!shader) throw new Error("Cannot create shader")
-		gl.shaderSource(shader, source)
-		gl.compileShader(shader)
-		if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-			throw new Error(gl.getShaderInfoLog(shader) ?? "Shader error")
-		}
-		return shader
-	}
 	const program = gl.createProgram()
-	gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX_SOURCE))
-	gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT_SOURCE))
+	gl.attachShader(program, compileShader(gl, gl.VERTEX_SHADER, VERTEX_SOURCE))
+	gl.attachShader(
+		program,
+		compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SOURCE),
+	)
 	gl.linkProgram(program)
 	gl.useProgram(program)
 
@@ -307,9 +290,9 @@ const sketch = (p: p5) => {
 			0,
 			1,
 		]
-		const mvp = multiply(
+		const mvp = multiplyMat4(
 			projection,
-			multiply(translation, multiply(rotateX, rotateZ)),
+			multiplyMat4(translation, multiplyMat4(rotateX, rotateZ)),
 		)
 
 		const sub = p.floor(p.random(50000) * p.random(1))

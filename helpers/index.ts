@@ -7,8 +7,11 @@
 export * from "./canvasDimensions"
 // Re-export everything from individual helper files
 export * from "./colorUtils"
+export * from "./curves"
+export * from "./delaunay"
 export * from "./keyboardControls"
 export * from "./processingShader"
 export * from "./recordAnimation"
 export * from "./saveImage"
 export * from "./simplexNoise"
+export * from "./webgl"

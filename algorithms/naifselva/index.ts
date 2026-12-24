@@ -1,5 +1,6 @@
 import p5 from "p5"
 import {
+	compileShader,
 	getCanvasDimensions,
 	getColorPalette,
 	setupKeyboardControls,
@@ -52,19 +53,12 @@ const createGradientRenderer = (
 	})
 	if (!gl) throw new Error("WebGL is not available")
 
-	const compile = (type: number, source: string): WebGLShader => {
-		const shader = gl.createShader(type)
-		if (!shader) throw new Error("Cannot create shader")
-		gl.shaderSource(shader, source)
-		gl.compileShader(shader)
-		if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-			throw new Error(gl.getShaderInfoLog(shader) ?? "Shader error")
-		}
-		return shader
-	}
 	const program = gl.createProgram()
-	gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX_SOURCE))
-	gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT_SOURCE))
+	gl.attachShader(program, compileShader(gl, gl.VERTEX_SHADER, VERTEX_SOURCE))
+	gl.attachShader(
+		program,
+		compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SOURCE),
+	)
 	gl.linkProgram(program)
 	gl.useProgram(program)
 

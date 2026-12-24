@@ -1,3 +1,5 @@
+import { compileShader } from "../../helpers"
+
 // Batched triangles with per-vertex colors, drawn straight through WebGL.
 // The original relies on Processing's per-vertex fill interpolation for tens of
 // thousands of small gradients; one draw call per batch keeps that fast.
@@ -27,21 +29,6 @@ const MAX_VERTICES = 3 * 200000
 
 export type Rgba = [number, number, number, number]
 
-const compile = (
-	gl: WebGL2RenderingContext,
-	type: number,
-	source: string,
-): WebGLShader => {
-	const shader = gl.createShader(type)
-	if (!shader) throw new Error("Could not create shader")
-	gl.shaderSource(shader, source)
-	gl.compileShader(shader)
-	if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-		throw new Error(gl.getShaderInfoLog(shader) ?? "Shader compile error")
-	}
-	return shader
-}
-
 export class TriangleBatch {
 	private gl: WebGL2RenderingContext
 	private program: WebGLProgram
@@ -60,8 +47,11 @@ export class TriangleBatch {
 		const buffer = gl.createBuffer()
 		const vao = gl.createVertexArray()
 		if (!program || !buffer || !vao) throw new Error("WebGL setup failed")
-		gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX_SOURCE))
-		gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT_SOURCE))
+		gl.attachShader(program, compileShader(gl, gl.VERTEX_SHADER, VERTEX_SOURCE))
+		gl.attachShader(
+			program,
+			compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SOURCE),
+		)
 		gl.linkProgram(program)
 		if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
 			throw new Error(gl.getProgramInfoLog(program) ?? "Program link error")

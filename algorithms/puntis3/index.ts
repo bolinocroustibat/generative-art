@@ -3,76 +3,12 @@ import {
 	getCanvasDimensions,
 	getColorPalette,
 	setupKeyboardControls,
+	triangulatePoints,
 } from "../../helpers/index.ts"
 
 type Rgb = [number, number, number]
 type Vec = { x: number; y: number }
 type Tri = [Vec, Vec, Vec]
-
-// Bowyer-Watson Delaunay triangulation
-const triangulate = (vertices: Vec[]): Tri[] => {
-	if (vertices.length < 3) return []
-	let minX = Number.POSITIVE_INFINITY
-	let minY = Number.POSITIVE_INFINITY
-	let maxX = Number.NEGATIVE_INFINITY
-	let maxY = Number.NEGATIVE_INFINITY
-	for (const v of vertices) {
-		minX = Math.min(minX, v.x)
-		minY = Math.min(minY, v.y)
-		maxX = Math.max(maxX, v.x)
-		maxY = Math.max(maxY, v.y)
-	}
-	const d = Math.max(maxX - minX, maxY - minY) * 20
-	const mx = (minX + maxX) / 2
-	const my = (minY + maxY) / 2
-	const n = vertices.length
-	const pts: Vec[] = [
-		...vertices,
-		{ x: mx - d, y: my - d },
-		{ x: mx + d, y: my - d },
-		{ x: mx, y: my + d },
-	]
-	type Face = { t: [number, number, number]; x: number; y: number; r2: number }
-	const face = (t: [number, number, number]): Face => {
-		const a = pts[t[0]]
-		const b = pts[t[1]]
-		const c = pts[t[2]]
-		const dd = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y))
-		if (Math.abs(dd) < 1e-12) {
-			return { t, x: a.x, y: a.y, r2: Number.POSITIVE_INFINITY }
-		}
-		const a2 = a.x * a.x + a.y * a.y
-		const b2 = b.x * b.x + b.y * b.y
-		const c2 = c.x * c.x + c.y * c.y
-		const x = (a2 * (b.y - c.y) + b2 * (c.y - a.y) + c2 * (a.y - b.y)) / dd
-		const y = (a2 * (c.x - b.x) + b2 * (a.x - c.x) + c2 * (b.x - a.x)) / dd
-		return { t, x, y, r2: (a.x - x) ** 2 + (a.y - y) ** 2 }
-	}
-	let faces: Face[] = [face([n, n + 1, n + 2])]
-	for (let i = 0; i < n; i++) {
-		const v = pts[i]
-		const kept: Face[] = []
-		const edges = new Map<number, [number, number]>()
-		for (const f of faces) {
-			if ((v.x - f.x) ** 2 + (v.y - f.y) ** 2 < f.r2) {
-				for (let k = 0; k < 3; k++) {
-					const e1 = f.t[k]
-					const e2 = f.t[(k + 1) % 3]
-					const key = e1 < e2 ? e1 * 100000 + e2 : e2 * 100000 + e1
-					if (edges.has(key)) edges.delete(key)
-					else edges.set(key, [e1, e2])
-				}
-			} else {
-				kept.push(f)
-			}
-		}
-		for (const [e1, e2] of edges.values()) kept.push(face([e1, e2, i]))
-		faces = kept
-	}
-	return faces
-		.filter((f) => f.t[0] < n && f.t[1] < n && f.t[2] < n)
-		.map((f): Tri => [pts[f.t[0]], pts[f.t[1]], pts[f.t[2]]])
-}
 
 // The cutout figures from the Processing sketch's data/tipitos folder
 const tipitoUrls = Object.values(
@@ -287,7 +223,7 @@ const sketch = (p: p5) => {
 			const y = rnd(40, p.random(0.1, 1.4) * p.random(0.1, 1) * height + bb)
 			points.push({ x, y })
 		}
-		const tris = triangulate(points)
+		const tris = triangulatePoints(points)
 
 		for (const t of tris) {
 			const [p1, p2, p3] = t

@@ -1,3 +1,5 @@
+import { compileShader } from "../../helpers"
+
 // Batched, depth-tested 3D hairlines in one color, drawn straight through WebGL.
 // The original draws millions of faint P3D lines; p5's stroke geometry cannot keep up.
 
@@ -17,21 +19,6 @@ void main() {
 }`
 
 const MAX_VERTICES = 1000000
-
-const compile = (
-	gl: WebGL2RenderingContext,
-	type: number,
-	source: string,
-): WebGLShader => {
-	const shader = gl.createShader(type)
-	if (!shader) throw new Error("Could not create shader")
-	gl.shaderSource(shader, source)
-	gl.compileShader(shader)
-	if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-		throw new Error(gl.getShaderInfoLog(shader) ?? "Shader compile error")
-	}
-	return shader
-}
 
 export class LineBatch {
 	private gl: WebGL2RenderingContext
@@ -53,8 +40,11 @@ export class LineBatch {
 		const buffer = gl.createBuffer()
 		const vao = gl.createVertexArray()
 		if (!program || !buffer || !vao) throw new Error("WebGL setup failed")
-		gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX_SOURCE))
-		gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT_SOURCE))
+		gl.attachShader(program, compileShader(gl, gl.VERTEX_SHADER, VERTEX_SOURCE))
+		gl.attachShader(
+			program,
+			compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SOURCE),
+		)
 		gl.linkProgram(program)
 		if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
 			throw new Error(gl.getProgramInfoLog(program) ?? "Program link error")

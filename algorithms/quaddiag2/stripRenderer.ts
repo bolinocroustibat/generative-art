@@ -1,4 +1,5 @@
 import type p5 from "p5"
+import { linkProgram } from "../../helpers"
 
 // The ola sketches draw tens of thousands of quads per frame with a color on each vertex.
 // p5's beginShape() takes far too long for that, so the quads go straight to WebGL2:
@@ -87,32 +88,10 @@ export class QuadBatch {
 
 const programs = new WeakMap<WebGL2RenderingContext, WebGLProgram>()
 
-const compile = (
-	gl: WebGL2RenderingContext,
-	type: number,
-	source: string,
-): WebGLShader => {
-	const shader = gl.createShader(type)
-	if (!shader) throw new Error("Could not create shader")
-	gl.shaderSource(shader, source)
-	gl.compileShader(shader)
-	if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-		throw new Error(gl.getShaderInfoLog(shader) ?? "Shader error")
-	}
-	return shader
-}
-
 const getProgram = (gl: WebGL2RenderingContext): WebGLProgram => {
 	const cached = programs.get(gl)
 	if (cached) return cached
-	const program = gl.createProgram()
-	if (!program) throw new Error("Could not create program")
-	gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX_SHADER))
-	gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER))
-	gl.linkProgram(program)
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-		throw new Error(gl.getProgramInfoLog(program) ?? "Link error")
-	}
+	const program = linkProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER)
 	programs.set(gl, program)
 	return program
 }

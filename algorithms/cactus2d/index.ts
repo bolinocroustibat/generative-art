@@ -1,5 +1,6 @@
 import p5 from "p5"
 import {
+	curvePoint,
 	getCanvasDimensions,
 	getColorPalette,
 	getRandomColor,
@@ -10,25 +11,6 @@ type Vec = { x: number; y: number }
 
 // Cactus greens of the original; the background comes from the palette
 const CACTUS = ["#37493E", "#3C4A2D", "#17240F"]
-
-// Catmull-Rom point, same as Processing's curvePoint with curveTightness(0)
-const curvePoint = (
-	a: number,
-	b: number,
-	c: number,
-	d: number,
-	t: number,
-): number => {
-	const t2 = t * t
-	const t3 = t2 * t
-	return (
-		0.5 *
-		(2 * b +
-			(-a + c) * t +
-			(2 * a - 5 * b + 4 * c - d) * t2 +
-			(-a + 3 * b - 3 * c + d) * t3)
-	)
-}
 
 const clamp = (v: number, lo: number, hi: number): number =>
 	Math.min(hi, Math.max(lo, v))

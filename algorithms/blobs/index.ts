@@ -1,5 +1,6 @@
 import p5 from "p5"
 import {
+	curvePoint,
 	getCanvasDimensions,
 	getColorPalette,
 	getInterpolatedColor,
@@ -8,25 +9,6 @@ import {
 } from "../../helpers/index.ts"
 
 type Vec = { x: number; y: number }
-
-// Catmull-Rom point, same as Processing's curvePoint with curveTightness(0)
-const curvePoint = (
-	a: number,
-	b: number,
-	c: number,
-	d: number,
-	t: number,
-): number => {
-	const t2 = t * t
-	const t3 = t2 * t
-	return (
-		0.5 *
-		(2 * b +
-			(-a + c) * t +
-			(2 * a - 5 * b + 4 * c - d) * t2 +
-			(-a + 3 * b - 3 * c + d) * t3)
-	)
-}
 
 // Closed spline through its control points
 class Spline {

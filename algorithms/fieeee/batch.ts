@@ -1,3 +1,5 @@
+import { linkProgram } from "../../helpers"
+
 // Flat-colored triangles drawn straight through WebGL2.
 // Each column is 160 rings of 80 quads and there can be over two hundred columns:
 // p5's beginShape() cannot keep up, so the faces go to one buffer per column.
@@ -24,34 +26,12 @@ void main() {
 // Floats per vertex: position, color
 const STRIDE = 6
 
-const compile = (
-	gl: WebGL2RenderingContext,
-	type: number,
-	source: string,
-): WebGLShader => {
-	const shader = gl.createShader(type)
-	if (!shader) throw new Error("Could not create shader")
-	gl.shaderSource(shader, source)
-	gl.compileShader(shader)
-	if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-		throw new Error(gl.getShaderInfoLog(shader) ?? "Shader compile error")
-	}
-	return shader
-}
-
 const programs = new WeakMap<WebGL2RenderingContext, WebGLProgram>()
 
 const getProgram = (gl: WebGL2RenderingContext): WebGLProgram => {
 	const cached = programs.get(gl)
 	if (cached) return cached
-	const program = gl.createProgram()
-	if (!program) throw new Error("Could not create program")
-	gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX_SOURCE))
-	gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT_SOURCE))
-	gl.linkProgram(program)
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-		throw new Error(gl.getProgramInfoLog(program) ?? "Program link error")
-	}
+	const program = linkProgram(gl, VERTEX_SOURCE, FRAGMENT_SOURCE)
 	programs.set(gl, program)
 	return program
 }

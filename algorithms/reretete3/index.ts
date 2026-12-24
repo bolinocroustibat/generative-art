@@ -1,4 +1,5 @@
 import p5 from "p5"
+import { BoxBatch, drawBoxes, type Rgba } from "../../helpers/boxRenderer.ts"
 import {
 	applyProcessingFilter,
 	createProcessingFilter,
@@ -6,7 +7,6 @@ import {
 	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
-import { BoxBatch, drawBoxes, type Rgba } from "./boxRenderer.ts"
 import postSource from "./post.frag?raw"
 
 type Rect = { x: number; y: number; w: number; h: number }

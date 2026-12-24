@@ -3,6 +3,7 @@ import {
 	getCanvasDimensions,
 	getColorPalette,
 	setupKeyboardControls,
+	triangulatePoints,
 } from "../../helpers/index.ts"
 
 type Point = { x: number; y: number }
@@ -17,51 +18,6 @@ const circumcircle = (t: Triangle): { x: number; y: number; r2: number } => {
 	const x = (a2 * (b.y - c.y) + b2 * (c.y - a.y) + c2 * (a.y - b.y)) / d
 	const y = (a2 * (c.x - b.x) + b2 * (a.x - c.x) + c2 * (b.x - a.x)) / d
 	return { x, y, r2: (a.x - x) ** 2 + (a.y - y) ** 2 }
-}
-
-// Bowyer-Watson Delaunay triangulation (the original used Florian Jenett's Triangulate)
-const triangulate = (points: Point[]): Triangle[] => {
-	let minX = Number.POSITIVE_INFINITY
-	let minY = Number.POSITIVE_INFINITY
-	let maxX = Number.NEGATIVE_INFINITY
-	let maxY = Number.NEGATIVE_INFINITY
-	for (const pt of points) {
-		minX = Math.min(minX, pt.x)
-		minY = Math.min(minY, pt.y)
-		maxX = Math.max(maxX, pt.x)
-		maxY = Math.max(maxY, pt.y)
-	}
-	const dmax = Math.max(maxX - minX, maxY - minY) * 20
-	const mx = (minX + maxX) / 2
-	const my = (minY + maxY) / 2
-	const corners: Point[] = [
-		{ x: mx - dmax, y: my - dmax },
-		{ x: mx + dmax, y: my - dmax },
-		{ x: mx, y: my + dmax },
-	]
-	let triangles: Triangle[] = [[corners[0], corners[1], corners[2]]]
-	for (const pt of points) {
-		const bad: Triangle[] = []
-		const good: Triangle[] = []
-		for (const t of triangles) {
-			const c = circumcircle(t)
-			if ((pt.x - c.x) ** 2 + (pt.y - c.y) ** 2 <= c.r2) bad.push(t)
-			else good.push(t)
-		}
-		const edges: [Point, Point][] = []
-		for (const t of bad) {
-			for (let k = 0; k < 3; k++) {
-				const e: [Point, Point] = [t[k], t[(k + 1) % 3]]
-				const shared = bad.some(
-					(o) => o !== t && o.includes(e[0]) && o.includes(e[1]),
-				)
-				if (!shared) edges.push(e)
-			}
-		}
-		triangles = good
-		for (const [a, b] of edges) triangles.push([a, b, pt])
-	}
-	return triangles.filter((t) => !t.some((v) => corners.includes(v)))
 }
 
 // The original is P3D with the default camera: WEBGL keeps the per-vertex color blend,
@@ -103,7 +59,7 @@ const sketch = (p: p5) => {
 		}
 		points.sort((a, b) => a.x - b.x)
 
-		for (const t of triangulate(points)) {
+		for (const t of triangulatePoints(points)) {
 			// Unused stroke pick, kept for the random sequence
 			getColor(p.random(colors.length))
 			const c = circumcircle(t)

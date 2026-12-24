@@ -1,16 +1,23 @@
 import p5 from "p5"
 import {
+	type DelaunayPoint,
 	getCanvasDimensions,
 	getColorPalette,
 	setupKeyboardControls,
+	triangulatePoints,
 } from "../../helpers/index.ts"
-import { type Point, triangulate } from "./triangulate.ts"
 
 type Point3 = { x: number; y: number; z: number }
 
 // Processing's P3D camera matches p5's default WEBGL camera, so the scene keeps the original's
 // transforms with the 960 px original scaled to the short side of the canvas. WEBGL strokes do
 // not scale with the scene, so stroke weights are scaled by hand.
+type Point = DelaunayPoint
+type Triangle = { a: Point; b: Point; c: Point }
+
+const triangulate = (points: Point[]): Triangle[] =>
+	triangulatePoints(points).map(([a, b, c]) => ({ a, b, c }))
+
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []

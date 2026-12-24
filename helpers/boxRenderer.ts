@@ -1,4 +1,5 @@
 import type p5 from "p5"
+import { linkProgram, multiplyMat4 } from "./webgl.ts"
 
 // Hundreds of thousands of small boxes are far too many for p5's box(), so they are drawn
 // with WebGL2 instancing: one cube mesh, one offset, size and color per box.
@@ -171,18 +172,6 @@ const cubeEdges = (): number[] => {
 }
 
 // Column-major 4x4 multiply
-const multiply = (a: number[], b: number[]): number[] => {
-	const out = new Array<number>(16).fill(0)
-	for (let col = 0; col < 4; col++) {
-		for (let row = 0; row < 4; row++) {
-			let sum = 0
-			for (let k = 0; k < 4; k++) sum += a[k * 4 + row] * b[col * 4 + k]
-			out[col * 4 + row] = sum
-		}
-	}
-	return out
-}
-
 const viewMatrix = (view: View): number[] => {
 	// Processing's default ortho(): camera at (h / 2) / tan(PI / 6), near = z / 10, far = z * 10
 	const eyeZ = view.height / 2 / Math.tan(Math.PI / 6)
@@ -231,22 +220,10 @@ const viewMatrix = (view: View): number[] => {
 	const cy = Math.cos(view.rotateY)
 	const sy = Math.sin(view.rotateY)
 	const rotateY = [cy, 0, -sy, 0, 0, 1, 0, 0, sy, 0, cy, 0, 0, 0, 0, 1]
-	return multiply(projection, multiply(translate, multiply(rotateX, rotateY)))
-}
-
-const compile = (
-	gl: WebGL2RenderingContext,
-	type: number,
-	source: string,
-): WebGLShader => {
-	const shader = gl.createShader(type)
-	if (!shader) throw new Error("Could not create shader")
-	gl.shaderSource(shader, source)
-	gl.compileShader(shader)
-	if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-		throw new Error(gl.getShaderInfoLog(shader) ?? "Shader error")
-	}
-	return shader
+	return multiplyMat4(
+		projection,
+		multiplyMat4(translate, multiplyMat4(rotateX, rotateY)),
+	)
 }
 
 let cachedProgram: {
@@ -256,14 +233,7 @@ let cachedProgram: {
 
 const getProgram = (gl: WebGL2RenderingContext): WebGLProgram => {
 	if (cachedProgram && cachedProgram.gl === gl) return cachedProgram.program
-	const program = gl.createProgram()
-	if (!program) throw new Error("Could not create program")
-	gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX_SHADER))
-	gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER))
-	gl.linkProgram(program)
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-		throw new Error(gl.getProgramInfoLog(program) ?? "Link error")
-	}
+	const program = linkProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER)
 	cachedProgram = { gl, program }
 	return program
 }
