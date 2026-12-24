@@ -7608,7 +7608,8 @@
 		"piece": "gratos",
 		"target": "gratos",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "skipped",
+		"reason": "Unfinished stub: generate() only clears to black and runs an empty loop, so there is nothing to show"
 	},
 	{
 		"source": "processing/2020/generative/01_04/gridop",
@@ -7616,7 +7617,8 @@
 		"piece": "gridop",
 		"target": "gridop",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Fixed colors (green, black, white), so no palette file. The 960 space is stretched to the canvas"
 	},
 	{
 		"source": "processing/2020/generative/01_04/grosores",
@@ -7624,7 +7626,8 @@
 		"piece": "grosores",
 		"target": "grosores",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D tilt rendered on a 2D canvas with a perspective projection (new helpers/tiltProjection.ts), drawn over several frames. A disc whose noise base is negative (NaN in the original) is skipped"
 	},
 	{
 		"source": "processing/2020/generative/05_08/gusaaaa",
@@ -7632,7 +7635,8 @@
 		"piece": "gusaaaa",
 		"target": "gusaaaa",
 		"tags": ["missing-image:diente.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "diente.png is missing: uses the vector tooth stand-in already in helpers/dientes.ts"
 	},
 	{
 		"source": "processing/2020/generative/01_04/gusi",
@@ -7640,7 +7644,8 @@
 		"piece": "gusi",
 		"target": "gusi2020",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Target gusi2020. P3D with only 2D content, ported to 2D. Draws one of 30 tiles per frame (600k bars)"
 	},
 	{
 		"source": "processing/2020/generative/01_04/houjun",
@@ -7648,7 +7653,8 @@
 		"piece": "houjun",
 		"target": "houjun",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Keeps the original fixed first seed 834494. 14M strokes drawn over several frames (about 1 min in the headless smoke run)"
 	},
 	{
 		"source": "processing/2020/generative/01_04/humus",
@@ -7656,7 +7662,8 @@
 		"piece": "humus",
 		"target": "humus",
 		"tags": ["P3D", "image:colors2.jpg", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "colors2.jpg downscaled to 900 px JPEG (253 KB). PeasyCam dropped; P3D tilt projected onto a 2D canvas; time offset dropped. Colors come from the photo, so no palette file"
 	},
 	{
 		"source": "processing/2020/generative/01_04/lamida",
@@ -7664,7 +7671,8 @@
 		"piece": "lamida",
 		"target": "lamida",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The random z offset becomes a perspective scale about the center on a 2D canvas. The smoke check once failed with 'Element is not attached' and once timed out under load, then passed when run alone"
 	},
 	{
 		"source": "processing/2020/generative/01_04/lana",
@@ -7672,7 +7680,8 @@
 		"piece": "lana",
 		"target": "lana",
 		"tags": ["missing-image:brush/brush0", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Brushes exist (brush01-04). They are shared with machitas in data/images/brush2020 (512 px) and tinted through helpers/brush2020.ts. The hidden tile map is computed directly, assuming the img.width*2 mapping meant density-2 pixels. 1M strokes drawn over several frames"
 	},
 	{
 		"source": "processing/2020/generative/05_08/late",
@@ -7680,7 +7689,7 @@
 		"piece": "late",
 		"target": "late",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/01_04/lilacs",
@@ -7688,7 +7697,8 @@
 		"piece": "lilacs",
 		"target": "lilacs",
 		"tags": ["missing-image:sprites.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "sprites.png is missing: replaced by 16 generated white blossom sprites. Water and stem colors are fixed; petal palette in data/palettes/lilacs.ts"
 	},
 	{
 		"source": "processing/2020/generative/01_04/machitas",
@@ -7696,7 +7706,8 @@
 		"piece": "machitas",
 		"target": "machitas",
 		"tags": ["missing-image:brush/brush0", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Shared brushes in data/images/brush2020. Tint colors are rounded to steps of 4 so tinted brushes can be cached"
 	},
 	{
 		"source": "processing/2020/generative/05_08/manchis",
@@ -7709,7 +7720,8 @@
 			"image:brush.png",
 			"lib:toxi"
 		],
-		"status": "todo"
+		"status": "ported",
+		"reason": "eye1.png exists and is shared with manchist in data/images/eye2020. blur.glsl is loaded but never applied in the original, and brush.png is never used, so both are dropped"
 	},
 	{
 		"source": "processing/2020/generative/05_08/manchist",
@@ -7717,7 +7729,8 @@
 		"piece": "manchist",
 		"target": "manchist",
 		"tags": ["shader:blur.glsl", "missing-image:eye", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Shared eye1.png; blur.glsl is never applied in the original, so it is dropped. Tint colors are rounded to steps of 4 for caching"
 	},
 	{
 		"source": "processing/2020/generative/01_04/mantra",
@@ -7725,7 +7738,8 @@
 		"piece": "mantra",
 		"target": "mantra",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D with only 2D content; PeasyCam was unused. The 960 space is stretched to the canvas"
 	},
 	{
 		"source": "processing/2020/generative/05_08/mientes",
@@ -7733,7 +7747,8 @@
 		"piece": "mientes",
 		"target": "mientes",
 		"tags": ["missing-image:diente.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "diente.png is missing: uses the vector tooth from helpers/dientes.ts"
 	},
 	{
 		"source": "processing/2020/generative/01_04/mmmta",
@@ -7741,7 +7756,8 @@
 		"piece": "mmmta",
 		"target": "mmmta",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Blobs with fewer than 3 sampled vertices are skipped (p5 throws on them)"
 	},
 	{
 		"source": "processing/2020/generative/05_08/moje",
@@ -7749,7 +7765,8 @@
 		"piece": "moje",
 		"target": "moje",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Static, though the original redrew the same image every frame. Processing's random(low, high) with low >= high returns low without drawing; kept via a local helper"
 	},
 	{
 		"source": "processing/2020/generative/01_04/monta",
@@ -7757,7 +7774,8 @@
 		"piece": "monta",
 		"target": "monta",
 		"tags": ["shader:noiseShadowFrag.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "noiseShadow shader rewritten as a p5 createShader (vertex colors plus a grain hash) on an offscreen WEBGL layer, added over the 2D canvas. Tree packing uses a grid (same result). Shared pieces in helpers/montaScape.ts. One layer per frame"
 	},
 	{
 		"source": "processing/2020/generative/05_08/mota",
@@ -7765,7 +7783,8 @@
 		"piece": "mota",
 		"target": "mota",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The shader is never loaded in the original, so there is no shader. The palette switching is kept: the main palette, then fixed tree and shadow palettes. Gouraud fades are approximated with linear gradients"
 	},
 	{
 		"source": "processing/2020/generative/05_08/muerte",
@@ -7773,7 +7792,8 @@
 		"piece": "muerte",
 		"target": "muerte",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "random(1, 1) draws nothing in Processing, so it is written as 1"
 	},
 	{
 		"source": "processing/2020/generative/05_08/nabta",
@@ -7781,7 +7801,8 @@
 		"piece": "nabta",
 		"target": "nabta",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL triangles with per-vertex colors; shared triangulatePoints helper"
 	},
 	{
 		"source": "processing/2020/generative/05_08/nando",
@@ -7789,7 +7810,8 @@
 		"piece": "nando",
 		"target": "nando",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Quad-strip outlines drawn as one path per ribbon (overlapping edges do not double their alpha); z depth projected with perspective"
 	},
 	{
 		"source": "processing/2020/generative/05_08/noi",
@@ -7797,7 +7819,8 @@
 		"piece": "noi",
 		"target": "noi",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "9.6M dots blended by hand into a 1920 px pixel buffer. Unseeded random2D jitter replaced by a separate generator seeded from the seed"
 	},
 	{
 		"source": "processing/2020/generative/01_04/noide",
@@ -7805,7 +7828,8 @@
 		"piece": "noide",
 		"target": "noide",
 		"tags": ["lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Static, though the original redrew the same image every frame. PeasyCam was unused. Drawn over several frames (about 50 s in the smoke run). Keeps the original's p.y -= cen.x offset"
 	},
 	{
 		"source": "processing/2020/generative/01_04/noiiiii",

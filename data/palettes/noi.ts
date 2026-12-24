@@ -1,0 +1,21 @@
+export default {
+	noi: ["#F14000", "#F90304", "#87E33D"],
+	noi_alt1: ["#7D7FD8", "#F7AA06", "#EA79B7", "#FF0739", "#12315E"],
+	noi_alt2: ["#354998", "#D0302B", "#F76684", "#FCFAEF", "#FDC400"],
+	noi_alt3: ["#F7F5E8", "#F1D7D7", "#6AA6CB", "#3E4884", "#E36446", "#BBCAB1"],
+	noi_alt4: ["#6402F7", "#F7A4EF", "#F62C64", "#00DACA"],
+	noi_alt5: ["#2B349E", "#F57E15", "#ED491C", "#9B407D", "#B48DC0", "#E3E8EA"],
+	noi_alt6: ["#0A0B0B", "#2E361E", "#ACB2A4", "#B66F3A", "#B91A1B"],
+	noi_alt7: ["#B2734B", "#A69050", "#897E6A", "#5B6066", "#292E31"],
+	noi_alt8: [
+		"#FCB375",
+		"#FEAE02",
+		"#FED400",
+		"#F0EBBE",
+		"#B0DECE",
+		"#01B6D2",
+		"#18AD92",
+		"#90BC96",
+	],
+	noi_alt9: ["#9C0106", "#8A8F32", "#8277EE", "#B58B17", "#5F5542"],
+} satisfies Record<string, string[]>
