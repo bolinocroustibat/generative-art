@@ -5027,7 +5027,8 @@
 		"piece": "tata",
 		"target": "tata",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "No palette: draws in fixed black, white and red. The grid keeps square cells and fills non-square canvases; the walk count scales with the area."
 	},
 	{
 		"source": "processing/2019/generativos/tela",
@@ -5035,7 +5036,8 @@
 		"piece": "tela",
 		"target": "tela",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Shared helpers/tela.ts. Additive strokes are accumulated in a float buffer (splatted per half-unit step) because 100k+ canvas strokes stalled the headless GPU. Draws row by row over several frames."
 	},
 	{
 		"source": "processing/2019/generativos/telab",
@@ -5043,7 +5045,8 @@
 		"piece": "telab",
 		"target": "telab",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Same as tela (shared helpers/tela.ts, float-buffer additive strokes)."
 	},
 	{
 		"source": "processing/2019/generativos/tesse/tesse001",
@@ -5051,7 +5054,7 @@
 		"piece": "tesse",
 		"target": "tesse/tesse001",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/tesse/tesse002",
@@ -5059,7 +5062,7 @@
 		"piece": "tesse",
 		"target": "tesse/tesse002",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/tesse/tesse003",
@@ -5067,7 +5070,8 @@
 		"piece": "tesse",
 		"target": "tesse/tesse003",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "first smoke run failed with 'Element is not attached to the DOM' under load; ok when rerun alone"
 	},
 	{
 		"source": "processing/2019/generativos/tesse/tesse004",
@@ -5075,7 +5079,7 @@
 		"piece": "tesse",
 		"target": "tesse/tesse004",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/tesse/tesse005",
@@ -5083,7 +5087,7 @@
 		"piece": "tesse",
 		"target": "tesse/tesse005",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/tesse/tesse006",
@@ -5091,7 +5095,8 @@
 		"piece": "tesse",
 		"target": "tesse/tesse006",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "work-in-progress sketch kept as is: a vertical two-color gradient with small numbered corner markers (its grid and line drawing were commented out). Port draws the gradient with a canvas linear gradient"
 	},
 	{
 		"source": "processing/2019/generativos/tesse/tesse007",
@@ -5099,7 +5104,7 @@
 		"piece": "tesse",
 		"target": "tesse",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/tetan",
@@ -5107,7 +5112,8 @@
 		"piece": "tetan",
 		"target": "tetan",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Shared fbm in helpers/tetan.ts. Dust points are 1-unit fillRects. Draws disc by disc over several frames."
 	},
 	{
 		"source": "processing/2019/generativos/tinas",
@@ -5115,7 +5121,8 @@
 		"piece": "tinas",
 		"target": "tinas",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "No palette: the dots use a fixed navy fill. Fractal-noise helpers are shared in helpers/tetan.ts."
 	},
 	{
 		"source": "processing/2019/generativos/titas",
@@ -5123,7 +5130,8 @@
 		"piece": "titas",
 		"target": "titas",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D but flat 2D, so it uses P2D with ADD blending."
 	},
 	{
 		"source": "processing/2019/generativos/totes",
@@ -5131,7 +5139,8 @@
 		"piece": "totes",
 		"target": "totes",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "About 1M points blended in a float buffer (helpers/tetan.ts PointField): normal blend, then additive for the last 40%."
 	},
 	{
 		"source": "processing/2019/generativos/totin",
@@ -5139,7 +5148,8 @@
 		"piece": "totin",
 		"target": "totin",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D but flat 2D. Additive points go into a float buffer (helpers/tetan.ts)."
 	},
 	{
 		"source": "processing/2019/generativos/traer",
@@ -5147,7 +5157,8 @@
 		"piece": "traer",
 		"target": "traer",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with a perspective camera, depth test off and ADD blending. Keeps the original's cumulative z translate. Per-vertex alpha gives the gradient quads."
 	},
 	{
 		"source": "processing/2019/generativos/traera",
@@ -5155,7 +5166,8 @@
 		"piece": "traera",
 		"target": "traera",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D but flat 2D, so it uses P2D with ADD circles."
 	},
 	{
 		"source": "processing/2019/generativos/tratra",
@@ -5163,7 +5175,8 @@
 		"piece": "tratra",
 		"target": "tratra",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Shared helpers/tratra.ts."
 	},
 	{
 		"source": "processing/2019/generativos/tratrab",
@@ -5171,7 +5184,8 @@
 		"piece": "tratrab",
 		"target": "tratrab",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Shared helpers/tratra.ts. Keeps the original's color-from-packed-int quirk (noise times a packed ARGB int)."
 	},
 	{
 		"source": "processing/2019/generativos/tristes",
@@ -5179,7 +5193,8 @@
 		"piece": "tristes",
 		"target": "tristes",
 		"tags": ["shader:noiseFrag.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL so the noiseFrag grain alpha works as a baseColorShader().modify hook (noiseFrag.frag, fills only). The first background pass is now seeded too."
 	},
 	{
 		"source": "processing/2019/generativos/trups",
@@ -5187,7 +5202,8 @@
 		"piece": "trups",
 		"target": "trups",
 		"tags": ["missing-image:image.jpg"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The image.jpg mask was commented out in the original, so no asset is needed. Uses the shared triangulatePoints."
 	},
 	{
 		"source": "processing/2019/generativos/vaina",
@@ -5195,7 +5211,8 @@
 		"piece": "vaina",
 		"target": "vaina",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D but entirely flat 2D, so it uses P2D. Vertex-color quads are canvas linear gradients. The 500 blocks draw over several frames."
 	},
 	{
 		"source": "processing/2019/generativos/venalas",
@@ -5203,7 +5220,8 @@
 		"piece": "venalas",
 		"target": "venalas",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D but flat 2D, so it uses P2D with additive 'lighter' compositing. Draws over several frames."
 	},
 	{
 		"source": "processing/2019/generativos/venas",
@@ -5211,7 +5229,8 @@
 		"piece": "venas",
 		"target": "venas2019",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Target venas2019. Per-vertex stroke alpha is drawn in runs with alpha quantized to steps of 6/255. The flower dot colors are a fixed set; the palette drives the veins. Draws over several frames."
 	},
 	{
 		"source": "processing/2019/generativos/vitamina",
@@ -5219,7 +5238,8 @@
 		"piece": "vitamina",
 		"target": "vitamina",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "SUBTRACT blend emulated: veins summed on an offscreen layer, then subtracted via invert + add + invert. Vein paths stop 200 units off the canvas, and their alpha is quantized. Draws over several frames (about 30 s headless). Smoke runs under heavy load timed out twice (getAttribute / Execution context destroyed); it passed when run alone."
 	},
 	{
 		"source": "processing/2019/generativos/zozo",
@@ -5227,7 +5247,8 @@
 		"piece": "zozo",
 		"target": "zozo",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The grid keeps square cells on non-square canvases, so the bottom margin can be wider."
 	},
 	{
 		"source": "processing/2017/Generativos/aci2",
