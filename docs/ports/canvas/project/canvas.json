@@ -1,0 +1,225 @@
+{
+	"v": 3,
+	"createdOnFiles": {
+		"v": 1,
+		"at": "2026-12-23T16:05:56Z"
+	},
+	"title": "Portages Processing",
+	"launch": {
+		"view": "canvas",
+		"page": "y2018"
+	},
+	"pages": [
+		{
+			"id": "y2014",
+			"name": "2014"
+		},
+		{
+			"id": "y2015",
+			"name": "2015"
+		},
+		{
+			"id": "y2016",
+			"name": "2016"
+		},
+		{
+			"id": "y2017",
+			"name": "2017"
+		},
+		{
+			"id": "y2018",
+			"name": "2018"
+		}
+	],
+	"boards": {
+		"G2014_1.dc.html": {
+			"x": 0,
+			"y": 0,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 1 · arboles → mensajeautopistas",
+			"page": "y2014"
+		},
+		"G2014_2.dc.html": {
+			"x": 1560,
+			"y": 0,
+			"w": 1480,
+			"h": 1065,
+			"title": "Planche 2 · minim/arcos → zonas",
+			"page": "y2014"
+		},
+		"G2015_1.dc.html": {
+			"x": 0,
+			"y": 0,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 1 · acuarelitas → uifuturistgrid",
+			"page": "y2015"
+		},
+		"G2016_1.dc.html": {
+			"x": 0,
+			"y": 0,
+			"w": 1480,
+			"h": 880,
+			"title": "Planche 1 · arcss → triangulosmalditos",
+			"page": "y2016"
+		},
+		"G2017_1.dc.html": {
+			"x": 0,
+			"y": 0,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 1 · aci2 → griddssssdsd",
+			"page": "y2017"
+		},
+		"G2017_2.dc.html": {
+			"x": 1560,
+			"y": 0,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 2 · grids2017 → triangleslines",
+			"page": "y2017"
+		},
+		"G2017_3.dc.html": {
+			"x": 3120,
+			"y": 0,
+			"w": 1480,
+			"h": 325,
+			"title": "Planche 3 · triangleslines2 → walking_gradient",
+			"page": "y2017"
+		},
+		"Main.dc.html": {
+			"x": 0,
+			"y": 0,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 1 · arbolito3 → circir",
+			"page": "y2018"
+		},
+		"Planche2.dc.html": {
+			"x": 1560,
+			"y": 0,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 2 · circity2 → ddcc",
+			"page": "y2018"
+		},
+		"Planche3.dc.html": {
+			"x": 3120,
+			"y": 0,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 3 · desert → grit",
+			"page": "y2018"
+		},
+		"Planche4.dc.html": {
+			"x": 0,
+			"y": 1370,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 4 · grita → magik3",
+			"page": "y2018"
+		},
+		"Planche5.dc.html": {
+			"x": 1560,
+			"y": 1370,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 5 · magik4 → noisub/noisub003",
+			"page": "y2018"
+		},
+		"Planche6.dc.html": {
+			"x": 3120,
+			"y": 1370,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 6 · noisub/noisub004 → pely",
+			"page": "y2018"
+		},
+		"Planche7.dc.html": {
+			"x": 0,
+			"y": 2740,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 7 · pencildata → puda",
+			"page": "y2018"
+		},
+		"Planche8.dc.html": {
+			"x": 1560,
+			"y": 2740,
+			"w": 1480,
+			"h": 1250,
+			"title": "Planche 8 · puda02 → sogridor",
+			"page": "y2018"
+		},
+		"Planche9.dc.html": {
+			"x": 3120,
+			"y": 2740,
+			"w": 1480,
+			"h": 1065,
+			"title": "Planche 9 · solebo → zzpptt",
+			"page": "y2018"
+		}
+	},
+	"order": [
+		"G2014_1.dc.html",
+		"G2014_2.dc.html",
+		"G2015_1.dc.html",
+		"G2016_1.dc.html",
+		"G2017_1.dc.html",
+		"G2017_2.dc.html",
+		"G2017_3.dc.html",
+		"Main.dc.html",
+		"Planche2.dc.html",
+		"Planche3.dc.html",
+		"Planche4.dc.html",
+		"Planche5.dc.html",
+		"Planche6.dc.html",
+		"Planche7.dc.html",
+		"Planche8.dc.html",
+		"Planche9.dc.html"
+	],
+	"notes": {
+		"title2014": {
+			"x": 0,
+			"y": -300,
+			"text": "Generativos 2014 · 67 sketches portés en p5.js",
+			"kind": "title1",
+			"maxW": 4600,
+			"page": "y2014"
+		},
+		"title2015": {
+			"x": 0,
+			"y": -300,
+			"text": "Generativos 2015 · 34 sketches portés en p5.js",
+			"kind": "title1",
+			"maxW": 4600,
+			"page": "y2015"
+		},
+		"title2016": {
+			"x": 0,
+			"y": -300,
+			"text": "Generativos 2016 · 21 sketches portés en p5.js",
+			"kind": "title1",
+			"maxW": 4600,
+			"page": "y2016"
+		},
+		"title2017": {
+			"x": 0,
+			"y": -300,
+			"text": "Generativos 2017 · 77 sketches portés en p5.js",
+			"kind": "title1",
+			"maxW": 4600,
+			"page": "y2017"
+		},
+		"title2018": {
+			"x": 0,
+			"y": -300,
+			"text": "Generativos 2018 · 315 sketches portés en p5.js",
+			"kind": "title1",
+			"maxW": 4600,
+			"page": "y2018"
+		}
+	},
+	"designSystems": []
+}
