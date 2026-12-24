@@ -1,0 +1,3 @@
+export default {
+	citypink3d: ["#FE4365", "#FC9D9A", "#F9CDAD", "#C8C8A9", "#83AF9B"],
+} satisfies Record<string, string[]>
