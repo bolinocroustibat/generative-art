@@ -8061,7 +8061,8 @@
 		"piece": "roscas",
 		"target": "roscas",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The halo arcs became radial gradients on the 2D canvas. Triangle vertices are shared, so the jitter builds up the same way as in the original."
 	},
 	{
 		"source": "processing/2020/generative/05_08/rotas",
@@ -8069,7 +8070,8 @@
 		"piece": "rotas",
 		"target": "rotas",
 		"tags": ["P3D", "image:plumas.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses plumas.png. The ADD blend never took effect in the original (NORMAL was set again before drawing), so it was dropped."
 	},
 	{
 		"source": "processing/2020/generative/01_04/rots",
@@ -8077,7 +8079,7 @@
 		"piece": "rots",
 		"target": "rots",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/01_04/rotsnoise",
@@ -8085,7 +8087,8 @@
 		"piece": "rotsnoise",
 		"target": "rotsnoise",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Square size is floor(random(6)) * 4, so about 1 seed in 6 draws only the gradient. Smoke then flags 'blank canvas'. This matches the original; 3 reruns passed."
 	},
 	{
 		"source": "processing/2020/generative/01_04/ruben",
@@ -8093,7 +8096,8 @@
 		"piece": "ruben",
 		"target": "ruben",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "A construction and texture tool. It keeps the original default (view 1: grid plus texture previews); keys 1-4 switch views and d toggles the previews. Grid, anchors and gradient textures are shared in helpers/ruben.ts."
 	},
 	{
 		"source": "processing/2020/generative/01_04/ruben002",
@@ -8101,7 +8105,8 @@
 		"piece": "ruben002",
 		"target": "ruben002",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "skipped",
+		"reason": "Does not compile: maskCol is used outside a comment but declared only inside one. Its working views duplicate ruben (grid and textures) and ruben003 (view 4)."
 	},
 	{
 		"source": "processing/2020/generative/09_12/ruben003",
@@ -8109,7 +8114,8 @@
 		"piece": "ruben003",
 		"target": "ruben003",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Opens on view 4 (dotted triangles) with previews off, so it differs from ruben; the original opened on the grid with previews on. Keys 1-4 and d still work. A spatial grid speeds up the dot packing without changing the result."
 	},
 	{
 		"source": "processing/2020/generative/05_08/ruso",
@@ -8117,7 +8123,8 @@
 		"piece": "ruso",
 		"target": "ruso",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Draws in a 720 x 720 space; the original had no scale() call. The nearest-center search keeps its original bug."
 	},
 	{
 		"source": "processing/2020/generative/01_04/sabanas",
@@ -8125,7 +8132,8 @@
 		"piece": "sabanas",
 		"target": "sabanas",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "2.2M additive dots drawn over several frames (done flag); smoke takes about 30 s."
 	},
 	{
 		"source": "processing/2020/generative/05_08/saturnos",
@@ -8133,7 +8141,8 @@
 		"piece": "saturnos",
 		"target": "saturnos",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Curve shapes are drawn as Catmull-Rom polygons with colors blended along the curve, using the curvePoint helper."
 	},
 	{
 		"source": "processing/2020/generative/05_08/scicirgold",
@@ -8141,7 +8150,8 @@
 		"piece": "scicirgold",
 		"target": "scicirgold",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses a random seed; the original was fixed at 28910. A grid lookup speeds up the packing."
 	},
 	{
 		"source": "processing/2020/generative/05_08/shatree",
@@ -8149,7 +8159,8 @@
 		"piece": "shatree",
 		"target": "shatree",
 		"tags": ["P3D", "missing-image:brush/brush0", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 'missing' brush/brush0* images were in the folder and were copied. Textured branch quads are approximated with an affine-mapped brush clipped to each quad. Tinting uses createBrushTinter from helpers/brush2020.ts."
 	},
 	{
 		"source": "processing/2020/generative/01_04/skys",
@@ -8157,7 +8168,8 @@
 		"piece": "skys",
 		"target": "skys",
 		"tags": ["shader:blur.glsl", "image:brush.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "blur.glsl was rewritten as a p5 filter shader (blur.frag). The mask is drawn with unseeded randomness, as in the original, so it changes on each run."
 	},
 	{
 		"source": "processing/2020/generative/01_04/spiedo",
@@ -8165,7 +8177,8 @@
 		"piece": "spiedo",
 		"target": "spiedo",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Animated. PeasyCam became a fixed camera 400 units away plus orbitControl; the random field of view is kept."
 	},
 	{
 		"source": "processing/2020/generative/01_04/spirit",
@@ -8173,7 +8186,8 @@
 		"piece": "spirit",
 		"target": "spirit",
 		"tags": ["lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original redrew the same frame every frame, so it is drawn once."
 	},
 	{
 		"source": "processing/2020/generative/01_04/suelo",
@@ -8181,7 +8195,8 @@
 		"piece": "suelo",
 		"target": "suelo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Fixed black-line pattern with no randomness and no palette file (the original palette was unused)."
 	},
 	{
 		"source": "processing/2020/generative/05_08/sundi",
@@ -8189,7 +8204,8 @@
 		"piece": "sundi",
 		"target": "sundi",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 3D points are projected by hand with the same 60-degree perspective onto the 2D canvas, one cloud per frame (done flag). No depth test: points paint in draw order."
 	},
 	{
 		"source": "processing/2020/generative/05_08/tano",
@@ -8197,7 +8213,8 @@
 		"piece": "tano",
 		"target": "tano",
 		"tags": ["missing-image:diente.png", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "diente.png was missing from tano's folder. It was replaced by the real diente.png from the sibling rotas sketch, copied into algorithms/tano."
 	},
 	{
 		"source": "processing/2020/generative/01_04/tata",
@@ -8205,7 +8222,8 @@
 		"piece": "tata",
 		"target": "tata2020",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Target tata2020. Tile grid shared with tatado in helpers/tata.ts. Tiles keep their small noise depth, so the depth test decides which overlapping tile shows, as in the original."
 	},
 	{
 		"source": "processing/2020/generative/01_04/tatado",
@@ -8213,7 +8231,7 @@
 		"piece": "tatado",
 		"target": "tatado",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/01_04/telfi",
@@ -8221,7 +8239,8 @@
 		"piece": "telfi",
 		"target": "telfi",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "blendMode(INVERT) is not a valid blend mode in the original renderer. The second stripe set is drawn in difference mode (the XOR checker it was aiming for). Perspective is projected by hand onto the 2D canvas, over several frames; no palette file (black and white only)."
 	},
 	{
 		"source": "processing/2020/generative/05_08/tetas",
@@ -8229,7 +8248,8 @@
 		"piece": "tetas",
 		"target": "tetas",
 		"tags": ["missing-image:brush/brush0", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 'missing' brush/brush0* images were in the folder and were copied."
 	},
 	{
 		"source": "processing/2020/generative/05_08/tider",
@@ -8237,7 +8257,7 @@
 		"piece": "tider",
 		"target": "tider",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/05_08/tiger",
@@ -8245,7 +8265,7 @@
 		"piece": "tiger",
 		"target": "tiger",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2020/generative/05_08/tipitos",
@@ -8253,7 +8273,8 @@
 		"piece": "tipitos",
 		"target": "tipitos",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Each oval is a triangle fan, batched into large shapes; the darkening per vertex on the upper half is kept."
 	},
 	{
 		"source": "processing/2020/generative/01_04/tokioo",
