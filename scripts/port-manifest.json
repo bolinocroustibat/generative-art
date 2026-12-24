@@ -3661,7 +3661,8 @@
 		"piece": "cubit",
 		"target": "cubit",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Fixed red/yellow/blue strokes kept, so no palette file"
 	},
 	{
 		"source": "processing/2019/generativos/cucu",
@@ -3669,7 +3670,8 @@
 		"piece": "cucu",
 		"target": "cucu",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The Y rotation of each ellipse is drawn as an x-scale by cos(angle), the orthographic equivalent. The rejection sampling uses a spatial grid for speed."
 	},
 	{
 		"source": "processing/2019/generativos/cuerpos",
@@ -3677,7 +3679,8 @@
 		"piece": "cuerpos",
 		"target": "cuerpos",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Fixed blue/black fills, so no palette file"
 	},
 	{
 		"source": "processing/2019/generativos/culebra",
@@ -3685,7 +3688,8 @@
 		"piece": "culebra",
 		"target": "culebra",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses a WEBGL canvas translated to a top-left origin so the per-vertex gradient fills work"
 	},
 	{
 		"source": "processing/2019/generativos/culebra02",
@@ -3693,7 +3697,8 @@
 		"piece": "culebra02",
 		"target": "culebra02",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Same code as culebra with the smaller grid dots"
 	},
 	{
 		"source": "processing/2019/generativos/culebra02_169",
@@ -3701,7 +3706,8 @@
 		"piece": "culebra02_169",
 		"target": "culebra02_169",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "1920 x 1080 space fitted to the canvas"
 	},
 	{
 		"source": "processing/2019/generativos/culin",
@@ -3709,7 +3715,8 @@
 		"piece": "culin",
 		"target": "culin",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 3.7M points are blended into a pixel buffer over several frames. Fixed color, so no palette file."
 	},
 	{
 		"source": "processing/2019/generativos/curvinas",
@@ -3717,7 +3724,8 @@
 		"piece": "curvinas",
 		"target": "curvinas",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "P3D but purely 2D, so it uses P2D. The LINES shape is drawn as paired line() calls because p5 2D crashed on an odd vertex count. Curves can run past the 960 square on wide canvases."
 	},
 	{
 		"source": "processing/2019/generativos/dadano",
@@ -3725,7 +3733,8 @@
 		"piece": "dadano",
 		"target": "dadano",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 200k dust specks are tiny rects instead of ellipses, for speed"
 	},
 	{
 		"source": "processing/2019/generativos/dadatata",
@@ -3733,7 +3742,8 @@
 		"piece": "dadatata",
 		"target": "dadatata",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "4.4M points go through a CPU perspective projection and add into a buffer, drawn progressively. The rings are projected polylines. The original has no randomSeed; a seed was added."
 	},
 	{
 		"source": "processing/2019/generativos/demolision",
@@ -3741,7 +3751,8 @@
 		"piece": "demolision",
 		"target": "demolision",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Animated like the original: rebuilt every frame with p5 box() and a lights() equivalent"
 	},
 	{
 		"source": "processing/2019/generativos/distancia",
@@ -3749,7 +3760,8 @@
 		"piece": "distancia",
 		"target": "distancia",
 		"tags": ["P3D", "lib:peasy", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "PeasyCam replaced by a fixed camera at distance 400. Kept the depth test (the original disables it); same-colored geometry, so the difference is minor. Drawn once, not every frame."
 	},
 	{
 		"source": "processing/2019/generativos/dondon",
@@ -3757,7 +3769,8 @@
 		"piece": "dondon",
 		"target": "dondon",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "250k boxes replaced by their lit tops painted into a texture on one tilted plane in perspective. Side faces omitted (seen almost top-down); box strokes become faint outlines. Progressive."
 	},
 	{
 		"source": "processing/2019/generativos/dondon002",
@@ -3765,7 +3778,8 @@
 		"piece": "dondon002",
 		"target": "dondon002",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Same textured-plane technique as dondon, with ambient light added. Progressive."
 	},
 	{
 		"source": "processing/2019/generativos/dondon003",
@@ -3773,7 +3787,8 @@
 		"piece": "dondon003",
 		"target": "dondon003",
 		"tags": ["P3D", "font"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 900x900 screen buffer is built in JS; the 810k tiles are painted into a texture on a tilted plane. Missing Halogen font replaced by a Courier New/monospace stack. DoubleNoise replaced by p5 noise with detail 9. The black marker boxes and outlines are invisible under ADD on black, so they are dropped. Progressive."
 	},
 	{
 		"source": "processing/2019/generativos/duros",
@@ -3781,7 +3796,8 @@
 		"piece": "duros",
 		"target": "duros",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "About 3M additive dashes drawn on the 2D context over several frames; takes about 30-50 s under load but the smoke check passes"
 	},
 	{
 		"source": "processing/2019/generativos/escaleras",
@@ -3789,7 +3805,8 @@
 		"piece": "escaleras",
 		"target": "escaleras",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses the shared BoxBatch/drawBoxes, with its matrix replaced by a perspective matrix and instances pushed directly, because the shared renderer is orthographic only. The original has no randomSeed; a seed was added."
 	},
 	{
 		"source": "processing/2019/generativos/espo",
@@ -3797,7 +3814,8 @@
 		"piece": "espo",
 		"target": "espo",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Millions of speckle points drawn on the 2D context over frames. The blend mode carries over between discs as in the original. Threads can show past the 960 square on wide canvases. The original has no randomSeed; a seed was added."
 	},
 	{
 		"source": "processing/2019/generativos/espodi",
@@ -3805,7 +3823,8 @@
 		"piece": "espodi",
 		"target": "espodi",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Same as espo. Square outlines reuse the last speckle color, as in the original. The original has no randomSeed; a seed was added."
 	},
 	{
 		"source": "processing/2019/generativos/festin",
@@ -3813,7 +3832,8 @@
 		"piece": "festin",
 		"target": "festin",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL for per-vertex gradients; the Triangulate library replaced by the shared triangulate helper"
 	},
 	{
 		"source": "processing/2019/generativos/fibra",
@@ -3821,7 +3841,8 @@
 		"piece": "fibra",
 		"target": "fibra",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The fbm value noise rounds its coordinates to 32-bit floats (Math.fround) to keep the stepping caused by the large seed offsets"
 	},
 	{
 		"source": "processing/2019/generativos/fields",
@@ -3829,7 +3850,8 @@
 		"piece": "fields",
 		"target": "fields",
 		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "post.glsl absent but its use was commented out in the original, so no shader. The 11M dots and lit two-sided slivers are rasterized in software (orthographic, no depth test, lighting from the sketch's lights) over frames."
 	},
 	{
 		"source": "processing/2019/generativos/finas",
@@ -3837,7 +3859,8 @@
 		"piece": "finas",
 		"target": "finas",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses the ridgedMF noise from its own fbm variant, with 32-bit float rounding"
 	},
 	{
 		"source": "processing/2019/generativos/floflores",
@@ -3845,7 +3868,8 @@
 		"piece": "floflores",
 		"target": "floflores",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "SUBTRACT blending approximated by multiplying with the inverted color (Canvas 2D has no subtract). Progressive."
 	},
 	{
 		"source": "processing/2019/generativos/flofloresb",
@@ -3853,7 +3877,8 @@
 		"piece": "flofloresb",
 		"target": "flofloresb",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Same as floflores"
 	},
 	{
 		"source": "processing/2019/generativos/floreros",
