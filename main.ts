@@ -1,18 +1,24 @@
 // Main entry point for the generative art project
 import { CURRENT_ALGORITHM } from "./settings"
 
-console.log(`Loading algorithm: "${CURRENT_ALGORITHM}"`)
+// In dev, ?algorithm=name overrides the setting (used by scripts/smoke.ts)
+const queryAlgorithm = import.meta.env.DEV
+	? new URLSearchParams(window.location.search).get("algorithm")
+	: null
+const algorithm = queryAlgorithm ?? CURRENT_ALGORITHM
+
+console.log(`Loading algorithm: "${algorithm}"`)
 
 // Handle file paths within algorithm folders
-const algorithmPath = CURRENT_ALGORITHM.includes("/")
-	? `./algorithms/${CURRENT_ALGORITHM}.ts`
-	: `./algorithms/${CURRENT_ALGORITHM}/index.ts`
+const algorithmPath = algorithm.includes("/")
+	? `./algorithms/${algorithm}.ts`
+	: `./algorithms/${algorithm}/index.ts`
 
 // Dynamically import the selected algorithm
 import(/* @vite-ignore */ algorithmPath)
 	.then(() => {
-		console.log(`Algorithm "${CURRENT_ALGORITHM}" loaded successfully.`)
+		console.log(`Algorithm "${algorithm}" loaded successfully.`)
 	})
 	.catch((error) => {
-		console.error(`Failed to load algorithm "${CURRENT_ALGORITHM}":`, error)
+		console.error(`Failed to load algorithm "${algorithm}":`, error)
 	})

@@ -1,0 +1,28 @@
+export default {
+	peligths: ["#3102F7", "#F6C9CC", "#F47AD4", "#CF350A", "#F5A71C"],
+	peligths_alt1: [
+		"#FFFFFF",
+		"#FFFFFF",
+		"#FFCB43",
+		"#FFB9D5",
+		"#1DB5E3",
+		"#006591",
+		"#142B4B",
+	],
+	peligths_alt2: ["#FFFFFF", "#FFC930", "#F58B3F", "#395942", "#212129"],
+	peligths_alt3: ["#F8F8F9", "#FE3B00", "#7233A6", "#0601FE", "#000000"],
+	peligths_alt4: ["#FFFFFF", "#F7C6D9", "#F4CA75", "#4D67FF", "#657F66"],
+	peligths_alt5: ["#FFFFFF", "#FEE71F", "#FF7991", "#26C084", "#0E0E0E"],
+	peligths_alt6: [
+		"#F6C9CC",
+		"#119489",
+		"#7AC3AB",
+		"#F47AD4",
+		"#6AC8EC",
+		"#5BD5D4",
+		"#1E4C5B",
+		"#CF350A",
+		"#F5A71C",
+	],
+	peligths_alt7: ["#FFF4D4", "#FD8BA4", "#FF5500", "#018CC7", "#000000"],
+} satisfies Record<string, string[]>

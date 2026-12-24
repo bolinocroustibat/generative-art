@@ -1,0 +1,31 @@
+export default {
+	giragira: [
+		"#040001",
+		"#050F32",
+		"#FFFFFF",
+		"#050F32",
+		"#26A9C5",
+		"#FFFFFF",
+		"#E50074",
+	],
+	giragira_alt1: [
+		"#FE603C",
+		"#242D3B",
+		"#027ECB",
+		"#E5B270",
+		"#FD9EC8",
+		"#FDD3C7",
+	],
+	giragira_alt2: ["#232541", "#4453D6", "#38C1FF", "#53E66B", "#FFFFFF"],
+	giragira_alt3: [
+		"#E53B06",
+		"#ED2E06",
+		"#FD8100",
+		"#FDC702",
+		"#FFE6B3",
+		"#FFE989",
+		"#FDD8C6",
+		"#337FED",
+		"#350203",
+	],
+} satisfies Record<string, string[]>

@@ -1,8 +1,12 @@
-// Color palettes for generative art
-console.log("Colors palettes loaded from data directory") // Debug message to confirm loading
+/// <reference types="vite/client" />
 
-// Export the color palettes using ES6 module syntax with a simple type annotation
-export const colorPalettes: { [key: string]: string[] } = {
+// Hand-made color palettes. Each piece's own palettes live in data/palettes/<piece>.ts.
+const piecePalettes = import.meta.glob<Record<string, string[]>>(
+	"./palettes/*.ts",
+	{ eager: true, import: "default" },
+)
+
+const handMadePalettes: Record<string, string[]> = {
 	default: [
 		"#D5E486",
 		"#24C0F2",
@@ -16,69 +20,6 @@ export const colorPalettes: { [key: string]: string[] } = {
 		"#969ECC",
 		"#EB6156",
 		"#E94A6A",
-	],
-
-	eyes001: [
-		"#0795D0",
-		"#019C54",
-		"#F5230D",
-		"#DF5A48",
-		"#F1BF16",
-		"#F0C016",
-		"#F4850C",
-		"#E13E33",
-		"#746891",
-		"#623E86",
-		"#00A2C6",
-		"#EBD417",
-	],
-
-	eyes004: [
-		"#D81D03",
-		"#101A9D",
-		"#1C7E4E",
-		"#F6A402",
-		"#EFD4BF",
-		"#E2E0EF",
-		"#050400",
-	],
-
-	III: [
-		"#2B3F3E",
-		"#312A3B",
-		"#F25532",
-		"#43251B",
-		"#C81961",
-		"#373868",
-		"#FFF8DC",
-	],
-
-	circo: ["#EBB858", "#EEA8C1", "#D0CBC3", "#87B6C4", "#EA4140", "#5A5787"],
-
-	azulejos: ["#EE3425", "#000000", "#D3D3D3", "#FEFEFE"],
-
-	op_prob1: ["#E70012", "#D3A100", "#017160", "#00A0E9", "#072B45"],
-
-	hembras: [
-		"#EFF1F4",
-		"#81C7EF",
-		"#2DC3BA",
-		"#BCEBD2",
-		"#F9F77A",
-		"#F8BDD3",
-		"#272928",
-	],
-
-	arabe: ["#F19617", "#251207", "#15727F", "#CEAB81", "#BD3E36"],
-
-	alfombra: [
-		"#D81D03",
-		"#101A9D",
-		"#1C7E4E",
-		"#F6A402",
-		"#EFD4BF",
-		"#E2E0EF",
-		"#050400",
 	],
 
 	rothko: [
@@ -122,12 +63,6 @@ export const colorPalettes: { [key: string]: string[] } = {
 		"#0000FF", // Blue
 		"#FFFF00", // Yellow
 	],
-
-	golden: ["#db3b4b", "#edd23b", "#d4dbdd", "#2172ba"],
-
-	chea: ["#FACD00", "#FB4F00", "#F277C5", "#7D57C6", "#00B187", "#3DC1CD"],
-
-	chime: ["#F4D3DE", "#F7E843", "#409746", "#373787", "#E12E29"],
 
 	// Wes Anderson's Grand Budapest Hotel
 	grandBudapest: [
@@ -178,9 +113,6 @@ export const colorPalettes: { [key: string]: string[] } = {
 
 	// Ukiyo-e prints
 	ukiyoe: ["#2C3B4F", "#B4436C", "#E7D6C3", "#F5C33B", "#88A0A8", "#C73E3A"],
-
-	// Order palette
-	order: ["#FFFCF7", "#FDDA02", "#EE78AC", "#3155A3", "#028B88"],
 
 	// Wes Anderson Palettes
 	bottleRocket: [
@@ -253,17 +185,6 @@ export const colorPalettes: { [key: string]: string[] } = {
 		"#8D8680",
 	],
 
-	caretonga: [
-		"#2F2C3B", // Dark blue-gray
-		"#F57281", // Pink
-		"#EAEAEA", // Light gray
-		"#EAEAEA", // Light gray (duplicate in original)
-	],
-
-	cables: ["#1E1E1E", "#5A5A5A", "#FFFFFF"],
-
-	arcos: ["#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#FF00FF", "#00FFFF"],
-
 	childrenOfMen: [
 		"#223327",
 		"#506858",
@@ -275,93 +196,6 @@ export const colorPalettes: { [key: string]: string[] } = {
 		"#2d3c2f",
 		"#998462",
 		"#61736a",
-	],
-
-	arboles: ["#4B9EFF", "#000000"],
-
-	helados: [
-		"#FFB7B7", // -13774701
-		"#FFEEBB", // -74949
-		"#FFE7EF", // -1204433
-		"#FFB7CA", // -5076934
-		"#FFEEB1", // -80463
-		"#FFEEA1", // -94591
-	],
-
-	circulos: ["#F73F09", "#004D51", "#008280", "#00B9B5"],
-
-	circulos2: ["#F73F09", "#004D51", "#008280", "#00B9B5"],
-
-	circulosdentrocirculos2: [
-		"#163440",
-		"#28A199",
-		"#70CCAD",
-		"#CAFAC3",
-		"#FFFACC",
-	],
-
-	enredaderas: [
-		"#FE4D9F",
-		"#EE1C25",
-		"#2F3293",
-		"#3CB74C",
-		"#0272BE",
-		"#BDCBD5",
-		"#FEFEFE",
-	],
-
-	montains: ["#DB3B4B", "#EDD23B", "#D4DBDD", "#2172BA"],
-
-	spiral: ["#EA554F", "#FAC745", "#2760AB", "#369952", "#1E2326", "#FFF7F3"],
-
-	candy: ["#434E20", "#E8AF36", "#F56546", "#446E9A", "#F6EDDD"],
-
-	rayos: ["#FFFFFF", "#559BF7", "#173A7B", "#FF3A3D", "#FFB302"],
-
-	cybergrids: [
-		"#000000",
-		"#FFFFFF",
-		"#FF7700",
-		"#000000",
-		"#15FF4A",
-		"#000000",
-		"#000000",
-		"#BBBBFF",
-	],
-
-	forms: [
-		"#F46324",
-		"#0111A3",
-		"#FFD65E",
-		"#00C191",
-		"#8BD7D2",
-		"#538BFC",
-		"#F2E1E1",
-		"#C96FDB",
-		"#964CAA",
-		"#EDAC34",
-		"#FF66A5",
-	],
-
-	soles: ["#FFFFFF", "#FFD354", "#E95525", "#1F63B8", "#000300"],
-
-	gotas: ["#53EDB7", "#4D00B2", "#FFAE44", "#FFF0E5", "#FF324E"],
-
-	cintas: ["#F19617", "#251207", "#15727F", "#CEAB81", "#BD3E36"],
-
-	diags: ["#FED42E", "#FF84D4", "#FFAFDA", "#51B9FF", "#2BFF6A"],
-
-	pliegues: ["#2B2827", "#959CD3", "#4EB9AF", "#DBC9D5"],
-
-	planetes: [
-		"#000000",
-		"#FFFFFF",
-		"#807DDB",
-		"#ED829D",
-		"#E8D84E",
-		"#F23E35",
-		"#4B13C4",
-		"#6D915F",
 	],
 
 	triangleOfSadness: [
@@ -377,3 +211,9 @@ export const colorPalettes: { [key: string]: string[] } = {
 		"#b28c76", // warm earthy accents (e.g., shore debris)
 	],
 }
+
+export const colorPalettes: Record<string, string[]> = Object.assign(
+	{},
+	handMadePalettes,
+	...Object.values(piecePalettes),
+)
