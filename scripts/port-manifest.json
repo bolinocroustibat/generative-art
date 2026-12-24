@@ -5135,7 +5135,8 @@
 		"piece": "cilindros",
 		"target": "cilindros",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "One mesh with per-vertex colors."
 	},
 	{
 		"source": "processing/2017/Generativos/circlesAlpha",
@@ -5230,7 +5231,8 @@
 		"piece": "datatata_animation",
 		"target": "datatata_animation",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Each hoop's mesh is built once per seed and spun every frame. Fill is always white, so no palette."
 	},
 	{
 		"source": "processing/2017/Generativos/deformBall",
@@ -5346,7 +5348,7 @@
 		"piece": "gricula",
 		"target": "gricula",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2017/Generativos/griddssssdsd",
@@ -5434,7 +5436,8 @@
 		"piece": "naif",
 		"target": "naif",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Starts from a row of canvas-height squares so the quarter circles stay round."
 	},
 	{
 		"source": "processing/2017/Generativos/neonLights",
@@ -5531,7 +5534,8 @@
 		"piece": "quadiiies",
 		"target": "quadiiies",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "An occupancy grid replaces 10M random attempts with an O(n) overlap check, with the same result."
 	},
 	{
 		"source": "processing/2017/Generativos/quadInQuads",
@@ -5628,7 +5632,7 @@
 		"piece": "subdivisionRect",
 		"target": "subdivisionrect",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2017/Generativos/subsbusbu",
@@ -6679,7 +6683,8 @@
 		"piece": "boxDepth",
 		"target": "boxdepth",
 		"tags": ["P3D", "shader:data/post.glsl", "shader:depthFrag.glsl"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The depth pass is dropped: post.glsl forces cc = 3 so depth was never used. Blur loops have fixed bounds for GLSL ES."
 	},
 	{
 		"source": "processing/2016/Generativos/celular",
@@ -6777,7 +6782,8 @@
 		"piece": "noiseGrids",
 		"target": "noisegrids",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Its colors are only in commented code, so no palette."
 	},
 	{
 		"source": "processing/2016/Generativos/pelosColores",
