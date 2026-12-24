@@ -4333,7 +4333,8 @@
 		"piece": "momito",
 		"target": "momito",
 		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "post shader was commented out in the sketch, so none is used; shares helpers/rectMosaic2019.ts (drawTowers) with monto"
 	},
 	{
 		"source": "processing/2019/generativos/momote",
@@ -4341,7 +4342,8 @@
 		"piece": "momote",
 		"target": "momote",
 		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "post shader unused in the sketch; default grey 204 background kept"
 	},
 	{
 		"source": "processing/2019/generativos/montanon",
@@ -4349,7 +4351,8 @@
 		"piece": "montanon",
 		"target": "montanon",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "double-precision noise class replaced by p.noise (noiseDetail 2); 160k strokes drawn progressively with a 40 ms frame budget, about 80 s in smoke under load"
 	},
 	{
 		"source": "processing/2019/generativos/monto",
@@ -4357,7 +4360,8 @@
 		"piece": "monto",
 		"target": "monto",
 		"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "post shader unused; hanging 3D curves sampled with helpers curvePoint"
 	},
 	{
 		"source": "processing/2019/generativos/mosaic",
@@ -4365,7 +4369,8 @@
 		"piece": "mosaic",
 		"target": "mosaic2019",
 		"tags": ["shader:post.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "target mosaic2019; post shader unused; WEBGL canvas for per-vertex gradient fills"
 	},
 	{
 		"source": "processing/2019/generativos/mosaic002",
@@ -4373,7 +4378,8 @@
 		"piece": "mosaic002",
 		"target": "mosaic002",
 		"tags": ["shader:post.glsl", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "post shader unused; fixed export seed not kept (random seed like the others); WEBGL canvas for per-vertex gradient fills; shares drawing code with mosaic2019"
 	},
 	{
 		"source": "processing/2019/generativos/nana",
@@ -4381,7 +4387,7 @@
 		"piece": "nana",
 		"target": "nana",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/nanaba",
@@ -4389,7 +4395,8 @@
 		"piece": "nanaba",
 		"target": "nanaba",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Additive point clouds drawn progressively; the per-vertex alpha fade of the filled curls is drawn with their mean alpha. Image is very bright where clouds overlap (additive). First smoke run timed out under load, ok alone."
 	},
 	{
 		"source": "processing/2019/generativos/nata",
@@ -4397,7 +4404,8 @@
 		"piece": "nata",
 		"target": "nata",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Shared generator in helpers/nata.ts (with natalaba, natalata, natan); faded halo rings drawn as radial gradients; progressive rendering. First smoke run hit 'Element is not attached' under load, ok alone."
 	},
 	{
 		"source": "processing/2019/generativos/natalaba",
@@ -4405,7 +4413,8 @@
 		"piece": "natalaba",
 		"target": "natalaba",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Faithfully sparse: only 2 trails on a light background."
 	},
 	{
 		"source": "processing/2019/generativos/natalata",
@@ -4413,7 +4422,8 @@
 		"piece": "natalata",
 		"target": "natalata",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "First smoke run hit 'Element is not attached' under load, ok alone."
 	},
 	{
 		"source": "processing/2019/generativos/natan",
@@ -4421,7 +4431,8 @@
 		"piece": "natan",
 		"target": "natan",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "600 trails drawn progressively."
 	},
 	{
 		"source": "processing/2019/generativos/neja",
@@ -4429,7 +4440,8 @@
 		"piece": "neja",
 		"target": "neja",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with depth test off to keep per-vertex gradient quads; 360-frame auto-regenerate kept"
 	},
 	{
 		"source": "processing/2019/generativos/neto",
@@ -4437,7 +4449,8 @@
 		"piece": "neto",
 		"target": "neto",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL for gradient rings; ring segment count capped at 360"
 	},
 	{
 		"source": "processing/2019/generativos/noicir",
@@ -4445,7 +4458,8 @@
 		"piece": "noicir",
 		"target": "noicir",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "fbm helper inlined; ~156k dots drawn via 2D context fillRect for speed; smoke once failed under load, ok alone"
 	},
 	{
 		"source": "processing/2019/generativos/nosenose",
@@ -4453,7 +4467,8 @@
 		"piece": "nosenose",
 		"target": "nosenose",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "skipped",
+		"reason": "byte-identical duplicate of noicir (same .pde and fbm.pde)"
 	},
 	{
 		"source": "processing/2019/generativos/ojosss",
@@ -4461,7 +4476,8 @@
 		"piece": "ojosss",
 		"target": "ojosss",
 		"tags": ["P3D", "missing-image:image.jpg"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "test-like stub: 100 white wireframe spheres on black; image.jpg load was commented out, no palette used"
 	},
 	{
 		"source": "processing/2019/generativos/orderco",
@@ -4469,7 +4485,8 @@
 		"piece": "orderco",
 		"target": "orderco",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "First render uses the sketch's fixed seed 934171. Shares helpers/orderco.ts with orderco03 and ordercurveop. Each quad is drawn as 4 vertices instead of 8, with the last vertex at alpha 120."
 	},
 	{
 		"source": "processing/2019/generativos/orderco03",
@@ -4477,7 +4494,8 @@
 		"piece": "orderco03",
 		"target": "orderco03",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses helpers/orderco.ts with denser cells, a narrower power range and a 50% chance of black or white cells."
 	},
 	{
 		"source": "processing/2019/generativos/orderCurve",
@@ -4485,7 +4503,7 @@
 		"piece": "orderCurve",
 		"target": "ordercurve",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2019/generativos/orderCurveOp",
@@ -4493,7 +4511,8 @@
 		"piece": "orderCurveOp",
 		"target": "ordercurveop",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Draws the same image as orderco with its own palette and a random seed: the midpoints it computes are never drawn. Uses helpers/orderco.ts."
 	},
 	{
 		"source": "processing/2019/generativos/orderLines",
@@ -4501,7 +4520,8 @@
 		"piece": "orderLines",
 		"target": "orderlines",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Faded bars are drawn as one triangle mesh per bar."
 	},
 	{
 		"source": "processing/2019/generativos/oscoscosc",
@@ -4509,7 +4529,8 @@
 		"piece": "oscoscosc",
 		"target": "oscoscosc",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "5M additive dots drawn progressively (100k/frame), reseeds 120 frames after completion; fixed colors, no palette; smoke timed out once under load, ok alone"
 	},
 	{
 		"source": "processing/2019/generativos/ositos",
@@ -4517,7 +4538,8 @@
 		"piece": "ositos",
 		"target": "ositos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL with depth test off; arc2 segments capped at 720; unused ColorRamp dropped"
 	},
 	{
 		"source": "processing/2019/generativos/paraisooscuro",
@@ -4525,7 +4547,8 @@
 		"piece": "paraisooscuro",
 		"target": "paraisooscuro",
 		"tags": ["lib:toxi"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Uses WEBGL so per-vertex color gradients render. Flow lines and sky bands are batched into single meshes. Hills use every second x step. The 960 space is scaled by the canvas's longer side, so the bottom is cropped on landscape canvases."
 	},
 	{
 		"source": "processing/2019/generativos/parapara",

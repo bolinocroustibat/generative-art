@@ -1,0 +1,32 @@
+export default {
+	orderco: ["#F23602", "#300F96", "#C9FFF6", "#F72C81", "#09EFA6"],
+	orderco_alt1: [
+		"#E1E8E0",
+		"#F5CE4B",
+		"#FC5801",
+		"#025DC4",
+		"#02201A",
+		"#489B4D",
+	],
+	orderco_alt2: [
+		"#F0C7C0",
+		"#F65A5C",
+		"#3080E9",
+		"#50E2C6",
+		"#F7D3C3",
+		"#F41B9C",
+	],
+	orderco_alt3: ["#EF3621", "#295166", "#C9E81E", "#0F190C", "#F5FFFF"],
+	orderco_alt4: [
+		"#F5B4C4",
+		"#FCCE44",
+		"#EE723F",
+		"#77C9EC",
+		"#C5C4C4",
+		"#FFFFFF",
+	],
+	orderco_alt5: ["#0E1619", "#024AEE", "#FE86F0", "#FD4335", "#F4F4F4"],
+	orderco_alt6: ["#F7DF04", "#EAE5E5", "#7332AD", "#000000", "#92A7D3"],
+	orderco_alt7: ["#333A95", "#FFDC15", "#FC9CE6", "#31F5C2", "#1E9BF3"],
+	orderco_alt8: ["#333A95", "#F6C806", "#F789CA", "#1E9BF3"],
+} satisfies Record<string, string[]>
