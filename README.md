@@ -6,6 +6,8 @@ A collection of generative art algorithms implemented in TypeScript using [p5.js
 
 ## Algorithms
 
+Most of these algorithms are p5.js versions of [Manoloide](https://github.com/manoloide)'s Processing sketches, from his [AllSketchs](https://github.com/manoloide/AllSketchs) repository (see [Credits](#credits)).
+
 Each algorithm creates its own kind of visual pattern or composition, and draws a new variation from a random seed every time it runs. Each one lives in its own folder under `algorithms/`, with an `index.ts` entry point. Some folders also hold variants as other files (`algorithms/paper/paper2.ts`).
 
 [Browse all the algorithms on the canvas](https://claude.ai/artifact/CWKGhcd1wArLSgRzLmgsaP). Each thumbnail is labeled with the name that runs it (see [Choosing an algorithm](#choosing-an-algorithm)).
@@ -134,3 +136,31 @@ new p5(sketch)
 ```
 
 Run `bun run check` to format and lint with Biome.
+
+## Credits
+
+Most algorithms are based on [AllSketchs](https://github.com/manoloide/AllSketchs) by [Manoloide](https://github.com/manoloide), released under the MIT License:
+
+```
+MIT License
+
+Copyright (c) 2020 Manolo ide
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
