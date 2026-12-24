@@ -70,14 +70,15 @@ If these constants are commented out, the canvas will use the window dimensions.
 
 ### Color palettes
 
-The color palette is independent from the algorithm. Set the palette to use with the `COLOR_PALETTE` value in `settings.ts`:
+Each algorithm draws with its own palette, from `data/palettes/<algorithm>.ts`. A variant uses the palette named after its file (`circulos/circulos2` uses `circulos2` in `data/palettes/circulos.ts`), or its algorithm's palette if it has none. An algorithm without a palette uses `default`, from `data/colorsPalettes.ts`.
+
+To use one palette everywhere, set `COLOR_PALETTE` in `settings.ts`. It is commented out by default:
 
 ```typescript
-// Color palette to use
-export const COLOR_PALETTE = "op_prob1"
+// export const COLOR_PALETTE = "eyes001"
 ```
 
-Hand-made palettes are in `data/colorsPalettes.ts`, and each algorithm's own palettes are in `data/palettes/<algorithm>.ts`. All of them can be used with any algorithm. A name that is not found locally is looked up in the movies palettes API (`MOVIES_PALETTES_API_URL` in `settings.ts`).
+It can name any palette: a hand-made one from `data/colorsPalettes.ts`, or any algorithm's palette. A name that is not found locally is looked up in the movies palettes API (`MOVIES_PALETTES_API_URL` in `settings.ts`).
 
 ## Writing an algorithm
 

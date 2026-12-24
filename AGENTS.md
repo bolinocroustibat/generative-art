@@ -29,7 +29,7 @@ Code, comments, names, and commit messages are in English.
   Already shared: `triangulate` and `triangulatePoints` (Delaunay), `curvePoint` (Catmull-Rom), `simplexNoise`, `compileShader`, `linkProgram`, and `multiplyMat4` (raw WebGL), and `helpers/boxRenderer.ts` (batched boxes). A sketch keeps its own copy only when the shared one changes its picture.
 - Comments describe the code as it is, not the Processing original (write "drawn in a 960 x 960 space", not "the Processing sketch was 960 x 960"). The goal is a repository with no Processing left in it.
 
-Colors come from `getColorPalette()` in setup and `getRandomColor(p, colors)` while drawing. Every sketch follows this shape:
+Colors come from `getColorPalette()` in setup and `getRandomColor(p, colors)` while drawing. Without an argument, `getColorPalette()` returns `COLOR_PALETTE` if `settings.ts` sets it (commented out by default), else the palette of the algorithm on screen from `data/palettes/<folder>.ts` (key: the variant's file name, then the folder name), else `default`. Give each algorithm its palette under its own name in its own file. Every sketch follows this shape:
 
 ```typescript
 import p5 from "p5"
