@@ -5803,7 +5803,8 @@
 		"piece": "circulosdentrocirculos",
 		"target": "circulosdentrocirculos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Keeps the original argument-order bug that gives thin rings. Black and white."
 	},
 	{
 		"source": "processing/2014/Generativos/circulosdentrocirculos2",
@@ -5855,7 +5856,8 @@
 		"piece": "cositocoson",
 		"target": "cositocoson",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Clears and draws one generation (the original accumulated per key press)."
 	},
 	{
 		"source": "processing/2014/Generativos/cosoLenguajeAna",
@@ -5879,7 +5881,8 @@
 		"piece": "cuadraditos",
 		"target": "cuadraditos2014",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The logo grid is tiled to fill the canvas."
 	},
 	{
 		"source": "processing/2014/Generativos/curdiculasdecuadrados",
@@ -5913,7 +5916,8 @@
 		"piece": "Discos",
 		"target": "discos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original's three palettes are kept as discos, discos_alt1 and discos_alt2."
 	},
 	{
 		"source": "processing/2014/Generativos/edificios",
@@ -5964,7 +5968,8 @@
 		"piece": "flores",
 		"target": "flores",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Random RGB colors from code. One generation per seed."
 	},
 	{
 		"source": "processing/2014/Generativos/floresTriangulos",
@@ -6007,7 +6012,8 @@
 		"piece": "gradienteees",
 		"target": "gradienteees",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The arc-drawn discs use a conic gradient: same look, faster."
 	},
 	{
 		"source": "processing/2014/Generativos/helados/helados",
@@ -6041,7 +6047,8 @@
 		"piece": "hsbsdde",
 		"target": "hsbsdde",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "HSB 0-255 with Processing's hue clamping."
 	},
 	{
 		"source": "processing/2014/Generativos/lovetrigonometri",
@@ -6083,7 +6090,8 @@
 		"piece": "marcos",
 		"target": "marcos",
 		"tags": [],
-		"status": "todo"
+		"status": "skipped",
+		"reason": "Does not compile, and its integer division would only draw one near-white rectangle."
 	},
 	{
 		"source": "processing/2014/Generativos/mensajeAutopistas",
@@ -6134,7 +6142,8 @@
 		"piece": "neonCircles",
 		"target": "neoncircles",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Draws at startup (the original waited for a key). Blur scaled with the canvas."
 	},
 	{
 		"source": "processing/2014/Generativos/noiseCheto",
@@ -6159,7 +6168,8 @@
 		"piece": "palabrasAleatorias",
 		"target": "palabrasaleatorias",
 		"tags": ["font", "data-file"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The online Snowball vocabulary is replaced by a local list of 174 Spanish words. Helvetica Bold via CSS."
 	},
 	{
 		"source": "processing/2014/Generativos/palabrasyfuentes",
@@ -6184,7 +6194,7 @@
 		"piece": "pastelines",
 		"target": "pastelines",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2014/Generativos/pelosss",
@@ -6236,7 +6246,8 @@
 		"piece": "prueba1",
 		"target": "prueba1",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Animated flicker as in the original; the 600 x 800 page is centered."
 	},
 	{
 		"source": "processing/2014/Generativos/prueba2",
@@ -6261,7 +6272,8 @@
 		"piece": "prueba2c",
 		"target": "prueba2c",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Slices start at their initial values so they show at once (the original could stay empty for 400 frames)."
 	},
 	{
 		"source": "processing/2014/Generativos/prueba2video",
@@ -6286,7 +6298,8 @@
 		"piece": "quadFeos",
 		"target": "quadfeos",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The 500 filter(BLUR, 0.3) passes are identity in Processing, so they are skipped."
 	},
 	{
 		"source": "processing/2014/Generativos/quadFlotantes",
@@ -6313,7 +6326,8 @@
 		"tags": [
 			"missing-image:http://fondos10.com/wp-content/uploads/images/60/bosques.jpg"
 		],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The image URL is dead; the sketch's own stripe image stands in. Faithfully sparse: a tiny disc at the center."
 	},
 	{
 		"source": "processing/2014/Generativos/texturasPuntitos",
@@ -6382,7 +6396,8 @@
 		"piece": "arcosCampestres",
 		"target": "arcoscampestres",
 		"tags": ["lib:pdf"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "PDF recording dropped. Colors built in code."
 	},
 	{
 		"source": "processing/2015/Generativos/bolaPantone",
@@ -6416,7 +6431,8 @@
 		"piece": "caritas",
 		"target": "caritas2015",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The original added one face per key press; the port pre-runs 40. curveVertex converted to bezier by hand."
 	},
 	{
 		"source": "processing/2015/Generativos/circuloss",
@@ -6441,7 +6457,8 @@
 		"piece": "cubitos",
 		"target": "cubitos2015",
 		"tags": ["P3D"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "A noise-driven virtual cursor runs until the mouse moves. The background is picked once per seed (the original strobed it)."
 	},
 	{
 		"source": "processing/2015/Generativos/dataBall",
@@ -6514,7 +6531,8 @@
 		"piece": "Kaiovodo",
 		"target": "kaiovodo/kaiovodo00",
 		"tags": ["lib:pdf"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The square print version with the white frame. Slow: about 2.5 min headless."
 	},
 	{
 		"source": "processing/2015/Generativos/Kaiovodo/kaiovodo01",
@@ -6522,7 +6540,8 @@
 		"piece": "Kaiovodo",
 		"target": "kaiovodo",
 		"tags": ["lib:pdf"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn over several frames; about 2M strokes."
 	},
 	{
 		"source": "processing/2015/Generativos/linesCirculares",
@@ -6530,7 +6549,7 @@
 		"piece": "linesCirculares",
 		"target": "linescirculares",
 		"tags": [],
-		"status": "todo"
+		"status": "ported"
 	},
 	{
 		"source": "processing/2015/Generativos/lutFirst",
@@ -6598,7 +6617,8 @@
 		"piece": "planetProblem",
 		"target": "planetproblem",
 		"tags": ["P3D", "shader:data/post.glsl", "shader:data/vert.glsl"],
-		"status": "todo"
+		"status": "ported",
+		"reason": "post.glsl as post.frag with vertTexCoord. The planet shaders were commented out."
 	},
 	{
 		"source": "processing/2015/Generativos/planets3d",
@@ -6628,7 +6648,8 @@
 		"piece": "radius",
 		"target": "radius",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "The per-pixel glow becomes an equivalent radial gradient."
 	},
 	{
 		"source": "processing/2015/Generativos/superCross",
@@ -6654,7 +6675,8 @@
 		"piece": "texturasPencil",
 		"target": "texturaspencil",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "Drawn over several frames."
 	},
 	{
 		"source": "processing/2015/Generativos/tramas",
@@ -6679,7 +6701,8 @@
 		"piece": "trianguloSSS",
 		"target": "triangulosss",
 		"tags": [],
-		"status": "todo"
+		"status": "ported",
+		"reason": "WEBGL for per-vertex fill gradients. Random RGB colors."
 	},
 	{
 		"source": "processing/2015/Generativos/uiFuturist",
