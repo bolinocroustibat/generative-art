@@ -41,7 +41,7 @@ def cell(name: str) -> Image.Image:
         new_height = int(width * CELL_H / CELL_W)
         top = (height - new_height) // 2
         img = img.crop((0, top, width, top + new_height))
-    return img.resize((CELL_W, CELL_H), Image.LANCZOS)
+    return img.resize((CELL_W, CELL_H), Image.Resampling.LANCZOS)
 
 
 def main() -> None:
