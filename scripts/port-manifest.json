@@ -5,7 +5,8 @@
 		"piece": "aakk",
 		"target": "aakk",
 		"tags": [],
-		"status": "ported"
+		"status": "skipped",
+		"reason": "Removed after porting: a fixed purple and green checkerboard of bevelled tiles; the palette only colors a background the grid covers, and seeds change little but the grid size."
 	},
 	{
 		"source": "processing/2018/Generativos/abstracactact",
