@@ -182,9 +182,9 @@
 	},
 	"arcss": {
 		"status": "ok",
-		"fingerprint": "6f1279a65d72",
-		"testedAt": "2026-12-25T11:37:24.008Z",
-		"commit": "7925ba7"
+		"fingerprint": "4ca2102b4ba9",
+		"testedAt": "2026-12-25T21:33:00.241Z",
+		"commit": "bcd7a7c+uncommitted"
 	},
 	"arcttt": {
 		"status": "ok",
@@ -988,15 +988,15 @@
 	},
 	"cirul": {
 		"status": "ok",
-		"fingerprint": "adb941fe99a6",
-		"testedAt": "2026-12-25T09:57:22.144Z",
-		"commit": "7925ba7"
+		"fingerprint": "94664f9141d7",
+		"testedAt": "2026-12-25T21:19:48.555Z",
+		"commit": "bb312c8+uncommitted"
 	},
 	"ciscis": {
 		"status": "ok",
-		"fingerprint": "eb8dc78414ae",
-		"testedAt": "2026-12-25T10:00:20.787Z",
-		"commit": "7925ba7"
+		"fingerprint": "f5a8178f6b61",
+		"testedAt": "2026-12-25T21:19:56.573Z",
+		"commit": "bb312c8+uncommitted"
 	},
 	"ciscis002": {
 		"status": "ok",
@@ -1659,12 +1659,6 @@
 		"testedAt": "2026-12-25T10:05:22.047Z",
 		"commit": "7925ba7"
 	},
-	"esferas": {
-		"status": "ok",
-		"fingerprint": "5139051f40a7",
-		"testedAt": "2026-12-25T10:05:34.176Z",
-		"commit": "7925ba7"
-	},
 	"esferitas": {
 		"status": "ok",
 		"fingerprint": "824b51269959",
@@ -2019,11 +2013,11 @@
 		"testedAt": "2026-12-25T10:12:00.135Z",
 		"commit": "7925ba7"
 	},
-	"fractal001": {
+	"fractal": {
 		"status": "ok",
-		"fingerprint": "f88dbb01a14c",
-		"testedAt": "2026-12-25T09:56:56.787Z",
-		"commit": "7925ba7"
+		"fingerprint": "ed83b28da39a",
+		"testedAt": "2026-12-25T21:32:57.261Z",
+		"commit": "bcd7a7c+uncommitted"
 	},
 	"funester": {
 		"status": "ok",
@@ -2405,9 +2399,9 @@
 	},
 	"houjun": {
 		"status": "ok",
-		"fingerprint": "f346c3cdfb17",
-		"testedAt": "2026-12-25T11:22:10.630Z",
-		"commit": "7925ba7"
+		"fingerprint": "2e8dba40ded6",
+		"testedAt": "2026-12-25T21:23:51.694Z",
+		"commit": "bb312c8+uncommitted"
 	},
 	"hsbsdde": {
 		"status": "ok",
@@ -2657,9 +2651,9 @@
 	},
 	"lightcitylines": {
 		"status": "ok",
-		"fingerprint": "f3f3575f961e",
-		"testedAt": "2026-12-25T10:19:26.244Z",
-		"commit": "7925ba7"
+		"fingerprint": "069a7c69b6ac",
+		"testedAt": "2026-12-25T21:23:54.706Z",
+		"commit": "bb312c8+uncommitted"
 	},
 	"lightlines": {
 		"status": "ok",
@@ -3902,9 +3896,9 @@
 	},
 	"orderco": {
 		"status": "ok",
-		"fingerprint": "74d3deaf474c",
-		"testedAt": "2026-12-25T10:27:38.020Z",
-		"commit": "7925ba7"
+		"fingerprint": "851e7562a889",
+		"testedAt": "2026-12-25T21:23:58.022Z",
+		"commit": "bb312c8+uncommitted"
 	},
 	"orderco03": {
 		"status": "ok",
@@ -4124,9 +4118,9 @@
 	},
 	"pechitos": {
 		"status": "ok",
-		"fingerprint": "1286401e6107",
-		"testedAt": "2026-12-25T10:25:26.948Z",
-		"commit": "7925ba7"
+		"fingerprint": "bee852290146",
+		"testedAt": "2026-12-25T21:24:01.402Z",
+		"commit": "bb312c8+uncommitted"
 	},
 	"pecuce": {
 		"status": "ok",
@@ -5015,9 +5009,9 @@
 	},
 	"rgblur": {
 		"status": "ok",
-		"fingerprint": "da3dffdc7b1a",
-		"testedAt": "2026-12-25T10:16:45.128Z",
-		"commit": "7925ba7"
+		"fingerprint": "7791c6c7de81",
+		"testedAt": "2026-12-25T21:24:10.157Z",
+		"commit": "bb312c8+uncommitted"
 	},
 	"rhombus": {
 		"status": "ok",
@@ -5351,9 +5345,9 @@
 	},
 	"stamp": {
 		"status": "ok",
-		"fingerprint": "dabaadeab1eb",
-		"testedAt": "2026-12-25T10:19:07.489Z",
-		"commit": "7925ba7"
+		"fingerprint": "86ce63239944",
+		"testedAt": "2026-12-25T21:24:13.056Z",
+		"commit": "bb312c8+uncommitted"
 	},
 	"stamp02": {
 		"status": "ok",
@@ -5401,12 +5395,6 @@
 		"status": "ok",
 		"fingerprint": "fec20962791d",
 		"testedAt": "2026-12-25T10:19:14.246Z",
-		"commit": "7925ba7"
-	},
-	"suelo": {
-		"status": "ok",
-		"fingerprint": "5b4697411a99",
-		"testedAt": "2026-12-25T10:34:45.533Z",
 		"commit": "7925ba7"
 	},
 	"sundi": {
@@ -5681,9 +5669,9 @@
 	},
 	"tractrac": {
 		"status": "ok",
-		"fingerprint": "b45d2ac19984",
-		"testedAt": "2026-12-25T10:20:53.332Z",
-		"commit": "7925ba7"
+		"fingerprint": "fb0ed57087f3",
+		"testedAt": "2026-12-25T21:24:16.188Z",
+		"commit": "bb312c8+uncommitted"
 	},
 	"traer": {
 		"status": "ok",
@@ -5801,9 +5789,9 @@
 	},
 	"triste": {
 		"status": "ok",
-		"fingerprint": "29ac97341d58",
-		"testedAt": "2026-12-25T10:36:20.459Z",
-		"commit": "7925ba7"
+		"fingerprint": "0074d2ab81b9",
+		"testedAt": "2026-12-25T21:24:25.996Z",
+		"commit": "bb312c8+uncommitted"
 	},
 	"tristeb": {
 		"status": "ok",

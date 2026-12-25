@@ -14,11 +14,11 @@ const MAX_SEGMENTS = 720
 type Point = { x: number; y: number; z: number }
 
 const sketch = (p: p5) => {
-	// The first picture uses a chosen seed
-	let seed = 219798
+	let seed: number
 	let colors: string[] = []
 
 	p.setup = async (): Promise<void> => {
+		seed = p.floor(p.random(999999))
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.WEBGL)
 		p.pixelDensity(2)

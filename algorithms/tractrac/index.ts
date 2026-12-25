@@ -13,7 +13,7 @@ import eyeUrl from "./eye.png?url"
 const SPACE = 960
 
 const sketch = (p: p5) => {
-	let seed = 58621
+	let seed: number
 	let colors: string[] = []
 	let eye: HTMLImageElement
 	let tint: (
@@ -24,6 +24,7 @@ const sketch = (p: p5) => {
 	) => HTMLCanvasElement
 
 	p.setup = async (): Promise<void> => {
+		seed = p.floor(p.random(999999))
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)

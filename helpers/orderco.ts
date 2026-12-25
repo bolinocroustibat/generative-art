@@ -13,7 +13,6 @@ export type OrdercoOptions = {
 	cellScale: number // grid density factor
 	powerRange: number // upper bound of the power curve exponents
 	colorChance: number // chance a cell is black or white instead of a palette color
-	seed?: number
 }
 
 const SPACE = 960
@@ -32,7 +31,7 @@ export const createOrderco = (options: OrdercoOptions): ((p: p5) => void) => {
 			p.createCanvas(dimensions.width, dimensions.height, p.WEBGL)
 			p.pixelDensity(2)
 			colors = await getColorPalette()
-			seed = options.seed ?? p.floor(p.random(999999))
+			seed = p.floor(p.random(999999))
 			generate()
 		}
 

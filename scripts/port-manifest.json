@@ -4515,7 +4515,7 @@
 		"target": "orderco",
 		"tags": ["P3D", "lib:toxi"],
 		"status": "ported",
-		"reason": "First render uses the sketch's fixed seed 934171. Shares helpers/orderco.ts with orderco03 and ordercurveop. Each quad is drawn as 4 vertices instead of 8, with the last vertex at alpha 120."
+		"reason": "Shares helpers/orderco.ts with orderco03 and ordercurveop. Each quad is drawn as 4 vertices instead of 8, with the last vertex at alpha 120."
 	},
 	{
 		"source": "processing/2019/generativos/orderco03",
@@ -4622,7 +4622,7 @@
 		"target": "pechitos",
 		"tags": [],
 		"status": "ported",
-		"reason": "Starts on the original fixed seed 219798; ring segments capped at 720 (the original formula reached hundreds of thousands); triangulate from helpers"
+		"reason": "Ring segments capped at 720 (the original formula reached hundreds of thousands); triangulate from helpers"
 	},
 	{
 		"source": "processing/2019/generativos/pelalos",
@@ -5008,7 +5008,7 @@
 		"target": "stamp",
 		"tags": ["lib:toxi"],
 		"status": "ported",
-		"reason": "Fixed seed 773004 kept for the first render; 5-color sub-palette; helpers/stamp.ts"
+		"reason": "5-color sub-palette; helpers/stamp.ts"
 	},
 	{
 		"source": "processing/2019/generativos/stamp02",
@@ -6157,8 +6157,8 @@
 		"piece": "Esferas",
 		"target": "esferas",
 		"tags": [],
-		"status": "ported",
-		"reason": "Bar heights clamped so exp(i) stays finite."
+		"status": "skipped",
+		"reason": "Removed after porting: a fixed row of white bars of exponential height on black, with no randomness and no palette."
 	},
 	{
 		"source": "processing/2014/Generativos/esferitas",
@@ -7335,7 +7335,7 @@
 			"lib:toxi"
 		],
 		"status": "ported",
-		"reason": "blur.glsl rewritten as a p5 filter shader. Starts on the original fixed seed 58621; the mask is now seeded too, so each seed gives the same image."
+		"reason": "blur.glsl rewritten as a p5 filter shader. The mask is seeded too, so each seed gives the same image."
 	},
 	{
 		"source": "processing/2020/generative/01_04/clim",
@@ -7527,10 +7527,10 @@
 		"source": "processing/2020/generative/01_04/fractal001",
 		"year": "2020",
 		"piece": "fractal001",
-		"target": "fractal001",
+		"target": "fractal",
 		"tags": ["shader:shader.glsl", "image:pal.png"],
 		"status": "ported",
-		"reason": "Shader rewritten as a p5 filter shader with pal.png as gradient uniform; the unused time uniform is dropped and the static picture is drawn once. Square view kept centered on non-square canvases. No palette file (colors come from pal.png)."
+		"reason": "Renamed fractal. Shader rewritten as a p5 filter shader. The original drew one fixed view; the port draws a random view (center near the set's edge, zoom, rotation, perturbation) and colors the escape time with the palette. The own palette samples pal.png's fire gradient."
 	},
 	{
 		"source": "processing/2020/generative/01_04/gatin",
@@ -7656,7 +7656,7 @@
 		"target": "houjun",
 		"tags": ["lib:toxi"],
 		"status": "ported",
-		"reason": "Keeps the original fixed first seed 834494. 14M strokes drawn over several frames (about 1 min in the headless smoke run)"
+		"reason": "14M strokes drawn over several frames (about 1 min in the headless smoke run)"
 	},
 	{
 		"source": "processing/2020/generative/01_04/humus",
@@ -8197,8 +8197,8 @@
 		"piece": "suelo",
 		"target": "suelo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "ported",
-		"reason": "Fixed black-line pattern with no randomness and no palette file (the original palette was unused)."
+		"status": "skipped",
+		"reason": "Removed after porting: a fixed black-line pattern of rings and tiles with no randomness, the same picture on every load and every seed."
 	},
 	{
 		"source": "processing/2020/generative/05_08/sundi",
@@ -8307,7 +8307,7 @@
 			"lib:toxi"
 		],
 		"status": "ported",
-		"reason": "eye1.png was in the sketch's data folder but differs from data/images/eye2020, so it is copied as tractrac/eye.png. The blur pass and brush are commented out in the original and not ported. The ground is Processing's default gray (204). The first seed is fixed at 58621."
+		"reason": "eye1.png was in the sketch's data folder but differs from data/images/eye2020, so it is copied as tractrac/eye.png. The blur pass and brush are commented out in the original and not ported. The ground is Processing's default gray (204)."
 	},
 	{
 		"source": "processing/2020/generative/01_04/trastos",
@@ -8333,7 +8333,7 @@
 		"target": "triste",
 		"tags": ["lib:toxi"],
 		"status": "ported",
-		"reason": "2D canvas, rendered over several frames with dataset.done. A one-frame version failed smoke on timeouts. The first seed is fixed at 94436."
+		"reason": "2D canvas, rendered over several frames with dataset.done. A one-frame version failed smoke on timeouts."
 	},
 	{
 		"source": "processing/2020/generative/05_08/tristeb",

@@ -22,7 +22,7 @@ const sketch = (p: p5) => {
 		colors = await getColorPalette()
 		brush = await p.loadImage(brushUrl)
 		blur = p.createFilterShader(blurSource)
-		seed = 58621
+		seed = p.floor(p.random(999999))
 		generate()
 	}
 

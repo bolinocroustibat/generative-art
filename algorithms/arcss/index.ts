@@ -1,18 +1,19 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
 // The Processing sketch was 960 x 960
 const REF = 960
-// The original builds its ColorRamp in code: these stops are kept
-const RAMP: [string, number][] = [
-	["#08D9D6", 0.0],
-	["#252A34", 0.2],
-	["#FF2E63", 0.6],
-	["#EAEAEA", 0.85],
-]
+// Positions of a four-color palette along the ramp; other palettes are spread evenly
+const FOUR_STOPS = [0.0, 0.2, 0.6, 0.85]
+
+const stopPositions = (count: number): number[] =>
+	count === FOUR_STOPS.length
+		? FOUR_STOPS
+		: Array.from({ length: count }, (_, i) => (count > 1 ? i / (count - 1) : 0))
 
 type Stop = { col: p5.Color; pos: number }
 
@@ -20,11 +21,13 @@ const sketch = (p: p5) => {
 	let seed: number
 	let ramp: Stop[] = []
 
-	p.setup = (): void => {
+	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
-		ramp = RAMP.map(([hex, pos]) => ({ col: p.color(hex), pos }))
+		const colors = await getColorPalette()
+		const positions = stopPositions(colors.length)
+		ramp = colors.map((hex, i) => ({ col: p.color(hex), pos: positions[i] }))
 		seed = p.floor(p.random(999999))
 		generate()
 	}

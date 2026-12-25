@@ -19,7 +19,7 @@ const sketch = (p: p5) => {
 		p.pixelDensity(2)
 		ctx = p.drawingContext as CanvasRenderingContext2D
 		palette = await getColorPalette()
-		seed = 773004
+		seed = p.floor(p.random(999999))
 		generate()
 	}
 

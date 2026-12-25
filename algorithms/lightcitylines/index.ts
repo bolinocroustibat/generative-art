@@ -24,8 +24,7 @@ const sketch = (p: p5) => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.WEBGL)
 		p.pixelDensity(2)
-		// The first picture uses a chosen seed, space draws new ones
-		seed = 67033
+		seed = p.floor(p.random(999999))
 		generate()
 	}
 

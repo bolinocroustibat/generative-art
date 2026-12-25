@@ -34,7 +34,7 @@ const sketch = (p: p5) => {
 		blur = p.createFilterShader(blurSource)
 		mask = p.createGraphics(p.width, p.height)
 		mask.pixelDensity(1)
-		seed = 58621
+		seed = p.floor(p.random(999999))
 		generate()
 	}
 

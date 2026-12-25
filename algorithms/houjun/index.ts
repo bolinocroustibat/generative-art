@@ -20,7 +20,7 @@ const FRAME_BUDGET = 60
 const DARK: Rgb = [0x16, 0x10, 0x26]
 
 const sketch = (p: p5) => {
-	let seed = 834494
+	let seed: number
 	let colors: string[] = []
 	let rgb: Rgb[] = []
 	let ctx: CanvasRenderingContext2D
@@ -36,6 +36,7 @@ const sketch = (p: p5) => {
 	let iy = 0
 
 	p.setup = async (): Promise<void> => {
+		seed = p.floor(p.random(999999))
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)

@@ -13,10 +13,10 @@ const SPACE = 960
 const ZOOM = 2.2
 
 const sketch = (p: p5) => {
-	// The first picture always uses this seed
-	let seed = 100
+	let seed: number
 
 	p.setup = (): void => {
+		seed = p.floor(p.random(999999))
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.WEBGL)
 		p.pixelDensity(2)
