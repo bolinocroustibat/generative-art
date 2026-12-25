@@ -6623,7 +6623,7 @@
 		"target": "arcoscampestres",
 		"tags": ["lib:pdf"],
 		"status": "ported",
-		"reason": "PDF recording dropped. Colors built in code."
+		"reason": "PDF recording dropped. The original built random earthy colors in code; the port draws each slice from the palette, and the own palette holds earthy tones from the same ranges."
 	},
 	{
 		"source": "processing/2015/Generativos/bolaPantone",

@@ -176,9 +176,9 @@
 	},
 	"arcoscampestres": {
 		"status": "ok",
-		"fingerprint": "620be4af2aa9",
-		"testedAt": "2026-12-25T11:34:25.501Z",
-		"commit": "7925ba7"
+		"fingerprint": "54498882362e",
+		"testedAt": "2026-12-25T21:43:03.431Z",
+		"commit": "ce21e11+uncommitted"
 	},
 	"arcss": {
 		"status": "ok",

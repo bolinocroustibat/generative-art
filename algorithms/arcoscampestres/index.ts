@@ -1,22 +1,26 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
+	getRandomColor,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
 // arcosCampestres (2015): a centered grid of discs, each cut into pie slices of
-// one to eight eighths in earthy random colors
-// The Processing sketch was 800 x 400 and built its colors in code
+// one to eight eighths, each slice a random palette color
+// Drawn in an 800 x 400 space; the own palette holds earthy greens, yellows and ochres
 const BASE_W = 800
 const BASE_H = 400
 
 const sketch = (p: p5) => {
 	let seed: number
+	let colors: string[] = []
 
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
+		colors = await getColorPalette()
 		seed = p.floor(p.random(999999))
 		generate()
 	}
@@ -48,7 +52,7 @@ const sketch = (p: p5) => {
 				let c = 0
 				while (c < mc) {
 					const nc = p.floor(p.random(mc - c) + 1)
-					p.fill(p.random(255), p.random(100, 255), p.random(100))
+					p.fill(getRandomColor(p, colors))
 					p.arc(
 						x,
 						y,
