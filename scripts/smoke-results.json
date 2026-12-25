@@ -495,9 +495,9 @@
 	},
 	"cactus2d": {
 		"status": "ok",
-		"fingerprint": "f24deac81378",
-		"testedAt": "2026-12-25T11:35:55.526Z",
-		"commit": "7925ba7"
+		"fingerprint": "d2818b4a30e8",
+		"testedAt": "2026-12-25T14:40:15.279Z",
+		"commit": "86b68a5+uncommitted"
 	},
 	"cafa": {
 		"status": "ok",
