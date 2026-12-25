@@ -1,4 +1,10 @@
-import { ArrayBufferTarget, Muxer } from "mp4-muxer"
+import {
+	BufferTarget,
+	EncodedPacket,
+	EncodedVideoPacketSource,
+	Mp4OutputFormat,
+	Output,
+} from "mediabunny"
 import type p5 from "p5"
 import { saveStem } from "./outputPath"
 
@@ -58,26 +64,27 @@ const writeAnimation = async (
 	await pauseSketch(sketch)
 	const clock = installClock(sketch)
 	let encoder: VideoEncoder | null = null
+	let output: Output | null = null
 	try {
 		if (isUserDraw(sketch)) throw new Error("The sketch was still drawing")
 
-		const target = new ArrayBufferTarget()
-		const muxer = new Muxer({
+		const target = new BufferTarget()
+		output = new Output({
+			format: new Mp4OutputFormat({ fastStart: "in-memory" }),
 			target,
-			video: {
-				codec: "avc",
-				width: source.width,
-				height: source.height,
-				frameRate: RECORD_FPS,
-			},
-			fastStart: "in-memory",
-			firstTimestampBehavior: "strict",
 		})
+		const track = new EncodedVideoPacketSource("avc")
+		output.addVideoTrack(track, { frameRate: RECORD_FPS })
+		await output.start()
 
+		// add() is async but the encoder callback is not: chain the calls so
+		// packets keep their order and a failure surfaces before finalize().
+		let packets: Promise<void> = Promise.resolve()
 		let encoderFailure: Error | null = null
 		encoder = new VideoEncoder({
 			output: (chunk, meta) => {
-				muxer.addVideoChunk(chunk, meta)
+				const packet = EncodedPacket.fromEncodedChunk(chunk)
+				packets = packets.then(() => track.add(packet, meta))
 			},
 			error: (error) => {
 				encoderFailure =
@@ -109,11 +116,15 @@ const writeAnimation = async (
 
 		await encoder.flush()
 		if (encoderFailure) throw encoderFailure
-		muxer.finalize()
+		await packets
+		await output.finalize()
+		if (!target.buffer) throw new Error("The video is empty")
 		downloadMp4(target.buffer, downloadName(sketch, algorithmName))
 	} finally {
 		clock.restore()
 		if (encoder && encoder.state !== "closed") encoder.close()
+		if (output && output.state !== "finalized")
+			await output.cancel().catch(() => {})
 		if (wasLooping) sketch.loop()
 	}
 }

@@ -7,7 +7,6 @@ Plans of work to do. This folder is the project's TODO list.
 | [Explorer page](explorer-page.md): random algorithm and palette, with a panel to choose them | todo |
 | [Palettes for fixed-color sketches](fixed-colors-palettes.md) | todo |
 | [Upgrade p5 to 2.4](p5-2-4.md) | todo |
-| [Replace mp4-muxer with Mediabunny](mediabunny.md) | todo |
 | [nipponflower: unused flower(), and a duplicate port](nipponflower-flowers.md) | todo |
 
 ## Convention
