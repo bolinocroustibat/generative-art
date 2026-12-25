@@ -19,6 +19,13 @@ const VIEWPORT = { width: 540, height: 960 }
 const SCALE = 2
 const STORY = { width: 1080, height: 1920 }
 
+// TeX Gyre Heros (a free Helvetica clone, GUST Font License in scripts/fonts/), embedded so the
+// story looks the same on every machine
+const font = (file: string): string =>
+	`data:font/otf;base64,${readFileSync(path.join(root, "scripts", "fonts", file)).toString("base64")}`
+const FONT_REGULAR = font("texgyreheros-regular.otf")
+const FONT_BOLD = font("texgyreheros-bold.otf")
+
 const option = (name: string): string | undefined => {
 	const args = process.argv.slice(2)
 	const index = args.indexOf(name)
@@ -63,29 +70,32 @@ const escapeHtml = (text: string): string =>
 		.replaceAll('"', "&quot;")
 
 // The picture fills the story when it is 9:16. A sketch with a fixed canvas size is centered on a
-// blurred, enlarged copy of itself. The band stays above the bottom 250 px, where Instagram puts
-// its reply bar.
+// blurred, enlarged copy of itself. The labels, yellow on solid black, stay above the bottom
+// 250 px, where Instagram puts its reply bar.
 const storyHtml = (png: Buffer, algorithm: string): string => {
 	const image = `data:image/png;base64,${png.toString("base64")}`
-	const url = `${site}/?algorithm=${algorithm}`.replace(/^https?:\/\//, "")
+	const url = `${site}?algorithm=${algorithm}`.replace(/^https?:\/\//, "")
 	return `<!doctype html>
 <html><head><style>
+	@font-face { font-family: "Heros"; font-weight: 400; src: url(${FONT_REGULAR}); }
+	@font-face { font-family: "Heros"; font-weight: 700; src: url(${FONT_BOLD}); }
 	* { margin: 0; box-sizing: border-box; }
 	body { width: ${STORY.width}px; height: ${STORY.height}px; position: relative; overflow: hidden;
-		background: #000; font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif; }
+		background: #000; font-family: "Heros", sans-serif; color: #ffe600; }
 	.backdrop, .picture { position: absolute; inset: 0; width: 100%; height: 100%; }
 	.backdrop { object-fit: cover; filter: blur(40px) brightness(0.7); transform: scale(1.1); }
 	.picture { object-fit: contain; }
-	.band { position: absolute; left: 0; right: 0; bottom: 0; height: 620px;
-		padding: 0 72px 270px; display: flex; flex-direction: column; justify-content: flex-end;
-		gap: 14px; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-		background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6)); }
-	.title { font-size: 46px; font-weight: 700; letter-spacing: 0.01em; }
-	.url { font-size: 30px; opacity: 0.9; overflow-wrap: anywhere; }
+	.labels { position: absolute; left: 72px; right: 72px; bottom: 270px;
+		display: flex; flex-direction: column; align-items: flex-start; }
+	.labels div { background: #000; }
+	.title { font-size: 52px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;
+		padding: 22px 26px 20px; }
+	.url { font-size: 28px; font-weight: 400; line-height: 1.2; padding: 12px 26px 16px;
+		max-width: 100%; overflow-wrap: anywhere; }
 </style></head><body>
 	<img class="backdrop" src="${image}">
 	<img class="picture" src="${image}">
-	<div class="band">
+	<div class="labels">
 		<div class="title">Algorithm of the day #${number}</div>
 		<div class="url">${escapeHtml(url)}</div>
 	</div>
@@ -112,6 +122,7 @@ try {
 		await page.setContent(storyHtml(render.png, algorithm), {
 			waitUntil: "load",
 		})
+		await page.evaluate(() => document.fonts.ready)
 		const jpeg = await page.screenshot({ type: "jpeg", quality: 90 })
 		await page.close()
 		const dir = path.join(root, "output", "_story")
