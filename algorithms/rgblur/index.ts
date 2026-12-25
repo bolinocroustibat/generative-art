@@ -1,11 +1,11 @@
 import p5 from "p5"
+import brushUrl from "../../data/images/brush/brush.png?url"
 import {
 	getCanvasDimensions,
 	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 import blurSource from "./blur.frag?raw"
-import brushUrl from "./brush.png?url"
 
 // Wide tinted brush strokes, then blur passes whose strength per color channel
 // comes from a mask of random colored strokes

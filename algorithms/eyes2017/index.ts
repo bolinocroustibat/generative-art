@@ -10,7 +10,7 @@ const STAMPS = 10000
 
 // eye1.png to eye18.png, in numeric order like the original's loop
 const eyeUrls = Object.entries(
-	import.meta.glob<string>("./eye[0-9]*.png", {
+	import.meta.glob<string>("../../data/images/eyes/eye[0-9]*.png", {
 		eager: true,
 		query: "?url",
 		import: "default",

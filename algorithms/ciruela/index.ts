@@ -1,4 +1,9 @@
 import p5 from "p5"
+import brushUrl from "../../data/images/brush/brush2.png?url"
+import brush01 from "../../data/images/brush/brush01.png?url"
+import brush02 from "../../data/images/brush/brush02.png?url"
+import brush03 from "../../data/images/brush/brush03.png?url"
+import brush04 from "../../data/images/brush/brush04.png?url"
 import {
 	getPaletteColor,
 	loadImages,
@@ -10,11 +15,6 @@ import {
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 import blurSource from "./blur.frag?raw"
-import brushUrl from "./brush2.png?url"
-import brush01 from "./brush01.png?url"
-import brush02 from "./brush02.png?url"
-import brush03 from "./brush03.png?url"
-import brush04 from "./brush04.png?url"
 import brush05 from "./brush05.png?url"
 import brush06 from "./brush06.png?url"
 

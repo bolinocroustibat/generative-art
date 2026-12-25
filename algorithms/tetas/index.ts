@@ -1,4 +1,6 @@
 import p5 from "p5"
+import brush02 from "../../data/images/brush/brush02b.png?url"
+import brush01 from "../../data/images/eye2020/eye1.png?url"
 import { createBrushTinter } from "../../helpers/brush2020.ts"
 import {
 	getCanvasDimensions,
@@ -6,8 +8,6 @@ import {
 	getRandomColor,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
-import brush01 from "./brush01.png?url"
-import brush02 from "./brush02.png?url"
 
 // Drawn in a 960 x 960 space, scaled to cover the canvas
 const SPACE = 960

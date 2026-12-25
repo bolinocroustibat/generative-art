@@ -1,13 +1,13 @@
 import p5 from "p5"
+import brush01 from "../../data/images/brush/brush01.png?url"
+import brush02 from "../../data/images/brush/brush02.png?url"
+import brush03 from "../../data/images/brush/brush03.png?url"
+import brush04 from "../../data/images/brush/brush04.png?url"
 import { createBrushTinter } from "../../helpers/brush2020.ts"
 import {
 	getCanvasDimensions,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
-import brush01 from "./brush01.png?url"
-import brush02 from "./brush02.png?url"
-import brush03 from "./brush03.png?url"
-import brush04 from "./brush04.png?url"
 
 // Drawn in a 960 x 960 space, scaled to cover the canvas
 const SPACE = 960

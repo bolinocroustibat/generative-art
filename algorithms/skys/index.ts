@@ -1,4 +1,5 @@
 import p5 from "p5"
+import brushUrl from "../../data/images/brush/brush.png?url"
 import { createBrushTinter } from "../../helpers/brush2020.ts"
 import {
 	getCanvasDimensions,
@@ -7,7 +8,6 @@ import {
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 import blurSource from "./blur.frag?raw"
-import brushUrl from "./brush.png?url"
 
 // Drawn in a 960 x 960 space, scaled to cover the canvas
 const SPACE = 960
