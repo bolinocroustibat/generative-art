@@ -80,15 +80,14 @@ git push origin 1.0.0
 
 ### Canvas dimensions
 
-You can set canvas dimensions by modifying the constants in `settings.ts`:
+By default the canvas takes the size of the browser window, and the page reloads when the window is resized. Above 1500 x 960 pixels, sketches draw at pixel density 1 instead of 2, so a large screen doesn't slow them down.
+
+For a fixed size, for example for a print, uncomment the constants in `settings.ts`:
 
 ```typescript
-// Canvas dimensions
-export const CANVAS_WIDTH = 960
+export const CANVAS_WIDTH = 1500
 export const CANVAS_HEIGHT = 960
 ```
-
-If these constants are commented out, the canvas will use the window dimensions.
 
 ### Color palettes
 

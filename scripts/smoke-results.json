@@ -2143,8 +2143,8 @@
 	"gova": {
 		"status": "ok",
 		"fingerprint": "00fea058bfc8",
-		"testedAt": "2026-12-25T10:52:12.538Z",
-		"commit": "7925ba7"
+		"testedAt": "2026-12-25T14:16:17.019Z",
+		"commit": "4bcacba"
 	},
 	"gradarg": {
 		"status": "ok",
@@ -2564,8 +2564,8 @@
 	"kaiovodo": {
 		"status": "ok",
 		"fingerprint": "85fc189041eb",
-		"testedAt": "2026-12-25T11:42:59.059Z",
-		"commit": "7925ba7"
+		"testedAt": "2026-12-25T14:18:57.110Z",
+		"commit": "4bcacba"
 	},
 	"kaiovodo/kaiovodo00": {
 		"status": "ok",
@@ -3377,8 +3377,8 @@
 	"nipponflower": {
 		"status": "ok",
 		"fingerprint": "e7ecf0135581",
-		"testedAt": "2026-12-25T10:05:23.628Z",
-		"commit": "7925ba7"
+		"testedAt": "2026-12-25T14:19:03.286Z",
+		"commit": "4bcacba"
 	},
 	"nipponflower/variation1": {
 		"status": "ok",
@@ -3527,8 +3527,8 @@
 	"oleone/oleoneMotion": {
 		"status": "ok",
 		"fingerprint": "ab28272bfd45",
-		"testedAt": "2026-12-25T13:25:24.282Z",
-		"commit": "907e626"
+		"testedAt": "2026-12-25T14:16:07.736Z",
+		"commit": "4bcacba"
 	},
 	"onduwave": {
 		"status": "ok",
@@ -3761,8 +3761,8 @@
 	"paper": {
 		"status": "ok",
 		"fingerprint": "71ad44a02ed2",
-		"testedAt": "2026-12-25T13:25:14.776Z",
-		"commit": "907e626"
+		"testedAt": "2026-12-25T14:15:56.686Z",
+		"commit": "4bcacba"
 	},
 	"paper/paper2": {
 		"status": "ok",
@@ -5462,8 +5462,8 @@
 	"tratrab": {
 		"status": "ok",
 		"fingerprint": "abe62b925490",
-		"testedAt": "2026-12-25T13:25:35.192Z",
-		"commit": "907e626"
+		"testedAt": "2026-12-25T14:19:00.128Z",
+		"commit": "4bcacba"
 	},
 	"trespapeles": {
 		"status": "ok",

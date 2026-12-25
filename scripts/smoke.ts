@@ -192,7 +192,8 @@ const foregroundRatio = (png: Buffer) =>
 
 const check = async (name: string): Promise<Result> => {
 	const page = await browser.newPage({
-		viewport: { width: 1600, height: 1100 },
+		// The canvas takes the window's size: 1500 x 960, the size of the thumbnails
+		viewport: { width: 1500, height: 960 },
 	})
 	// Screenshots and attribute reads wait for a page busy drawing, too
 	page.setDefaultTimeout(2 * CANVAS_WAIT_MS)
