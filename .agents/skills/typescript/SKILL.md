@@ -8,7 +8,8 @@ description: Use when writing or editing TypeScript in this repo. Covers p5.js t
 Lint and format with Biome. Semicolons only when needed (`semicolons: "asNeeded"` in `biome.json`).
 
 ```bash
-bun run check
+bun run fix    # biome check --write .
+bun run check  # biome check . && tsc --noEmit, changes nothing
 ```
 
 Compiler options are in `tsconfig.json` (`strict`, `allowImportingTsExtensions`, `verbatimModuleSyntax`, `noEmit`). Do not invent a second config.

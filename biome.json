@@ -1,5 +1,10 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
 	"javascript": {
 		"formatter": {
 			"semicolons": "asNeeded"
@@ -11,17 +16,6 @@
 		}
 	},
 	"files": {
-		"includes": [
-			"**",
-			"!.venv",
-			"!.vscode",
-			"!.cursor",
-			"!node_modules",
-			"!dist",
-			"!build",
-			"!.git",
-			"!processing",
-			"!tools"
-		]
+		"includes": ["**", "!.cursor", "!tools"]
 	}
 }

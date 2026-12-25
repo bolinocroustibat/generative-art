@@ -11,7 +11,8 @@
 		"dev": "bunx --bun vite",
 		"build": "bunx --bun vite build",
 		"preview": "bunx --bun vite preview",
-		"check": "biome check --write .",
+		"fix": "biome check --write .",
+		"check": "biome check . && tsc --noEmit",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {

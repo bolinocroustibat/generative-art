@@ -6,8 +6,9 @@ TypeScript sketches with p5.js. One piece per folder under `algorithms/`. Shared
 
 - `bun install`
 - `bun run dev` — Vite dev server. `?algorithm=<name>` in the URL overrides `CURRENT_ALGORITHM`.
-- `bun run check` — format and lint with Biome (`biome check --write .`)
-- `bun run typecheck` — type-check with `tsc --noEmit`
+- `bun run fix` — format and lint with Biome, fixing what it can (`biome check --write .`)
+- `bun run check` — Biome without writing, then the type check; exits non-zero on any error
+- `bun run typecheck` — the type check alone (`tsc --noEmit`)
 - `bun scripts/smoke.ts <name> [<name> ...]` — renders each algorithm headless, fails on page errors or a blank canvas, and writes a thumbnail to `output/_smoke/`. Run it on the algorithms you changed; `bun scripts/smoke.ts --changed` picks the ones whose files changed since their last test.
 - Python tools live in `tools/` (own `pyproject.toml`): `uv run --project tools tools/<tool>/main.py` from the repository root. Ruff runs with its defaults (import sorting included).
 

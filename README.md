@@ -36,6 +36,15 @@ You need [Bun](https://bun.sh/) and a modern web browser.
 
 4. Open your browser and navigate to the local URL shown in your terminal (typically `http://localhost:5173`)
 
+### Commands
+
+- `bun run dev`: development server
+- `bun run build`: production build in `dist/`
+- `bun run fix`: format and lint with Biome, fixing what it can
+- `bun run check`: check formatting, lint and types without changing files
+- `bun run typecheck`: check types only, with TypeScript
+- `bun scripts/smoke.ts <name>`: render an algorithm headless and save a thumbnail to `output/_smoke/`
+
 ### Choosing an algorithm
 
 Set `CURRENT_ALGORITHM` in `settings.ts` to an algorithm folder, or to a file within one:
@@ -146,7 +155,7 @@ const sketch = (p: p5) => {
 new p5(sketch)
 ```
 
-Run `bun run check` to format and lint with Biome.
+Then run `bun run fix` and `bun run check`.
 
 ## Credits
 
