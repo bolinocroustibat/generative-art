@@ -1,4 +1,5 @@
 import p5 from "p5"
+import { GRAY_SCOTT_PRESETS, GrayScott } from "../../helpers/grayScott.ts"
 import {
 	getCanvasDimensions,
 	getColorPalette,
@@ -17,23 +18,10 @@ import {
 // background color into a color that changes slowly across the canvas, lit from the top
 // left and sampled bilinearly at full resolution. Drawn over frames.
 
-type Preset = { f: number; k: number }
-
-const PRESETS: Preset[] = [
-	{ f: 0.0367, k: 0.0649 }, // dividing spots
-	{ f: 0.0545, k: 0.062 }, // coral
-	{ f: 0.029, k: 0.057 }, // worms and mazes
-	{ f: 0.037, k: 0.06 }, // fingerprints
-	{ f: 0.039, k: 0.058 }, // holes
-	{ f: 0.026, k: 0.051 }, // waves breaking into spots
-]
-
 const STEPS_PER_FRAME = 40
 // Grid cells simulated beyond each edge of the canvas: patterns line up along the seam where
 // the wrapping grid meets itself, and the margin keeps that seam out of the picture
 const MARGIN = 24
-const DU = 1
-const DV = 0.5
 
 const sketch = (p: p5) => {
 	let seed: number
@@ -41,12 +29,7 @@ const sketch = (p: p5) => {
 	let context: CanvasRenderingContext2D
 	let gw = 0
 	let gh = 0
-	let u = new Float32Array(0)
-	let v = new Float32Array(0)
-	let nu = new Float32Array(0)
-	let nv = new Float32Array(0)
-	let feed = new Float32Array(0)
-	let kill = new Float32Array(0)
+	let sim = new GrayScott(1, 1)
 	let steps = 0
 	let totalSteps = 0
 	let paper: Rgb = [255, 255, 255]
@@ -76,22 +59,17 @@ const sketch = (p: p5) => {
 		gw = Math.ceil(p.width / cell) + 2 * MARGIN
 		gh = Math.ceil(p.height / cell) + 2 * MARGIN
 		const n = gw * gh
-		u = new Float32Array(n).fill(1)
-		v = new Float32Array(n)
-		nu = new Float32Array(n)
-		nv = new Float32Array(n)
-		feed = new Float32Array(n)
-		kill = new Float32Array(n)
+		sim = new GrayScott(gw, gh)
 
 		// Two presets blended by noise
-		const a = p.random(PRESETS)
-		const b = p.random(PRESETS)
+		const a = p.random(GRAY_SCOTT_PRESETS)
+		const b = p.random(GRAY_SCOTT_PRESETS)
 		const det = p.random(0.004, 0.012)
 		for (let j = 0; j < gh; j++) {
 			for (let i = 0; i < gw; i++) {
 				const t = p.constrain((p.noise(i * det, j * det) - 0.35) * 3, 0, 1)
-				feed[j * gw + i] = p.lerp(a.f, b.f, t)
-				kill[j * gw + i] = p.lerp(a.k, b.k, t)
+				sim.feed[j * gw + i] = p.lerp(a.f, b.f, t)
+				sim.kill[j * gw + i] = p.lerp(a.k, b.k, t)
 			}
 		}
 
@@ -101,8 +79,8 @@ const sketch = (p: p5) => {
 				for (let x = Math.floor(cx - r); x <= cx + r; x++) {
 					if ((x - cx) ** 2 + (y - cy) ** 2 > r * r) continue
 					const k = ((y + gh) % gh) * gw + ((x + gw) % gw)
-					u[k] = 0.5
-					v[k] = 0.25 + p.random(0.05)
+					sim.u[k] = 0.5
+					sim.v[k] = 0.25 + p.random(0.05)
 				}
 			}
 		}
@@ -149,36 +127,6 @@ const sketch = (p: p5) => {
 		p.loop()
 	}
 
-	const step = (): void => {
-		const w = gw
-		const h = gh
-		for (let j = 0; j < h; j++) {
-			const jm = ((j - 1 + h) % h) * w
-			const j0 = j * w
-			const jp = ((j + 1) % h) * w
-			for (let i = 0; i < w; i++) {
-				const im = (i - 1 + w) % w
-				const ip = (i + 1) % w
-				const k = j0 + i
-				const uu = u[k]
-				const vv = v[k]
-				const lu =
-					0.2 * (u[j0 + im] + u[j0 + ip] + u[jm + i] + u[jp + i]) +
-					0.05 * (u[jm + im] + u[jm + ip] + u[jp + im] + u[jp + ip]) -
-					uu
-				const lv =
-					0.2 * (v[j0 + im] + v[j0 + ip] + v[jm + i] + v[jp + i]) +
-					0.05 * (v[jm + im] + v[jm + ip] + v[jp + im] + v[jp + ip]) -
-					vv
-				const r = uu * vv * vv
-				nu[k] = uu + DU * lu - r + feed[k] * (1 - uu)
-				nv[k] = vv + DV * lv + r - (feed[k] + kill[k]) * vv
-			}
-		}
-		;[u, nu] = [nu, u]
-		;[v, nv] = [nv, v]
-	}
-
 	// Concentration of V blends the background into the local color, lit by its slope
 	const shade = (val: number, h: number, dx: number, dy: number): Rgb => {
 		const t = p.constrain((val - 0.08) * 4.5, 0, 1)
@@ -198,7 +146,7 @@ const sketch = (p: p5) => {
 		for (let j = 0; j < gh; j++) {
 			for (let i = 0; i < gw; i++) {
 				const k = j * gw + i
-				const c = shade(v[k], hue[k], 0, 0)
+				const c = shade(sim.v[k], hue[k], 0, 0)
 				out[k * 4] = c[0]
 				out[k * 4 + 1] = c[1]
 				out[k * 4 + 2] = c[2]
@@ -229,7 +177,7 @@ const sketch = (p: p5) => {
 		const { width, height } = context.canvas
 		const image = context.createImageData(width, height)
 		const out = image.data
-		const at = (i: number, j: number): number => v[j * gw + i]
+		const at = (i: number, j: number): number => sim.v[j * gw + i]
 		const hueAt = (i: number, j: number): number =>
 			hue[Math.min(gh - 1, j) * gw + Math.min(gw - 1, i)]
 		for (let y = 0; y < height; y++) {
@@ -269,7 +217,7 @@ const sketch = (p: p5) => {
 	p.draw = (): void => {
 		if (!running) return
 		const end = Math.min(totalSteps, steps + STEPS_PER_FRAME)
-		for (; steps < end; steps++) step()
+		for (; steps < end; steps++) sim.step()
 		if (steps >= totalSteps) {
 			running = false
 			drawFinal()

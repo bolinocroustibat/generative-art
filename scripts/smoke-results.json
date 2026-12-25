@@ -3514,9 +3514,9 @@
 	},
 	"nu_sandtopo": {
 		"status": "ok",
-		"fingerprint": "58b7355fbf37",
-		"testedAt": "2026-12-25T14:39:36.622Z",
-		"commit": "86b68a5+uncommitted"
+		"fingerprint": "65c980e98c0d",
+		"testedAt": "2026-12-25T15:02:35.708Z",
+		"commit": "b77a1b0+uncommitted"
 	},
 	"nu_truchet": {
 		"status": "ok",
@@ -3526,9 +3526,9 @@
 	},
 	"nu_turing": {
 		"status": "ok",
-		"fingerprint": "dbebcab88af0",
-		"testedAt": "2026-12-25T14:39:49.282Z",
-		"commit": "86b68a5+uncommitted"
+		"fingerprint": "a827cb827495",
+		"testedAt": "2026-12-25T15:02:22.196Z",
+		"commit": "b77a1b0+uncommitted"
 	},
 	"nude": {
 		"status": "ok",
