@@ -7,12 +7,10 @@ Plans of work to do. This folder is the project's TODO list.
 | [Palettes for fixed-color sketches](fixed-colors-palettes.md) | todo |
 | [Upgrade p5 to 2.4](p5-2-4.md) | todo, waiting for p5 2.4.1 |
 | [nipponflower: unused flower(), and a duplicate port](nipponflower-flowers.md) | todo |
-| [Daily Instagram story](instagram-story.md) | done |
-| [More original pieces](more-original-pieces.md) | done |
 
 ## Convention
 
 - One file per plan, with a kebab-case name (`fixed-colors-palettes.md`).
 - Sections: Context, Approach, Verification. Add others when needed (Known limits, Later…).
-- A `Status:` line under the title (`todo`, `in progress`, `done`). Update it, and the table above,
-  when work starts or ends.
+- A `Status:` line under the title (`todo`, `in progress`). Update it, and the table above, when
+  work starts. When the work is done, delete the plan and its row: git keeps it.
