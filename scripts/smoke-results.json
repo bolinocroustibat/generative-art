@@ -874,9 +874,9 @@
 	},
 	"circulos": {
 		"status": "ok",
-		"fingerprint": "3b52fd6226c0",
-		"testedAt": "2026-12-25T16:24:23.046Z",
-		"commit": "8d7b2a9+uncommitted"
+		"fingerprint": "2d2a5442830e",
+		"testedAt": "2026-12-25T22:14:06.728Z",
+		"commit": "f2a4d55+uncommitted"
 	},
 	"circulos/circulos2": {
 		"status": "ok",
