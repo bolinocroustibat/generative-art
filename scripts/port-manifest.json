@@ -3678,10 +3678,10 @@
 		"source": "processing/2019/generativos/crb",
 		"year": "2019",
 		"piece": "crb",
-		"target": "crb",
-		"tags": ["image:quique.jpg", "lib:toxi"],
+		"target": "photohatch",
+		"tags": ["image:picsum", "lib:toxi"],
 		"status": "ported",
-		"reason": "quique.jpg copied; photo fitted and centered (margins left blank on wide canvases); brightness-matching retry loops capped at 200 tries to avoid hangs; no palette (black strokes only)"
+		"reason": "Renamed photohatch; the original portrait replaced by a random Lorem Picsum photo per seed, shaped like the canvas, with a generated image when offline; brightness-matching retry loops capped at 200 tries to avoid hangs; no palette (black strokes only)"
 	},
 	{
 		"source": "processing/2019/generativos/cubit",

@@ -3,7 +3,10 @@ import {
 	getCanvasDimensions,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
-import imageUrl from "./quique.jpg?url"
+
+// Each seed fetches a random photo, shaped like the canvas, and redraws it as
+// crossing pen hatches: dots are packed tighter where the photo is dark, and
+// every stroke stops where the brightness changes, so edges survive.
 
 type Dot = { x: number; y: number; s: number }
 
@@ -14,11 +17,42 @@ const GRID = 10
 // Retries when looking for a segment end of similar brightness
 const MAX_TRIES = 200
 
-const loadImage = async (url: string): Promise<HTMLImageElement> => {
+// Pixel area of the photo, whatever the canvas's shape
+const PHOTO_AREA = 960 * 960
+
+// A random photo from Lorem Picsum, the same one for a given seed
+const loadPhoto = async (
+	seed: number,
+	width: number,
+	height: number,
+): Promise<HTMLImageElement> => {
 	const img = new Image()
-	img.src = url
+	img.crossOrigin = "anonymous"
+	img.src = `https://picsum.photos/seed/${seed}/${width}/${height}`
 	await img.decode()
 	return img
+}
+
+// Drawn when no photo can be loaded (offline): soft blobs of light and shade
+const fallbackPhoto = (
+	p: p5,
+	ctx: CanvasRenderingContext2D,
+	width: number,
+	height: number,
+): void => {
+	ctx.fillStyle = "#808080"
+	ctx.fillRect(0, 0, width, height)
+	for (let i = 0; i < 40; i++) {
+		const x = p.random(width)
+		const y = p.random(height)
+		const r = p.random(0.1, 0.5) * Math.max(width, height)
+		const v = Math.floor(p.random(255))
+		const g = ctx.createRadialGradient(x, y, 0, x, y, r)
+		g.addColorStop(0, `rgba(${v},${v},${v},0.6)`)
+		g.addColorStop(1, `rgba(${v},${v},${v},0)`)
+		ctx.fillStyle = g
+		ctx.fillRect(0, 0, width, height)
+	}
 }
 
 const sketch = (p: p5) => {
@@ -32,31 +66,50 @@ const sketch = (p: p5) => {
 	let cursor = 0
 	// The drawing transform, set again each frame because the frame resets it
 	let view = new DOMMatrix()
+	// Counts generate calls, so a photo that arrives late is dropped
+	let generation = 0
 
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
 		ctx = p.drawingContext as CanvasRenderingContext2D
+		ctx.canvas.dataset.done = "false"
 
-		const img = await loadImage(imageUrl)
-		iw = img.width
-		ih = img.height
+		seed = p.floor(p.random(999999))
+		void generate()
+	}
+
+	// Loads the seed's photo, shaped like the canvas, and reads its brightness
+	const loadBrightness = async (): Promise<void> => {
+		iw = Math.round(Math.sqrt((PHOTO_AREA * p.width) / p.height))
+		ih = Math.round(PHOTO_AREA / iw)
 		const off = document.createElement("canvas")
 		off.width = iw
 		off.height = ih
 		const offCtx = off.getContext("2d")
-		if (offCtx) {
-			offCtx.drawImage(img, 0, 0)
-			const data = offCtx.getImageData(0, 0, iw, ih).data
-			bright = new Float32Array(iw * ih)
-			for (let i = 0; i < iw * ih; i++) {
-				bright[i] = Math.max(data[i * 4], data[i * 4 + 1], data[i * 4 + 2])
+		if (!offCtx) return
+		try {
+			offCtx.drawImage(await loadPhoto(seed, iw, ih), 0, 0, iw, ih)
+		} catch {
+			fallbackPhoto(p, offCtx, iw, ih)
+		}
+		const data = offCtx.getImageData(0, 0, iw, ih).data
+		bright = new Float32Array(iw * ih)
+		for (let i = 0; i < iw * ih; i++) {
+			bright[i] = Math.max(data[i * 4], data[i * 4 + 1], data[i * 4 + 2])
+		}
+		// Stretched so the 2nd to 98th percentiles span 0-255: dull photos keep
+		// their shapes
+		const sorted = bright.slice().sort()
+		const lo = sorted[Math.floor(sorted.length * 0.02)]
+		const hi = sorted[Math.floor(sorted.length * 0.98)]
+		if (hi - lo > 8) {
+			const k = 255 / (hi - lo)
+			for (let i = 0; i < bright.length; i++) {
+				bright[i] = Math.min(255, Math.max(0, (bright[i] - lo) * k))
 			}
 		}
-
-		seed = p.floor(p.random(999999))
-		generate()
 	}
 
 	// Pixels outside the photo read as black
@@ -67,11 +120,18 @@ const sketch = (p: p5) => {
 		return bright[iy * iw + ix]
 	}
 
-	const generate = (): void => {
+	const generate = async (): Promise<void> => {
+		const run = ++generation
+		p.noLoop()
+		ctx.canvas.dataset.done = "false"
+		p.randomSeed(seed)
+		await loadBrightness()
+		// A newer seed was asked for while this photo loaded
+		if (run !== generation) return
 		p.randomSeed(seed)
 		p.noiseSeed(seed)
 
-		// Drawn in the photo's pixel space, fitted and centered in the canvas
+		// Drawn in the photo's pixel space, which has the canvas's shape
 		const unit = Math.min(p.width / iw, p.height / ih)
 		const density = ctx.canvas.width / p.width
 		ctx.setTransform(1, 0, 0, 1, 0, 0)
@@ -240,9 +300,9 @@ const sketch = (p: p5) => {
 	p.keyPressed = setupKeyboardControls(p, {
 		generateFn: () => {
 			seed = p.floor(p.random(999999))
-			generate()
+			void generate()
 		},
-		algorithmName: "crb",
+		algorithmName: "photohatch",
 	})
 }
 

@@ -1197,12 +1197,6 @@
 		"testedAt": "2026-12-25T09:57:37.510Z",
 		"commit": "7925ba7"
 	},
-	"crb": {
-		"status": "ok",
-		"fingerprint": "d629efd379fa",
-		"testedAt": "2026-12-25T10:03:04.072Z",
-		"commit": "7925ba7"
-	},
 	"cross2": {
 		"status": "ok",
 		"fingerprint": "8c3f1cf639d4",
@@ -4290,6 +4284,12 @@
 		"fingerprint": "03ed93911c80",
 		"testedAt": "2026-12-25T10:29:59.618Z",
 		"commit": "7925ba7"
+	},
+	"photohatch": {
+		"status": "ok",
+		"fingerprint": "a73972cfcf2d",
+		"testedAt": "2026-12-25T19:00:05.650Z",
+		"commit": "05c4208+uncommitted"
 	},
 	"piel": {
 		"status": "ok",
