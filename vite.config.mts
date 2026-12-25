@@ -29,6 +29,9 @@ const GENERIC_HELPERS = new Set(["colorUtils", "index"])
 const HELPER_IMPORT =
 	/from\s+["'](?:\.\.\/)+helpers\/([A-Za-z0-9_]+)(?:\.ts)?["']/g
 
+// An import of a file in the same folder: from "./wordField.ts"
+const LOCAL_IMPORT = /from\s+["']\.\/([A-Za-z0-9_]+)(?:\.ts)?["']/g
+
 type AlgorithmEntry = { id: string; usesPalette: boolean }
 
 // Helpers that call getColorPalette themselves (tratra, tela...)
@@ -44,8 +47,33 @@ const paletteHelpers = async (root: string): Promise<Set<string>> => {
 	return names
 }
 
-// Every file that starts a sketch, as in tools/gallery/main.py. A sketch uses a palette when it
-// calls getColorPalette, or imports a helper that does.
+// Whether a file calls getColorPalette, imports a helper that does, or imports a file of its
+// own folder that does (wordField.ts in nu_word)
+const usesPalette = async (
+	file: string,
+	helpers: Set<string>,
+	seen: Set<string> = new Set(),
+): Promise<boolean> => {
+	if (seen.has(file)) return false
+	seen.add(file)
+	const text = await readFile(file, "utf8")
+	if (text.includes("getColorPalette")) return true
+	for (const match of text.matchAll(HELPER_IMPORT)) {
+		if (match[1] !== undefined && helpers.has(match[1])) return true
+	}
+	for (const match of text.matchAll(LOCAL_IMPORT)) {
+		if (match[1] === undefined) continue
+		const local = path.join(path.dirname(file), `${match[1]}.ts`)
+		try {
+			if (await usesPalette(local, helpers, seen)) return true
+		} catch {
+			// Not a TypeScript file of the folder
+		}
+	}
+	return false
+}
+
+// Every file that starts a sketch, as in tools/gallery/main.py, and whether it uses a palette
 const listAlgorithms = async (root: string): Promise<AlgorithmEntry[]> => {
 	const helpers = await paletteHelpers(root)
 	const algorithmsFolder = path.join(root, "algorithms")
@@ -60,14 +88,9 @@ const listAlgorithms = async (root: string): Promise<AlgorithmEntry[]> => {
 			const text = await readFile(path.join(folderPath, file), "utf8")
 			if (!text.includes("new p5(sketch)")) continue
 			const stem = path.basename(file, ".ts")
-			const imported = [...text.matchAll(HELPER_IMPORT)].map(
-				(match) => match[1],
-			)
 			entries.push({
 				id: stem === "index" ? folder.name : `${folder.name}/${stem}`,
-				usesPalette:
-					text.includes("getColorPalette") ||
-					imported.some((name) => name !== undefined && helpers.has(name)),
+				usesPalette: await usesPalette(path.join(folderPath, file), helpers),
 			})
 		}
 	}
