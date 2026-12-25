@@ -1,10 +1,23 @@
 // Renders each algorithm in a headless browser and fails on errors or a blank canvas.
 // Usage: bun scripts/smoke.ts <algorithm> [<algorithm> ...]
+//        bun scripts/smoke.ts --changed   (only algorithms new or changed since their last test)
+// Each result goes to scripts/smoke-results.json with the date and a fingerprint of the
+// algorithm's files (its folder and data/palettes/<folder>.ts) at test time.
 // Thumbnails go to output/_smoke/<algorithm>.png.
 // Set SMOKE_URL to reuse a running dev server instead of starting one.
 // A sketch that draws over several frames sets canvas.dataset.done = "false" while drawing
-// and "true" when finished; the check then waits up to SMOKE_MAX_WAIT_MS for it.
+// and "true" when finished; the check then waits up to SMOKE_MAX_WAIT_MS (5 min) for it.
+// SMOKE_CANVAS_WAIT_MS (30 s) bounds the wait for the canvas itself.
 
+import { execSync } from "node:child_process"
+import { createHash } from "node:crypto"
+import {
+	existsSync,
+	readdirSync,
+	readFileSync,
+	statSync,
+	writeFileSync,
+} from "node:fs"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -12,20 +25,132 @@ import { chromium } from "playwright"
 import { createServer } from "vite"
 
 const RENDER_WAIT_MS = Number(process.env.SMOKE_WAIT_MS ?? 2500)
-const MAX_PROGRESSIVE_WAIT_MS = Number(process.env.SMOKE_MAX_WAIT_MS ?? 180000)
+// Upper bounds only: a fast sketch moves on as soon as its canvas is up or its drawing is done.
+// A slow one-frame picture can block the page for several seconds before the canvas shows.
+const CANVAS_WAIT_MS = Number(process.env.SMOKE_CANVAS_WAIT_MS ?? 30000)
+const MAX_PROGRESSIVE_WAIT_MS = Number(process.env.SMOKE_MAX_WAIT_MS ?? 300000)
 const MIN_FOREGROUND_RATIO = 0.005
 
 type Result = { name: string; ok: boolean; reason?: string }
 
-const names = process.argv.slice(2)
-if (names.length === 0) {
-	console.error("Usage: bun scripts/smoke.ts <algorithm> [<algorithm> ...]")
-	process.exit(2)
+type SmokeRecord = {
+	status: "ok" | "fail"
+	reason?: string
+	note?: string // set by hand, e.g. why a "blank canvas" is a sparse picture
+	fingerprint: string
+	testedAt: string
+	commit: string
 }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const outputDir = path.join(root, "output", "_smoke")
+const resultsPath = path.join(root, "scripts", "smoke-results.json")
 await mkdir(outputDir, { recursive: true })
+
+// Thumbnails and results must come from each algorithm's own palette
+const settings = readFileSync(path.join(root, "settings.ts"), "utf8")
+if (/^export const COLOR_PALETTE/m.test(settings)) {
+	console.error(
+		"COLOR_PALETTE is set in settings.ts: comment it out before running the smoke check",
+	)
+	process.exit(2)
+}
+
+// Every runnable algorithm: an index.ts or variant file ending with new p5(sketch)
+const discoverIds = (): string[] => {
+	const ids: string[] = []
+	const algorithms = path.join(root, "algorithms")
+	for (const folder of readdirSync(algorithms).sort()) {
+		const dir = path.join(algorithms, folder)
+		for (const file of readdirSync(dir).filter((f) => f.endsWith(".ts"))) {
+			const code = readFileSync(path.join(dir, file), "utf8")
+			if (!/new p5\(sketch\)\s*$/.test(code)) continue
+			ids.push(file === "index.ts" ? folder : `${folder}/${file.slice(0, -3)}`)
+		}
+	}
+	return ids
+}
+
+// Hash of the algorithm's folder (all its files) and its palette file.
+// Shared helpers are not included: after changing one, test the algorithms that import it.
+const fingerprint = (id: string): string => {
+	const folder = id.split("/")[0] ?? id
+	const dir = path.join(root, "algorithms", folder)
+	const files = (readdirSync(dir, { recursive: true }) as string[])
+		.sort()
+		.map((f) => path.join(dir, f))
+		.filter((f) => statSync(f).isFile())
+	const palette = path.join(root, "data", "palettes", `${folder}.ts`)
+	if (existsSync(palette)) files.push(palette)
+	const hash = createHash("sha256")
+	for (const file of files) {
+		hash.update(path.relative(root, file))
+		hash.update(readFileSync(file))
+	}
+	return hash.digest("hex").slice(0, 12)
+}
+
+const loadResults = (): Partial<Record<string, SmokeRecord>> => {
+	if (!existsSync(resultsPath)) return {}
+	return JSON.parse(readFileSync(resultsPath, "utf8"))
+}
+
+const commit = (() => {
+	try {
+		const head = execSync("git rev-parse --short HEAD", { cwd: root })
+			.toString()
+			.trim()
+		const dirty = execSync(
+			"git status --porcelain -- algorithms data/palettes",
+			{
+				cwd: root,
+			},
+		)
+			.toString()
+			.trim()
+		return dirty ? `${head}+uncommitted` : head
+	} catch {
+		return "unknown"
+	}
+})()
+
+// Read, merge and write back right away, so parallel runs and aborted runs keep their results
+const saveResult = (id: string, ok: boolean, reason?: string): void => {
+	const results = loadResults()
+	const previous = results[id]
+	const print = fingerprint(id)
+	results[id] = {
+		status: ok ? "ok" : "fail",
+		...(reason ? { reason } : {}),
+		...(previous?.note && previous.fingerprint === print
+			? { note: previous.note }
+			: {}),
+		fingerprint: print,
+		testedAt: new Date().toISOString(),
+		commit,
+	}
+	const sorted = Object.fromEntries(
+		Object.entries(results).sort(([a], [b]) => a.localeCompare(b)),
+	)
+	writeFileSync(resultsPath, `${JSON.stringify(sorted, null, "\t")}\n`)
+}
+
+const args = process.argv.slice(2)
+let names = args.filter((arg) => !arg.startsWith("--"))
+if (args.includes("--changed")) {
+	const results = loadResults()
+	names = discoverIds().filter(
+		(id) => results[id]?.fingerprint !== fingerprint(id),
+	)
+	console.log(`${names.length} algorithms new or changed since their last test`)
+	if (names.length === 0) process.exit(0)
+}
+if (names.length === 0) {
+	console.error(
+		"Usage: bun scripts/smoke.ts <algorithm> [<algorithm> ...] | --changed",
+	)
+	process.exit(2)
+}
 
 let baseUrl = process.env.SMOKE_URL
 const server = baseUrl
@@ -69,6 +194,8 @@ const check = async (name: string): Promise<Result> => {
 	const page = await browser.newPage({
 		viewport: { width: 1600, height: 1100 },
 	})
+	// Screenshots and attribute reads wait for a page busy drawing, too
+	page.setDefaultTimeout(2 * CANVAS_WAIT_MS)
 	const errors: string[] = []
 	page.on("pageerror", (error) => errors.push(error.message))
 	page.on("console", (message) => {
@@ -77,7 +204,7 @@ const check = async (name: string): Promise<Result> => {
 	try {
 		await page.goto(`${baseUrl}?algorithm=${encodeURIComponent(name)}`)
 		const canvas = page.locator("canvas").first()
-		await canvas.waitFor({ timeout: 10000 })
+		await canvas.waitFor({ timeout: CANVAS_WAIT_MS })
 		await page.waitForTimeout(RENDER_WAIT_MS)
 		// Sketches that draw over several frames set canvas.dataset.done to "false", then "true".
 		if ((await canvas.getAttribute("data-done")) === "false") {
@@ -115,6 +242,7 @@ const results: Result[] = []
 for (const name of names) {
 	const result = await check(name)
 	results.push(result)
+	saveResult(name, result.ok, result.reason)
 	console.log(
 		result.ok ? `ok    ${name}` : `FAIL  ${name}: ${result.reason ?? ""}`,
 	)

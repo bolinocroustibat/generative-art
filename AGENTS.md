@@ -7,7 +7,7 @@ TypeScript sketches with p5.js. One piece per folder under `algorithms/`. Shared
 - `bun install`
 - `bun run dev` — Vite dev server. `?algorithm=<name>` in the URL overrides `CURRENT_ALGORITHM`.
 - `bun run check` — format and lint with Biome (`biome check --write .`)
-- `bun scripts/smoke.ts <name> [<name> ...]` — renders each algorithm headless, fails on page errors or a blank canvas, and writes a thumbnail to `output/_smoke/`. Run it after changing an algorithm or a helper.
+- `bun scripts/smoke.ts <name> [<name> ...]` — renders each algorithm headless, fails on page errors or a blank canvas, and writes a thumbnail to `output/_smoke/`. Run it on the algorithms you changed; `bun scripts/smoke.ts --changed` picks the ones whose files changed since their last test.
 - Python tools live in `tools/` (own `pyproject.toml`): `uv run --project tools tools/<tool>/main.py` from the repository root. Ruff runs with its defaults (import sorting included).
 
 Compiler flags live in `tsconfig.json`. Do not copy them into instructions.
@@ -75,6 +75,11 @@ new p5(sketch)
 
 ## Checking a change
 
+- Avoid rerunning the smoke check on every algorithm: a full run of about 960 sketches takes about an hour. Test only what changed, as far as possible.
+- `scripts/smoke-results.json` records each algorithm's last test: `status`, `reason`, `testedAt`, `commit`, and a `fingerprint` of its folder and its `data/palettes/<folder>.ts`. An algorithm whose fingerprint still matches does not need a new test; `--changed` skips it. Commit the file with the change it records.
+- The fingerprint does not cover `helpers/`, `main.ts`, or p5 itself. After changing a helper, test the algorithms that import it (`grep -rl <helper> algorithms`). Run everything only after a change that reaches every sketch, such as a p5 upgrade or a change to `getColorPalette`.
+- A `note` in `scripts/smoke-results.json` explains a known failure (a sparse picture flagged as blank, a sketch too slow for the default waits) and is kept until the algorithm's files change. Read it before debugging that failure.
+- The smoke check refuses to run while `COLOR_PALETTE` is set in `settings.ts`: thumbnails and results must use each algorithm's own palette.
 - The smoke check flags sparse pictures as blank (below 0.5% foreground pixels). Look at the thumbnail before treating it as a bug.
 - Under load the smoke check can time out or report "Element is not attached". Rerun the failing names alone before debugging.
 - To prove a refactor does not change a picture, render before and after with `Math.random` replaced by a fixed-seed generator (Playwright `page.addInitScript`) and compare the PNGs. Render the baseline twice: a sketch that differs between two baseline runs cannot be compared this way.

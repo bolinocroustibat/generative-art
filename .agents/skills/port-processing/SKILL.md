@@ -93,4 +93,4 @@ bun scripts/smoke.ts <piece>   # headless render; thumbnail in output/_smoke/<pi
 
 ## Progressive rendering
 
-If a still takes too long for one frame, draw it over several frames in `p.draw` like the original. Set `canvas.dataset.done = "false"` when `generate()` starts, and `"true"` plus `p.noLoop()` when it is finished (see `algorithms/arbolito/index.ts`). `scripts/smoke.ts` waits for that flag, up to `SMOKE_MAX_WAIT_MS` (180 s by default).
+If a still takes too long for one frame, draw it over several frames in `p.draw` like the original. Set `canvas.dataset.done = "false"` when `generate()` starts, and `"true"` plus `p.noLoop()` when it is finished (see `algorithms/arbolito/index.ts`). `scripts/smoke.ts` waits for that flag, up to `SMOKE_MAX_WAIT_MS` (5 min by default).
