@@ -49,7 +49,7 @@ You need [Bun](https://bun.sh/) and a modern web browser.
 
 ### Exploring
 
-The root page, `index.html`, is the explorer. Each load draws a random algorithm with a random palette and writes both in the URL (`/?algorithm=paper/paper2&palette=bauhaus`), so a URL can be shared or bookmarked. Its panel searches the algorithms and the palettes, draws either at random, or goes back to the algorithm's own palette (`?palette=own`). Algorithms with fixed colors take no palette.
+The root page, `index.html`, is the explorer. Each load draws a random algorithm with a random palette and writes both in the URL (`/?algo=paper/paper2&palette=bauhaus`), so a URL can be shared or bookmarked. Its panel searches the algorithms and the palettes, draws either at random, or goes back to the algorithm's own palette (`?palette=own`). Algorithms with fixed colors take no palette.
 
 ### Choosing an algorithm
 

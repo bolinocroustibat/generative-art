@@ -74,7 +74,7 @@ const escapeHtml = (text: string): string =>
 // 250 px, where Instagram puts its reply bar.
 const storyHtml = (png: Buffer, algorithm: string): string => {
 	const image = `data:image/png;base64,${png.toString("base64")}`
-	const url = `${site}?algorithm=${algorithm}`.replace(/^https?:\/\//, "")
+	const url = `${site}?algo=${algorithm}`.replace(/^https?:\/\//, "")
 	return `<!doctype html>
 <html><head><style>
 	@font-face { font-family: "Heros"; font-weight: 400; src: url(${FONT_REGULAR}); }

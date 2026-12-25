@@ -1,5 +1,6 @@
 // Entry point of index.html: a random algorithm with a random palette, and a panel to choose them.
-// One sketch per page load: every choice rewrites the query (?algorithm=&palette=) and reloads.
+// One sketch per page load: every choice rewrites the query (?algo=&palette=) and reloads.
+// ?algorithm= is still read, so older links keep working.
 import { type AlgorithmEntry, algorithms } from "virtual:algorithms"
 import { colorPalettes } from "./data/colorsPalettes.ts"
 import { OWN_PALETTE } from "./helpers/colorUtils.ts"
@@ -32,7 +33,7 @@ const paletteFor = (
 }
 
 const queryFor = (algorithm: string, palette: string | undefined): string => {
-	const params = new URLSearchParams({ algorithm })
+	const params = new URLSearchParams({ algo: algorithm })
 	if (palette) params.set("palette", palette)
 	// A slash is allowed in a query: "paper/paper2" reads better than "paper%2Fpaper2"
 	return `?${params.toString().replaceAll("%2F", "/")}`
@@ -61,7 +62,8 @@ const fillList = (list: HTMLDataListElement, values: string[]): void => {
 const start = async (): Promise<void> => {
 	const params = new URLSearchParams(window.location.search)
 	const current =
-		algorithmsById.get(params.get("algorithm") ?? "") ?? pick(algorithms)
+		algorithmsById.get(params.get("algo") ?? params.get("algorithm") ?? "") ??
+		pick(algorithms)
 	if (!current) throw new Error("No algorithm to show")
 
 	const requested = params.get("palette")
