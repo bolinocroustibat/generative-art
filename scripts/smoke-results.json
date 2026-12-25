@@ -3516,6 +3516,12 @@
 		"testedAt": "2026-12-25T16:18:40.389Z",
 		"commit": "dde70c6+uncommitted"
 	},
+	"nu_contourmap": {
+		"status": "ok",
+		"fingerprint": "acc32109f073",
+		"testedAt": "2026-12-25T18:54:33.026Z",
+		"commit": "8f7ff49+uncommitted"
+	},
 	"nu_dla": {
 		"status": "ok",
 		"fingerprint": "82ba0ac0e5a3",
@@ -3588,6 +3594,12 @@
 		"testedAt": "2026-12-25T14:39:23.476Z",
 		"commit": "86b68a5+uncommitted"
 	},
+	"nu_paperhills": {
+		"status": "ok",
+		"fingerprint": "ebde29b917cc",
+		"testedAt": "2026-12-25T18:54:40.066Z",
+		"commit": "8f7ff49+uncommitted"
+	},
 	"nu_pelospack": {
 		"status": "ok",
 		"fingerprint": "b984979fb4aa",
@@ -3603,8 +3615,8 @@
 	"nu_ridges": {
 		"status": "ok",
 		"fingerprint": "927ee5690394",
-		"testedAt": "2026-12-25T16:18:43.495Z",
-		"commit": "dde70c6+uncommitted"
+		"testedAt": "2026-12-25T17:11:18.850Z",
+		"commit": "c67c508+uncommitted"
 	},
 	"nu_rivers": {
 		"status": "ok",
@@ -3665,6 +3677,12 @@
 		"fingerprint": "ce1467d7f2fb",
 		"testedAt": "2026-12-25T15:03:14.963Z",
 		"commit": "b77a1b0+uncommitted"
+	},
+	"nu_ukiyo": {
+		"status": "ok",
+		"fingerprint": "99b2463e9e71",
+		"testedAt": "2026-12-25T18:54:37.000Z",
+		"commit": "8f7ff49+uncommitted"
 	},
 	"nu_wfcpipes": {
 		"status": "ok",
