@@ -202,7 +202,8 @@ const check = async (name: string): Promise<Result> => {
 		if (message.type() === "error") errors.push(message.text())
 	})
 	try {
-		await page.goto(`${baseUrl}?algorithm=${encodeURIComponent(name)}`)
+		// dev.html: the page settings.ts drives, with each algorithm's own palette
+		await page.goto(`${baseUrl}dev.html?algorithm=${encodeURIComponent(name)}`)
 		const canvas = page.locator("canvas").first()
 		await canvas.waitFor({ timeout: CANVAS_WAIT_MS })
 		await page.waitForTimeout(RENDER_WAIT_MS)

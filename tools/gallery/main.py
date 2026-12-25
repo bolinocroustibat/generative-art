@@ -59,7 +59,7 @@ def main() -> None:
             f"Thumbnails of all {len(names)} algorithms, sorted by name. Each sheet is a 6-column"
             " grid, read left to right, top to bottom; the list under it gives the name of each"
             " thumbnail. Set `CURRENT_ALGORITHM` in `settings.ts` to a name, or open the dev"
-            " server with `?algorithm=<name>`, to run that algorithm."
+            " server's `/dev.html?algorithm=<name>`, to run that algorithm with its own palette."
         ),
         "",
     ]

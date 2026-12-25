@@ -3526,9 +3526,9 @@
 	},
 	"oleone/oleoneMotion": {
 		"status": "ok",
-		"fingerprint": "b6201261f983",
-		"testedAt": "2026-12-25T10:25:42.234Z",
-		"commit": "7925ba7"
+		"fingerprint": "ab28272bfd45",
+		"testedAt": "2026-12-25T13:25:24.282Z",
+		"commit": "907e626"
 	},
 	"onduwave": {
 		"status": "ok",
@@ -3623,8 +3623,8 @@
 	"order/order3Motion": {
 		"status": "ok",
 		"fingerprint": "a9f3939f731d",
-		"testedAt": "2026-12-25T10:27:32.633Z",
-		"commit": "7925ba7"
+		"testedAt": "2026-12-25T13:25:32.181Z",
+		"commit": "907e626"
 	},
 	"order/order4": {
 		"status": "ok",
@@ -3761,8 +3761,8 @@
 	"paper": {
 		"status": "ok",
 		"fingerprint": "71ad44a02ed2",
-		"testedAt": "2026-12-25T10:26:25.027Z",
-		"commit": "7925ba7"
+		"testedAt": "2026-12-25T13:25:14.776Z",
+		"commit": "907e626"
 	},
 	"paper/paper2": {
 		"status": "ok",
@@ -5462,8 +5462,8 @@
 	"tratrab": {
 		"status": "ok",
 		"fingerprint": "abe62b925490",
-		"testedAt": "2026-12-25T10:37:20.346Z",
-		"commit": "7925ba7"
+		"testedAt": "2026-12-25T13:25:35.192Z",
+		"commit": "907e626"
 	},
 	"trespapeles": {
 		"status": "ok",

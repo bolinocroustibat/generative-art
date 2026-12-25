@@ -1,0 +1,65 @@
+/* The explorer's panel, over the top-right corner of the page */
+.explorer {
+	position: fixed;
+	top: 12px;
+	right: 12px;
+	z-index: 10;
+	width: 260px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	background: rgb(255 255 255 / 0.92);
+	box-shadow: 0 2px 12px rgb(0 0 0 / 0.18);
+	font:
+		13px / 1.4 system-ui,
+		sans-serif;
+	color: #222;
+}
+
+.explorer summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.explorer-form {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.explorer label {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.explorer input {
+	padding: 4px 6px;
+	border: 1px solid #bbb;
+	border-radius: 4px;
+	font: inherit;
+}
+
+.explorer-buttons {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4px;
+}
+
+.explorer button {
+	padding: 4px 6px;
+	border: 1px solid #bbb;
+	border-radius: 4px;
+	background: #f6f6f6;
+	font: inherit;
+	cursor: pointer;
+}
+
+.explorer button:hover:not(:disabled) {
+	background: #e8e8e8;
+}
+
+.explorer :disabled {
+	opacity: 0.5;
+	cursor: default;
+}

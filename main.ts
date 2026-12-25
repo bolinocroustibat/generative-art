@@ -1,5 +1,6 @@
-// Main entry point for the generative art project
-import { CURRENT_ALGORITHM } from "./settings"
+// Entry point of dev.html, the page settings.ts drives
+import { loadAlgorithm } from "./helpers/loadAlgorithm.ts"
+import { CURRENT_ALGORITHM } from "./settings.ts"
 
 // In dev, ?algorithm=name overrides the setting (used by scripts/smoke.ts)
 const queryAlgorithm = import.meta.env.DEV
@@ -9,13 +10,7 @@ const algorithm = queryAlgorithm ?? CURRENT_ALGORITHM
 
 console.log(`Loading algorithm: "${algorithm}"`)
 
-// Handle file paths within algorithm folders
-const algorithmPath = algorithm.includes("/")
-	? `./algorithms/${algorithm}.ts`
-	: `./algorithms/${algorithm}/index.ts`
-
-// Dynamically import the selected algorithm
-import(/* @vite-ignore */ algorithmPath)
+loadAlgorithm(algorithm)
 	.then(() => {
 		console.log(`Algorithm "${algorithm}" loaded successfully.`)
 	})

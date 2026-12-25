@@ -5,7 +5,7 @@ TypeScript sketches with p5.js. One piece per folder under `algorithms/`. Shared
 ## Commands
 
 - `bun install`
-- `bun run dev` — Vite dev server. `?algorithm=<name>` in the URL overrides `CURRENT_ALGORITHM`.
+- `bun run dev` — Vite dev server. `/` is the explorer (`index.html`, `explorer.ts`): a random algorithm and palette, chosen with `?algorithm=<name>&palette=<name>` (`own` = the algorithm's own palette). `/dev.html` is the test page (`main.ts`): `CURRENT_ALGORITHM`, overridden by `?algorithm=<name>`. Algorithms load through `helpers/loadAlgorithm.ts`, which `vite build` can bundle; never import one from a computed path.
 - `bun run fix` — format and lint with Biome, fixing what it can (`biome check --write .`)
 - `bun run check` — Biome without writing, then the type check; exits non-zero on any error
 - `bun run typecheck` — the type check alone (`tsc --noEmit`)

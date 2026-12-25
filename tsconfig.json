@@ -18,10 +18,12 @@
 	"include": [
 		"algorithms",
 		"data",
+		"explorer.ts",
 		"helpers",
 		"scripts",
 		"main.ts",
 		"settings.ts",
-		"vite.config.mts"
+		"vite.config.mts",
+		"virtual-algorithms.d.ts"
 	]
 }

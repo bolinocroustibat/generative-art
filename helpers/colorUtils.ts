@@ -13,8 +13,17 @@ export const rgbToHex = (rgb: [number, number, number]): string => {
 		.join("")}`
 }
 
-// COLOR_PALETTE in settings.ts is optional: commented out, each algorithm uses its own palette
+// ?palette=own asks for the algorithm's own palette, even when settings.ts sets COLOR_PALETTE
+export const OWN_PALETTE = "own"
+
+// ?palette= in the URL (set by the explorer), then COLOR_PALETTE in settings.ts, which is
+// optional: commented out, each algorithm uses its own palette
 const configuredPalette = (): string | undefined => {
+	if (typeof window !== "undefined") {
+		const query = new URLSearchParams(window.location.search).get("palette")
+		if (query === OWN_PALETTE) return undefined
+		if (query) return query
+	}
 	const value = (settings as { COLOR_PALETTE?: string }).COLOR_PALETTE
 	return value || undefined
 }
@@ -29,8 +38,9 @@ const algorithmPalette = (): string[] | undefined => {
 }
 
 /**
- * Returns the palette to draw with, in this order: the name passed in, COLOR_PALETTE from
- * settings.ts, the palette of the algorithm on screen, then the "default" palette.
+ * Returns the palette to draw with, in this order: the name passed in, ?palette= in the URL,
+ * COLOR_PALETTE from settings.ts, the palette of the algorithm on screen, then the "default"
+ * palette. ?palette=own skips COLOR_PALETTE.
  * A name that is not a local palette is looked up in the movies palettes API.
  * @throws Error if a named palette is neither local nor in the movies API
  */

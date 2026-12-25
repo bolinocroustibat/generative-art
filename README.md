@@ -34,7 +34,7 @@ You need [Bun](https://bun.sh/) and a modern web browser.
    bun run dev
    ```
 
-4. Open your browser and navigate to the local URL shown in your terminal (typically `http://localhost:5173`)
+4. Open your browser and navigate to the local URL shown in your terminal (typically `http://localhost:5173`). It opens the explorer: a random algorithm with a random palette, and a panel to choose both.
 
 ### Commands
 
@@ -45,16 +45,20 @@ You need [Bun](https://bun.sh/) and a modern web browser.
 - `bun run typecheck`: check types only, with TypeScript
 - `bun scripts/smoke.ts <name>`: render an algorithm headless and save a thumbnail to `output/_smoke/`
 
+### Exploring
+
+The root page, `index.html`, is the explorer. Each load draws a random algorithm with a random palette and writes both in the URL (`/?algorithm=paper/paper2&palette=bauhaus`), so a URL can be shared or bookmarked. Its panel searches the algorithms and the palettes, draws either at random, or goes back to the algorithm's own palette (`?palette=own`). Algorithms with fixed colors take no palette.
+
 ### Choosing an algorithm
 
-Set `CURRENT_ALGORITHM` in `settings.ts` to an algorithm folder, or to a file within one:
+`dev.html` shows the algorithm chosen in `settings.ts`, with its own palette. Set `CURRENT_ALGORITHM` in `settings.ts` to an algorithm folder, or to a file within one:
 
 ```typescript
 export const CURRENT_ALGORITHM = "paper"        // algorithms/paper/index.ts
 export const CURRENT_ALGORITHM = "paper/paper2" // algorithms/paper/paper2.ts
 ```
 
-With the development server running, you can also add `?algorithm=<name>` to the URL (`http://localhost:5173/?algorithm=paper/paper2`). It takes precedence over the setting.
+With the development server running, you can also add `?algorithm=<name>` to the URL (`http://localhost:5173/dev.html?algorithm=paper/paper2`). It takes precedence over the setting.
 
 ### Keyboard controls
 
@@ -81,7 +85,7 @@ If these constants are commented out, the canvas will use the window dimensions.
 
 Each algorithm draws with its own palette, from `data/palettes/<algorithm>.ts`. A variant uses the palette named after its file (`circulos/circulos2` uses `circulos2` in `data/palettes/circulos.ts`), or its algorithm's palette if it has none. An algorithm without a palette uses `default`, from `data/colorsPalettes.ts`.
 
-To use one palette everywhere, set `COLOR_PALETTE` in `settings.ts`. It is commented out by default:
+To use one palette everywhere on `dev.html`, set `COLOR_PALETTE` in `settings.ts`. It is commented out by default:
 
 ```typescript
 // export const COLOR_PALETTE = "eyes001"
@@ -105,6 +109,7 @@ generative-art/
 │   ├── delaunay.ts          # Delaunay triangulation
 │   ├── index.ts             # Central export file for all helpers
 │   ├── keyboardControls.ts  # Keyboard interaction utilities
+│   ├── loadAlgorithm.ts     # Loads an algorithm by id, in dev and in the build
 │   ├── moviesPalettesApi.ts # Palettes from the movies palettes API
 │   ├── outputPath.ts        # File names for saved images and videos
 │   ├── processingShader.ts  # Processing texture shaders as p5 filters
@@ -113,8 +118,12 @@ generative-art/
 │   ├── simplexNoise.ts      # Simplex noise matching toxiclibs
 │   └── webgl.ts             # Shader compiling and matrix utilities for raw WebGL
 ├── settings.ts              # Global settings (algorithm selection, canvas dimensions, palette)
-├── main.ts                  # Main entry point that loads the selected algorithm
-├── index.html               # Main HTML entry point
+├── main.ts                  # Entry point of dev.html: loads the algorithm chosen in settings.ts
+├── dev.html                 # Page that shows the algorithm chosen in settings.ts
+├── index.html               # The explorer: random algorithm and palette, with a panel
+├── explorer.ts              # Entry point of the explorer
+├── explorer.css             # Styles of the explorer's panel
+├── virtual-algorithms.d.ts  # Types of the algorithm list that vite.config.mts serves
 └── style.css                # Global styles
 ```
 

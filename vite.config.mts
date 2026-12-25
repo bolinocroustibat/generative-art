@@ -1,8 +1,97 @@
-import { mkdir, writeFile } from "node:fs/promises"
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 import type { IncomingMessage, ServerResponse } from "node:http"
 import path from "node:path"
 import type { Plugin } from "vite"
 import { defineConfig } from "vite"
+
+const ALGORITHMS_MODULE = "virtual:algorithms"
+const RESOLVED_ALGORITHMS_MODULE = `\0${ALGORITHMS_MODULE}`
+
+// Helpers that every sketch imports for other reasons: they don't make a sketch use a palette
+const GENERIC_HELPERS = new Set(["colorUtils", "index"])
+
+// An import of a single helper file: from "../../helpers/tratra.ts"
+const HELPER_IMPORT =
+	/from\s+["'](?:\.\.\/)+helpers\/([A-Za-z0-9_]+)(?:\.ts)?["']/g
+
+type AlgorithmEntry = { id: string; usesPalette: boolean }
+
+// Helpers that call getColorPalette themselves (tratra, tela...)
+const paletteHelpers = async (root: string): Promise<Set<string>> => {
+	const folder = path.join(root, "helpers")
+	const names = new Set<string>()
+	for (const file of await readdir(folder)) {
+		const name = path.basename(file, ".ts")
+		if (!file.endsWith(".ts") || GENERIC_HELPERS.has(name)) continue
+		const text = await readFile(path.join(folder, file), "utf8")
+		if (text.includes("getColorPalette")) names.add(name)
+	}
+	return names
+}
+
+// Every file that starts a sketch, as in tools/gallery/main.py. A sketch uses a palette when it
+// calls getColorPalette, or imports a helper that does.
+const listAlgorithms = async (root: string): Promise<AlgorithmEntry[]> => {
+	const helpers = await paletteHelpers(root)
+	const algorithmsFolder = path.join(root, "algorithms")
+	const entries: AlgorithmEntry[] = []
+	for (const folder of await readdir(algorithmsFolder, {
+		withFileTypes: true,
+	})) {
+		if (!folder.isDirectory()) continue
+		const folderPath = path.join(algorithmsFolder, folder.name)
+		for (const file of await readdir(folderPath)) {
+			if (!file.endsWith(".ts")) continue
+			const text = await readFile(path.join(folderPath, file), "utf8")
+			if (!text.includes("new p5(sketch)")) continue
+			const stem = path.basename(file, ".ts")
+			const imported = [...text.matchAll(HELPER_IMPORT)].map(
+				(match) => match[1],
+			)
+			entries.push({
+				id: stem === "index" ? folder.name : `${folder.name}/${stem}`,
+				usesPalette:
+					text.includes("getColorPalette") ||
+					imported.some((name) => name !== undefined && helpers.has(name)),
+			})
+		}
+	}
+	return entries.sort((a, b) =>
+		a.id.toLowerCase().localeCompare(b.id.toLowerCase()),
+	)
+}
+
+// virtual:algorithms, the list the explorer draws from. Rebuilt when a sketch or helper changes.
+const algorithmsPlugin = (): Plugin => {
+	let root = process.cwd()
+	return {
+		name: "algorithms-list",
+		configResolved(config) {
+			root = config.root
+		},
+		resolveId(id) {
+			return id === ALGORITHMS_MODULE ? RESOLVED_ALGORITHMS_MODULE : undefined
+		},
+		async load(id) {
+			if (id !== RESOLVED_ALGORITHMS_MODULE) return undefined
+			const entries = await listAlgorithms(root)
+			return `export const algorithms = ${JSON.stringify(entries)}\n`
+		},
+		configureServer(server) {
+			const watched = [
+				path.join(root, "algorithms") + path.sep,
+				path.join(root, "helpers") + path.sep,
+			]
+			server.watcher.on("all", (_event, file) => {
+				if (!file.endsWith(".ts")) return
+				if (!watched.some((folder) => file.startsWith(folder))) return
+				const graph = server.environments.client.moduleGraph
+				const module = graph.getModuleById(RESOLVED_ALGORITHMS_MODULE)
+				if (module) graph.invalidateModule(module)
+			})
+		},
+	}
+}
 
 const OUTPUT_FILE =
 	/^output\/[A-Za-z0-9][A-Za-z0-9_-]*\/(?:[A-Za-z0-9][A-Za-z0-9_-]*_)?\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.png$/
@@ -89,5 +178,14 @@ const saveOutputPlugin = (): Plugin => {
 }
 
 export default defineConfig({
-	plugins: [saveOutputPlugin()],
+	plugins: [saveOutputPlugin(), algorithmsPlugin()],
+	build: {
+		// index.html: the explorer, at the site's root. dev.html: the page settings.ts drives.
+		rolldownOptions: {
+			input: {
+				index: path.resolve(import.meta.dirname, "index.html"),
+				dev: path.resolve(import.meta.dirname, "dev.html"),
+			},
+		},
+	},
 })

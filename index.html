@@ -2,10 +2,33 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Generative Art</title>
 		<link rel="stylesheet" href="style.css">
+		<link rel="stylesheet" href="explorer.css">
 	</head>
 	<body>
-		<script type="module" src="main.ts"></script>
+		<details class="explorer" id="explorer-panel" open>
+			<summary>Explorer</summary>
+			<div class="explorer-form">
+				<label>
+					Algorithm
+					<input id="explorer-algorithm" list="explorer-algorithms" autocomplete="off" spellcheck="false" />
+				</label>
+				<datalist id="explorer-algorithms"></datalist>
+				<label>
+					Palette
+					<input id="explorer-palette" list="explorer-palettes" autocomplete="off" spellcheck="false" />
+				</label>
+				<datalist id="explorer-palettes"></datalist>
+				<div class="explorer-buttons">
+					<button type="button" id="explorer-random-algorithm">Random algorithm</button>
+					<button type="button" id="explorer-random-palette">Random palette</button>
+					<button type="button" id="explorer-random-both">Random both</button>
+					<button type="button" id="explorer-own-palette" title="The algorithm's own palette">Own palette</button>
+				</div>
+			</div>
+		</details>
+		<script type="module" src="explorer.ts"></script>
 	</body>
 </html>
