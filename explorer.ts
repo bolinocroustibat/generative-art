@@ -1,20 +1,25 @@
 // Entry point of index.html: a random algorithm with a random palette, and a panel to choose them.
-// One sketch per page load: every choice rewrites the query (?algo=&palette=) and reloads.
+// One sketch per page load: every choice rewrites the query (?algo=&palette=&seed=) and reloads.
+// A new palette keeps the seed; a new algorithm draws a new one.
 // ?algorithm= is still read, so older links keep working.
 import { type AlgorithmEntry, algorithms } from "virtual:algorithms"
 import { colorPalettes } from "./data/colorsPalettes.ts"
 import { OWN_PALETTE } from "./helpers/colorUtils.ts"
 import { loadAlgorithm } from "./helpers/loadAlgorithm.ts"
+import { installSeededRandom, readPageSeed } from "./helpers/pageSeed.ts"
 
 const paletteNames = Object.keys(colorPalettes).sort((a, b) =>
 	a.toLowerCase().localeCompare(b.toLowerCase()),
 )
 const algorithmsById = new Map(algorithms.map((entry) => [entry.id, entry]))
 
+// The page's own choices stay random once the sketch's seeded Math.random is installed
+const nativeRandom = Math.random
+
 const pick = <T>(items: readonly T[], exclude?: T): T | undefined => {
 	const choices =
 		items.length > 1 ? items.filter((item) => item !== exclude) : items
-	return choices[Math.floor(Math.random() * choices.length)]
+	return choices[Math.floor(nativeRandom() * choices.length)]
 }
 
 const randomPalette = (exclude?: string): string | undefined =>
@@ -32,15 +37,24 @@ const paletteFor = (
 	return palette ?? randomPalette()
 }
 
-const queryFor = (algorithm: string, palette: string | undefined): string => {
+const queryFor = (
+	algorithm: string,
+	palette: string | undefined,
+	seed?: string | number,
+): string => {
 	const params = new URLSearchParams({ algo: algorithm })
 	if (palette) params.set("palette", palette)
+	if (seed !== undefined) params.set("seed", String(seed))
 	// A slash is allowed in a query: "paper/paper2" reads better than "paper%2Fpaper2"
 	return `?${params.toString().replaceAll("%2F", "/")}`
 }
 
-const navigate = (algorithm: string, palette: string | undefined): void => {
-	window.location.search = queryFor(algorithm, palette)
+const navigate = (
+	algorithm: string,
+	palette: string | undefined,
+	seed?: number,
+): void => {
+	window.location.search = queryFor(algorithm, palette, seed)
 }
 
 const element = <T extends HTMLElement>(id: string, type: new () => T): T => {
@@ -74,7 +88,13 @@ const start = async (): Promise<void> => {
 		: undefined
 
 	// The URL shows what is on screen before the sketch reads it (getColorPalette, `s`, `v`)
-	window.history.replaceState(null, "", queryFor(current.id, palette))
+	window.history.replaceState(
+		null,
+		"",
+		queryFor(current.id, palette, params.get("seed") ?? undefined),
+	)
+	// Checks the seed, or draws one and writes it in the URL
+	const seed = readPageSeed()
 
 	const algorithmInput = element("explorer-algorithm", HTMLInputElement)
 	const paletteInput = element("explorer-palette", HTMLInputElement)
@@ -97,7 +117,7 @@ const start = async (): Promise<void> => {
 	})
 	paletteInput.addEventListener("change", () => {
 		const name = paletteInput.value.trim()
-		if (isPalette(name)) navigate(current.id, name)
+		if (isPalette(name)) navigate(current.id, name, seed)
 	})
 
 	const randomPaletteButton = element(
@@ -117,7 +137,7 @@ const start = async (): Promise<void> => {
 		},
 	)
 	randomPaletteButton.addEventListener("click", () => {
-		navigate(current.id, randomPalette(palette))
+		navigate(current.id, randomPalette(palette), seed)
 	})
 	element("explorer-random-both", HTMLButtonElement).addEventListener(
 		"click",
@@ -127,7 +147,7 @@ const start = async (): Promise<void> => {
 		},
 	)
 	ownPaletteButton.addEventListener("click", () => {
-		navigate(current.id, OWN_PALETTE)
+		navigate(current.id, OWN_PALETTE, seed)
 	})
 
 	element("explorer-version", HTMLElement).textContent =
@@ -139,6 +159,8 @@ const start = async (): Promise<void> => {
 		panel.addEventListener(type, (event) => event.stopPropagation())
 	}
 
+	// The algorithm and the palette are picked: from here on, randomness follows the seed
+	installSeededRandom(seed)
 	await loadAlgorithm(current.id)
 }
 

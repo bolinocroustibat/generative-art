@@ -2689,8 +2689,8 @@
 	"limo": {
 		"status": "ok",
 		"fingerprint": "59b7e565932f",
-		"testedAt": "2026-12-25T10:19:51.635Z",
-		"commit": "7925ba7"
+		"testedAt": "2026-12-25T21:05:54.733Z",
+		"commit": "5e80337"
 	},
 	"limo002": {
 		"status": "ok",
@@ -3351,8 +3351,8 @@
 	"nodines": {
 		"status": "ok",
 		"fingerprint": "8daa4c2f8224",
-		"testedAt": "2026-12-25T10:24:10.207Z",
-		"commit": "7925ba7"
+		"testedAt": "2026-12-25T21:05:41.405Z",
+		"commit": "5e80337"
 	},
 	"noi": {
 		"status": "ok",
@@ -3465,8 +3465,8 @@
 	"nu_attractor": {
 		"status": "ok",
 		"fingerprint": "07107268cce2",
-		"testedAt": "2026-12-25T15:03:17.875Z",
-		"commit": "b77a1b0+uncommitted"
+		"testedAt": "2026-12-25T21:05:57.626Z",
+		"commit": "5e80337"
 	},
 	"nu_brushmondrian": {
 		"status": "ok",

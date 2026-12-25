@@ -49,7 +49,7 @@ You need [Bun](https://bun.sh/) and a modern web browser.
 
 ### Exploring
 
-The root page, `index.html`, is the explorer. Each load draws a random algorithm with a random palette and writes both in the URL (`/?algo=paper/paper2&palette=bauhaus`), so a URL can be shared or bookmarked. Its panel searches the algorithms and the palettes, draws either at random, or goes back to the algorithm's own palette (`?palette=own`). Algorithms with fixed colors take no palette.
+The root page, `index.html`, is the explorer. Each load draws a random algorithm with a random palette and a random seed, and writes all three in the URL (`/?algo=paper/paper2&palette=bauhaus&seed=1234`): a URL draws the same picture again, so it can be shared or bookmarked. Changing the palette keeps the seed; changing the algorithm draws a new one. Its panel searches the algorithms and the palettes, draws either at random, or goes back to the algorithm's own palette (`?palette=own`). Algorithms with fixed colors take no palette.
 
 ### Choosing an algorithm
 
@@ -60,12 +60,14 @@ export const CURRENT_ALGORITHM = "paper"        // algorithms/paper/index.ts
 export const CURRENT_ALGORITHM = "paper/paper2" // algorithms/paper/paper2.ts
 ```
 
-With the development server running, you can also add `?algorithm=<name>` to the URL (`http://localhost:5173/dev.html?algorithm=paper/paper2`). It takes precedence over the setting.
+With the development server running, you can also add `?algorithm=<name>` to the URL (`http://localhost:5173/dev.html?algorithm=paper/paper2`). It takes precedence over the setting. `&seed=<number>` draws a given picture again; without it, the page draws a seed and writes it in the URL.
+
+A seed draws the same picture with the same version of the code. Animations that depend on time can drift from one load to the next.
 
 ### Keyboard controls
 
 All algorithms support the following keyboard controls:
-- **Space**: Generate a new variation with a random seed
+- **Space**: Generate a new variation: the page reloads with a new seed in the URL
 - **S**: Save the current canvas as a PNG image in `output/<algorithm>/`
 - **V**: Record an 8-second MP4 of the animation. The browser downloads it to your downloads folder, named like `paper_2026-12-24_10-33-17.mp4` (`<algorithm>_<variant>_<time>` for a variant). It needs a browser that can encode MP4 video (WebCodecs); while it records, a counter shows progress and the other keys are ignored.
 

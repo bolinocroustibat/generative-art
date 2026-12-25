@@ -1,0 +1,60 @@
+// The seed of the page, in the URL (?seed=): with it, a page load draws the same picture again.
+// p5 falls back to Math.random wherever a sketch has not seeded it (random() before randomSeed(),
+// the noise table, randomSeed() without argument), so seeding Math.random seeds the whole sketch.
+
+const SEED_PARAM = "seed"
+
+// Kept before installSeededRandom replaces it, so that a new seed is really random
+const nativeRandom = Math.random
+
+const randomSeed = (): number => Math.floor(nativeRandom() * 2 ** 32)
+
+const parseSeed = (value: string | null): number | undefined => {
+	if (value === null || !/^\d+$/.test(value)) return undefined
+	const seed = Number(value)
+	return seed < 2 ** 32 ? seed : undefined
+}
+
+// A slash is allowed in a query: "paper/paper2" reads better than "paper%2Fpaper2"
+const readableQuery = (params: URLSearchParams): string =>
+	`?${params.toString().replaceAll("%2F", "/")}`
+
+const queryWithSeed = (seed: number): string => {
+	const params = new URLSearchParams(window.location.search)
+	params.set(SEED_PARAM, String(seed))
+	return readableQuery(params)
+}
+
+/**
+ * Returns the seed in the URL, or draws one and writes it there.
+ */
+export const readPageSeed = (): number => {
+	const params = new URLSearchParams(window.location.search)
+	const existing = parseSeed(params.get(SEED_PARAM))
+	if (existing !== undefined) return existing
+
+	const seed = randomSeed()
+	window.history.replaceState(null, "", queryWithSeed(seed))
+	return seed
+}
+
+/**
+ * Replaces Math.random with a generator (mulberry32) that starts from the seed.
+ */
+export const installSeededRandom = (seed: number): void => {
+	let state = seed >>> 0
+	Math.random = (): number => {
+		state = (state + 0x6d2b79f5) >>> 0
+		let t = state
+		t = Math.imul(t ^ (t >>> 15), t | 1)
+		t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+		return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32
+	}
+}
+
+/**
+ * Writes a new seed in the URL and reloads the page, which draws a new picture.
+ */
+export const reloadWithNewSeed = (): void => {
+	window.location.search = queryWithSeed(randomSeed())
+}

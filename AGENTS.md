@@ -5,7 +5,7 @@ TypeScript sketches with p5.js. One piece per folder under `algorithms/`. Shared
 ## Commands
 
 - `bun install`
-- `bun run dev` — Vite dev server. `/` is the explorer (`index.html`, `explorer.ts`): a random algorithm and palette, chosen with `?algo=<name>&palette=<name>` (`?algorithm=` still works) (`own` = the algorithm's own palette). `/dev.html` is the test page (`main.ts`): `CURRENT_ALGORITHM`, overridden by `?algorithm=<name>`. Algorithms load through `helpers/loadAlgorithm.ts`, which `vite build` can bundle; never import one from a computed path.
+- `bun run dev` — Vite dev server. `/` is the explorer (`index.html`, `explorer.ts`): a random algorithm and palette, chosen with `?algo=<name>&palette=<name>` (`?algorithm=` still works) (`own` = the algorithm's own palette). `/dev.html` is the test page (`main.ts`): `CURRENT_ALGORITHM`, overridden by `?algorithm=<name>`. On both pages `?seed=<n>` draws the same picture again: `helpers/pageSeed.ts` replaces `Math.random` with a seeded generator before the algorithm loads (p5 falls back to `Math.random` when not seeded), and writes a drawn seed in the URL when there is none. Space (`generateFn` in `setupKeyboardControls`) reloads with a new seed instead of calling `generateFn`. Algorithms load through `helpers/loadAlgorithm.ts`, which `vite build` can bundle; never import one from a computed path.
 - `bun run fix` — format and lint with Biome, fixing what it can (`biome check --write .`)
 - `bun run check` — Biome without writing, then the type check; exits non-zero on any error
 - `bun run typecheck` — the type check alone (`tsc --noEmit`)

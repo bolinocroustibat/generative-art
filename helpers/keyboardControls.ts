@@ -1,4 +1,5 @@
 import type p5 from "p5"
+import { reloadWithNewSeed } from "./pageSeed"
 import { isRecordingAnimation, recordAnimation } from "./recordAnimation"
 import { saveImage } from "./saveImage"
 
@@ -7,7 +8,8 @@ import { saveImage } from "./saveImage"
 // Default controls:
 // - 's': Save canvas as image
 // - 'v': Save an 8 second MP4 of the animation
-// - ' ' (space): Generate new artwork
+// - ' ' (space): New artwork, for a sketch that can make one (generateFn): writes a new ?seed=
+//   in the URL and reloads the page, so that the URL always draws the picture on screen
 export const setupKeyboardControls = (
 	p: p5,
 	config: {
@@ -41,7 +43,7 @@ export const setupKeyboardControls = (
 		}
 
 		if (key === " " && generateFn) {
-			generateFn()
+			reloadWithNewSeed()
 			return
 		}
 
