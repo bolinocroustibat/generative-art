@@ -18,7 +18,8 @@ const writeImage = async (
 	sketch: p5,
 	algorithmName?: string,
 ): Promise<void> => {
-	const canvas = sketch.canvas
+	// p5's types don't declare the canvas property it sets at runtime
+	const canvas = (sketch as unknown as { canvas?: unknown }).canvas
 	if (!(canvas instanceof HTMLCanvasElement)) {
 		throw new Error("No canvas to save")
 	}

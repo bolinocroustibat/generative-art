@@ -6,7 +6,6 @@ export const getCanvasDimensions = (
 	p: p5,
 ): { width: number; height: number } => {
 	// Check if the canvas dimensions are defined in settings.ts
-	// @ts-expect-error - This is intentional to check if the variables exist
 	if (
 		typeof CANVAS_WIDTH !== "undefined" &&
 		typeof CANVAS_HEIGHT !== "undefined"
