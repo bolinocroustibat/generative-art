@@ -82,7 +82,7 @@ new p5(sketch)
 ## Output and documentation
 
 - `s` saves a PNG through the dev server into `output/<folder>/`; `v` records an 8-second MP4 that the browser downloads as `<folder>_<time>.mp4`.
-- The README talks about the algorithms only: no years, no porting. It links to the gallery, `docs/gallery/README.md`: one page with every algorithm sorted by name, without years or porting.
+- The README talks about the algorithms only: no years, no porting. It links to the gallery, `docs/gallery/README.md`: one page with every algorithm sorted by name, without years or porting. After adding algorithms, smoke-test them and run `uv run --project tools tools/gallery/main.py`, which needs a thumbnail in `output/_smoke/` for every algorithm.
 - The README credits Manoloide's AllSketchs and quotes its MIT license in full. Keep both: the license requires the notice.
 
 ## Shell
