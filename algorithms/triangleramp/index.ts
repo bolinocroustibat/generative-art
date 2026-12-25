@@ -1,16 +1,18 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
-// A four-stop random color ramp sampled into a mirrored grid of squares, then a fine white grain.
+// A four-stop color ramp, its colors drawn from the palette, sampled into a mirrored grid of squares, then a fine white grain.
 // The original's triangle branch is behind random(1) > 1, so it never runs and is left out.
 
 type Stop = { col: p5.Color; pos: number }
 
 const sketch = (p: p5) => {
 	let seed: number
+	let colors: string[] = []
 	let ctx: CanvasRenderingContext2D
 
 	p.setup = async (): Promise<void> => {
@@ -18,6 +20,7 @@ const sketch = (p: p5) => {
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
 		ctx = p.drawingContext as CanvasRenderingContext2D
+		colors = await getColorPalette()
 		seed = p.floor(p.random(999999))
 		generate()
 	}
@@ -52,12 +55,14 @@ const sketch = (p: p5) => {
 	const generate = (): void => {
 		p.randomSeed(seed)
 		const stops: Stop[] = []
-		const randomColor = (): p5.Color =>
-			p.color(p.random(255), p.random(255), p.random(255))
-		addColor(stops, randomColor(), 0)
-		addColor(stops, randomColor(), 1)
-		addColor(stops, randomColor(), p.random(1))
-		addColor(stops, randomColor(), p.random(1))
+		// Four palette colors, all different when the palette has four or more
+		const shuffled = p.shuffle(colors)
+		const stopColor = (k: number): p5.Color =>
+			p.color(shuffled[k % shuffled.length])
+		addColor(stops, stopColor(0), 0)
+		addColor(stops, stopColor(1), 1)
+		addColor(stops, stopColor(2), p.random(1))
+		addColor(stops, stopColor(3), p.random(1))
 
 		// The ramp itself, one line per row (the squares then cover it)
 		for (let i = 0; i < p.height; i++) {

@@ -5717,9 +5717,9 @@
 	},
 	"triangleramp": {
 		"status": "ok",
-		"fingerprint": "a5bca6bdb28a",
-		"testedAt": "2026-12-25T10:21:00.533Z",
-		"commit": "7925ba7"
+		"fingerprint": "b7d0012e9bca",
+		"testedAt": "2026-12-25T22:09:24.378Z",
+		"commit": "00bbf1a+uncommitted"
 	},
 	"triangleslines": {
 		"status": "ok",

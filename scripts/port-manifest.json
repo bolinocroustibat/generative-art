@@ -7133,7 +7133,7 @@
 		"target": "triangleramp",
 		"tags": [],
 		"status": "ported",
-		"reason": "Only the branch that actually runs (random(1) > 1 is never true) is ported. No palette file (random RGB ramp)."
+		"reason": "Only the branch that actually runs (random(1) > 1 is never true) is ported. The original drew the four ramp colors as random RGB; the port draws them from the palette, and the own palette holds eight varied colors."
 	},
 	{
 		"source": "processing/2016/Generativos/triangulosMalditos",
