@@ -6388,8 +6388,8 @@
 		"piece": "palabrasAleatorias",
 		"target": "palabrasaleatorias",
 		"tags": ["font", "data-file"],
-		"status": "ported",
-		"reason": "The online Snowball vocabulary is replaced by a local list of 174 Spanish words. Helvetica Bold via CSS."
+		"status": "skipped",
+		"reason": "Removed after porting: random Spanish words set as a title over a few pink strokes; the words are the piece."
 	},
 	{
 		"source": "processing/2014/Generativos/palabrasyfuentes",
@@ -6397,8 +6397,8 @@
 		"piece": "palabrasyfuentes",
 		"target": "palabrasyfuentes",
 		"tags": ["font"],
-		"status": "ported",
-		"reason": "Mohave Bold becomes a CSS stack. No background, so each regenerate draws over the last, as in the original."
+		"status": "skipped",
+		"reason": "Removed after porting: a font test, the word MOHAVE over randomly scattered shadowed polygons and stars."
 	},
 	{
 		"source": "processing/2014/Generativos/papota",
@@ -6578,8 +6578,8 @@
 		"piece": "triangulitos",
 		"target": "triangulitos",
 		"tags": ["font"],
-		"status": "ported",
-		"reason": "Helvetica Bold via CSS for the text mask. Drawn in stages."
+		"status": "skipped",
+		"reason": "Removed after porting: three random words over a field of noise."
 	},
 	{
 		"source": "processing/2014/Generativos/violetica",

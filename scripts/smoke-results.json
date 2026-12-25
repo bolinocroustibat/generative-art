@@ -2333,9 +2333,9 @@
 	},
 	"helados": {
 		"status": "ok",
-		"fingerprint": "0a50b1ce7adf",
-		"testedAt": "2026-12-25T10:16:27.825Z",
-		"commit": "7925ba7"
+		"fingerprint": "b7da0aca9deb",
+		"testedAt": "2026-12-25T20:07:10.194Z",
+		"commit": "04ea119+uncommitted"
 	},
 	"helvetica": {
 		"status": "ok",
@@ -3928,18 +3928,6 @@
 		"status": "ok",
 		"fingerprint": "ac721e3d9b9a",
 		"testedAt": "2026-12-25T10:24:55.588Z",
-		"commit": "7925ba7"
-	},
-	"palabrasaleatorias": {
-		"status": "ok",
-		"fingerprint": "713f80bc9484",
-		"testedAt": "2026-12-25T10:27:47.756Z",
-		"commit": "7925ba7"
-	},
-	"palabrasyfuentes": {
-		"status": "ok",
-		"fingerprint": "4ba3010424c1",
-		"testedAt": "2026-12-25T10:26:16.009Z",
 		"commit": "7925ba7"
 	},
 	"palpal": {
@@ -5719,12 +5707,6 @@
 		"status": "ok",
 		"fingerprint": "956c732027eb",
 		"testedAt": "2026-12-25T10:40:43.247Z",
-		"commit": "7925ba7"
-	},
-	"triangulitos": {
-		"status": "ok",
-		"fingerprint": "d0824100c162",
-		"testedAt": "2026-12-25T10:21:43.439Z",
 		"commit": "7925ba7"
 	},
 	"triangulitos2015": {

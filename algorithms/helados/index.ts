@@ -35,9 +35,6 @@ const sketch = (p: p5) => {
 		for (let i = 0; i < 20; i++) {
 			helado1(p.random(p.width), p.random(p.height), p.random(20, 40))
 		}
-		p.fill(0)
-		p.textAlign(p.CENTER, p.BOTTOM)
-		p.text("糖凍結された液体 - 2014 - manoloide.", p.width / 2, p.height - 10)
 	}
 
 	const helado1 = (x: number, y: number, s: number): void => {
