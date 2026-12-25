@@ -194,6 +194,16 @@ const saveOutputPlugin = (): Plugin => {
 
 export default defineConfig({
 	plugins: [saveOutputPlugin(), algorithmsPlugin()],
+	server: {
+		// helpers/randomWord.ts: the word generator does not allow local origins (CORS)
+		proxy: {
+			"/word-generator": {
+				target: "https://word-generator.adriencarpentier.com",
+				changeOrigin: true,
+				rewrite: (url) => url.replace(/^\/word-generator/, ""),
+			},
+		},
+	},
 	define: {
 		__APP_VERSION__: JSON.stringify(appVersion()),
 	},
