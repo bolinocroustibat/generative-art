@@ -374,7 +374,8 @@
 		"piece": "castles",
 		"target": "castles",
 		"tags": [],
-		"status": "ported"
+		"status": "skipped",
+		"reason": "Removed after porting: grey pixel-grid squares on a dot field, nearly the same composition at every seed, and slow to draw in one frame."
 	},
 	{
 		"source": "processing/2018/Generativos/ccss",

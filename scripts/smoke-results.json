@@ -642,12 +642,6 @@
 		"testedAt": "2026-12-25T09:54:07.423Z",
 		"commit": "7925ba7"
 	},
-	"castles": {
-		"status": "ok",
-		"fingerprint": "eda562e0bf60",
-		"testedAt": "2026-12-25T09:55:15.507Z",
-		"commit": "7925ba7"
-	},
 	"cc": {
 		"status": "ok",
 		"fingerprint": "793d95a1827d",
