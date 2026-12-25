@@ -1,9 +1,5 @@
 import p5 from "p5"
-import {
-	getCanvasDimensions,
-	getColorPalette,
-	setupKeyboardControls,
-} from "../../helpers"
+import { getCanvasDimensions, setupKeyboardControls } from "../../helpers"
 
 class Palette {
 	private colors: p5.Color[]
@@ -21,7 +17,6 @@ class Palette {
 
 const sketch = (p: p5) => {
 	let seed: number
-	let colors: string[]
 	let palette: Palette
 
 	p.setup = async () => {
@@ -29,7 +24,6 @@ const sketch = (p: p5) => {
 		p.createCanvas(dimensions.width, dimensions.height)
 		p.smooth()
 		p.pixelDensity(2)
-		colors = await getColorPalette()
 		palette = new Palette(
 			p,
 			p.color("#163440"),
@@ -45,8 +39,6 @@ const sketch = (p: p5) => {
 	const generate = () => {
 		p.randomSeed(seed)
 		p.background(palette.getRandomColor())
-		const cant = 0
-		const tam = p.dist(0, 0, p.width, p.height)
 		for (let i = 0; i < 100; i++) {
 			const x = p.width / 2
 			const y = p.height / 2

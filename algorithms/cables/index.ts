@@ -29,8 +29,6 @@ const sketch = (p: p5) => {
 		for (let i = 0; i < amount; ++i) {
 			const x = p.width / 2
 			const y = p.height / 2
-			let px = x
-			let py = y
 			let ang = p.random(p.PI + p.PI / 2, p.TWO_PI - p.PI / 2)
 			p.stroke(90)
 			p.strokeWeight(0.6)
@@ -45,8 +43,6 @@ const sketch = (p: p5) => {
 				p.translate(newX, newY)
 				p.rotate(ang)
 				p.arc(0, 0, 60, 2, 0, p.PI)
-				px = newX
-				py = newY
 				p.pop()
 			}
 		}

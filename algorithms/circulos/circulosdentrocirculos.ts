@@ -1,20 +1,14 @@
 import p5 from "p5"
-import {
-	getCanvasDimensions,
-	getColorPalette,
-	setupKeyboardControls,
-} from "../../helpers"
+import { getCanvasDimensions, setupKeyboardControls } from "../../helpers"
 
 const sketch = (p: p5) => {
 	let seed: number
-	let colors: string[]
 
 	p.setup = async () => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height)
 		p.smooth()
 		p.pixelDensity(2)
-		colors = await getColorPalette()
 		seed = p.floor(p.random(999999))
 		generate()
 	}
@@ -22,7 +16,6 @@ const sketch = (p: p5) => {
 	const generate = () => {
 		p.randomSeed(seed)
 		p.background(0)
-		let cant = 0
 		let tam = p.dist(0, 0, p.width, p.height)
 		while (tam > 0) {
 			const x = p.width / 2
@@ -74,7 +67,6 @@ const sketch = (p: p5) => {
 					break
 			}
 			tam -= t
-			cant++
 		}
 	}
 

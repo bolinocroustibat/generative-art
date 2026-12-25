@@ -57,7 +57,6 @@ const sketch = (p: p5) => {
 		for (let i = 0; i < quads.length; i++) {
 			const q = quads[i]
 			const div = p.floor(p.pow(2, p.floor(2 + p.random(4)))) * 2
-			const da = p.TWO_PI / div
 
 			p.beginShape()
 			p.fill(rcol())
@@ -142,17 +141,6 @@ const sketch = (p: p5) => {
 	// Color utility functions
 	const rcol = (): p5.Color => {
 		return p.color(colors[p.floor(p.random(colors.length))])
-	}
-
-	const getColor = (v?: number): p5.Color => {
-		if (v === undefined) {
-			return getColor(p.random(colors.length))
-		}
-		const value = p.abs(v)
-		const normalizedValue = value % colors.length
-		const c1 = p.color(colors[p.floor(normalizedValue % colors.length)])
-		const c2 = p.color(colors[p.floor((normalizedValue + 1) % colors.length)])
-		return p.lerpColor(c1, c2, normalizedValue % 1)
 	}
 
 	// Set up keyboard controls

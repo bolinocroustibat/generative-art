@@ -5,7 +5,6 @@ import {
 	setupKeyboardControls,
 } from "../../helpers"
 
-let seed: number
 let colors: string[]
 let primaryColor: p5.Color
 let secondaryColor: p5.Color
@@ -21,7 +20,6 @@ const sketch = (p: p5) => {
 		// Select two distinct colors from the palette
 		primaryColor = p.color(colors[0])
 		secondaryColor = p.color(colors[Math.min(1, colors.length - 1)])
-		seed = p.floor(p.random(999999))
 		generate()
 	}
 
@@ -32,7 +30,6 @@ const sketch = (p: p5) => {
 	// Set up keyboard controls with our custom generate function
 	p.keyPressed = setupKeyboardControls(p, {
 		generateFn: () => {
-			seed = p.floor(p.random(999999))
 			// Get new colors on each generation
 			primaryColor = p.color(colors[p.floor(p.random(colors.length))])
 			secondaryColor = p.color(colors[p.floor(p.random(colors.length))])
@@ -74,7 +71,6 @@ const sketch = (p: p5) => {
 			}
 
 			const sub = p.floor(p.random(1, 50))
-			const shw = 40
 
 			for (let j = 0; j < sub; j++) {
 				p.beginShape()

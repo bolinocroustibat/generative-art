@@ -1,22 +1,12 @@
 import p5 from "p5"
-import {
-	getCanvasDimensions,
-	getColorPalette,
-	getRandomColor,
-	setupKeyboardControls,
-} from "../../helpers"
+import { getCanvasDimensions, setupKeyboardControls } from "../../helpers"
 
 const sketch = (p: p5) => {
-	let seed: number
-	let colors: string[]
-
 	p.setup = async () => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height)
 		p.smooth()
 		p.pixelDensity(2)
-		colors = await getColorPalette()
-		seed = p.floor(p.random(999999))
 		generate()
 	}
 
@@ -109,7 +99,6 @@ const sketch = (p: p5) => {
 	// Set up keyboard controls
 	p.keyPressed = setupKeyboardControls(p, {
 		generateFn: () => {
-			seed = p.floor(p.random(999999))
 			generate()
 		},
 		algorithmName: "arboles",

@@ -2,7 +2,6 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
-	getRandomColor,
 	setupKeyboardControls,
 } from "../../helpers"
 

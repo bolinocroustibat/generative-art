@@ -1,12 +1,7 @@
 import p5 from "p5"
-import {
-	getCanvasDimensions,
-	getColorPalette,
-	setupKeyboardControls,
-} from "../../helpers"
+import { getCanvasDimensions, setupKeyboardControls } from "../../helpers"
 
 class Cubito {
-	private eliminar: boolean = false
 	private s: p5.Color
 	private f: p5.Color
 	private dir: number

@@ -53,7 +53,7 @@ export const getColorPalette = async (
 	console.log(`Local palette "${name}" not found, trying movies API...`)
 	try {
 		return await getMoviePalette(name)
-	} catch (error) {
+	} catch {
 		throw new Error(
 			`Color palette "${name}" not found locally or in movies API. Available local palettes: ${Object.keys(colorPalettes).join(", ")}`,
 		)

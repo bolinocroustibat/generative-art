@@ -1,14 +1,12 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
-	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
 // Create a p5.js sketch in instance mode
 const sketch = (p: p5) => {
 	let seed: number
-	let colors: string[] = []
 
 	// Box class equivalent to the Processing version
 	class Box {
@@ -43,7 +41,6 @@ const sketch = (p: p5) => {
 		p.pixelDensity(2)
 		p.rectMode(p.CENTER)
 		seed = p.floor(p.random(999999)) // Initialize seed
-		colors = await getColorPalette()
 		generate()
 	}
 
@@ -218,21 +215,6 @@ const sketch = (p: p5) => {
 	}
 
 	// Color utility functions
-	const rcol = (): p5.Color => {
-		return p.color(colors[p.floor(p.random(colors.length))])
-	}
-
-	const getColor = (v?: number): p5.Color => {
-		if (v === undefined) {
-			return getColor(p.random(colors.length))
-		}
-		const value = p.abs(v) % 1
-		const ind1 = p.floor(value * colors.length)
-		const ind2 = (p.floor(value * colors.length) + 1) % colors.length
-		const c1 = p.color(colors[ind1])
-		const c2 = p.color(colors[ind2])
-		return p.lerpColor(c1, c2, (value * colors.length) % 1)
-	}
 
 	// Set up keyboard controls
 	p.keyPressed = setupKeyboardControls(p, {

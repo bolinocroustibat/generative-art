@@ -1,14 +1,12 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
-	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
 // Create a p5.js sketch in instance mode
 const sketch = (p: p5) => {
 	let seed: number
-	let colors: string[] = []
 
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
@@ -16,7 +14,6 @@ const sketch = (p: p5) => {
 		p.smooth()
 		p.pixelDensity(2)
 		seed = p.floor(p.random(999999)) // Initialize seed
-		colors = await getColorPalette()
 		generate()
 	}
 
@@ -31,7 +28,6 @@ const sketch = (p: p5) => {
 		// Reset the coordinate system - Processing uses top-left as origin, WEBGL uses center
 		p.translate(-p.width / 2, -p.height / 2, 0)
 
-		const ss = 40
 		/* Original grid code commented out
 		stroke(30);
 		strokeWeight(1);
@@ -144,20 +140,6 @@ const sketch = (p: p5) => {
 	}
 
 	// Color utility functions
-	const rcol = (): p5.Color => {
-		return p.color(colors[p.floor(p.random(colors.length))])
-	}
-
-	const getColor = (v?: number): p5.Color => {
-		if (v === undefined) {
-			v = p.random(colors.length)
-		}
-		const value = p.abs(v)
-		const normalizedValue = value % colors.length
-		const c1 = p.color(colors[p.floor(normalizedValue % colors.length)])
-		const c2 = p.color(colors[p.floor((normalizedValue + 1) % colors.length)])
-		return p.lerpColor(c1, c2, normalizedValue % 1)
-	}
 
 	// Set up keyboard controls
 	p.keyPressed = setupKeyboardControls(p, {

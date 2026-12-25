@@ -69,55 +69,9 @@ const sketch = (p: p5) => {
 		}
 	}
 
-	const arc2 = (
-		x: number,
-		y: number,
-		s1: number,
-		s2: number,
-		a1: number,
-		a2: number,
-		col: p5.Color,
-		shd1: number,
-		shd2: number,
-	): void => {
-		const r1 = s1 * 0.5
-		const r2 = s2 * 0.5
-		const amp = a2 - a1
-		const ma = p.map(amp, 0, p.TWO_PI, 0, 1)
-		const cc = p.max(8, p.floor(p.max(r1, r2) * p.PI * ma))
-		const da = amp / cc
-
-		for (let i = 0; i < cc; i++) {
-			const ang = a1 + da * i
-			p.beginShape()
-			const fillColor1 = p.color(col.toString())
-			fillColor1.setAlpha(shd1)
-			p.fill(fillColor1)
-			p.vertex(x + p.cos(ang) * r1, y + p.sin(ang) * r1)
-			p.vertex(x + p.cos(ang + da) * r1, y + p.sin(ang + da) * r1)
-			const fillColor2 = p.color(col.toString())
-			fillColor2.setAlpha(shd2)
-			p.fill(fillColor2)
-			p.vertex(x + p.cos(ang + da) * r2, y + p.sin(ang + da) * r2)
-			p.vertex(x + p.cos(ang) * r2, y + p.sin(ang) * r2)
-			p.endShape(p.CLOSE)
-		}
-	}
-
 	// Color utility functions
 	const rcol = (): p5.Color => {
 		return p.color(colors[p.floor(p.random(colors.length))])
-	}
-
-	const getColor = (v?: number): p5.Color => {
-		if (v === undefined) {
-			v = p.random(colors.length)
-		}
-		const value = p.abs(v)
-		const normalizedValue = value % colors.length
-		const c1 = p.color(colors[p.floor(normalizedValue % colors.length)])
-		const c2 = p.color(colors[p.floor((normalizedValue + 1) % colors.length)])
-		return p.lerpColor(c1, c2, normalizedValue % 1)
 	}
 
 	// Set up keyboard controls

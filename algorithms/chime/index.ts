@@ -76,8 +76,9 @@ const sketch = (p: p5) => {
 		const sw = (w * 1.0) / cw
 		const sh = (h * 1.0) / ch
 		const sd = (d * 1.0) / cd
-		const det = p.random(0.01)
-		const des = p.random(1000)
+		// Unused draws, kept so that a seed still gives the same picture
+		p.random(0.01)
+		p.random(1000)
 		p.fill(getColor())
 
 		for (let k = 0; k < cd; k++) {
@@ -97,9 +98,6 @@ const sketch = (p: p5) => {
 	}
 
 	// Color utility functions
-	const rcol = (): p5.Color => {
-		return p.color(colors[p.floor(p.random(colors.length))])
-	}
 
 	const getColor = (v?: number): p5.Color => {
 		if (v === undefined) {

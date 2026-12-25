@@ -96,9 +96,6 @@ const sketch = (p: p5) => {
 	}
 
 	// Color utility functions
-	const rcol = (): p5.Color => {
-		return p.color(colors[p.floor(p.random(colors.length))])
-	}
 
 	const getColor = (v?: number, alpha?: number): p5.Color => {
 		if (v === undefined) {

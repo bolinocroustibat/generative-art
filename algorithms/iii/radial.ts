@@ -102,17 +102,6 @@ const sketch = (p: p5) => {
 		return p.color(colors[p.floor(p.random(colors.length))])
 	}
 
-	const getColor = (v?: number): p5.Color => {
-		if (v === undefined) {
-			return getColor(p.random(colors.length))
-		}
-		const value = p.abs(v)
-		const normalizedValue = value % colors.length
-		const c1 = p.color(colors[p.floor(normalizedValue % colors.length)])
-		const c2 = p.color(colors[p.floor((normalizedValue + 1) % colors.length)])
-		return p.lerpColor(c1, c2, normalizedValue % 1)
-	}
-
 	// Set up keyboard controls
 	p.keyPressed = setupKeyboardControls(p, {
 		generateFn: () => {

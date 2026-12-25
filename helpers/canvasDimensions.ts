@@ -3,7 +3,7 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH } from "../settings"
 
 // Function to get canvas dimensions
 export const getCanvasDimensions = (
-	p: p5,
+	_p: p5,
 ): { width: number; height: number } => {
 	// Check if the canvas dimensions are defined in settings.ts
 	if (

@@ -56,8 +56,7 @@ const sketch = (p: p5) => {
 		// Draw shapes with variations
 		for (let i = 0; i < quads.length; i++) {
 			const q = quads[i]
-			const div = p.floor(p.pow(2, p.floor(2 + p.random(4)))) * 2
-			const da = p.TWO_PI / div
+			p.random(4) // Unused draw, kept so that a seed still gives the same picture
 
 			// Randomly choose shape type
 			const shapeType = p.floor(p.random(3)) // 0: square, 1: triangle, 2: hexagon
@@ -148,17 +147,6 @@ const sketch = (p: p5) => {
 	// Color utility functions
 	const rcol = (): p5.Color => {
 		return p.color(colors[p.floor(p.random(colors.length))])
-	}
-
-	const getColor = (v?: number): p5.Color => {
-		if (v === undefined) {
-			return getColor(p.random(colors.length))
-		}
-		const value = p.abs(v)
-		const normalizedValue = value % colors.length
-		const c1 = p.color(colors[p.floor(normalizedValue % colors.length)])
-		const c2 = p.color(colors[p.floor((normalizedValue + 1) % colors.length)])
-		return p.lerpColor(c1, c2, normalizedValue % 1)
 	}
 
 	// Set up keyboard controls

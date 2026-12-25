@@ -2,12 +2,10 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
-	getInterpolatedColor,
 	getRandomColor,
 	setupKeyboardControls,
 } from "../../helpers"
 
-let seed: number
 let colors: string[]
 let backs: string[]
 
@@ -30,7 +28,6 @@ const sketch = (p: p5) => {
 	// Set up keyboard controls with our custom generate function
 	p.keyPressed = setupKeyboardControls(p, {
 		generateFn: () => {
-			seed = p.floor(p.random(999999))
 			generate()
 		},
 		algorithmName: "peni",

@@ -2,7 +2,6 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
-	getRandomColor,
 	setupKeyboardControls,
 } from "../../helpers"
 
@@ -145,7 +144,6 @@ const createSquare = (
 }
 
 const sketch = (p: p5) => {
-	let seed: number
 	let colors: string[]
 	let cubes: Cube[]
 	let rotX = p.PI / 4
@@ -157,7 +155,6 @@ const sketch = (p: p5) => {
 		p.smooth()
 		p.pixelDensity(2)
 		colors = await getColorPalette()
-		seed = p.floor(p.random(999999))
 		p.textureMode(p.NORMAL)
 		cubes = []
 		for (let i = 0; i < 40; i++) {
@@ -194,7 +191,6 @@ const sketch = (p: p5) => {
 	// Set up keyboard controls
 	p.keyPressed = setupKeyboardControls(p, {
 		generateFn: () => {
-			seed = p.floor(p.random(999999))
 			cubes = []
 			for (let i = 0; i < 40; i++) {
 				cubes.push(
