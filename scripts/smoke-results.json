@@ -1923,12 +1923,6 @@
 		"testedAt": "2026-12-25T10:11:39.304Z",
 		"commit": "7925ba7"
 	},
-	"florestriangulos": {
-		"status": "ok",
-		"fingerprint": "2c7626840a71",
-		"testedAt": "2026-12-25T09:56:41.798Z",
-		"commit": "7925ba7"
-	},
 	"floripanos": {
 		"status": "ok",
 		"fingerprint": "aa5003b3bd3f",

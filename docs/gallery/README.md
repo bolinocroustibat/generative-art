@@ -1,6 +1,6 @@
 # Gallery
 
-Thumbnails of all 990 algorithms, sorted by name. Each sheet is a 6-column grid, read left to right, top to bottom; the list under it gives the name of each thumbnail. Set `CURRENT_ALGORITHM` in `settings.ts` to a name, or open the dev server's `/dev.html?algorithm=<name>`, to run that algorithm with its own palette.
+Thumbnails of all 989 algorithms, sorted by name. Each sheet is a 6-column grid, read left to right, top to bottom; the list under it gives the name of each thumbnail. Set `CURRENT_ALGORITHM` in `settings.ts` to a name, or open the dev server's `/dev.html?algorithm=<name>`, to run that algorithm with its own palette.
 
 ## aakk – aure001
 
@@ -90,219 +90,219 @@ Thumbnails of all 990 algorithms, sorted by name. Each sheet is a 6-column grid,
 5. `erosion`, `escaleras`, `escaleritas`, `esferas`, `esferitas`, `espirales`
 6. `espo`, `espodi`, `esquinas`, `estanco`, `eyes`, `eyes/crt-screens`
 
-## eyes/eyes_004 – flowwers
+## eyes/eyes_004 – flowwers/flowwers_001
 
-![eyes/eyes_004 to flowwers](sheet-9.jpg)
+![eyes/eyes_004 to flowwers/flowwers_001](sheet-9.jpg)
 
 1. `eyes/eyes_004`, `eyes/leaf`, `eyes/spiral`, `eyes2017`, `eyes2017/eyes001`, `eyes2017/eyes002`
 2. `eyesgrid`, `fabri`, `fachada`, `fachada2`, `festin`, `fffrrr`
 3. `ffttfftt`, `ffttfftt2`, `fibra`, `ficall`, `fieeee`, `fieldop`
 4. `fields`, `fields2017`, `fil`, `finas`, `firezone`, `flat`
 5. `floflo`, `flofloflo`, `floflores`, `flofloresb`, `florchi`, `florecitas`
-6. `floreros`, `flores`, `florestriangulos`, `floripanos`, `flowers2019`, `flowwers`
+6. `floreros`, `flores`, `floripanos`, `flowers2019`, `flowwers`, `flowwers/flowwers_001`
 
-## flowwers/flowwers_001 – gradd2020
+## flowwers/flowwers_002 – gradds
 
-![flowwers/flowwers_001 to gradd2020](sheet-10.jpg)
+![flowwers/flowwers_002 to gradds](sheet-10.jpg)
 
-1. `flowwers/flowwers_001`, `flowwers/flowwers_002`, `flowwers2019`, `forest`, `formitas`, `forms`
-2. `forms/forms001`, `forms/forms002b`, `forms/forms002d`, `forms/forms003`, `forms/formsMotion`, `forms2`
-3. `forms2014`, `forms2014/forms1`, `forms2017`, `formsbirds`, `fractal001`, `funester`
-4. `futurismo`, `galon`, `galpon`, `gatin`, `gaton`, `gemss`
-5. `geogeo`, `giragira`, `girrol`, `globologia`, `golden`, `gotas`
-6. `gotas/gotasMotion`, `gova`, `gradarg`, `gradcity`, `gradd`, `gradd2020`
+1. `flowwers/flowwers_002`, `flowwers2019`, `forest`, `formitas`, `forms`, `forms/forms001`
+2. `forms/forms002b`, `forms/forms002d`, `forms/forms003`, `forms/formsMotion`, `forms2`, `forms2014`
+3. `forms2014/forms1`, `forms2017`, `formsbirds`, `fractal001`, `funester`, `futurismo`
+4. `galon`, `galpon`, `gatin`, `gaton`, `gemss`, `geogeo`
+5. `giragira`, `girrol`, `globologia`, `golden`, `gotas`, `gotas/gotasMotion`
+6. `gova`, `gradarg`, `gradcity`, `gradd`, `gradd2020`, `gradds`
 
-## gradds – hexagonal
+## gradgrad – hogar
 
-![gradds to hexagonal](sheet-11.jpg)
+![gradgrad to hogar](sheet-11.jpg)
 
-1. `gradds`, `gradgrad`, `gradienteees`, `gradients`, `gradientwalkers`, `grado`
-2. `grados`, `gricula`, `gridandpoints`, `griddssssdsd`, `gridop`, `grids`
-3. `grids2017`, `gridscircles`, `griiiids`, `grill`, `grillo`, `grills`
-4. `grillsss`, `grit`, `grita`, `griton`, `grosores`, `gtgt`
-5. `guagua`, `guasanos`, `gusaaaa`, `gusanitos`, `gusanos`, `gusi`
-6. `gusi2020`, `helados`, `helvetica`, `hexa`, `hexa/hexaMotion`, `hexagonal`
+1. `gradgrad`, `gradienteees`, `gradients`, `gradientwalkers`, `grado`, `grados`
+2. `gricula`, `gridandpoints`, `griddssssdsd`, `gridop`, `grids`, `grids2017`
+3. `gridscircles`, `griiiids`, `grill`, `grillo`, `grills`, `grillsss`
+4. `grit`, `grita`, `griton`, `grosores`, `gtgt`, `guagua`
+5. `guasanos`, `gusaaaa`, `gusanitos`, `gusanos`, `gusi`, `gusi2020`
+6. `helados`, `helvetica`, `hexa`, `hexa/hexaMotion`, `hexagonal`, `hogar`
 
-## hogar – lains
+## hombros – lalalan
 
-![hogar to lains](sheet-12.jpg)
+![hombros to lalalan](sheet-12.jpg)
 
-1. `hogar`, `hombros`, `hor001`, `hori01`, `hori02`, `hori03`
-2. `horizontes`, `hotpoints`, `houjun`, `hsbsdde`, `huevo`, `humo`
-3. `humus`, `ice_citys`, `iidd`, `iii`, `iii/geometric`, `iii/radial`
-4. `inside`, `insitu`, `intercep`, `interseccirclesgrid`, `inthewordl`, `irtri`
-5. `isogrid`, `iuuio`, `japon`, `juice`, `kaiovodo`, `kaiovodo/kaiovodo00`
-6. `kidmi`, `kidmito`, `labial`, `labios`, `laditos`, `lains`
+1. `hombros`, `hor001`, `hori01`, `hori02`, `hori03`, `horizontes`
+2. `hotpoints`, `houjun`, `hsbsdde`, `huevo`, `humo`, `humus`
+3. `ice_citys`, `iidd`, `iii`, `iii/geometric`, `iii/radial`, `inside`
+4. `insitu`, `intercep`, `interseccirclesgrid`, `inthewordl`, `irtri`, `isogrid`
+5. `iuuio`, `japon`, `juice`, `kaiovodo`, `kaiovodo/kaiovodo00`, `kidmi`
+6. `kidmito`, `labial`, `labios`, `laditos`, `lains`, `lalalan`
 
-## lalalan – lulu
+## lalan – lutfirst
 
-![lalalan to lulu](sheet-13.jpg)
+![lalan to lutfirst](sheet-13.jpg)
 
-1. `lalalan`, `lalan`, `lamida`, `lana`, `lasser`, `late`
-2. `lavita`, `lavita02`, `lavita03`, `lebo`, `leles`, `lelex`
-3. `lettercity`, `lightcity`, `lightcitylines`, `lightlines`, `lilacs`, `lilililinn`
-4. `limo`, `limo002`, `linesbox`, `linescirculares`, `linescurvis`, `linesnoise`
-5. `linesordernoise`, `linesrects`, `linesspacerects`, `linesssll`, `linetextures`, `linetextures2`
-6. `lislis`, `llgg`, `lockpo`, `lovetrigonometri`, `luces`, `lulu`
+1. `lalan`, `lamida`, `lana`, `lasser`, `late`, `lavita`
+2. `lavita02`, `lavita03`, `lebo`, `leles`, `lelex`, `lettercity`
+3. `lightcity`, `lightcitylines`, `lightlines`, `lilacs`, `lilililinn`, `limo`
+4. `limo002`, `linesbox`, `linescirculares`, `linescurvis`, `linesnoise`, `linesordernoise`
+5. `linesrects`, `linesspacerects`, `linesssll`, `linetextures`, `linetextures2`, `lislis`
+6. `llgg`, `lockpo`, `lovetrigonometri`, `luces`, `lulu`, `lutfirst`
 
-## lutfirst – mientes
+## macha001 – minerales
 
-![lutfirst to mientes](sheet-14.jpg)
+![macha001 to minerales](sheet-14.jpg)
 
-1. `lutfirst`, `macha001`, `machitas`, `machititas`, `magik`, `magik2`
-2. `magik3`, `magik4`, `magik5`, `maja`, `mala`, `malandra`
-3. `manchis`, `manchist`, `mandalitas`, `mansada`, `mantad`, `mantas`
-4. `mante`, `mantel`, `mantra`, `maparecorrible`, `mapes`, `mapfly`
-5. `marca`, `mares`, `margaritas`, `martol`, `materialdesign`, `mensajeautopistas`
-6. `metemete`, `meteorito`, `metro`, `micro`, `miedo`, `mientes`
+1. `macha001`, `machitas`, `machititas`, `magik`, `magik2`, `magik3`
+2. `magik4`, `magik5`, `maja`, `mala`, `malandra`, `manchis`
+3. `manchist`, `mandalitas`, `mansada`, `mantad`, `mantas`, `mante`
+4. `mantel`, `mantra`, `maparecorrible`, `mapes`, `mapfly`, `marca`
+5. `mares`, `margaritas`, `martol`, `materialdesign`, `mensajeautopistas`, `metemete`
+6. `meteorito`, `metro`, `micro`, `miedo`, `mientes`, `minerales`
 
-## minerales – nana
+## minim/arcos – nanaba
 
-![minerales to nana](sheet-15.jpg)
+![minim/arcos to nanaba](sheet-15.jpg)
 
-1. `minerales`, `minim/arcos`, `minimal`, `minimalcirculines`, `mmggmm`, `mmmta`
-2. `mmxxmm`, `moisai`, `moje`, `moley`, `momito`, `momote`
-3. `mondrian`, `monta`, `montains`, `montains/montainsMotion`, `montanon`, `monto`
-4. `mosaic`, `mosaic002`, `mosaic02`, `mosaic03`, `mosaic2019`, `moscas`
-5. `mota`, `mountain`, `mountain2`, `mountain3`, `mountain4`, `mtn`
-6. `muerte`, `muritos`, `nabta`, `naif`, `naifselva`, `nana`
+1. `minim/arcos`, `minimal`, `minimalcirculines`, `mmggmm`, `mmmta`, `mmxxmm`
+2. `moisai`, `moje`, `moley`, `momito`, `momote`, `mondrian`
+3. `monta`, `montains`, `montains/montainsMotion`, `montanon`, `monto`, `mosaic`
+4. `mosaic002`, `mosaic02`, `mosaic03`, `mosaic2019`, `moscas`, `mota`
+5. `mountain`, `mountain2`, `mountain3`, `mountain4`, `mtn`, `muerte`
+6. `muritos`, `nabta`, `naif`, `naifselva`, `nana`, `nanaba`
 
-## nanaba – nomaten
+## nando – notdata
 
-![nanaba to nomaten](sheet-16.jpg)
+![nando to notdata](sheet-16.jpg)
 
-1. `nanaba`, `nando`, `nata`, `natalaba`, `natalata`, `natan`
-2. `naves`, `naves/naves00`, `navs`, `neja`, `neoncircles`, `neonlights`
-3. `neonlights2017`, `neopla`, `neto`, `nipon`, `niponflower`, `nipponflower`
-4. `nipponflower/variation1`, `nodines`, `noi`, `noicir`, `noide`, `noiiiii`
-5. `noisecheto`, `noisegrads`, `noisegrids`, `noisub`, `noisub/noisub001`, `noisub/noisub002`
-6. `noisub/noisub003`, `noisub/noisub004`, `noisub002`, `nomames`, `nomate`, `nomaten`
+1. `nando`, `nata`, `natalaba`, `natalata`, `natan`, `naves`
+2. `naves/naves00`, `navs`, `neja`, `neoncircles`, `neonlights`, `neonlights2017`
+3. `neopla`, `neto`, `nipon`, `niponflower`, `nipponflower`, `nipponflower/variation1`
+4. `nodines`, `noi`, `noicir`, `noide`, `noiiiii`, `noisecheto`
+5. `noisegrads`, `noisegrids`, `noisub`, `noisub/noisub001`, `noisub/noisub002`, `noisub/noisub003`
+6. `noisub/noisub004`, `noisub002`, `nomames`, `nomate`, `nomaten`, `notdata`
 
-## notdata – nu_wfcpipes
+## nu_apollorings – numbers
 
-![notdata to nu_wfcpipes](sheet-17.jpg)
+![nu_apollorings to numbers](sheet-17.jpg)
 
-1. `notdata`, `nu_apollorings`, `nu_attractor`, `nu_brushmondrian`, `nu_brushtopo`, `nu_cactiflow`
-2. `nu_circuitpack`, `nu_contourmap`, `nu_dla`, `nu_dlacity`, `nu_flocksand`, `nu_growth`
-3. `nu_halftone`, `nu_hilbertquad`, `nu_leafveins`, `nu_lgarden`, `nu_lissapack`, `nu_metabands`
-4. `nu_moire`, `nu_packweb`, `nu_paperhills`, `nu_pelospack`, `nu_physarum`, `nu_ridges`
-5. `nu_rivers`, `nu_sandpilecity`, `nu_sandtopo`, `nu_sandturing`, `nu_spiralquads`, `nu_stainedglass`
-6. `nu_trimap`, `nu_truchet`, `nu_turing`, `nu_turingcity`, `nu_ukiyo`, `nu_wfcpipes`
+1. `nu_apollorings`, `nu_attractor`, `nu_brushmondrian`, `nu_brushtopo`, `nu_cactiflow`, `nu_circuitpack`
+2. `nu_contourmap`, `nu_dla`, `nu_dlacity`, `nu_flocksand`, `nu_growth`, `nu_halftone`
+3. `nu_hilbertquad`, `nu_leafveins`, `nu_lgarden`, `nu_lissapack`, `nu_metabands`, `nu_moire`
+4. `nu_packweb`, `nu_paperhills`, `nu_pelospack`, `nu_physarum`, `nu_ridges`, `nu_rivers`
+5. `nu_sandpilecity`, `nu_sandtopo`, `nu_sandturing`, `nu_spiralquads`, `nu_stainedglass`, `nu_trimap`
+6. `nu_truchet`, `nu_turing`, `nu_turingcity`, `nu_ukiyo`, `nu_wfcpipes`, `numbers`
 
-## numbers – palabrasyfuentes
+## oilan – palpal
 
-![numbers to palabrasyfuentes](sheet-18.jpg)
+![oilan to palpal](sheet-18.jpg)
 
-1. `numbers`, `oilan`, `ojosss`, `oleone`, `oleone/oleoneMotion`, `onduwave`
-2. `op`, `op/op_011`, `op/op_012`, `op/op_013`, `op/op_014`, `op/op_015`
-3. `op/op_016`, `op_prob1`, `opena`, `opop`, `opop2020`, `order`
-4. `order/order2`, `order/order3`, `order/order3Motion`, `order/order4`, `orderco`, `orderco03`
-5. `ordercurve`, `ordercurveop`, `orderlines`, `organico`, `oscoscosc`, `ositos`
-6. `ostracity`, `ostracity02`, `ostras`, `pajaritos`, `palabrasaleatorias`, `palabrasyfuentes`
+1. `oilan`, `ojosss`, `oleone`, `oleone/oleoneMotion`, `onduwave`, `op`
+2. `op/op_011`, `op/op_012`, `op/op_013`, `op/op_014`, `op/op_015`, `op/op_016`
+3. `op_prob1`, `opena`, `opop`, `opop2020`, `order`, `order/order2`
+4. `order/order3`, `order/order3Motion`, `order/order4`, `orderco`, `orderco03`, `ordercurve`
+5. `ordercurveop`, `orderlines`, `organico`, `oscoscosc`, `ositos`, `ostracity`
+6. `ostracity02`, `ostras`, `pajaritos`, `palabrasaleatorias`, `palabrasyfuentes`, `palpal`
 
-## palpal – pelones
+## palta – pelos
 
-![palpal to pelones](sheet-19.jpg)
+![palta to pelos](sheet-19.jpg)
 
-1. `palpal`, `palta`, `panaderos`, `papa`, `papalon`, `papariri`
-2. `papaspas`, `paper`, `paper/paper2`, `papota`, `paraisooscuro`, `parapara`
-3. `particulasfanny`, `pastelines`, `pastisales`, `patada`, `pathfinder`, `pathss`
-4. `patio`, `patopato`, `patulin`, `paz`, `paz002`, `pcb`
-5. `peces`, `pechitos`, `pecuce`, `pelalos`, `pelican`, `peligths`
-6. `pelines`, `pelines3d`, `pelines3d002`, `pelolos`, `pelolos002`, `pelones`
+1. `palta`, `panaderos`, `papa`, `papalon`, `papariri`, `papaspas`
+2. `paper`, `paper/paper2`, `papota`, `paraisooscuro`, `parapara`, `particulasfanny`
+3. `pastelines`, `pastisales`, `patada`, `pathfinder`, `pathss`, `patio`
+4. `patopato`, `patulin`, `paz`, `paz002`, `pcb`, `peces`
+5. `pechitos`, `pecuce`, `pelalos`, `pelican`, `peligths`, `pelines`
+6. `pelines3d`, `pelines3d002`, `pelolos`, `pelolos002`, `pelones`, `pelos`
 
-## pelos – pirisporisto
+## peloscolores – piso
 
-![pelos to pirisporisto](sheet-20.jpg)
+![peloscolores to piso](sheet-20.jpg)
 
-1. `pelos`, `peloscolores`, `pelosnoise2`, `pelosss`, `pelosss_rever`, `pelosss_rever2`
-2. `pelotas`, `pelotitas`, `pely`, `penas`, `pencildata`, `peni`
-3. `pepe`, `pepi`, `pera`, `perla`, `perlinas`, `perlintextures`
-4. `persons`, `persons02`, `persons03`, `persons04`, `persons05`, `persons06`
-5. `perurumrum`, `pesis`, `petalos`, `petis`, `photohatch`, `piel`
-6. `pilares`, `pilones`, `piopio`, `pipi`, `pirisporis`, `pirisporisto`
+1. `peloscolores`, `pelosnoise2`, `pelosss`, `pelosss_rever`, `pelosss_rever2`, `pelotas`
+2. `pelotitas`, `pely`, `penas`, `pencildata`, `peni`, `pepe`
+3. `pepi`, `pera`, `perla`, `perlinas`, `perlintextures`, `persons`
+4. `persons02`, `persons03`, `persons04`, `persons05`, `persons06`, `perurumrum`
+5. `pesis`, `petalos`, `petis`, `photohatch`, `piel`, `pilares`
+6. `pilones`, `piopio`, `pipi`, `pirisporis`, `pirisporisto`, `piso`
 
-## piso – popote
+## piso2 – portals
 
-![piso to popote](sheet-21.jpg)
+![piso2 to portals](sheet-21.jpg)
 
-1. `piso`, `piso2`, `plalla`, `planas`, `planaso`, `planetes`
-2. `planetes/planetesMotion`, `planetproblem`, `planets3d`, `planos`, `plapla`, `plaplo`
-3. `plasma`, `plasma002`, `plasma003`, `plasma004`, `plasma005`, `plasma006`
-4. `plasma007`, `plasma008`, `plata`, `playstop`, `pliegues`, `pliegues/plieguesMotion`
-5. `ploplo`, `pluma`, `poda`, `points`, `polos`, `polys`
-6. `poop`, `popi`, `popo`, `popo2020`, `popop`, `popote`
+1. `piso2`, `plalla`, `planas`, `planaso`, `planetes`, `planetes/planetesMotion`
+2. `planetproblem`, `planets3d`, `planos`, `plapla`, `plaplo`, `plasma`
+3. `plasma002`, `plasma003`, `plasma004`, `plasma005`, `plasma006`, `plasma007`
+4. `plasma008`, `plata`, `playstop`, `pliegues`, `pliegues/plieguesMotion`, `ploplo`
+5. `pluma`, `poda`, `points`, `polos`, `polys`, `poop`
+6. `popi`, `popo`, `popo2020`, `popop`, `popote`, `portals`
 
-## portals – quadis
+## poses – quadis2
 
-![portals to quadis](sheet-22.jpg)
+![poses to quadis2](sheet-22.jpg)
 
-1. `portals`, `poses`, `postis`, `pppttt`, `pptt01`, `pptt02`
-2. `pptt03`, `process_01`, `process_02`, `prueba1`, `prueba2`, `prueba2b`
-3. `prueba2c`, `prueba2video`, `puda`, `puda02`, `puda03`, `puntas`
-4. `puntis`, `puntis2`, `puntis3`, `puntis4`, `puntis5`, `puntis6`
-5. `puntis7`, `qqqud`, `qqqudes`, `quaddiag`, `quaddiag2`, `quadds`
-6. `quadfeos`, `quadflotantes`, `quadflotantesanimados`, `quadiiies`, `quadinquads`, `quadis`
+1. `poses`, `postis`, `pppttt`, `pptt01`, `pptt02`, `pptt03`
+2. `process_01`, `process_02`, `prueba1`, `prueba2`, `prueba2b`, `prueba2c`
+3. `prueba2video`, `puda`, `puda02`, `puda03`, `puntas`, `puntis`
+4. `puntis2`, `puntis3`, `puntis4`, `puntis5`, `puntis6`, `puntis7`
+5. `qqqud`, `qqqudes`, `quaddiag`, `quaddiag2`, `quadds`, `quadfeos`
+6. `quadflotantes`, `quadflotantesanimados`, `quadiiies`, `quadinquads`, `quadis`, `quadis2`
 
-## quadis2 – rosita
+## quadis4 – rositas
 
-![quadis2 to rosita](sheet-23.jpg)
+![quadis4 to rositas](sheet-23.jpg)
 
-1. `quadis2`, `quadis4`, `quadis5`, `quadis_ani`, `quadshadow`, `qudes`
-2. `qudis`, `qudis2020`, `rabia`, `radigrafff`, `radius`, `ramitales`
-3. `rayos`, `rayos/rayosMotion`, `razon`, `razones`, `rectis`, `rectssss`
-4. `remove`, `repa`, `repa_01`, `repasador`, `repeat`, `reretete`
-5. `reretete2`, `reretete2b`, `reretete3`, `revel`, `revel2`, `rgblur`
-6. `rhombus`, `rima`, `rosas`, `rosas2020`, `roscas`, `rosita`
+1. `quadis4`, `quadis5`, `quadis_ani`, `quadshadow`, `qudes`, `qudis`
+2. `qudis2020`, `rabia`, `radigrafff`, `radius`, `ramitales`, `rayos`
+3. `rayos/rayosMotion`, `razon`, `razones`, `rectis`, `rectssss`, `remove`
+4. `repa`, `repa_01`, `repasador`, `repeat`, `reretete`, `reretete2`
+5. `reretete2b`, `reretete3`, `revel`, `revel2`, `rgblur`, `rhombus`
+6. `rima`, `rosas`, `rosas2020`, `roscas`, `rosita`, `rositas`
 
-## rositas – solebo
+## rotaciones – solele
 
-![rositas to solebo](sheet-24.jpg)
+![rotaciones to solele](sheet-24.jpg)
 
-1. `rositas`, `rotaciones`, `rotas`, `rots`, `rotsnoise`, `ruben`
-2. `ruben003`, `ruso`, `s90s`, `sabanas`, `salchis`, `sand`
-3. `sandi`, `sandilas`, `sandilas2`, `sandsea`, `sandsean`, `sansa`
-4. `sansiedad`, `saturnos`, `scicirgold`, `seaa`, `serpenti`, `serpes`
-5. `serrras`, `sha`, `shap`, `shatree`, `sheldon`, `skys`
-6. `sogri`, `sogrid`, `sogrido`, `sogridor`, `sol`, `solebo`
+1. `rotaciones`, `rotas`, `rots`, `rotsnoise`, `ruben`, `ruben003`
+2. `ruso`, `s90s`, `sabanas`, `salchis`, `sand`, `sandi`
+3. `sandilas`, `sandilas2`, `sandsea`, `sandsean`, `sansa`, `sansiedad`
+4. `saturnos`, `scicirgold`, `seaa`, `serpenti`, `serpes`, `serrras`
+5. `sha`, `shap`, `shatree`, `sheldon`, `skys`, `sogri`
+6. `sogrid`, `sogrido`, `sogridor`, `sol`, `solebo`, `solele`
 
-## solele – telfi
+## soles – temor
 
-![solele to telfi](sheet-25.jpg)
+![soles to temor](sheet-25.jpg)
 
-1. `solele`, `soles`, `soles/solesMotion`, `sorna`, `sorte`, `spacee`
-2. `sphhhh`, `spiedo`, `spiral`, `spiral/spiralMotion`, `spiral2`, `spiral2017`
-3. `spirit`, `stamp`, `stamp02`, `starmod`, `stats`, `studio`
-4. `subbox`, `subdivisionrect`, `subdivivi`, `subsbusbu`, `suelo`, `sundi`
-5. `supercross`, `tabla`, `tablab`, `tang`, `tano`, `taptap`
-6. `tata`, `tata2020`, `tatado`, `tela`, `telab`, `telfi`
+1. `soles`, `soles/solesMotion`, `sorna`, `sorte`, `spacee`, `sphhhh`
+2. `spiedo`, `spiral`, `spiral/spiralMotion`, `spiral2`, `spiral2017`, `spirit`
+3. `stamp`, `stamp02`, `starmod`, `stats`, `studio`, `subbox`
+4. `subdivisionrect`, `subdivivi`, `subsbusbu`, `suelo`, `sundi`, `supercross`
+5. `tabla`, `tablab`, `tang`, `tano`, `taptap`, `tata`
+6. `tata2020`, `tatado`, `tela`, `telab`, `telfi`, `temor`
 
-## temor – tramas
+## tennis – trastos
 
-![temor to tramas](sheet-26.jpg)
+![tennis to trastos](sheet-26.jpg)
 
-1. `temor`, `tennis`, `terraincollage`, `tesse`, `tesse/tesse001`, `tesse/tesse002`
-2. `tesse/tesse003`, `tesse/tesse004`, `tesse/tesse005`, `tesse/tesse006`, `tetan`, `tetas`
-3. `tevebe`, `texturaspencil`, `texturaspuntitos`, `thepaper`, `thepiper`, `tider`
-4. `tiger`, `tildo`, `tinas`, `tipitos`, `titas`, `toalla`
-5. `tokioo`, `toner`, `torta`, `torus`, `totes`, `totin`
-6. `totop`, `toys`, `tractrac`, `traer`, `traera`, `tramas`
+1. `tennis`, `terraincollage`, `tesse`, `tesse/tesse001`, `tesse/tesse002`, `tesse/tesse003`
+2. `tesse/tesse004`, `tesse/tesse005`, `tesse/tesse006`, `tetan`, `tetas`, `tevebe`
+3. `texturaspencil`, `texturaspuntitos`, `thepaper`, `thepiper`, `tider`, `tiger`
+4. `tildo`, `tinas`, `tipitos`, `titas`, `toalla`, `tokioo`
+5. `toner`, `torta`, `torus`, `totes`, `totin`, `totop`
+6. `toys`, `tractrac`, `traer`, `traera`, `tramas`, `trastos`
 
-## trastos – vavo
+## tratra – venalas
 
-![trastos to vavo](sheet-27.jpg)
+![tratra to venalas](sheet-27.jpg)
 
-1. `trastos`, `tratra`, `tratrab`, `trespapeles`, `triangleramp`, `triangleslines`
-2. `triangleslines2`, `triangulargradient`, `triangulitos`, `triangulitos2015`, `triangulosmalditos`, `triangulosss`
-3. `triquadtri`, `tris`, `tris/trisMotion`, `trisintris`, `trissub`, `triste`
-4. `tristeb`, `tristes`, `tristin`, `tristris`, `tritt`, `troil`
-5. `troilo`, `trups`, `tteett`, `ttttt`, `tutela`, `uifuturist`
-6. `uifuturistgrid`, `vaina`, `valval`, `vaop`, `vapo`, `vavo`
+1. `tratra`, `tratrab`, `trespapeles`, `triangleramp`, `triangleslines`, `triangleslines2`
+2. `triangulargradient`, `triangulitos`, `triangulitos2015`, `triangulosmalditos`, `triangulosss`, `triquadtri`
+3. `tris`, `tris/trisMotion`, `trisintris`, `trissub`, `triste`, `tristeb`
+4. `tristes`, `tristin`, `tristris`, `tritt`, `troil`, `troilo`
+5. `trups`, `tteett`, `ttttt`, `tutela`, `uifuturist`, `uifuturistgrid`
+6. `vaina`, `valval`, `vaop`, `vapo`, `vavo`, `venalas`
 
-## venalas – zzpptt
+## venas – zzpptt
 
-![venalas to zzpptt](sheet-28.jpg)
+![venas to zzpptt](sheet-28.jpg)
 
-1. `venalas`, `venas`, `venas2019`, `veve`, `violetica`, `virus`
-2. `vitamina`, `vivoris`, `vomito`, `vovo`, `wabi`, `walking_gradient`
-3. `water`, `win`, `zapping`, `zonas`, `zozo`, `zzpptt`
+1. `venas`, `venas2019`, `veve`, `violetica`, `virus`, `vitamina`
+2. `vivoris`, `vomito`, `vovo`, `wabi`, `walking_gradient`, `water`
+3. `win`, `zapping`, `zonas`, `zozo`, `zzpptt`

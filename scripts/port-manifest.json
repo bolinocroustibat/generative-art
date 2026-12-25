@@ -6190,8 +6190,8 @@
 		"piece": "floresTriangulos",
 		"target": "florestriangulos",
 		"tags": [],
-		"status": "ported",
-		"reason": "Fixed colors; the dot grid fills the canvas."
+		"status": "skipped",
+		"reason": "Removed after porting: a fixed-color, nearly static picture whose only notable part, the moiré of nested triangles, nu_moire already does."
 	},
 	{
 		"source": "processing/2014/Generativos/Forms/forms1",
