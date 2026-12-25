@@ -3494,6 +3494,42 @@
 		"testedAt": "2026-12-25T10:27:11.201Z",
 		"commit": "7925ba7"
 	},
+	"nu_cactiflow": {
+		"status": "ok",
+		"fingerprint": "4a3a21fcb834",
+		"testedAt": "2026-12-25T14:39:18.277Z",
+		"commit": "86b68a5+uncommitted"
+	},
+	"nu_growth": {
+		"status": "ok",
+		"fingerprint": "9d374c81bb68",
+		"testedAt": "2026-12-25T14:40:09.310Z",
+		"commit": "86b68a5+uncommitted"
+	},
+	"nu_packweb": {
+		"status": "ok",
+		"fingerprint": "d33f683366fe",
+		"testedAt": "2026-12-25T14:39:23.476Z",
+		"commit": "86b68a5+uncommitted"
+	},
+	"nu_sandtopo": {
+		"status": "ok",
+		"fingerprint": "58b7355fbf37",
+		"testedAt": "2026-12-25T14:39:36.622Z",
+		"commit": "86b68a5+uncommitted"
+	},
+	"nu_truchet": {
+		"status": "ok",
+		"fingerprint": "8b78da0bfe4e",
+		"testedAt": "2026-12-25T14:40:12.233Z",
+		"commit": "86b68a5+uncommitted"
+	},
+	"nu_turing": {
+		"status": "ok",
+		"fingerprint": "dbebcab88af0",
+		"testedAt": "2026-12-25T14:39:49.282Z",
+		"commit": "86b68a5+uncommitted"
+	},
 	"nude": {
 		"status": "ok",
 		"fingerprint": "39f320118264",
