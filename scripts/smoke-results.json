@@ -3486,6 +3486,12 @@
 		"testedAt": "2026-12-25T10:27:11.201Z",
 		"commit": "7925ba7"
 	},
+	"nu_apollorings": {
+		"status": "ok",
+		"fingerprint": "1223dcee6fc3",
+		"testedAt": "2026-12-25T16:55:11.511Z",
+		"commit": "5b2275f+uncommitted"
+	},
 	"nu_attractor": {
 		"status": "ok",
 		"fingerprint": "07107268cce2",
@@ -3528,6 +3534,12 @@
 		"testedAt": "2026-12-25T16:20:15.825Z",
 		"commit": "dde70c6+uncommitted"
 	},
+	"nu_flocksand": {
+		"status": "ok",
+		"fingerprint": "bd6128d63c5f",
+		"testedAt": "2026-12-25T16:55:42.471Z",
+		"commit": "5b2275f+uncommitted"
+	},
 	"nu_growth": {
 		"status": "ok",
 		"fingerprint": "9d374c81bb68",
@@ -3540,11 +3552,41 @@
 		"testedAt": "2026-12-25T16:19:39.304Z",
 		"commit": "dde70c6+uncommitted"
 	},
+	"nu_hilbertquad": {
+		"status": "ok",
+		"fingerprint": "4fdfb23b73ae",
+		"testedAt": "2026-12-25T16:54:57.029Z",
+		"commit": "5b2275f+uncommitted"
+	},
+	"nu_leafveins": {
+		"status": "ok",
+		"fingerprint": "468a3888c9d5",
+		"testedAt": "2026-12-25T16:55:08.548Z",
+		"commit": "5b2275f+uncommitted"
+	},
+	"nu_lgarden": {
+		"status": "ok",
+		"fingerprint": "d8cd0741ed92",
+		"testedAt": "2026-12-25T16:54:48.063Z",
+		"commit": "5b2275f+uncommitted"
+	},
 	"nu_lissapack": {
 		"status": "ok",
 		"fingerprint": "6110a16b5ad3",
 		"testedAt": "2026-12-25T15:01:55.550Z",
 		"commit": "b77a1b0+uncommitted"
+	},
+	"nu_metabands": {
+		"status": "ok",
+		"fingerprint": "e6c67c4c9ed7",
+		"testedAt": "2026-12-25T16:54:54.113Z",
+		"commit": "5b2275f+uncommitted"
+	},
+	"nu_moire": {
+		"status": "ok",
+		"fingerprint": "4b2529f168d6",
+		"testedAt": "2026-12-25T16:55:17.838Z",
+		"commit": "5b2275f+uncommitted"
 	},
 	"nu_packweb": {
 		"status": "ok",
@@ -3576,6 +3618,12 @@
 		"testedAt": "2026-12-25T16:20:12.869Z",
 		"commit": "dde70c6+uncommitted"
 	},
+	"nu_sandpilecity": {
+		"status": "ok",
+		"fingerprint": "9ffb6adb8347",
+		"testedAt": "2026-12-25T16:55:14.461Z",
+		"commit": "5b2275f+uncommitted"
+	},
 	"nu_sandtopo": {
 		"status": "ok",
 		"fingerprint": "65c980e98c0d",
@@ -3593,6 +3641,12 @@
 		"fingerprint": "632f39b6d6b2",
 		"testedAt": "2026-12-25T16:18:46.384Z",
 		"commit": "dde70c6+uncommitted"
+	},
+	"nu_stainedglass": {
+		"status": "ok",
+		"fingerprint": "ad1a7df53a94",
+		"testedAt": "2026-12-25T16:54:45.176Z",
+		"commit": "5b2275f+uncommitted"
 	},
 	"nu_trimap": {
 		"status": "ok",
@@ -3617,6 +3671,12 @@
 		"fingerprint": "ce1467d7f2fb",
 		"testedAt": "2026-12-25T15:03:14.963Z",
 		"commit": "b77a1b0+uncommitted"
+	},
+	"nu_wfcpipes": {
+		"status": "ok",
+		"fingerprint": "d078b331f198",
+		"testedAt": "2026-12-25T16:54:50.987Z",
+		"commit": "5b2275f+uncommitted"
 	},
 	"nude": {
 		"status": "ok",

@@ -7,6 +7,7 @@ Plans of work to do. This folder is the project's TODO list.
 | [Palettes for fixed-color sketches](fixed-colors-palettes.md) | todo |
 | [Upgrade p5 to 2.4](p5-2-4.md) | todo, waiting for p5 2.4.1 |
 | [nipponflower: unused flower(), and a duplicate port](nipponflower-flowers.md) | todo |
+| [Third batch of original pieces](third-original-pieces.md) | done |
 
 ## Convention
 
