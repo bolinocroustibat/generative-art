@@ -3498,6 +3498,24 @@
 		"testedAt": "2026-12-25T18:54:33.026Z",
 		"commit": "8f7ff49+uncommitted"
 	},
+	"nu_cracks": {
+		"status": "ok",
+		"fingerprint": "fdec155670ee",
+		"testedAt": "2026-12-25T20:11:15.284Z",
+		"commit": "04ea119+uncommitted"
+	},
+	"nu_cyclic": {
+		"status": "ok",
+		"fingerprint": "b1e3255340a9",
+		"testedAt": "2026-12-25T20:25:42.063Z",
+		"commit": "04ea119+uncommitted"
+	},
+	"nu_dither": {
+		"status": "ok",
+		"fingerprint": "ba090e5e7bb3",
+		"testedAt": "2026-12-25T20:17:06.917Z",
+		"commit": "04ea119+uncommitted"
+	},
 	"nu_dla": {
 		"status": "ok",
 		"fingerprint": "82ba0ac0e5a3",
@@ -3509,6 +3527,12 @@
 		"fingerprint": "594a57ad33f3",
 		"testedAt": "2026-12-25T16:20:15.825Z",
 		"commit": "dde70c6+uncommitted"
+	},
+	"nu_fieldlines": {
+		"status": "ok",
+		"fingerprint": "ba354d451615",
+		"testedAt": "2026-12-25T20:10:00.408Z",
+		"commit": "04ea119+uncommitted"
 	},
 	"nu_flocksand": {
 		"status": "ok",
@@ -3552,6 +3576,18 @@
 		"testedAt": "2026-12-25T15:01:55.550Z",
 		"commit": "b77a1b0+uncommitted"
 	},
+	"nu_lloyd": {
+		"status": "ok",
+		"fingerprint": "9d39ed84169d",
+		"testedAt": "2026-12-25T20:08:50.750Z",
+		"commit": "04ea119+uncommitted"
+	},
+	"nu_marbling": {
+		"status": "ok",
+		"fingerprint": "0b1ee1540e12",
+		"testedAt": "2026-12-25T20:33:26.119Z",
+		"commit": "04ea119+uncommitted"
+	},
 	"nu_metabands": {
 		"status": "ok",
 		"fingerprint": "e6c67c4c9ed7",
@@ -3588,6 +3624,18 @@
 		"testedAt": "2026-12-25T15:02:02.432Z",
 		"commit": "b77a1b0+uncommitted"
 	},
+	"nu_pixelsort": {
+		"status": "ok",
+		"fingerprint": "ad586113a7d2",
+		"testedAt": "2026-12-25T20:09:28.190Z",
+		"commit": "04ea119+uncommitted"
+	},
+	"nu_quasicrystal": {
+		"status": "ok",
+		"fingerprint": "a905a99d9548",
+		"testedAt": "2026-12-25T20:25:38.908Z",
+		"commit": "04ea119+uncommitted"
+	},
 	"nu_ridges": {
 		"status": "ok",
 		"fingerprint": "927ee5690394",
@@ -3617,6 +3665,12 @@
 		"fingerprint": "f79bfc95dffa",
 		"testedAt": "2026-12-25T16:18:53.117Z",
 		"commit": "dde70c6+uncommitted"
+	},
+	"nu_sdf": {
+		"status": "ok",
+		"fingerprint": "ba75bc98df22",
+		"testedAt": "2026-12-25T20:36:55.310Z",
+		"commit": "04ea119+uncommitted"
 	},
 	"nu_spiralquads": {
 		"status": "ok",
@@ -3659,6 +3713,12 @@
 		"fingerprint": "99b2463e9e71",
 		"testedAt": "2026-12-25T18:54:37.000Z",
 		"commit": "8f7ff49+uncommitted"
+	},
+	"nu_weave": {
+		"status": "ok",
+		"fingerprint": "801efca5c51a",
+		"testedAt": "2026-12-25T20:33:29.229Z",
+		"commit": "04ea119+uncommitted"
 	},
 	"nu_wfcpipes": {
 		"status": "ok",
