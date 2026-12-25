@@ -7,9 +7,9 @@
 	},
 	"abstracactact": {
 		"status": "ok",
-		"fingerprint": "75e706ab6d6d",
-		"testedAt": "2026-12-25T11:32:08.840Z",
-		"commit": "7925ba7"
+		"fingerprint": "aa44c56dd584",
+		"testedAt": "2026-12-25T16:22:41.819Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"aca": {
 		"status": "ok",
@@ -61,9 +61,9 @@
 	},
 	"alfombra": {
 		"status": "ok",
-		"fingerprint": "051995a69cdd",
-		"testedAt": "2026-12-25T11:32:53.008Z",
-		"commit": "7925ba7"
+		"fingerprint": "39edceab6e66",
+		"testedAt": "2026-12-25T16:22:56.345Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"amoaluciana": {
 		"status": "ok",
@@ -128,10 +128,9 @@
 	"arboles": {
 		"status": "fail",
 		"reason": "blank canvas",
-		"note": "sparse picture, checked by eye: not a bug",
-		"fingerprint": "2a79db1dc48f",
-		"testedAt": "2026-12-25T11:33:41.670Z",
-		"commit": "7925ba7"
+		"fingerprint": "73f4f20f7e1a",
+		"testedAt": "2026-12-25T16:22:59.203Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"arbolito": {
 		"status": "ok",
@@ -483,9 +482,9 @@
 	},
 	"cables": {
 		"status": "ok",
-		"fingerprint": "088564332ae9",
-		"testedAt": "2026-12-25T11:36:47.982Z",
-		"commit": "7925ba7"
+		"fingerprint": "720dd2750e2a",
+		"testedAt": "2026-12-25T16:23:02.131Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"cactus": {
 		"status": "ok",
@@ -555,9 +554,9 @@
 	},
 	"caretonga": {
 		"status": "ok",
-		"fingerprint": "56e606686525",
-		"testedAt": "2026-12-25T11:37:44.131Z",
-		"commit": "7925ba7"
+		"fingerprint": "2526606391d0",
+		"testedAt": "2026-12-25T16:23:13.570Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"caritas": {
 		"status": "ok",
@@ -711,9 +710,9 @@
 	},
 	"chea": {
 		"status": "ok",
-		"fingerprint": "bd0e755fff7c",
-		"testedAt": "2026-12-25T09:54:19.529Z",
-		"commit": "7925ba7"
+		"fingerprint": "a4856d995592",
+		"testedAt": "2026-12-25T16:23:16.747Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"chea02": {
 		"status": "ok",
@@ -747,9 +746,9 @@
 	},
 	"chime": {
 		"status": "ok",
-		"fingerprint": "33336cb298ee",
-		"testedAt": "2026-12-25T09:55:35.591Z",
-		"commit": "7925ba7"
+		"fingerprint": "dd173c0d4ead",
+		"testedAt": "2026-12-25T16:23:19.830Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"chinasseforms": {
 		"status": "ok",
@@ -887,45 +886,45 @@
 	},
 	"circo": {
 		"status": "ok",
-		"fingerprint": "d04b6aa20283",
-		"testedAt": "2026-12-25T09:56:33.192Z",
-		"commit": "7925ba7"
+		"fingerprint": "ae3e90003ce3",
+		"testedAt": "2026-12-25T16:23:23.420Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"circulos": {
 		"status": "ok",
-		"fingerprint": "565961673c8d",
-		"testedAt": "2026-12-25T09:56:11.876Z",
-		"commit": "7925ba7"
+		"fingerprint": "3b52fd6226c0",
+		"testedAt": "2026-12-25T16:24:23.046Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"circulos/circulos2": {
 		"status": "ok",
-		"fingerprint": "565961673c8d",
-		"testedAt": "2026-12-25T09:55:24.239Z",
-		"commit": "7925ba7"
+		"fingerprint": "3b52fd6226c0",
+		"testedAt": "2026-12-25T16:23:46.203Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"circulos/circulosdentrocirculos": {
 		"status": "ok",
-		"fingerprint": "565961673c8d",
-		"testedAt": "2026-12-25T09:56:04.471Z",
-		"commit": "7925ba7"
+		"fingerprint": "3b52fd6226c0",
+		"testedAt": "2026-12-25T16:23:26.279Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"circulos/circulosdentrocirculos2": {
 		"status": "ok",
-		"fingerprint": "565961673c8d",
-		"testedAt": "2026-12-25T11:37:18.345Z",
-		"commit": "7925ba7"
+		"fingerprint": "3b52fd6226c0",
+		"testedAt": "2026-12-25T16:24:25.954Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"circulos/circulosdete": {
 		"status": "ok",
-		"fingerprint": "565961673c8d",
-		"testedAt": "2026-12-25T09:56:42.748Z",
-		"commit": "7925ba7"
+		"fingerprint": "3b52fd6226c0",
+		"testedAt": "2026-12-25T16:24:16.766Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"circulos/circulosFormas": {
 		"status": "ok",
-		"fingerprint": "565961673c8d",
-		"testedAt": "2026-12-25T11:37:15.392Z",
-		"commit": "7925ba7"
+		"fingerprint": "3b52fd6226c0",
+		"testedAt": "2026-12-25T16:23:34.116Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"circulos2": {
 		"status": "ok",
@@ -1326,9 +1325,9 @@
 	},
 	"curdiculasdecuadrados": {
 		"status": "ok",
-		"fingerprint": "e2778b7f1346",
-		"testedAt": "2026-12-25T10:04:10.617Z",
-		"commit": "7925ba7"
+		"fingerprint": "58936137455e",
+		"testedAt": "2026-12-25T16:24:28.966Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"curvas": {
 		"status": "ok",
@@ -1728,33 +1727,33 @@
 	},
 	"eyes": {
 		"status": "ok",
-		"fingerprint": "7a7790dac37d",
-		"testedAt": "2026-12-25T10:03:04.374Z",
-		"commit": "7925ba7"
+		"fingerprint": "f4dcdd06e1b1",
+		"testedAt": "2026-12-25T16:24:44.641Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"eyes/crt-screens": {
 		"status": "ok",
-		"fingerprint": "7a7790dac37d",
-		"testedAt": "2026-12-25T10:07:18.449Z",
-		"commit": "7925ba7"
+		"fingerprint": "f4dcdd06e1b1",
+		"testedAt": "2026-12-25T16:24:47.507Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"eyes/eyes_004": {
 		"status": "ok",
-		"fingerprint": "7a7790dac37d",
-		"testedAt": "2026-12-25T10:07:19.204Z",
-		"commit": "7925ba7"
+		"fingerprint": "f4dcdd06e1b1",
+		"testedAt": "2026-12-25T16:24:38.827Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"eyes/leaf": {
 		"status": "ok",
-		"fingerprint": "7a7790dac37d",
-		"testedAt": "2026-12-25T09:56:01.916Z",
-		"commit": "7925ba7"
+		"fingerprint": "f4dcdd06e1b1",
+		"testedAt": "2026-12-25T16:24:41.743Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"eyes/spiral": {
 		"status": "ok",
-		"fingerprint": "7a7790dac37d",
-		"testedAt": "2026-12-25T10:07:15.502Z",
-		"commit": "7925ba7"
+		"fingerprint": "f4dcdd06e1b1",
+		"testedAt": "2026-12-25T16:24:33.039Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"eyes2017": {
 		"status": "ok",
@@ -2124,9 +2123,9 @@
 	},
 	"golden": {
 		"status": "ok",
-		"fingerprint": "dbe6f1b56d51",
-		"testedAt": "2026-12-25T09:57:10.463Z",
-		"commit": "7925ba7"
+		"fingerprint": "8ffdb31f91d2",
+		"testedAt": "2026-12-25T16:24:51.659Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"gotas": {
 		"status": "ok",
@@ -2370,10 +2369,9 @@
 	},
 	"hembras": {
 		"status": "ok",
-		"fingerprint": "a17e6cde0638",
-		"testedAt": "2026-12-25T11:46:51.029Z",
-		"commit": "7925ba7",
-		"note": "draws everything in one frame; the canvas shows after about 75 s: test with SMOKE_CANVAS_WAIT_MS=150000"
+		"fingerprint": "1708dbc90e35",
+		"testedAt": "2026-12-25T16:25:17.448Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"hexa": {
 		"status": "ok",
@@ -2485,21 +2483,21 @@
 	},
 	"iii": {
 		"status": "ok",
-		"fingerprint": "a91f92eac105",
-		"testedAt": "2026-12-25T10:09:03.450Z",
-		"commit": "7925ba7"
+		"fingerprint": "10204f76ed60",
+		"testedAt": "2026-12-25T16:25:23.981Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"iii/geometric": {
 		"status": "ok",
-		"fingerprint": "a91f92eac105",
-		"testedAt": "2026-12-25T10:17:13.340Z",
-		"commit": "7925ba7"
+		"fingerprint": "10204f76ed60",
+		"testedAt": "2026-12-25T16:25:27.131Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"iii/radial": {
 		"status": "ok",
-		"fingerprint": "a91f92eac105",
-		"testedAt": "2026-12-25T09:58:02.542Z",
-		"commit": "7925ba7"
+		"fingerprint": "10204f76ed60",
+		"testedAt": "2026-12-25T16:25:20.576Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"inside": {
 		"status": "ok",
@@ -3494,6 +3492,12 @@
 		"testedAt": "2026-12-25T15:03:17.875Z",
 		"commit": "b77a1b0+uncommitted"
 	},
+	"nu_brushmondrian": {
+		"status": "ok",
+		"fingerprint": "4fa5ce08661b",
+		"testedAt": "2026-12-25T16:20:18.936Z",
+		"commit": "dde70c6+uncommitted"
+	},
 	"nu_brushtopo": {
 		"status": "ok",
 		"fingerprint": "6a4a1c9d9e45",
@@ -3506,17 +3510,35 @@
 		"testedAt": "2026-12-25T14:39:18.277Z",
 		"commit": "86b68a5+uncommitted"
 	},
+	"nu_circuitpack": {
+		"status": "ok",
+		"fingerprint": "1c8c0a136e03",
+		"testedAt": "2026-12-25T16:18:40.389Z",
+		"commit": "dde70c6+uncommitted"
+	},
 	"nu_dla": {
 		"status": "ok",
 		"fingerprint": "82ba0ac0e5a3",
 		"testedAt": "2026-12-25T15:02:08.233Z",
 		"commit": "b77a1b0+uncommitted"
 	},
+	"nu_dlacity": {
+		"status": "ok",
+		"fingerprint": "594a57ad33f3",
+		"testedAt": "2026-12-25T16:20:15.825Z",
+		"commit": "dde70c6+uncommitted"
+	},
 	"nu_growth": {
 		"status": "ok",
 		"fingerprint": "9d374c81bb68",
 		"testedAt": "2026-12-25T14:40:09.310Z",
 		"commit": "86b68a5+uncommitted"
+	},
+	"nu_halftone": {
+		"status": "ok",
+		"fingerprint": "b26a7e1cb56d",
+		"testedAt": "2026-12-25T16:19:39.304Z",
+		"commit": "dde70c6+uncommitted"
 	},
 	"nu_lissapack": {
 		"status": "ok",
@@ -3530,17 +3552,53 @@
 		"testedAt": "2026-12-25T14:39:23.476Z",
 		"commit": "86b68a5+uncommitted"
 	},
+	"nu_pelospack": {
+		"status": "ok",
+		"fingerprint": "b984979fb4aa",
+		"testedAt": "2026-12-25T16:19:36.307Z",
+		"commit": "dde70c6+uncommitted"
+	},
 	"nu_physarum": {
 		"status": "ok",
 		"fingerprint": "6474c417d11a",
 		"testedAt": "2026-12-25T15:02:02.432Z",
 		"commit": "b77a1b0+uncommitted"
 	},
+	"nu_ridges": {
+		"status": "ok",
+		"fingerprint": "927ee5690394",
+		"testedAt": "2026-12-25T16:18:43.495Z",
+		"commit": "dde70c6+uncommitted"
+	},
+	"nu_rivers": {
+		"status": "ok",
+		"fingerprint": "015d0c0e519e",
+		"testedAt": "2026-12-25T16:20:12.869Z",
+		"commit": "dde70c6+uncommitted"
+	},
 	"nu_sandtopo": {
 		"status": "ok",
 		"fingerprint": "65c980e98c0d",
 		"testedAt": "2026-12-25T15:02:35.708Z",
 		"commit": "b77a1b0+uncommitted"
+	},
+	"nu_sandturing": {
+		"status": "ok",
+		"fingerprint": "f79bfc95dffa",
+		"testedAt": "2026-12-25T16:18:53.117Z",
+		"commit": "dde70c6+uncommitted"
+	},
+	"nu_spiralquads": {
+		"status": "ok",
+		"fingerprint": "632f39b6d6b2",
+		"testedAt": "2026-12-25T16:18:46.384Z",
+		"commit": "dde70c6+uncommitted"
+	},
+	"nu_trimap": {
+		"status": "ok",
+		"fingerprint": "b6e6bb724627",
+		"testedAt": "2026-12-25T16:19:02.325Z",
+		"commit": "dde70c6+uncommitted"
 	},
 	"nu_truchet": {
 		"status": "ok",
@@ -3586,9 +3644,9 @@
 	},
 	"oleone": {
 		"status": "ok",
-		"fingerprint": "b6201261f983",
-		"testedAt": "2026-12-25T10:06:53.309Z",
-		"commit": "7925ba7"
+		"fingerprint": "ab28272bfd45",
+		"testedAt": "2026-12-25T16:25:32.851Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"oleone/oleoneMotion": {
 		"status": "ok",
@@ -3610,9 +3668,9 @@
 	},
 	"op_prob1": {
 		"status": "ok",
-		"fingerprint": "a63ecdbd32d9",
-		"testedAt": "2026-12-25T10:24:38.762Z",
-		"commit": "7925ba7"
+		"fingerprint": "6eeb6e5184fa",
+		"testedAt": "2026-12-25T16:25:35.818Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"op/op_011": {
 		"status": "ok",
@@ -4067,9 +4125,9 @@
 	},
 	"peni": {
 		"status": "ok",
-		"fingerprint": "e2058d7e7a6b",
-		"testedAt": "2026-12-25T10:29:32.772Z",
-		"commit": "7925ba7"
+		"fingerprint": "7349852f2709",
+		"testedAt": "2026-12-25T16:25:39.100Z",
+		"commit": "8d7b2a9+uncommitted"
 	},
 	"pepe": {
 		"status": "ok",
