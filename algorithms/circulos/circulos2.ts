@@ -92,9 +92,16 @@ const createTexture = (
 ): p5.Image => {
 	const aux = p.createImage(w, h)
 	aux.loadPixels()
+	// Each pixel blends the base color 3% toward a random gray. One random draw per
+	// pixels entry keeps the random sequence; only the first w * h draws land on a pixel.
+	const base = [p.red(col), p.green(col), p.blue(col)]
 	for (let i = 0; i < aux.pixels.length; i++) {
-		const c = p.lerpColor(col, p.color(p.random(80, 256)), 0.03)
-		aux.set(i % w, Math.floor(i / w), c)
+		const gray = p.random(80, 256)
+		if (i >= w * h) continue
+		for (let k = 0; k < 3; k++) {
+			aux.pixels[i * 4 + k] = base[k] + (gray - base[k]) * 0.03
+		}
+		aux.pixels[i * 4 + 3] = 255
 	}
 	aux.updatePixels()
 	return aux
