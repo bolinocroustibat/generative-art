@@ -7882,8 +7882,8 @@
 		"piece": "nude",
 		"target": "nude",
 		"tags": ["lib:toxi"],
-		"status": "ported",
-		"reason": "Initial seed kept at 404532. The rays' spline is sampled with the shared curvePoint helper."
+		"status": "skipped",
+		"reason": "Removed after porting: judged too weak a piece to keep."
 	},
 	{
 		"source": "processing/2020/generative/01_04/opena",

@@ -8,10 +8,10 @@ import fontUrl from "./Chivo-Bold.ttf?url"
 // The Processing sketch was 960 x 960 with Chivo Bold at 96 px on a 96 px grid
 const DESIGN_SIZE = 960
 const CELL = 96
-const LETTERS = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-// A grid of letters, each smeared in one of four directions, beside a colored band with the
-// seed, all in one random hue (HSB, as in the original), then a paper texture over every pixel.
+// A grid of letters, each smeared in one of four directions, all in one random hue (HSB, as in
+// the original), then a paper texture over every pixel.
 // The grid grows with the canvas instead of staying 9 x 9.
 const sketch = (p: p5) => {
 	let seed: number
@@ -39,29 +39,12 @@ const sketch = (p: p5) => {
 		p.push()
 		p.scale(unit)
 		p.noStroke()
-		p.fill(h, 60, 100)
-		p.rect(0, 0, 40, designHeight)
-
 		p.textFont(font)
-		p.push()
-		p.translate(22, designHeight / 2)
-		p.rotate(p.HALF_PI)
-		const label = `Serie: 1   Seed ${p.nf(seed, 9)}`
-		p.random(999999999)
 		p.textAlign(p.CENTER, p.CENTER)
-		p.textSize(32)
-		p.fill(h, 18, 78)
-		p.text(label, 0, 0)
-		p.fill(h, 18, 78, 30)
-		for (let j = 0; j < 8; j++) {
-			p.text(label, p.random(-2, 2), p.random(-2, 2))
-		}
-		p.pop()
-
 		p.textSize(96)
-		const cols = p.floor((designWidth - 40) / CELL - 0.25)
+		const cols = p.floor(designWidth / CELL - 0.5)
 		const rows = p.floor(designHeight / CELL - 0.5)
-		const x0 = 40 + (designWidth - 40 - (cols - 1) * CELL) / 2
+		const x0 = (designWidth - (cols - 1) * CELL) / 2
 		const y0 = (designHeight - (rows - 1) * CELL) / 2
 		p.random(p.TWO_PI)
 		for (let j = 0; j < rows; j++) {

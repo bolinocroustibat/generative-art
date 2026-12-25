@@ -3678,12 +3678,6 @@
 		"testedAt": "2026-12-25T16:54:50.987Z",
 		"commit": "5b2275f+uncommitted"
 	},
-	"nude": {
-		"status": "ok",
-		"fingerprint": "39f320118264",
-		"testedAt": "2026-12-25T10:25:37.367Z",
-		"commit": "7925ba7"
-	},
 	"numbers": {
 		"status": "ok",
 		"fingerprint": "6990711b79a8",
@@ -5501,9 +5495,9 @@
 	},
 	"texturegridtext": {
 		"status": "ok",
-		"fingerprint": "507dcea08efc",
-		"testedAt": "2026-12-25T10:36:53.712Z",
-		"commit": "7925ba7"
+		"fingerprint": "4af1823480f2",
+		"testedAt": "2026-12-25T18:01:43.458Z",
+		"commit": "c67c508+uncommitted"
 	},
 	"thepaper": {
 		"status": "ok",
