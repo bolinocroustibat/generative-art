@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>Generative Art</title>
+	<!-- Four Truchet tiles: quarter rings around opposite corners, joining into one loop -->
+	<clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+	<rect width="64" height="64" rx="14" fill="#1b1b1f"/>
+	<g fill="none" stroke-width="7" clip-path="url(#tile)">
+		<path d="M32 16 A16 16 0 0 0 16 32" stroke="#ff48b0"/>
+		<path d="M32 16 A16 16 0 0 1 48 32" stroke="#ffe800"/>
+		<path d="M16 32 A16 16 0 0 0 32 48" stroke="#0078bf"/>
+		<path d="M48 32 A16 16 0 0 1 32 48" stroke="#00a95c"/>
+		<path d="M0 16 A16 16 0 0 1 16 0" stroke="#0078bf"/>
+		<path d="M48 0 A16 16 0 0 1 64 16" stroke="#00a95c"/>
+		<path d="M0 48 A16 16 0 0 1 16 64" stroke="#ffe800"/>
+		<path d="M64 48 A16 16 0 0 1 48 64" stroke="#ff48b0"/>
+	</g>
+</svg>
