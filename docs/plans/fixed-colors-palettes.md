@@ -5,7 +5,7 @@ Status: todo
 ## Context
 
 About 150 sketches don't call `getColorPalette()`, so their colors can't be changed (by
-`COLOR_PALETTE` or by the [explorer page](explorer-page.md)). Most of them are black and white or
+`COLOR_PALETTE` or by the explorer, `index.html`). Most of them are black and white or
 grayscale on purpose (~118) or image-based (~7), and stay as they are. About 27 have a few hard-coded
 hex colors instead, for example `nodines` (background `#61C2C9`, accent `#9AE32E`) and `gridop`
 (background `#80ff00`).
