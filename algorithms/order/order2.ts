@@ -31,7 +31,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "order2",
+		algorithmName: "order/order2",
 	})
 
 	// Custom trembling box function that creates a sketchy effect

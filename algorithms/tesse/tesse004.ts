@@ -74,7 +74,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "tesse004",
+		algorithmName: "tesse/tesse004",
 	})
 }
 

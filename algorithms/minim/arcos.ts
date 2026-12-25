@@ -127,7 +127,7 @@ const sketch = (p: p5) => {
 
 	p.keyPressed = setupKeyboardControls(p, {
 		generateFn: play,
-		algorithmName: "arcos",
+		algorithmName: "minim/arcos",
 	})
 }
 

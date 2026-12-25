@@ -100,7 +100,7 @@ const sketch = (p: p5) => {
 
 	p.keyPressed = setupKeyboardControls(p, {
 		generateFn: generate,
-		algorithmName: "naves00",
+		algorithmName: "naves/naves00",
 	})
 }
 

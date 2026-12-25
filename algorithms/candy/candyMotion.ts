@@ -138,7 +138,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "candyMotion",
+		algorithmName: "candy/candyMotion",
 	})
 }
 

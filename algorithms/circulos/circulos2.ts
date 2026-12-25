@@ -208,7 +208,7 @@ const sketch = (p: p5) => {
 				)
 			}
 		},
-		algorithmName: "circulos2",
+		algorithmName: "circulos/circulos2",
 	})
 }
 

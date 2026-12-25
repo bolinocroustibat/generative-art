@@ -153,7 +153,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "forms1",
+		algorithmName: "forms2014/forms1",
 	})
 }
 

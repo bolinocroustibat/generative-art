@@ -31,7 +31,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "order3",
+		algorithmName: "order/order3",
 	})
 
 	const generate = () => {

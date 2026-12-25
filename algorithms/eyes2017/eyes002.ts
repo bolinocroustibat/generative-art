@@ -100,7 +100,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "eyes002",
+		algorithmName: "eyes2017/eyes002",
 	})
 }
 

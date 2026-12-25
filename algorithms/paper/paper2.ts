@@ -30,7 +30,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "paper2",
+		algorithmName: "paper/paper2",
 	})
 
 	const generate = () => {
