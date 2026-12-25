@@ -67,6 +67,15 @@ All algorithms support the following keyboard controls:
 - **S**: Save the current canvas as a PNG image in `output/<algorithm>/`
 - **V**: Record an 8-second MP4 of the animation. The browser downloads it to your downloads folder, named like `paper_2026-12-24_10-33-17.mp4` (`<algorithm>_<variant>_<time>` for a variant). It needs a browser that can encode MP4 video (WebCodecs); while it records, a counter shows progress and the other keys are ignored.
 
+### Deployment
+
+The CI (`.github/workflows/ci.yaml`) checks every push on `main` and every pull request. Pushing a tag deploys the site: it builds with the tag as the version, shown at the bottom of the explorer's panel, and copies `dist/` to the server with rsync.
+
+```bash
+git tag 1.0.0
+git push origin 1.0.0
+```
+
 ## Configuration
 
 ### Canvas dimensions
@@ -123,7 +132,7 @@ generative-art/
 ├── index.html               # The explorer: random algorithm and palette, with a panel
 ├── explorer.ts              # Entry point of the explorer
 ├── explorer.css             # Styles of the explorer's panel
-├── virtual-algorithms.d.ts  # Types of the algorithm list that vite.config.mts serves
+├── vite-env.d.ts            # Types of the values vite.config.mts provides (algorithm list, version)
 └── style.css                # Global styles
 ```
 

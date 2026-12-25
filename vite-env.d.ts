@@ -1,4 +1,9 @@
-// Served by the algorithms plugin in vite.config.mts
+// Values that vite.config.mts provides at build time
+
+// The site's version: the git tag when deployed, else `git describe` (for example aff8a3d-dirty)
+declare const __APP_VERSION__: string
+
+// Served by the algorithms plugin
 declare module "virtual:algorithms" {
 	export type AlgorithmEntry = {
 		// "paper" for algorithms/paper/index.ts, "paper/paper2" for algorithms/paper/paper2.ts

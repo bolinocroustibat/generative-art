@@ -24,6 +24,6 @@
 		"main.ts",
 		"settings.ts",
 		"vite.config.mts",
-		"virtual-algorithms.d.ts"
+		"vite-env.d.ts"
 	]
 }

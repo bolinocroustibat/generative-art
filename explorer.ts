@@ -128,6 +128,9 @@ const start = async (): Promise<void> => {
 		navigate(current.id, OWN_PALETTE)
 	})
 
+	element("explorer-version", HTMLElement).textContent =
+		`Version ${__APP_VERSION__}`
+
 	// Keys typed in the panel don't reach the sketch: "s" saves, space regenerates
 	const panel = element("explorer-panel", HTMLElement)
 	for (const type of ["keydown", "keyup", "keypress"]) {

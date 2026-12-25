@@ -1,8 +1,9 @@
-name: Check, and deploy to production on main
+name: Check, and deploy to production on tag
 
 on:
   push:
     branches: main
+    tags: "*"
   pull_request:
     branches: main
 
@@ -42,16 +43,16 @@ jobs:
       - name: Build with Vite
         run: bun run build
 
-  # A push on main deploys to production. The site is static: rsync is enough, nginx serves the
-  # new files as soon as they are there.
+  # A tag deploys to production, and the explorer shows the tag as its version. The site is static:
+  # rsync is enough, nginx serves the new files as soon as they are there.
   deploy:
-    name: Deploy ${{ github.sha }} to production
+    name: Deploy ${{ github.ref_name }} to production
     runs-on: ubuntu-latest
     # One deploy at a time, so an older one cannot finish last
     concurrency: deploy-production
     environment: production
     needs: check
-    if: github.event_name == 'push'
+    if: github.ref_type == 'tag'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -72,7 +73,9 @@ jobs:
       - name: Install dependencies with Bun
         run: bun install --frozen-lockfile
 
-      - name: Build with Vite
+      - name: Build ${{ github.ref_name }} with Vite
+        env:
+          APP_VERSION: ${{ github.ref_name }}
         run: bun run build
 
       - name: Setup SSH key

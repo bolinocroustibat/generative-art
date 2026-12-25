@@ -1,8 +1,23 @@
+import { execFileSync } from "node:child_process"
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 import type { IncomingMessage, ServerResponse } from "node:http"
 import path from "node:path"
 import type { Plugin } from "vite"
 import { defineConfig } from "vite"
+
+// The deployed tag (APP_VERSION, set by the CI), else `git describe`, else "dev"
+const appVersion = (): string => {
+	if (process.env.APP_VERSION) return process.env.APP_VERSION
+	try {
+		return execFileSync("git", ["describe", "--tags", "--always", "--dirty"], {
+			cwd: import.meta.dirname,
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "ignore"],
+		}).trim()
+	} catch {
+		return "dev"
+	}
+}
 
 const ALGORITHMS_MODULE = "virtual:algorithms"
 const RESOLVED_ALGORITHMS_MODULE = `\0${ALGORITHMS_MODULE}`
@@ -179,6 +194,9 @@ const saveOutputPlugin = (): Plugin => {
 
 export default defineConfig({
 	plugins: [saveOutputPlugin(), algorithmsPlugin()],
+	define: {
+		__APP_VERSION__: JSON.stringify(appVersion()),
+	},
 	build: {
 		// index.html: the explorer, at the site's root. dev.html: the page settings.ts drives.
 		rolldownOptions: {
