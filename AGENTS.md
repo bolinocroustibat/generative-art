@@ -70,6 +70,8 @@ new p5(sketch)
 - In instance mode, `image.set(x, y, color)` with a `p5.Color` throws `p5 is not defined`. Write `image.pixels` directly between `loadPixels()` and `updatePixels()`.
 - Hundreds of thousands of `p.ellipse()` calls block the page for seconds. Draw such dots on `p.drawingContext` (2D canvas) instead.
 - Integer division in Java (`cant / 2` on ints) must become `Math.trunc(cant / 2)`; plain `/` changes the result.
+- `p.color(c)` with a `p5.Color` can return the same object, so `setAlpha` on the "copy" changes the original too. Build a new color from the channels (`p.color(p.red(c), p.green(c), p.blue(c))`) before changing it.
+- A picture that takes more than a few seconds draws over several frames and sets `canvas.dataset.done` when finished; the smoke check waits for that flag.
 
 ## Checking a change
 
