@@ -1,6 +1,6 @@
 # Daily Instagram story
 
-Status: in progress
+Status: done
 
 ## Context
 
@@ -19,7 +19,7 @@ it on the site under `/stories/`.
 - `.github/workflows/story.yaml`: daily cron at 07:00 UTC plus a manual run (`algorithm`, `dry_run`).
 - `ci.yaml`: the deploy's rsync excludes `/stories/`.
 
-## Left to do (by hand)
+## Setup (done by hand)
 
 1. Meta for Developers: the "Instagram API" use case with Unified Login (the Instagram Login setup
    is closed to new apps). The app belongs to a business portfolio; the account is an Instagram
@@ -40,4 +40,4 @@ it on the site under `/stories/`.
 ## Known limits
 
 - GitHub disables scheduled workflows after 60 days without activity in the repository.
-- `START_DATE` in `scripts/story.ts` sets story #1; change it to the day of the first post.
+- `START_DATE` in `scripts/story.ts` is the day of story #1 (2026-12-25).
