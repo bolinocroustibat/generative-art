@@ -46,11 +46,11 @@ Thumbnails of all 938 algorithms, sorted by name. Each sheet is a 6-column grid,
 5. `circle_quad`, `circles`, `circles003`, `circles004`, `circles005`, `circlesalpha`
 6. `circlesandgrids`, `circlescirclescircles`, `circlesdarknes`, `circlesincircles`, `circlesquads`, `circnoi`
 
-## Circo – cocirco
+## circo – cocirco
 
-![Circo to cocirco](sheet-5.jpg)
+![circo to cocirco](sheet-5.jpg)
 
-1. `Circo`, `circulos`, `circulos/circulos2`, `circulos/circulosdentrocirculos`, `circulos/circulosdentrocirculos2`, `circulos/circulosdete`
+1. `circo`, `circulos`, `circulos/circulos2`, `circulos/circulosdentrocirculos`, `circulos/circulosdentrocirculos2`, `circulos/circulosdete`
 2. `circulos/circulosFormas`, `circulos2`, `circulosdentrocirculos`, `circulosdentrocirculos2`, `circulosdete`, `circulosformas`
 3. `circuloss`, `circulus`, `cirnoi`, `cirpo`, `cirsis`, `cirtex`
 4. `cirtexrot`, `ciruela`, `cirul`, `ciscis`, `ciscis002`, `ciscity`
@@ -129,7 +129,7 @@ Thumbnails of all 938 algorithms, sorted by name. Each sheet is a 6-column grid,
 
 1. `hombros`, `hor001`, `hori01`, `hori02`, `hori03`, `horizontes`
 2. `hotpoints`, `houjun`, `hsbsdde`, `huevo`, `humo`, `humus`
-3. `ice_citys`, `iidd`, `III`, `III/geometric`, `III/radial`, `inside`
+3. `ice_citys`, `iidd`, `iii`, `iii/geometric`, `iii/radial`, `inside`
 4. `insitu`, `intercep`, `interseccirclesgrid`, `inthewordl`, `irtri`, `isogrid`
 5. `iuuio`, `japon`, `juice`, `kidmi`, `kidmito`, `labial`
 6. `labios`, `laditos`, `lains`, `lalalan`, `lalan`, `lamida`
