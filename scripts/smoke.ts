@@ -20,16 +20,7 @@ import {
 } from "node:fs"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
-import { fileURLToPath } from "node:url"
-import { chromium } from "playwright"
-import { createServer } from "vite"
-
-const RENDER_WAIT_MS = Number(process.env.SMOKE_WAIT_MS ?? 2500)
-// Upper bounds only: a fast sketch moves on as soon as its canvas is up or its drawing is done.
-// A slow one-frame picture can block the page for several seconds before the canvas shows.
-const CANVAS_WAIT_MS = Number(process.env.SMOKE_CANVAS_WAIT_MS ?? 30000)
-const MAX_PROGRESSIVE_WAIT_MS = Number(process.env.SMOKE_MAX_WAIT_MS ?? 300000)
-const MIN_FOREGROUND_RATIO = 0.005
+import { launchBrowser, renderAlgorithm, root, startServer } from "./render.ts"
 
 type Result = { name: string; ok: boolean; reason?: string }
 
@@ -42,7 +33,6 @@ type SmokeRecord = {
 	commit: string
 }
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const outputDir = path.join(root, "output", "_smoke")
 const resultsPath = path.join(root, "scripts", "smoke-results.json")
 await mkdir(outputDir, { recursive: true })
@@ -152,92 +142,24 @@ if (names.length === 0) {
 	process.exit(2)
 }
 
-let baseUrl = process.env.SMOKE_URL
-const server = baseUrl
-	? null
-	: await createServer({
-			root,
-			configFile: path.join(root, "vite.config.mts"),
-			server: { port: 0, strictPort: false },
-			logLevel: "error",
-		})
-if (server) {
-	await server.listen()
-	const address = server.httpServer?.address()
-	const port = typeof address === "object" && address ? address.port : 5173
-	baseUrl = `http://localhost:${port}/`
-}
-
-const browser = await chromium.launch({
-	args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
-})
-
-// Share of pixels that differ from the most common color.
-const foregroundRatio = (png: Buffer) =>
-	`(async () => {
-		const blob = await (await fetch("data:image/png;base64,${png.toString("base64")}")).blob()
-		const bitmap = await createImageBitmap(blob)
-		const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
-		const context = canvas.getContext("2d")
-		context.drawImage(bitmap, 0, 0)
-		const data = context.getImageData(0, 0, bitmap.width, bitmap.height).data
-		const counts = new Map()
-		for (let i = 0; i < data.length; i += 4) {
-			const key = (data[i] >> 3) * 1024 + (data[i + 1] >> 3) * 32 + (data[i + 2] >> 3)
-			counts.set(key, (counts.get(key) ?? 0) + 1)
-		}
-		const top = Math.max(...counts.values())
-		return 1 - top / (data.length / 4)
-	})()`
+const { baseUrl, server } = await startServer()
+const browser = await launchBrowser()
 
 const check = async (name: string): Promise<Result> => {
-	const page = await browser.newPage({
-		// The canvas takes the window's size: 1500 x 960, the size of the thumbnails
-		viewport: { width: 1500, height: 960 },
+	// 1500 x 960: the size of the thumbnails
+	const render = await renderAlgorithm(browser, baseUrl, name, {
+		width: 1500,
+		height: 960,
 	})
-	// Screenshots and attribute reads wait for a page busy drawing, too
-	page.setDefaultTimeout(2 * CANVAS_WAIT_MS)
-	const errors: string[] = []
-	page.on("pageerror", (error) => errors.push(error.message))
-	page.on("console", (message) => {
-		if (message.type() === "error") errors.push(message.text())
-	})
-	try {
-		// dev.html: the page settings.ts drives, with each algorithm's own palette
-		await page.goto(`${baseUrl}dev.html?algorithm=${encodeURIComponent(name)}`)
-		const canvas = page.locator("canvas").first()
-		await canvas.waitFor({ timeout: CANVAS_WAIT_MS })
-		await page.waitForTimeout(RENDER_WAIT_MS)
-		// Sketches that draw over several frames set canvas.dataset.done to "false", then "true".
-		if ((await canvas.getAttribute("data-done")) === "false") {
-			await page.waitForFunction(
-				() => document.querySelector("canvas")?.dataset.done !== "false",
-				undefined,
-				{ timeout: MAX_PROGRESSIVE_WAIT_MS },
-			)
-		}
-		const png = await canvas.screenshot()
+	if (render.png) {
 		await writeFile(
 			path.join(outputDir, `${name.replaceAll("/", "__")}.png`),
-			png,
+			render.png,
 		)
-		const relevant = errors.filter((text) => !text.includes("favicon"))
-		if (relevant.length > 0) {
-			return { name, ok: false, reason: relevant.slice(0, 3).join(" | ") }
-		}
-		const ratio = (await page.evaluate(foregroundRatio(png))) as number
-		if (ratio < MIN_FOREGROUND_RATIO) {
-			return { name, ok: false, reason: "blank canvas" }
-		}
-		return { name, ok: true }
-	} catch (error) {
-		const message = error instanceof Error ? error.message : String(error)
-		const detail =
-			errors.length > 0 ? ` (${errors.slice(0, 3).join(" | ")})` : ""
-		return { name, ok: false, reason: `${message.split("\n")[0]}${detail}` }
-	} finally {
-		await page.close()
 	}
+	return render.ok
+		? { name, ok: true }
+		: { name, ok: false, reason: render.reason }
 }
 
 const results: Result[] = []

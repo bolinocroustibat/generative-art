@@ -1,0 +1,104 @@
+name: Daily Instagram story
+
+# Every day: render a random algorithm as a 1080 x 1920 story, put it on the site under /stories/
+# (Instagram downloads the image from a public URL), and publish it.
+# Needs the production environment (SSH_PRIVATE_KEY, SSH_HOST, SSH_USER, SERVER_PATH), the repository
+# variable SITE_URL, and the secrets IG_USER_ID and IG_ACCESS_TOKEN (a system user access token
+# from the Instagram API with Unified Login, which does not expire).
+
+on:
+  schedule:
+    # UTC. GitHub can start a scheduled run some minutes late.
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      algorithm:
+        description: Algorithm id (empty for a random one)
+        required: false
+        default: ""
+      dry_run:
+        description: Render and upload, create the container, but do not publish
+        type: boolean
+        default: false
+
+jobs:
+  story:
+    name: Render and publish the story
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: instagram-story
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('**/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies with Bun
+        run: bun install --frozen-lockfile
+
+      - name: Install Chromium
+        run: bunx playwright install --with-deps chromium
+
+      - name: Render the story
+        id: render
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          ALGORITHM: ${{ inputs.algorithm }}
+        run: |
+          if [ -n "$ALGORITHM" ]; then
+            result=$(bun scripts/story.ts --algorithm "$ALGORITHM")
+          else
+            result=$(bun scripts/story.ts)
+          fi
+          echo "$result"
+          echo "file=$(echo "$result" | jq -r .file)" >> "$GITHUB_OUTPUT"
+          echo "name=$(echo "$result" | jq -r .date).jpg" >> "$GITHUB_OUTPUT"
+          echo "algorithm=$(echo "$result" | jq -r .algorithm)" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the image as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: story-${{ steps.render.outputs.name }}
+          path: ${{ steps.render.outputs.file }}
+
+      - name: Setup SSH key
+        uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Add server to known hosts
+        run: ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      # The deploy's rsync leaves stories/ alone (--exclude), so the images survive deploys
+      - name: Upload the image to the site
+        run: >-
+          rsync -avz --mkpath --chmod=D755,F644
+          "${{ steps.render.outputs.file }}"
+          "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SERVER_PATH }}/stories/${{ steps.render.outputs.name }}"
+
+      - name: Check that the image is public
+        run: curl --fail --silent --show-error --head "${{ vars.SITE_URL }}/stories/${{ steps.render.outputs.name }}"
+
+      - name: Publish the story (${{ steps.render.outputs.algorithm }})
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          STORY_IMAGE_URL: ${{ vars.SITE_URL }}/stories/${{ steps.render.outputs.name }}
+        run: bun scripts/publish-story.ts ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Remove images older than 7 days from the site
+        if: always()
+        run: >-
+          ssh "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}"
+          "find '${{ secrets.SERVER_PATH }}/stories' -name '*.jpg' -mtime +7 -delete || true"

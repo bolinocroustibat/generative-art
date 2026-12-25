@@ -93,6 +93,16 @@ new p5(sketch)
 - The README credits Manoloide's AllSketchs and quotes its MIT license in full. Keep both: the license requires the notice.
 - Plans of work to do live in `docs/plans/`, one file per plan, indexed with their status in `docs/plans/README.md`. It is the project's TODO list: update a plan's status when work on it starts or ends.
 
+## Daily Instagram story
+
+- `.github/workflows/story.yaml` posts a random algorithm as an Instagram story every day at 07:00 UTC. A manual run takes `algorithm` (empty for a random one) and `dry_run` (render, upload and create the media container, but do not publish): `gh workflow run story.yaml -f dry_run=true`.
+- `bun scripts/story.ts [--algorithm <id>] [--site <url>]` renders the 1080 x 1920 JPEG to `output/_story/<date>.jpg`: an algorithm whose last smoke test passed, rendered at 540 x 960 with a device scale factor of 2, with a band at the bottom ("Algorithm of the day #N" and the explorer URL). `START_DATE` in the script is the day of story #1. `scripts/render.ts` holds the headless rendering shared with the smoke check.
+- Instagram does not take an uploaded image: it downloads it from a public URL. The workflow copies the JPEG to the site's `/stories/` with rsync and deletes images older than 7 days. The deploy's rsync in `ci.yaml` excludes `/stories/`: keep the exclude, or each deploy deletes the images.
+- `scripts/publish-story.ts` publishes through the Instagram API with Unified Login (`graph.facebook.com`): `POST /<IG_USER_ID>/media` with `media_type=STORIES`, wait for `FINISHED`, then `POST /<IG_USER_ID>/media_publish`. The API takes neither a link sticker nor a caption on a story, so the text is drawn into the image.
+- Meta setup: the app's "Instagram API" use case with Unified Login (the Instagram Login setup is closed to new apps). The app belongs to a business portfolio (no business verification needed), stays in Development mode (no App Review: it only posts to its owner's account), and the account has the Instagram tester role. The token, generated in the dashboard ("Generate access tokens"), is a system user access token that never expires. Check it with `GET https://graph.facebook.com/v27.0/me/assigned_instagram_accounts?access_token=<token>`, which returns the account id.
+- GitHub: secrets `IG_ACCESS_TOKEN` and `IG_USER_ID`, variable `SITE_URL` (the site's root URL, no trailing slash), and the deploy's `SSH_PRIVATE_KEY`, `SSH_HOST`, `SSH_USER` and `SERVER_PATH`. A local copy of the token, if any, goes in `.env` (ignored by git), never in a tracked file.
+- GitHub disables scheduled workflows after 60 days without activity in the repository: re-enable it in the Actions tab.
+
 ## Shell
 
 The default shell is zsh: an unquoted `$VAR` holding several words is not split into arguments. Use an array, `$(...)`, or `bash -c` before passing a list to `cp`, `rm`, or `git`.

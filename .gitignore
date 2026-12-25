@@ -23,6 +23,10 @@ data/videos
 # Local clone of the original sketches
 processing/
 
-# Smoke test output and porting batches
+# Smoke test output, story images and porting batches
 output/_smoke/
+output/_story/
 scripts/.batches-*.json
+
+# Local secrets
+.env

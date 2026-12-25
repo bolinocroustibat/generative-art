@@ -90,8 +90,9 @@ jobs:
         # --delay-updates puts the new files in place at the end, and --delete-after removes the old
         # chunks only then, so a page loaded during the copy still finds its files.
         # Directories (D) and files (F) are rwx for the www-data group, so later deploys can
-        # overwrite them.
+        # overwrite them. stories/ holds the daily Instagram story images (story.yaml): not in
+        # the build, so excluded from the copy and from the deletion.
         run: >-
-          rsync -avz --delay-updates --delete-after --exclude '.git'
+          rsync -avz --delay-updates --delete-after --exclude '.git' --exclude '/stories/'
           --chown=github:www-data --chmod=Dg=rwx,Fg=rwx
           ./dist/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SERVER_PATH }}

@@ -3827,8 +3827,8 @@
 	"paper": {
 		"status": "ok",
 		"fingerprint": "71ad44a02ed2",
-		"testedAt": "2026-12-25T14:15:56.686Z",
-		"commit": "4bcacba"
+		"testedAt": "2026-12-25T15:24:45.076Z",
+		"commit": "b66a8ee"
 	},
 	"paper/paper2": {
 		"status": "ok",
@@ -5036,8 +5036,8 @@
 	"skys": {
 		"status": "ok",
 		"fingerprint": "6ecb973ae777",
-		"testedAt": "2026-12-25T10:18:46.968Z",
-		"commit": "7925ba7"
+		"testedAt": "2026-12-25T15:24:50.902Z",
+		"commit": "b66a8ee"
 	},
 	"sogri": {
 		"status": "ok",
