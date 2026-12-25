@@ -12,7 +12,7 @@ import path from "node:path"
 import { launchBrowser, renderAlgorithm, root, startServer } from "./render.ts"
 
 // Story #1 is the one posted on this day
-const START_DATE = "2026-12-26"
+const START_DATE = "2026-12-25"
 const ATTEMPTS = 3
 // Rendered at 540 x 960 CSS pixels with a device scale factor of 2: 1080 x 1920, 9:16
 const VIEWPORT = { width: 540, height: 960 }
