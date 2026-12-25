@@ -3728,51 +3728,51 @@
 	},
 	"nu_word": {
 		"status": "ok",
-		"fingerprint": "54528cabeb14",
-		"testedAt": "2026-12-25T20:42:53.778Z",
-		"commit": "04ea119+uncommitted"
+		"fingerprint": "1701af4a5875",
+		"testedAt": "2026-12-25T21:00:51.713Z",
+		"commit": "d84a4bc+uncommitted"
 	},
 	"nu_word/conformal": {
 		"status": "ok",
-		"fingerprint": "54528cabeb14",
-		"testedAt": "2026-12-25T20:43:28.693Z",
-		"commit": "04ea119+uncommitted"
+		"fingerprint": "1701af4a5875",
+		"testedAt": "2026-12-25T21:01:27.726Z",
+		"commit": "d84a4bc+uncommitted"
 	},
 	"nu_word/erosion": {
 		"status": "ok",
-		"fingerprint": "54528cabeb14",
-		"testedAt": "2026-12-25T20:43:31.803Z",
-		"commit": "04ea119+uncommitted"
+		"fingerprint": "1701af4a5875",
+		"testedAt": "2026-12-25T21:01:31.109Z",
+		"commit": "d84a4bc+uncommitted"
 	},
 	"nu_word/filaments": {
 		"status": "ok",
-		"fingerprint": "54528cabeb14",
-		"testedAt": "2026-12-25T20:43:22.873Z",
-		"commit": "04ea119+uncommitted"
+		"fingerprint": "1701af4a5875",
+		"testedAt": "2026-12-25T21:01:21.646Z",
+		"commit": "d84a4bc+uncommitted"
 	},
 	"nu_word/growth": {
 		"status": "ok",
-		"fingerprint": "660d954167a4",
-		"testedAt": "2026-12-25T20:44:21.033Z",
-		"commit": "04ea119+uncommitted"
+		"fingerprint": "1701af4a5875",
+		"testedAt": "2026-12-25T21:01:07.822Z",
+		"commit": "d84a4bc+uncommitted"
 	},
 	"nu_word/halftone": {
 		"status": "ok",
-		"fingerprint": "54528cabeb14",
-		"testedAt": "2026-12-25T20:42:56.689Z",
-		"commit": "04ea119+uncommitted"
+		"fingerprint": "1701af4a5875",
+		"testedAt": "2026-12-25T21:00:54.641Z",
+		"commit": "d84a4bc+uncommitted"
 	},
 	"nu_word/reaction": {
 		"status": "ok",
-		"fingerprint": "54528cabeb14",
-		"testedAt": "2026-12-25T20:43:19.920Z",
-		"commit": "04ea119+uncommitted"
+		"fingerprint": "1701af4a5875",
+		"testedAt": "2026-12-25T21:01:18.745Z",
+		"commit": "d84a4bc+uncommitted"
 	},
 	"nu_word/warp": {
 		"status": "ok",
-		"fingerprint": "54528cabeb14",
-		"testedAt": "2026-12-25T20:43:25.826Z",
-		"commit": "04ea119+uncommitted"
+		"fingerprint": "1701af4a5875",
+		"testedAt": "2026-12-25T21:01:24.854Z",
+		"commit": "d84a4bc+uncommitted"
 	},
 	"numbers": {
 		"status": "ok",

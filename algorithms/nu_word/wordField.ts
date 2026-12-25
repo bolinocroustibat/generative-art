@@ -4,11 +4,10 @@ import {
 	getColorPalette,
 	getRandomWord,
 	setupKeyboardControls,
-	type WordLanguage,
 } from "../../helpers/index.ts"
 import { paletteToRgb, type Rgb } from "../../helpers/paletteGradient.ts"
 
-// Shared by the nu_word pieces: a word that does not exist, English or French, taken from a
+// Shared by the nu_word pieces: an English word that does not exist, taken from a
 // word generator, rendered as large as the canvas allows into a mask, and the mask into a
 // signed distance field (negative inside the letters). Each piece draws them its own way.
 // When the generator cannot be reached, a word is built from random syllables.
@@ -343,9 +342,7 @@ export const wordSketch =
 			const current = ++generation
 			step = null
 			context.canvas.dataset.done = "false"
-			// Chosen outside the seed, like the word itself
-			const language: WordLanguage = Math.random() < 0.5 ? "en" : "fr"
-			const fetched = await getRandomWord(language)
+			const fetched = await getRandomWord("en")
 			if (current !== generation) return
 			p.randomSeed(seed)
 			const w = p.width
