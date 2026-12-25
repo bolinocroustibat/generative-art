@@ -3326,12 +3326,6 @@
 		"testedAt": "2026-12-25T10:26:40.793Z",
 		"commit": "7925ba7"
 	},
-	"neogeo": {
-		"status": "ok",
-		"fingerprint": "0e2983d1f8db",
-		"testedAt": "2026-12-25T10:25:01.403Z",
-		"commit": "7925ba7"
-	},
 	"neoncircles": {
 		"status": "ok",
 		"fingerprint": "d49970710c13",

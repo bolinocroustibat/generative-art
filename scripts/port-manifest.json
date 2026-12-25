@@ -1855,8 +1855,8 @@
 		"piece": "NeoGeo",
 		"target": "neogeo",
 		"tags": ["lib:svg"],
-		"status": "ported",
-		"reason": "The logo SVG is copied next to the port as neogeo.svg; to pass Biome, a <title> was added and the Illustrator style attribute removed. Its paths are drawn as Path2D. The sketch is black and white only, so there is no palette file."
+		"status": "skipped",
+		"reason": "Ported, then removed from the collection: not interesting enough to keep."
 	},
 	{
 		"source": "processing/2018/Generativos/neonlights",
