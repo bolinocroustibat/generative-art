@@ -3477,8 +3477,8 @@
 		"piece": "buo",
 		"target": "buo",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "ported",
-		"reason": "Point light intensity 1200 is clamped by p5, so it is folded into lightFalloff (divided by 1200/255, rescaled for canvas units); image is mostly dark silhouettes, as the falloff values imply."
+		"status": "skipped",
+		"reason": "Removed after porting: randomly rotated boxes in a quadtree grid, lit by a point light whose random falloff leaves most seeds near black; hundreds of thousands of stroked faces made it very slow."
 	},
 	{
 		"source": "processing/2019/generativos/caritas",
