@@ -2367,12 +2367,6 @@
 		"testedAt": "2026-12-25T09:57:44.465Z",
 		"commit": "7925ba7"
 	},
-	"hembras": {
-		"status": "ok",
-		"fingerprint": "1708dbc90e35",
-		"testedAt": "2026-12-25T16:25:17.448Z",
-		"commit": "8d7b2a9+uncommitted"
-	},
 	"hexa": {
 		"status": "ok",
 		"fingerprint": "55dc405333e9",
