@@ -3494,11 +3494,29 @@
 		"testedAt": "2026-12-25T10:27:11.201Z",
 		"commit": "7925ba7"
 	},
+	"nu_attractor": {
+		"status": "ok",
+		"fingerprint": "07107268cce2",
+		"testedAt": "2026-12-25T15:03:17.875Z",
+		"commit": "b77a1b0+uncommitted"
+	},
+	"nu_brushtopo": {
+		"status": "ok",
+		"fingerprint": "6a4a1c9d9e45",
+		"testedAt": "2026-12-25T15:01:51.587Z",
+		"commit": "b77a1b0+uncommitted"
+	},
 	"nu_cactiflow": {
 		"status": "ok",
 		"fingerprint": "4a3a21fcb834",
 		"testedAt": "2026-12-25T14:39:18.277Z",
 		"commit": "86b68a5+uncommitted"
+	},
+	"nu_dla": {
+		"status": "ok",
+		"fingerprint": "82ba0ac0e5a3",
+		"testedAt": "2026-12-25T15:02:08.233Z",
+		"commit": "b77a1b0+uncommitted"
 	},
 	"nu_growth": {
 		"status": "ok",
@@ -3506,11 +3524,23 @@
 		"testedAt": "2026-12-25T14:40:09.310Z",
 		"commit": "86b68a5+uncommitted"
 	},
+	"nu_lissapack": {
+		"status": "ok",
+		"fingerprint": "6110a16b5ad3",
+		"testedAt": "2026-12-25T15:01:55.550Z",
+		"commit": "b77a1b0+uncommitted"
+	},
 	"nu_packweb": {
 		"status": "ok",
 		"fingerprint": "d33f683366fe",
 		"testedAt": "2026-12-25T14:39:23.476Z",
 		"commit": "86b68a5+uncommitted"
+	},
+	"nu_physarum": {
+		"status": "ok",
+		"fingerprint": "6474c417d11a",
+		"testedAt": "2026-12-25T15:02:02.432Z",
+		"commit": "b77a1b0+uncommitted"
 	},
 	"nu_sandtopo": {
 		"status": "ok",
@@ -3528,6 +3558,12 @@
 		"status": "ok",
 		"fingerprint": "a827cb827495",
 		"testedAt": "2026-12-25T15:02:22.196Z",
+		"commit": "b77a1b0+uncommitted"
+	},
+	"nu_turingcity": {
+		"status": "ok",
+		"fingerprint": "ce1467d7f2fb",
+		"testedAt": "2026-12-25T15:03:14.963Z",
 		"commit": "b77a1b0+uncommitted"
 	},
 	"nude": {
