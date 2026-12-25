@@ -1,4 +1,4 @@
-import p5 from "p5"
+import type p5 from "p5"
 import { getCanvasDimensions } from "./canvasDimensions.ts"
 import { getColorPalette, getInterpolatedColor } from "./colorUtils.ts"
 import { setupKeyboardControls } from "./keyboardControls.ts"
@@ -22,7 +22,7 @@ const withAlpha = (p: p5, color: p5.Color, alpha: number): p5.Color => {
 	return p.color(p.red(color), p.green(color), p.blue(color), alpha)
 }
 
-export const createOrderco = (options: OrdercoOptions): void => {
+export const createOrderco = (options: OrdercoOptions): ((p: p5) => void) => {
 	const sketch = (p: p5): void => {
 		let seed: number
 		let colors: string[] = []
@@ -123,5 +123,5 @@ export const createOrderco = (options: OrdercoOptions): void => {
 		})
 	}
 
-	new p5(sketch)
+	return sketch
 }

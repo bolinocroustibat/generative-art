@@ -1,4 +1,6 @@
 import p5 from "p5"
 import { createNata } from "../../helpers/nata.ts"
 
-new p5(createNata("natalata", "natalata"))
+const sketch = createNata("natalata", "natalata")
+
+new p5(sketch)
