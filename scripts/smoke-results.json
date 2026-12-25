@@ -5493,12 +5493,6 @@
 		"testedAt": "2026-12-25T10:35:32.514Z",
 		"commit": "7925ba7"
 	},
-	"texturegridtext": {
-		"status": "ok",
-		"fingerprint": "4af1823480f2",
-		"testedAt": "2026-12-25T18:01:43.458Z",
-		"commit": "c67c508+uncommitted"
-	},
 	"thepaper": {
 		"status": "ok",
 		"fingerprint": "00329e284814",

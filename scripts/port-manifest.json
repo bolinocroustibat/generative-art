@@ -7112,8 +7112,8 @@
 		"piece": "textureGridText",
 		"target": "texturegridtext",
 		"tags": ["font"],
-		"status": "ported",
-		"reason": "Chivo-Bold is missing from the sketch folder, so Chivo-Bold.ttf is copied from processing/2019/NAVE/nave005/fonts. The 9x9 letter grid grows to fill the canvas. HSB colors as in the original."
+		"status": "skipped",
+		"reason": "Removed after porting: only a grid of letters, not kept in the collection."
 	},
 	{
 		"source": "processing/2016/Generativos/ThePiper",
