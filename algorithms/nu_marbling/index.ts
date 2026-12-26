@@ -3,9 +3,9 @@ import {
 	getCanvasDimensions,
 	getColorPalette,
 	setupKeyboardControls,
-	simplexNoise,
 } from "../../helpers/index.ts"
 import { paletteToRgb, type Rgb } from "../../helpers/paletteGradient.ts"
+import { softLightTexture } from "../../helpers/softLightTexture.ts"
 
 // Mathematical paper marbling. Ink drops fall one after another on a bath; a drop of radius r
 // at c pushes every earlier ink boundary point p to c + (p - c) * sqrt(1 + r^2 / |p - c|^2),
@@ -630,43 +630,14 @@ const sketch = (p: p5) => {
 
 	// Gray texture centered on mid-gray, applied in soft-light so it lightens and darkens
 	const texture = (scale: number, fine: boolean, amount: number): void => {
-		const tw = Math.max(1, Math.ceil(target.canvas.width / scale))
-		const th = Math.max(1, Math.ceil(target.canvas.height / scale))
-		const canvas = document.createElement("canvas")
-		canvas.width = tw
-		canvas.height = th
-		const ctx = canvas.getContext("2d")
-		if (!ctx) return
-		const image = ctx.createImageData(tw, th)
-		const data = image.data
-		const ox = p.random(1000)
-		const oy = p.random(1000)
-		const f = 0.02 * (scale / 8)
-		for (let y = 0; y < th; y++) {
-			for (let x = 0; x < tw; x++) {
-				let v: number
-				if (fine) {
-					v = (Math.random() * 2 - 1) * amount
-				} else {
-					v =
-						(simplexNoise(ox + x * f, oy + y * f) * 0.7 +
-							simplexNoise(oy + x * f * 3, ox + y * f * 3) * 0.3) *
-						amount
-				}
-				const g = 128 + v
-				const i = (y * tw + x) * 4
-				data[i] = g
-				data[i + 1] = g
-				data[i + 2] = g
-				data[i + 3] = 255
-			}
-		}
-		ctx.putImageData(image, 0, 0)
-		target.save()
-		target.globalCompositeOperation = "soft-light"
-		target.imageSmoothingEnabled = !fine
-		target.drawImage(canvas, 0, 0, p.width, p.height)
-		target.restore()
+		const offset: [number, number] = [p.random(1000), p.random(1000)]
+		softLightTexture(target, p.width, p.height, {
+			scale,
+			fine,
+			amount,
+			offset,
+			speckle: () => Math.random() * 2 - 1,
+		})
 	}
 
 	// Drawn on a canvas meant for reading back, which browsers keep on the CPU: its path

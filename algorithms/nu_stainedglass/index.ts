@@ -5,7 +5,7 @@ import {
 	setupKeyboardControls,
 	simplexNoise,
 } from "../../helpers/index.ts"
-import { type Disc, packDiscs } from "../../helpers/packedTree.ts"
+import { packDiscs } from "../../helpers/packedTree.ts"
 import { paletteToRgb, type Rgb } from "../../helpers/paletteGradient.ts"
 import { voronoiCells } from "../../helpers/voronoi.ts"
 
