@@ -12,7 +12,7 @@ import {
 const SPACE = 960
 const SUB = 16
 // Radius of the circle each noise field travels in one loop
-const DRIFT = 0.2
+const DRIFT = 0.1
 
 // Moving version of vavo: the same grid of 3D crosses tumbles as a wave. Each of the three noise
 // fields that turn the crosses is sampled along a circle that starts at the still's sample, so

@@ -2,6 +2,7 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	LOOP_SECONDS,
 	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
@@ -16,8 +17,9 @@ type Wedge = {
 	ring: number
 }
 
-// Moving version of spiral: the same wedges turn one full turn per loop, and the outer rings
-// swing ahead and back, so the spiral winds and unwinds. Loops seamlessly.
+// Moving version of spiral: the same wedges turn one full turn every two 8-second loops, and the
+// outer rings swing ahead and back, so the spiral winds and unwinds. The random colors leave the
+// wedges no symmetry, so the picture comes back only after the full turn: it loops over 16 s.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -100,8 +102,8 @@ const sketch = (p: p5) => {
 	p.draw = (): void => {
 		if (!ready) return
 
-		const phase = loopPhase(p)
-		const swing = Math.sin(phase)
+		const phase = loopPhase(p, LOOP_SECONDS * 2)
+		const swing = Math.sin(phase * 2)
 		const cx = p.width * 0.5
 		const cy = p.height * 0.5
 		p.background(backgroundColor)
