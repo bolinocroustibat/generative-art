@@ -65,8 +65,6 @@ const sketch = (p: p5) => {
 	}
 
 	const generate = (): void => {
-		const time = p.millis() * 0.001
-
 		p.noiseSeed(seed)
 		p.randomSeed(seed)
 
@@ -93,8 +91,12 @@ const sketch = (p: p5) => {
 			const yy = 0
 			const det1 = p.random(0.02) * p.random(1)
 			const det2 = p.random(0.02) * p.random(1)
-			const des1 = time * p.random(-1, 1)
-			const des2 = time * p.random(-1, 1)
+			// The band edges read noise without an offset, so a seed is one picture; the two draws
+			// keep the random sequence of the rest of the picture
+			p.random(-1, 1)
+			p.random(-1, 1)
+			const des1 = 0
+			const des2 = 0
 			const pwr1 = p.random(1) < 0.5 ? p.random(0.5, 1) : p.random(1, 2)
 			const pwr2 = p.random(1) < 0.5 ? p.random(0.5, 1) : p.random(1, 2)
 			for (let k = 0; k < c; k++) {

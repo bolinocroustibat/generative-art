@@ -48,8 +48,7 @@ Today a motion variant is an ordinary entry of `virtual:algorithms` (`spiral/spi
 
 **Batch 2 — done**: tennis (wind sways and resizes the rectangles), mountain2 (the bands ripple sideways; the still no longer throws on a LINES band with an odd vertex count), horizontes (the ridges rise and fall; the noise that does not move is read once), ostracity (each fan makes one turn per loop, built once with `buildGeometry`), neonlights2017 (the colour bands slide toward the tip, squares make a quarter turn), neoncircles (rings turn or swing; the glow is a canvas blur of a ring layer instead of `filter(BLUR)`). Noise loops along a circle that starts at the still's sample.
 
-**Batch 3: quick wins (ease 3, interest 2)**
-arcos, arcss, consta, discos, opop, op, patio, plasma, taptap, puntas, gricula (cap `c1`/`c2`), gusanos, sand.
+**Batch 3 — done**: arcos (rings turn, alternating, with a ripple through the radii), arcss (segment rings spin, opacity pulses), discos (each half ring pulses in diameter), puntas (colours slide outward), op (corner squares flip in rolling patches), opop (tiles breathe in a diagonal wave; rings drawn once into a framebuffer), taptap (loaders fill and bars progress), gusanos (the worms writhe; the still no longer reads `millis()`), consta (the star turns, dash waves run outward), patio (the courtyard turns a quarter turn per loop), plasma (spheres bob, the view swings), gricula (the fans open and close; quads in one static WebGL buffer moved by a vertex shader), sand (the ridge ripples, its width breathes).
 
 **Batch 4: worth it, but needs performance work (ease 2, interest 3)**
 cubegrid, citys, cilindros, escaleritas, starmod, ttttt (cap the subdivisions around 10k), fieldop (fewer noise samples), repasador *or* toalla (one of the two meshes, sampled every 3-4 px), nu_moire (bake the grain once).
