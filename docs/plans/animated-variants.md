@@ -46,8 +46,7 @@ Today a motion variant is an ordinary entry of `virtual:algorithms` (`spiral/spi
 
 **Batch 1 — done**: circulosdentrocirculos2 and circulosdentrocirculos (rings turn against each other, a whole number of symmetry steps per loop), spiral2 (each disc spins until its colours repeat; discs built once with `buildGeometry`), vavo (the jacks' rotation noise follows a circle that starts at the still's value), nomaten (the three ray rings turn in alternating directions, three ray periods per loop), el_arlequin_y_la_zebra (the bulge breathes and the lens twists), fachada (the facade rocks on its tilt axis), linesspacerects (the lines rock on three axes, geometry built once). All match their still at time 0, loop seamlessly and keep 30 fps.
 
-**Batch 2: noise and phase (ease 3, interest 3)**
-tennis (wind in the grid of rectangles; cache the jitter, since `drawGrid` re-seeds), mountain2, horizontes (step `j` by 3-4), ostracity (fans spin), neonlights2017 (bands slide down the tube), neoncircles (rings spin; replace `p.filter(BLUR)` with a `ctx.filter`/`shadowBlur` pass).
+**Batch 2 — done**: tennis (wind sways and resizes the rectangles), mountain2 (the bands ripple sideways; the still no longer throws on a LINES band with an odd vertex count), horizontes (the ridges rise and fall; the noise that does not move is read once), ostracity (each fan makes one turn per loop, built once with `buildGeometry`), neonlights2017 (the colour bands slide toward the tip, squares make a quarter turn), neoncircles (rings turn or swing; the glow is a canvas blur of a ring layer instead of `filter(BLUR)`). Noise loops along a circle that starts at the still's sample.
 
 **Batch 3: quick wins (ease 3, interest 2)**
 arcos, arcss, consta, discos, opop, op, patio, plasma, taptap, puntas, gricula (cap `c1`/`c2`), gusanos, sand.

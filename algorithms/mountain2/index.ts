@@ -58,14 +58,16 @@ const sketch = (p: p5) => {
 			p.stroke(rcol())
 			p.strokeWeight(p.random(0.5, 2) * unit)
 			p.fill(rcol())
-			if (p.random(1) < 0.9) p.beginShape()
-			else p.beginShape(p.LINES)
+			const segments = p.random(1) >= 0.9
+			if (segments) p.beginShape(p.LINES)
+			else p.beginShape()
 			p.vertex(0, p.height)
 			for (let j = 0; j < mountain.length - 1; j++) {
 				const [x, y] = mountain[j]
 				p.vertex(x, p.constrain(y, 0, p.height))
 			}
-			p.vertex(p.width, p.height)
+			// LINES pairs its vertices: an odd last one makes endShape throw
+			if (!segments || mountain.length % 2 === 1) p.vertex(p.width, p.height)
 			p.endShape()
 		}
 	}

@@ -2381,9 +2381,9 @@
 	},
 	"horizontes": {
 		"status": "ok",
-		"fingerprint": "8914e43d8509",
-		"testedAt": "2026-12-25T10:17:04.694Z",
-		"commit": "7925ba7"
+		"fingerprint": "f7feca063568",
+		"testedAt": "2026-12-26T10:44:46.753Z",
+		"commit": "312f462+uncommitted"
 	},
 	"hotpoints": {
 		"status": "ok",
@@ -3156,9 +3156,9 @@
 	},
 	"mountain2": {
 		"status": "ok",
-		"fingerprint": "9885fec529e6",
-		"testedAt": "2026-12-25T10:24:12.268Z",
-		"commit": "7925ba7"
+		"fingerprint": "7660b3c5ba9d",
+		"testedAt": "2026-12-26T10:44:37.466Z",
+		"commit": "312f462+uncommitted"
 	},
 	"mountain3": {
 		"status": "ok",
@@ -3278,9 +3278,9 @@
 	},
 	"neoncircles": {
 		"status": "ok",
-		"fingerprint": "d49970710c13",
-		"testedAt": "2026-12-25T10:05:17.278Z",
-		"commit": "7925ba7"
+		"fingerprint": "d965b64cc635",
+		"testedAt": "2026-12-26T10:45:07.087Z",
+		"commit": "312f462+uncommitted"
 	},
 	"neonlights": {
 		"status": "ok",
@@ -3290,9 +3290,9 @@
 	},
 	"neonlights2017": {
 		"status": "ok",
-		"fingerprint": "0b59ee112428",
-		"testedAt": "2026-12-25T10:26:43.908Z",
-		"commit": "7925ba7"
+		"fingerprint": "9de50613e860",
+		"testedAt": "2026-12-26T10:44:59.983Z",
+		"commit": "312f462+uncommitted"
 	},
 	"neopla": {
 		"status": "ok",
@@ -4022,9 +4022,9 @@
 	},
 	"ostracity": {
 		"status": "ok",
-		"fingerprint": "35e39a89cd90",
-		"testedAt": "2026-12-25T10:27:44.769Z",
-		"commit": "7925ba7"
+		"fingerprint": "3cd5192ccdca",
+		"testedAt": "2026-12-26T10:44:53.378Z",
+		"commit": "312f462+uncommitted"
 	},
 	"ostracity02": {
 		"status": "ok",
@@ -5555,9 +5555,9 @@
 	},
 	"tennis": {
 		"status": "ok",
-		"fingerprint": "25c1cba07dc6",
-		"testedAt": "2026-12-25T10:19:47.794Z",
-		"commit": "7925ba7"
+		"fingerprint": "124628c7426f",
+		"testedAt": "2026-12-26T10:44:31.725Z",
+		"commit": "312f462+uncommitted"
 	},
 	"terraincollage": {
 		"status": "ok",
@@ -6128,5 +6128,41 @@
 		"fingerprint": "20b607fddbc8",
 		"testedAt": "2026-12-26T10:35:11.374Z",
 		"commit": "412114b+uncommitted"
+	},
+	"tennis/tennis_motion": {
+		"status": "ok",
+		"fingerprint": "124628c7426f",
+		"testedAt": "2026-12-26T10:44:34.563Z",
+		"commit": "312f462+uncommitted"
+	},
+	"mountain2/mountain2_motion": {
+		"status": "ok",
+		"fingerprint": "7660b3c5ba9d",
+		"testedAt": "2026-12-26T10:44:43.765Z",
+		"commit": "312f462+uncommitted"
+	},
+	"horizontes/horizontes_motion": {
+		"status": "ok",
+		"fingerprint": "f7feca063568",
+		"testedAt": "2026-12-26T10:44:49.728Z",
+		"commit": "312f462+uncommitted"
+	},
+	"ostracity/ostracity_motion": {
+		"status": "ok",
+		"fingerprint": "3cd5192ccdca",
+		"testedAt": "2026-12-26T10:44:57.003Z",
+		"commit": "312f462+uncommitted"
+	},
+	"neonlights2017/neonlights2017_motion": {
+		"status": "ok",
+		"fingerprint": "9de50613e860",
+		"testedAt": "2026-12-26T10:45:04.113Z",
+		"commit": "312f462+uncommitted"
+	},
+	"neoncircles/neoncircles_motion": {
+		"status": "ok",
+		"fingerprint": "d965b64cc635",
+		"testedAt": "2026-12-26T10:45:10.350Z",
+		"commit": "312f462+uncommitted"
 	}
 }
