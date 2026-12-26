@@ -10,6 +10,11 @@ declare module "virtual:algorithms" {
 		id: string
 		// false for a sketch with fixed colors: a palette changes nothing
 		usesPalette: boolean
+		// true for a moving version: a variant file named <stem>Motion.ts
+		animated: boolean
+		// The other version of the same piece: the moving one for a still, the still for a
+		// moving one ("spiral" ↔ "spiral/spiralMotion"). Absent when there is none.
+		counterpart?: string
 	}
 
 	// Every runnable sketch, sorted by id, case ignored

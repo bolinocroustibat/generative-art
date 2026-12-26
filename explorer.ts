@@ -5,6 +5,7 @@
 // something for its own algorithm. The locks and the last palette are kept in localStorage.
 // A palette chosen in the field keeps the seed; an algorithm chosen in the field draws a new one.
 // ?algorithm= is still read, so older links keep working.
+// A piece with a moving version (<stem>Motion.ts) gets a button that switches between the two.
 import { type AlgorithmEntry, algorithms } from "virtual:algorithms"
 import { colorPalettes } from "./data/colorsPalettes.ts"
 import { OWN_PALETTE } from "./helpers/colorUtils.ts"
@@ -191,6 +192,21 @@ const start = async (): Promise<void> => {
 		colors: element("explorer-lock-colors", HTMLButtonElement),
 	}
 	const paintAgainButton = element("explorer-paint-again", HTMLButtonElement)
+
+	// The same piece, still or moving: same palette, same seed
+	const motionButton = element("explorer-motion", HTMLButtonElement)
+	const counterpart = current.counterpart
+	if (counterpart) {
+		motionButton.hidden = false
+		motionButton.textContent = current.animated ? "■ Still" : "▶ Animated"
+		motionButton.title = current.animated
+			? "Show this piece without motion"
+			: "Show this piece moving"
+		motionButton.setAttribute("aria-pressed", String(current.animated))
+		motionButton.addEventListener("click", () => {
+			navigate(counterpart, palette, seed)
+		})
+	}
 	for (const control of [paletteInput, lockButtons.colors]) {
 		control.disabled = !current.usesPalette
 	}

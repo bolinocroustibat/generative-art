@@ -22,7 +22,7 @@ Code, comments, names, and commit messages are in English.
 
 - Entry file: `algorithms/<name>/index.ts`.
 - Import shared helpers from that file's relative path to `helpers` (often `../../helpers`): `getCanvasDimensions`, `getColorPalette`, `getRandomColor`, `setupKeyboardControls`.
-- `index.ts` is the main port. A variant, including an animation, is another file in the same folder (`order/order3Motion.ts`). Do not add a new top-level folder for an animation.
+- `index.ts` is the main port. A variant, including an animation, is another file in the same folder (`order/order3Motion.ts`). Do not add a new top-level folder for an animation. A moving version is named `<stem>Motion.ts`, after the file it animates (`spiral/spiralMotion.ts` for `spiral/index.ts`, `order/order3Motion.ts` for `order/order3.ts`): the explorer pairs them and shows a button to switch between the two with the same palette and seed. It spends its random calls in the same order as the still, so the same seed gives the same picture.
 - Original Processing sketches live in `processing/`, a local gitignored clone. Do not copy a `.pde` into `algorithms/`.
 - Only generative art is ported: the `Generativos` folders of `processing/<year>/`. Games, interfaces, tools, and visuals made for other projects stay out.
 - Folder names use lowercase letters, digits, and underscores (`cactus2d`, `op_prob1`), with no capitals or hyphens, and `algorithmName` in `setupKeyboardControls` equals the algorithm's id: the folder name for `index.ts`, `<folder>/<file>` for a variant (`paper/paper2`), as in `CURRENT_ALGORITHM`.

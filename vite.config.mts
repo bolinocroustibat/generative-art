@@ -32,7 +32,43 @@ const HELPER_IMPORT =
 // An import of a file in the same folder: from "./wordField.ts"
 const LOCAL_IMPORT = /from\s+["']\.\/([A-Za-z0-9_]+)(?:\.ts)?["']/g
 
-type AlgorithmEntry = { id: string; usesPalette: boolean }
+type AlgorithmEntry = {
+	id: string
+	usesPalette: boolean
+	animated: boolean
+	counterpart?: string
+}
+
+// "spiral/spiralMotion" → "spiral", "order/order3Motion" → "order/order3": a variant file
+// <stem>Motion.ts is the moving version of <stem>, the folder's index.ts when <stem> is the folder
+const MOTION_SUFFIX = "Motion"
+
+const stillIdFor = (motionId: string): string => {
+	const [folder, file = ""] = motionId.split("/")
+	const stem = file.slice(0, -MOTION_SUFFIX.length)
+	return stem === folder ? folder : `${folder}/${stem}`
+}
+
+const isMotionId = (id: string): boolean => {
+	const file = id.split("/")[1]
+	return (
+		file !== undefined &&
+		file.length > MOTION_SUFFIX.length &&
+		file.endsWith(MOTION_SUFFIX)
+	)
+}
+
+// Links each still and its moving version both ways
+const pairMotion = (entries: AlgorithmEntry[]): void => {
+	const byId = new Map(entries.map((entry) => [entry.id, entry]))
+	for (const motion of entries) {
+		if (!motion.animated) continue
+		const still = byId.get(stillIdFor(motion.id))
+		if (!still || still.animated) continue
+		motion.counterpart = still.id
+		still.counterpart = motion.id
+	}
+}
 
 // Helpers that call getColorPalette themselves (tratra, tela...)
 const paletteHelpers = async (root: string): Promise<Set<string>> => {
@@ -91,9 +127,12 @@ const listAlgorithms = async (root: string): Promise<AlgorithmEntry[]> => {
 			entries.push({
 				id: stem === "index" ? folder.name : `${folder.name}/${stem}`,
 				usesPalette: await usesPalette(path.join(folderPath, file), helpers),
+				animated: false,
 			})
 		}
 	}
+	for (const entry of entries) entry.animated = isMotionId(entry.id)
+	pairMotion(entries)
 	return entries.sort((a, b) =>
 		a.id.toLowerCase().localeCompare(b.id.toLowerCase()),
 	)
