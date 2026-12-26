@@ -126,11 +126,10 @@
 		"commit": "7925ba7"
 	},
 	"arboles": {
-		"status": "fail",
-		"reason": "blank canvas",
-		"fingerprint": "73f4f20f7e1a",
-		"testedAt": "2026-12-25T16:22:59.203Z",
-		"commit": "8d7b2a9+uncommitted"
+		"status": "ok",
+		"fingerprint": "9b8cb33fd68a",
+		"testedAt": "2026-12-26T18:35:19.116Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"arbolito": {
 		"status": "ok",
@@ -614,9 +613,9 @@
 	},
 	"caritas_smileys": {
 		"status": "ok",
-		"fingerprint": "b7abd4b994c8",
-		"testedAt": "2026-12-26T18:17:17.168Z",
-		"commit": "e79f54f+uncommitted"
+		"fingerprint": "d0620c4e3c48",
+		"testedAt": "2026-12-26T18:35:21.999Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"caritas003": {
 		"status": "ok",
@@ -1042,9 +1041,9 @@
 	},
 	"ciscis": {
 		"status": "ok",
-		"fingerprint": "f5a8178f6b61",
-		"testedAt": "2026-12-25T21:19:56.573Z",
-		"commit": "bb312c8+uncommitted"
+		"fingerprint": "50ab64fc778d",
+		"testedAt": "2026-12-26T18:35:29.822Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"ciscis002": {
 		"status": "ok",
@@ -1325,9 +1324,9 @@
 	},
 	"cuerpos": {
 		"status": "ok",
-		"fingerprint": "5af3da78737b",
-		"testedAt": "2026-12-25T09:57:53.740Z",
-		"commit": "7925ba7"
+		"fingerprint": "6c28ea6dde40",
+		"testedAt": "2026-12-26T18:35:32.707Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"culebra": {
 		"status": "ok",
@@ -1535,9 +1534,9 @@
 	},
 	"degradefeo": {
 		"status": "ok",
-		"fingerprint": "b98f9eda8482",
-		"testedAt": "2026-12-25T10:04:42.107Z",
-		"commit": "7925ba7"
+		"fingerprint": "c13d17d341a7",
+		"testedAt": "2026-12-26T18:35:36.218Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"demolision": {
 		"status": "ok",
@@ -1637,9 +1636,9 @@
 	},
 	"distancia": {
 		"status": "ok",
-		"fingerprint": "dce28455f275",
-		"testedAt": "2026-12-25T10:04:59.646Z",
-		"commit": "7925ba7"
+		"fingerprint": "66ede7fc19dc",
+		"testedAt": "2026-12-26T18:35:39.273Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"dither": {
 		"status": "ok",
@@ -2219,9 +2218,9 @@
 	},
 	"golden": {
 		"status": "ok",
-		"fingerprint": "8ffdb31f91d2",
-		"testedAt": "2026-12-25T16:24:51.659Z",
-		"commit": "8d7b2a9+uncommitted"
+		"fingerprint": "0dc7c6b3c089",
+		"testedAt": "2026-12-26T18:35:43.306Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"gotas": {
 		"status": "ok",
@@ -2333,9 +2332,9 @@
 	},
 	"gridop": {
 		"status": "ok",
-		"fingerprint": "bc6d33e35255",
-		"testedAt": "2026-12-25T10:13:03.521Z",
-		"commit": "7925ba7"
+		"fingerprint": "14f44869d318",
+		"testedAt": "2026-12-26T18:35:46.889Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"grids": {
 		"status": "ok",
@@ -3170,9 +3169,9 @@
 	},
 	"margaritas": {
 		"status": "ok",
-		"fingerprint": "36913a250ca1",
-		"testedAt": "2026-12-25T10:23:31.997Z",
-		"commit": "7925ba7"
+		"fingerprint": "e36c42970e2a",
+		"testedAt": "2026-12-26T18:35:53.362Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"martol": {
 		"status": "ok",
@@ -3570,9 +3569,9 @@
 	},
 	"nipon": {
 		"status": "ok",
-		"fingerprint": "888d09aa3adb",
-		"testedAt": "2026-12-25T10:24:03.278Z",
-		"commit": "7925ba7"
+		"fingerprint": "488a93ef5609",
+		"testedAt": "2026-12-26T18:35:56.297Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"niponflower": {
 		"status": "ok",
@@ -3594,9 +3593,9 @@
 	},
 	"nodines": {
 		"status": "ok",
-		"fingerprint": "8daa4c2f8224",
-		"testedAt": "2026-12-25T21:05:41.405Z",
-		"commit": "5e80337"
+		"fingerprint": "b4ba90ad6826",
+		"testedAt": "2026-12-26T18:36:01.443Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"noi": {
 		"status": "ok",
@@ -4663,9 +4662,9 @@
 	},
 	"prueba1": {
 		"status": "ok",
-		"fingerprint": "ce242ecf8777",
-		"testedAt": "2026-12-25T10:14:59.330Z",
-		"commit": "7925ba7"
+		"fingerprint": "c76703c6b3cf",
+		"testedAt": "2026-12-26T18:36:06.622Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"prueba2": {
 		"status": "ok",
@@ -5313,9 +5312,9 @@
 	},
 	"sol": {
 		"status": "ok",
-		"fingerprint": "0932990d2cb1",
-		"testedAt": "2026-12-25T10:34:26.262Z",
-		"commit": "7925ba7"
+		"fingerprint": "2e9d68c44b53",
+		"testedAt": "2026-12-26T18:36:57.144Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"solebo": {
 		"status": "ok",
@@ -5691,9 +5690,9 @@
 	},
 	"tildo": {
 		"status": "ok",
-		"fingerprint": "ebb60f58922e",
-		"testedAt": "2026-12-25T10:40:21.613Z",
-		"commit": "7925ba7"
+		"fingerprint": "17894d6c6bd6",
+		"testedAt": "2026-12-26T18:37:00.969Z",
+		"commit": "d4aa002+uncommitted"
 	},
 	"tinas": {
 		"status": "ok",

@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 	simplexNoise,
 } from "../../helpers/index.ts"
@@ -16,12 +17,15 @@ const sketch = (p: p5) => {
 	let detAng = 0
 	let desDes = 0
 	let detDes = 0
+	// Palette: background, bodies, the other half of the bodies
+	let colors: string[] = []
 
-	p.setup = (): void => {
+	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
 		seed = p.floor(p.random(999999))
+		colors = await getColorPalette()
 		generate()
 	}
 
@@ -45,7 +49,7 @@ const sketch = (p: p5) => {
 		desDes = p.random(1000)
 		detDes = p.random(0.006, 0.001) * 0.125
 
-		p.background("#EBE2D5")
+		p.background(colors[0])
 		const k = p.min(p.width, p.height) / SPACE
 		p.push()
 		p.translate((p.width - SPACE * k) / 2, (p.height - SPACE * k) / 2)
@@ -73,8 +77,8 @@ const sketch = (p: p5) => {
 			const pie2 = polar(rod2, p.random(p.PI), tam)
 
 			p.noStroke()
-			p.fill("#193FA9")
-			if (p.random(1) < 0.5) p.fill(0)
+			p.fill(colors[1 % colors.length])
+			if (p.random(1) < 0.5) p.fill(colors[2 % colors.length])
 			lineToPoly(c1, cab, 0.6)
 			lineToPoly(c1, c2, 0.5)
 			lineToPoly(c1, cod1, 0.12)

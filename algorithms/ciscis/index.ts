@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 	triangulatePoints,
 } from "../../helpers/index.ts"
@@ -14,9 +15,12 @@ const ZOOM = 2.2
 
 const sketch = (p: p5) => {
 	let seed: number
+	// Palette: the two ends of the floor's gradient
+	let colors: string[] = []
 
-	p.setup = (): void => {
+	p.setup = async (): Promise<void> => {
 		seed = p.floor(p.random(999999))
+		colors = await getColorPalette()
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.WEBGL)
 		p.pixelDensity(2)
@@ -123,9 +127,9 @@ const sketch = (p: p5) => {
 		// Fills first, then lines and dots on top
 		p.stroke(0, 20)
 		p.strokeWeight(weight(0.6))
-		// Pink-to-white floor
-		const pink = p.color("#ff66fc")
-		const light = p.color(240)
+		// Floor in a gradient between the first two colors
+		const pink = p.color(colors[0])
+		const light = p.color(colors[1 % colors.length])
 		p.beginShape(p.TRIANGLES)
 		for (const [a, b, c] of triangles) {
 			if (p.random(1) < 0.2) continue

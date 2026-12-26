@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -25,12 +26,6 @@ const lerp = (a: RGB, b: RGB, t: number): RGB => [
 	a[2] + (b[2] - a[2]) * t,
 ]
 
-// The gradient corners are fixed in the original
-const G1W: [RGB, RGB] = [hex("#B4DBA2"), hex("#3C906E")]
-const G1H: [RGB, RGB] = [hex("#DDE9B7"), hex("#035048")]
-const G2W: [RGB, RGB] = [hex("#46053F"), hex("#A40E4B")]
-const G2H: [RGB, RGB] = [hex("#FE3D4E"), hex("#FCA49A")]
-
 // Five scanners sweep the canvas column by column, painting 4 px squares that flicker
 // between a green and a red gradient as a value accelerates and wraps around.
 const sketch = (p: p5) => {
@@ -40,13 +35,25 @@ const sketch = (p: p5) => {
 	let w = BASE_W
 	let h = BASE_H
 	let ctx: CanvasRenderingContext2D
+	// Gradient corners, from the palette's eight colors: the first gradient across (G1W) and
+	// down (G1H), then the second one
+	let G1W: [RGB, RGB]
+	let G1H: [RGB, RGB]
+	let G2W: [RGB, RGB]
+	let G2H: [RGB, RGB]
 
-	p.setup = (): void => {
+	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
 		ctx = p.drawingContext as CanvasRenderingContext2D
 		seed = p.floor(p.random(999999))
+		const colors = await getColorPalette()
+		const corner = (i: number): RGB => hex(colors[i % colors.length])
+		G1W = [corner(0), corner(1)]
+		G1H = [corner(2), corner(3)]
+		G2W = [corner(4), corner(5)]
+		G2H = [corner(6), corner(7)]
 		generate()
 	}
 

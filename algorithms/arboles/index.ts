@@ -1,17 +1,25 @@
 import p5 from "p5"
-import { getCanvasDimensions, setupKeyboardControls } from "../../helpers"
+import {
+	getCanvasDimensions,
+	getColorPalette,
+	setupKeyboardControls,
+} from "../../helpers"
 
+// Palette: structure lines, branches, background
 const sketch = (p: p5) => {
+	let colors: string[] = []
+
 	p.setup = async () => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height)
 		p.smooth()
 		p.pixelDensity(2)
+		colors = await getColorPalette()
 		generate()
 	}
 
 	const generate = () => {
-		p.background(250)
+		p.background(colors[2 % colors.length])
 		const arbol = new Arbol(p.width / 2, (p.height / 3) * 2, p.height / 3)
 		arbol.init()
 	}
@@ -46,7 +54,7 @@ const sketch = (p: p5) => {
 			if (this.maxRami > 1) {
 				this.probRami = p.random(1)
 			}
-			p.stroke(0)
+			p.stroke(colors[1 % colors.length])
 			const des = this.h * p.map(this.cantRamas, 2, 8, 0.5, 0.2)
 			const ang = p.TWO_PI - p.PI / 2 + this.desang
 			this.rama(this.x, this.y, this.cantRamas, ang, des)
@@ -87,7 +95,9 @@ const sketch = (p: p5) => {
 
 		private drawStruc(): void {
 			p.strokeWeight(1)
-			p.stroke(75, 158, 255, 80) // #4B9EFF with alpha
+			const structure = p.color(colors[0])
+			structure.setAlpha(80)
+			p.stroke(structure)
 			p.noFill()
 			p.line(this.x, this.y - this.h, this.x, this.y)
 			p.line(this.x - this.w / 2, this.y - this.h, this.x + this.w / 2, this.y)

@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -11,12 +12,15 @@ type Rect = { x: number; y: number; w: number; h: number }
 
 const sketch = (p: p5) => {
 	let seed: number
+	// Palette: background, dots, shadows, plates
+	let colors: string[] = []
 
-	p.setup = (): void => {
+	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.WEBGL)
 		p.pixelDensity(2)
 		seed = p.floor(p.random(999999))
+		colors = await getColorPalette()
 		generate()
 	}
 
@@ -29,7 +33,7 @@ const sketch = (p: p5) => {
 		const cameraZ = p.height / 2 / p.tan(fov / 2)
 		p.perspective(fov, p.width / p.height, cameraZ / 10, cameraZ * 10)
 		p.camera(0, 0, 400 * k, 0, 0, 0, 0, 1, 0)
-		p.background("#C9AF9B")
+		p.background(colors[0])
 		p.rectMode(p.CENTER)
 		p.noStroke()
 
@@ -39,7 +43,7 @@ const sketch = (p: p5) => {
 		p.rotateX(p.PI * p.random(-0.1, 0.1))
 		p.rotateY(p.PI * p.random(-0.1, 0.1))
 
-		p.fill(255, 230, 50)
+		p.fill(colors[1 % colors.length])
 		for (let i = 0; i < 1000; i++) {
 			const x = SPACE * p.random(0, 1)
 			const y = SPACE * p.random(0, 1)
@@ -64,10 +68,12 @@ const sketch = (p: p5) => {
 		}
 
 		// Shadows, then plates with a small cube on each
-		p.fill(10, 20, 120, 90)
+		const shadow = p.color(colors[2 % colors.length])
+		shadow.setAlpha(90)
+		p.fill(shadow)
 		for (const r of rects) p.rect(r.x + 10, r.y + 10, r.w, r.h)
 		for (const r of rects) {
-			p.fill(220, 230, 240)
+			p.fill(colors[3 % colors.length])
 			p.push()
 			p.translate(r.x, r.y, 0.01)
 			p.rect(0, 0, r.w - 2, r.h - 2)

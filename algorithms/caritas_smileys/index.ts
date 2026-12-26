@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -15,6 +16,8 @@ type Point = [number, number]
 
 const sketch = (p: p5) => {
 	let seed: number
+	// Palette: background, eye shadows, eyes, mouths (skin tones stay random)
+	let colors: string[] = []
 	let w = BASE
 	let h = BASE
 
@@ -23,8 +26,11 @@ const sketch = (p: p5) => {
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
 		seed = p.floor(p.random(999999))
+		colors = await getColorPalette()
 		generate()
 	}
+
+	const color = (i: number): string => colors[i % colors.length]
 
 	const generate = (): void => {
 		p.randomSeed(seed)
@@ -34,8 +40,7 @@ const sketch = (p: p5) => {
 		p.colorMode(p.HSB, 360, 100, 100)
 		p.push()
 		p.scale(unit)
-		// Processing's default background
-		p.background(0, 0, 80)
+		p.background(color(0))
 		for (let i = 0; i < FACES; i++) {
 			// Person() picks an age it never uses
 			p.random(0, p.random(60, p.random(80, 100)))
@@ -74,16 +79,20 @@ const sketch = (p: p5) => {
 		const eyeHeight = headSize * p.random(-0.08, 0.08)
 		const eyeSep = (headSize - eyeSize) * p.random(0.12, p.random(0.3, 0.5))
 		const eyeShadows = eyeSize * p.random(1.05, 1.4)
-		// #28222C with an alpha of random(80) out of 255
-		p.fill(`rgba(40, 34, 44, ${p.random(80) / 255})`)
+		// The shadow color with an alpha of random(80) out of 255
+		const shadow = color(1)
+		const [r, g, b] = [1, 3, 5].map((i) =>
+			Number.parseInt(shadow.slice(i, i + 2), 16),
+		)
+		p.fill(`rgba(${r}, ${g}, ${b}, ${p.random(80) / 255})`)
 		p.circle(x - eyeSep, y + eyeHeight + eyeSize * 0.1, eyeShadows)
 		p.circle(x + eyeSep, y + eyeHeight + eyeSize * 0.1, eyeShadows)
-		p.fill("#1A1715")
+		p.fill(color(2))
 		p.circle(x - eyeSep, y + eyeHeight, eyeSize)
 		p.circle(x + eyeSep, y + eyeHeight, eyeSize)
 
 		p.noFill()
-		p.stroke("#671616")
+		p.stroke(color(3))
 		p.strokeWeight(headSize * p.random(0.04, 0.18))
 		const amp = p.random(0.18, 0.32)
 		spline([

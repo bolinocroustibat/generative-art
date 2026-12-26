@@ -1,12 +1,15 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
 // Create a p5.js sketch in instance mode
 const sketch = (p: p5) => {
 	let seed: number
+	// Palette: the circles' material, background
+	let colors: string[] = []
 
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
@@ -14,6 +17,7 @@ const sketch = (p: p5) => {
 		p.smooth()
 		p.pixelDensity(2)
 		seed = p.floor(p.random(999999)) // Initialize seed
+		colors = await getColorPalette()
 		generate()
 	}
 
@@ -23,7 +27,7 @@ const sketch = (p: p5) => {
 
 	const generate = (): void => {
 		p.randomSeed(seed)
-		p.background(20)
+		p.background(colors[1 % colors.length])
 
 		// Reset the coordinate system - Processing uses top-left as origin, WEBGL uses center
 		p.translate(-p.width / 2, -p.height / 2, 0)
@@ -47,11 +51,11 @@ const sketch = (p: p5) => {
 		}
 		*/
 
-		p.fill("#C6AD6C")
+		p.fill(colors[0])
 		p.lights()
 		p.noStroke()
 
-		p.specularMaterial("#C6AD6C")
+		p.specularMaterial(colors[0])
 		p.shininess(10.0)
 		//circles(width/2, height/2, width*random(0.1, 0.4), int(random(8, 361)));
 

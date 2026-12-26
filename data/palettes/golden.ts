@@ -1,3 +1,3 @@
 export default {
-	golden: ["#db3b4b", "#edd23b", "#d4dbdd", "#2172ba"],
+	golden: ["#C6AD6C", "#141414"],
 } satisfies Record<string, string[]>

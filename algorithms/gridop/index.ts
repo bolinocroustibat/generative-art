@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -9,12 +10,15 @@ const SIZE = 960
 
 const sketch = (p: p5) => {
 	let seed: number
+	// Palette: background, row bands, column bands
+	let colors: string[] = []
 
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
 		seed = p.floor(p.random(999999))
+		colors = await getColorPalette()
 		generate()
 	}
 
@@ -36,7 +40,7 @@ const sketch = (p: p5) => {
 		p.randomSeed(seed)
 		p.noiseSeed(seed)
 		p.resetMatrix()
-		p.background("#80ff00")
+		p.background(colors[0])
 		p.scale(p.width / SIZE, p.height / SIZE)
 
 		const cc = 64
@@ -60,9 +64,9 @@ const sketch = (p: p5) => {
 				rows.push(ss * (j + v1 * n * amp2))
 				cols.push(ss * (j + v1 * n * amp3))
 			}
-			p.fill(0)
+			p.fill(colors[1 % colors.length])
 			band(y1, rows, false)
-			p.fill(255)
+			p.fill(colors[2 % colors.length])
 			band(y1, cols, true)
 		}
 	}

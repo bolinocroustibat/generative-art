@@ -2,6 +2,7 @@ import p5 from "p5"
 import {
 	compileShader,
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -10,7 +11,6 @@ type Triangle = { p1: Point; p2: Point; p3: Point }
 type Node = Point & { s: number }
 type Rgb = [number, number, number]
 
-const GREEN: Rgb = [0x9a, 0xe3, 0x2e]
 const WHITE: Rgb = [255, 255, 255]
 const BLACK: Rgb = [0, 0, 0]
 
@@ -160,6 +160,9 @@ const rgba = (c: Rgb, alpha: number): string =>
 
 const sketch = (p: p5) => {
 	let seed: number
+	// Palette: background, accent (rings, squares, some triangles), discs
+	let colors: string[] = []
+	let GREEN: Rgb = [0, 0, 0]
 	let layer: ReturnType<typeof createGradientLayer>
 	let ctx: CanvasRenderingContext2D
 	// The Processing sketch was 960 x 960
@@ -175,6 +178,9 @@ const sketch = (p: p5) => {
 		ctx = p.drawingContext as CanvasRenderingContext2D
 		layer = createGradientLayer(p.width, p.height, p.pixelDensity())
 		seed = p.floor(p.random(999999))
+		colors = await getColorPalette()
+		const accent = p.color(colors[1 % colors.length])
+		GREEN = [p.red(accent), p.green(accent), p.blue(accent)]
 		generate()
 	}
 
@@ -184,7 +190,7 @@ const sketch = (p: p5) => {
 		unit = p.height / 960
 		span = p.min(p.width, p.height)
 		p.strokeWeight(unit)
-		p.background("#61C2C9")
+		p.background(colors[0])
 
 		p.noStroke()
 		p.fill(255, 10)
@@ -200,7 +206,7 @@ const sketch = (p: p5) => {
 		ring(cx, cy, span * 0.804, span * 0.9, WHITE, 40, 0, 0)
 
 		p.noStroke()
-		p.fill("#9AE32E")
+		p.fill(colors[1 % colors.length])
 		rects(40 * unit, 2 * unit)
 
 		p.stroke(255, 90)
@@ -441,13 +447,13 @@ const sketch = (p: p5) => {
 				p.stroke(255, 80)
 				p.line(x, y, xx, yy)
 				p.noStroke()
-				p.fill("#DEDFE3")
+				p.fill(colors[2 % colors.length])
 				p.ellipse(xx, yy, s * 0.1, s * 0.1)
 			}
 
 			p.noStroke()
 			ring(x + 2 * unit, y + 2 * unit, s * 0.8, s * 1.2, BLACK, 14, 0, 0)
-			p.fill("#DEDFE3")
+			p.fill(colors[2 % colors.length])
 			p.ellipse(x, y, s, s)
 			p.fill(255, 10)
 			p.arc(x, y, s, s, p.PI * 1.25, p.PI * 2.25)

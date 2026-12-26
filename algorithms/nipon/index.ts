@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -9,15 +10,18 @@ const REF_SHORT = 960
 
 type Point = { x: number; y: number }
 
-// Three fans of rays (red, blue, green) clipped by a grid of subdivided cells, darkest wins
+// Three fans of rays (red, blue and green by default) clipped by a grid of subdivided cells, darkest wins
 const sketch = (p: p5) => {
 	let seed: number
+	// Palette: background, then the three fans
+	let colors: string[] = []
 
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
 		seed = p.floor(p.random(999999))
+		colors = await getColorPalette()
 		generate()
 	}
 
@@ -40,7 +44,7 @@ const sketch = (p: p5) => {
 
 		p.push()
 		p.blendMode(p.BLEND)
-		p.background("#B8C4C0")
+		p.background(colors[0])
 		p.scale(unit)
 		p.blendMode(p.DARKEST)
 
@@ -64,7 +68,7 @@ const sketch = (p: p5) => {
 		}
 		const cells = rects.map((r) => rectPoints(r.x, r.y, r.w, r.h))
 
-		const fills = ["#F2205E", "#205EF2", "#20F25E"]
+		const fills = [1, 2, 3].map((i) => colors[i % colors.length])
 		for (let j = 0; j < 3; j++) {
 			const diag = p.dist(0, 0, W, H) * 0.91
 			const sub = p.floor(p.random(16, p.random(16, 80)))

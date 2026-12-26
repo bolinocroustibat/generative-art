@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 	triangulate,
 } from "../../helpers/index.ts"
@@ -12,12 +13,15 @@ type Vertex = { x: number; y: number; z: number; c: p5.Color }
 
 const sketch = (p: p5) => {
 	let seed: number
+	// Palette: sky top, sky bottom, then the two colors of the flower hearts
+	let colors: string[] = []
 
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.WEBGL)
 		p.pixelDensity(2)
 		seed = p.floor(p.random(999999))
+		colors = await getColorPalette()
 		generate()
 	}
 
@@ -72,10 +76,10 @@ const sketch = (p: p5) => {
 		p.ortho(-p.width / 2, p.width / 2, -p.height / 2, p.height / 2, 0, 100000)
 		p.noStroke()
 		p.beginShape(p.QUADS)
-		p.fill("#1279F6")
+		p.fill(colors[0])
 		p.vertex(-p.width / 2, -p.height / 2, -5)
 		p.vertex(p.width / 2, -p.height / 2, -5)
-		p.fill("#8BD5F4")
+		p.fill(colors[1 % colors.length])
 		p.vertex(p.width / 2, p.height / 2, -5)
 		p.vertex(-p.width / 2, p.height / 2, -5)
 		p.endShape()
@@ -116,8 +120,8 @@ const sketch = (p: p5) => {
 		}
 
 		const verts: Vertex[] = []
-		const orange = p.color(255, 150, 0)
-		const yellow = p.color("#F5C019")
+		const orange = p.color(colors[2 % colors.length])
+		const yellow = p.color(colors[3 % colors.length])
 		for (const f of flowers) {
 			const s = p.random(14, 28)
 			const base = new DOMMatrix()

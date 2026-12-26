@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -10,21 +11,27 @@ import {
 const BASE_W = 600
 const BASE_H = 800
 
+// Palette: background, rings and rays, dots
 const sketch = (p: p5) => {
+	let colors: string[] = []
+
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
+		colors = await getColorPalette()
 	}
 
 	p.draw = (): void => {
 		const unit = p.min(p.width / BASE_W, p.height / BASE_H)
-		p.background("#1B214B")
+		p.background(colors[0])
 		p.push()
 		p.translate((p.width - BASE_W * unit) / 2, (p.height - BASE_H * unit) / 2)
 		p.scale(unit)
 		p.noFill()
-		p.stroke(240, 240, 232, 40)
+		const lines = p.color(colors[1 % colors.length])
+		lines.setAlpha(40)
+		p.stroke(lines)
 		const x = 500
 		const y = 180
 		const height = BASE_H
@@ -45,6 +52,7 @@ const sketch = (p: p5) => {
 			)
 		}
 		p.noStroke()
+		const dot = p.color(colors[2 % colors.length])
 		a = p.TWO_PI / 40
 		for (let i = 0; i < 40; i++) {
 			const ang = a * i
@@ -52,7 +60,8 @@ const sketch = (p: p5) => {
 				const dis = p.random(15, height)
 				const tam = p.random(dis / height) * 100
 				const alp = dis % 30
-				p.fill(247, 231, 206, alp)
+				dot.setAlpha(alp)
+				p.fill(dot)
 				p.circle(x + p.cos(ang) * dis, y + p.sin(ang) * dis, tam)
 			}
 		}

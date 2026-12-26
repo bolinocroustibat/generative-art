@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -12,11 +13,14 @@ const DESIGN_SIZE = 200
 const sketch = (p: p5) => {
 	let xoff = 0
 	let start = 0
+	// Palette: background, lines
+	let colors: string[] = []
 
-	p.setup = (): void => {
+	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
+		colors = await getColorPalette()
 		start = p.frameCount
 	}
 
@@ -25,10 +29,10 @@ const sketch = (p: p5) => {
 		const w = p.width
 		const h = p.height
 		const frame = p.frameCount - start
-		p.background("#262626")
+		p.background(colors[0])
 		xoff += 0.01
 		p.strokeWeight((p.noise(xoff) * 2 + 1.5) * unit)
-		p.stroke("#3762E4")
+		p.stroke(colors[1 % colors.length])
 		p.noFill()
 		p.ellipse(w / 2, h / 2, w * 0.6, h * 0.6)
 		const amp = w * 0.2

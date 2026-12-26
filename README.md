@@ -95,7 +95,7 @@ export const CANVAS_HEIGHT = 960
 
 ### Color palettes
 
-Each algorithm draws with its own palette, from `data/palettes/<algorithm>.ts`. A variant uses the palette named after its file (`circulos/circulos2` uses `circulos2` in `data/palettes/circulos.ts`), or its algorithm's palette if it has none. An algorithm without a palette uses `default`, from `data/colorsPalettes.ts`.
+Each algorithm draws with its own palette, from `data/palettes/<algorithm>.ts`. A variant uses the palette named after its file (`eyes2017/eyes001` uses `eyes001` in `data/palettes/eyes2017.ts`), or its algorithm's palette if it has none. An algorithm without a palette uses `default`, from `data/colorsPalettes.ts`.
 
 To use one palette everywhere on `dev.html`, set `COLOR_PALETTE` in `settings.ts`. It is commented out by default:
 

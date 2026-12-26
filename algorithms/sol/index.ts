@@ -1,6 +1,7 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getColorPalette,
 	setupKeyboardControls,
 	simplexNoise,
 	triangulatePoints,
@@ -19,28 +20,29 @@ type Square = { x: number; y: number; z: number }
 const W = 960
 const H = 960
 const WHITE: Rgb = [255, 255, 255]
-const GRASS: Rgb[] = [
-	"#869356",
-	"#58671B",
-	"#817038",
-	"#624720",
-	"#38502B",
-].map(hexToRgb)
 
 // A dusk landscape: sky, sun, a small lit city, grass and wind turbines.
-// Drawn in a 960 x 960 space, scaled to the canvas. Colors are fixed in code.
+// Drawn in a 960 x 960 space, scaled to the canvas.
+// Palette, by index: 0-2 sky (pink, lilac, night), 3-4 sun and its rays, 5 city shadow,
+// 6 city, 7 windows, 8-9 trees, 10-11 turbines (dark, light), 12-16 grass.
 const sketch = (p: p5) => {
 	let seed: number
 	let ctx: CanvasRenderingContext2D
+	let colors: string[] = []
+	let GRASS: Rgb[] = []
 
-	p.setup = (): void => {
+	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
 		p.createCanvas(dimensions.width, dimensions.height, p.P2D)
 		p.pixelDensity(2)
 		ctx = p.drawingContext as CanvasRenderingContext2D
 		seed = p.floor(p.random(999999))
+		colors = await getColorPalette()
+		GRASS = [12, 13, 14, 15, 16].map((i) => hexToRgb(color(i)))
 		generate()
 	}
+
+	const color = (i: number): string => colors[i % colors.length]
 
 	let job: Generator<void> | null = null
 
@@ -122,9 +124,9 @@ const sketch = (p: p5) => {
 			const s = p.random(1, p.random(1, 2.4))
 			ellipse(x, y, s)
 		}
-		const pink = hexToRgb("#F5C3C1")
-		const lilac = hexToRgb("#D0CDF5")
-		const night = hexToRgb("#050020")
+		const pink = hexToRgb(color(0))
+		const lilac = hexToRgb(color(1))
+		const night = hexToRgb(color(2))
 		verticalGradient(0, H * 0.5, pink, 250, lilac, 220)
 		verticalGradient(H * 0.5, H, night, 20, night, 50)
 		verticalGradient(0, H * 0.5, pink, 210, lilac, 80)
@@ -176,11 +178,11 @@ const sketch = (p: p5) => {
 	}
 
 	const sun = (): void => {
-		const col = hexToRgb("#ff335f")
+		const col = hexToRgb(color(3))
 		const sx = W * 0.5
 		const sy = H * 0.5
 		ctx.fillStyle = rgba(col)
-		ctx.strokeStyle = "#FF5B7F"
+		ctx.strokeStyle = color(4)
 		ctx.beginPath()
 		ctx.arc(sx, sy, W * 0.15, 0, Math.PI * 2)
 		ctx.fill()
@@ -203,7 +205,7 @@ const sketch = (p: p5) => {
 	}
 
 	const miniCity = (): void => {
-		const shadow = rgba(hexToRgb("#171347"), 40)
+		const shadow = rgba(hexToRgb(color(5)), 40)
 		for (let k = 0; k < 400; k++) {
 			const val = p.random(-0.5, 0.5) * p.random(1)
 			let h =
@@ -216,11 +218,11 @@ const sketch = (p: p5) => {
 			let w = h * p.random(0.05, 0.3)
 			const x = W * (0.5 + val * 0.29)
 			const y = H * 0.5 - h
-			ctx.fillStyle = "#56537a"
+			ctx.fillStyle = color(6)
 			ctx.fillRect(x - w * 0.5, y, w, h)
 			ctx.fillStyle = shadow
 			ctx.fillRect(x + w * 0.5, y, w * 0.3, h)
-			ctx.fillStyle = "#f2f2e9"
+			ctx.fillStyle = color(7)
 			ctx.fillRect(x - w * 0.5, y, w, h * 0.012)
 
 			if (w < 1) continue
@@ -295,8 +297,8 @@ const sketch = (p: p5) => {
 		const detArb = p.random(0.01)
 		const desArb = p.random(1000)
 		const pts: { x: number; y: number; z: number }[] = []
-		const treeA = hexToRgb("#404835")
-		const treeB = hexToRgb("#3D4810")
+		const treeA = hexToRgb(color(8))
+		const treeB = hexToRgb(color(9))
 		ctx.lineWidth = 1
 		ctx.strokeStyle = "#000"
 
@@ -344,8 +346,8 @@ const sketch = (p: p5) => {
 		const w = 5 * s
 		const h = w * 40
 		const mast = ctx.createLinearGradient(x - w * 0.3, 0, x + w * 0.3, 0)
-		mast.addColorStop(0, "#929391")
-		mast.addColorStop(1, "#bbbdb7")
+		mast.addColorStop(0, color(10))
+		mast.addColorStop(1, color(11))
 		ctx.fillStyle = mast
 		ctx.beginPath()
 		ctx.moveTo(x - w * 1.2, y)
@@ -362,8 +364,8 @@ const sketch = (p: p5) => {
 			const tx = x + Math.cos(a) * rr
 			const ty = y - h + Math.sin(a) * rr
 			const blade = ctx.createLinearGradient(x, y - h, tx, ty)
-			blade.addColorStop(0, "#bbbdb7")
-			blade.addColorStop(0.3, "#929391")
+			blade.addColorStop(0, color(11))
+			blade.addColorStop(0.3, color(10))
 			ctx.fillStyle = blade
 			ctx.beginPath()
 			ctx.moveTo(x, y - h)
