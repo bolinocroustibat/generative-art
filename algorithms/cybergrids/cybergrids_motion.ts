@@ -137,7 +137,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "cybergrids/cybergridsMotion",
+		algorithmName: "cybergrids/cybergrids_motion",
 	})
 }
 

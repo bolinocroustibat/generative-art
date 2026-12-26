@@ -134,7 +134,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "planetes/planetesMotion",
+		algorithmName: "planetes/planetes_motion",
 	})
 }
 

@@ -167,7 +167,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "cintas/cintasMotion",
+		algorithmName: "cintas/cintas_motion",
 	})
 }
 

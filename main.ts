@@ -1,5 +1,5 @@
 // Entry point of dev.html, the page settings.ts drives
-import { loadAlgorithm } from "./helpers/loadAlgorithm.ts"
+import { canonicalAlgorithmId, loadAlgorithm } from "./helpers/loadAlgorithm.ts"
 import { installSeededRandom, readPageSeed } from "./helpers/pageSeed.ts"
 import { CURRENT_ALGORITHM } from "./settings.ts"
 
@@ -7,7 +7,7 @@ import { CURRENT_ALGORITHM } from "./settings.ts"
 const queryAlgorithm = import.meta.env.DEV
 	? new URLSearchParams(window.location.search).get("algorithm")
 	: null
-const algorithm = queryAlgorithm ?? CURRENT_ALGORITHM
+const algorithm = canonicalAlgorithmId(queryAlgorithm ?? CURRENT_ALGORITHM)
 
 // ?seed= draws the same picture again; without it, a new seed is drawn and written in the URL
 const seed = readPageSeed()

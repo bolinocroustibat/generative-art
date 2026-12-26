@@ -118,7 +118,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "oleone/oleoneMotion",
+		algorithmName: "oleone/oleone_motion",
 	})
 }
 

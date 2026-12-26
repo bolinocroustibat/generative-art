@@ -12,7 +12,7 @@
 		"build": "bunx --bun vite build",
 		"preview": "bunx --bun vite preview",
 		"fix": "biome check --write .",
-		"check": "biome check . && tsc --noEmit",
+		"check": "biome check . && tsc --noEmit && bun scripts/check-names.ts",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {

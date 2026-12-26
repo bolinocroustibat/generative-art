@@ -39,9 +39,9 @@ type AlgorithmEntry = {
 	counterpart?: string
 }
 
-// "spiral/spiralMotion" → "spiral", "order/order3Motion" → "order/order3": a variant file
-// <stem>Motion.ts is the moving version of <stem>, the folder's index.ts when <stem> is the folder
-const MOTION_SUFFIX = "Motion"
+// "spiral/spiral_motion" → "spiral", "order/order3_motion" → "order/order3": a variant file
+// <stem>_motion.ts is the moving version of <stem>, the folder's index.ts when <stem> is the folder
+const MOTION_SUFFIX = "_motion"
 
 const stillIdFor = (motionId: string): string => {
 	const [folder, file = ""] = motionId.split("/")

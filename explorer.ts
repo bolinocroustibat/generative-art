@@ -5,11 +5,11 @@
 // something for its own algorithm. The locks and the last palette are kept in localStorage.
 // A palette chosen in the field keeps the seed; an algorithm chosen in the field draws a new one.
 // ?algorithm= is still read, so older links keep working.
-// A piece with a moving version (<stem>Motion.ts) gets a button that switches between the two.
+// A piece with a moving version (<stem>_motion.ts) gets a button that switches between the two.
 import { type AlgorithmEntry, algorithms } from "virtual:algorithms"
 import { colorPalettes } from "./data/colorsPalettes.ts"
 import { OWN_PALETTE } from "./helpers/colorUtils.ts"
-import { loadAlgorithm } from "./helpers/loadAlgorithm.ts"
+import { canonicalAlgorithmId, loadAlgorithm } from "./helpers/loadAlgorithm.ts"
 import {
 	installSeededRandom,
 	readPageSeed,
@@ -146,8 +146,9 @@ const fillList = (list: HTMLDataListElement, values: string[]): void => {
 const start = async (): Promise<void> => {
 	const params = new URLSearchParams(window.location.search)
 	const current =
-		algorithmsById.get(params.get("algo") ?? params.get("algorithm") ?? "") ??
-		pick(algorithms)
+		algorithmsById.get(
+			canonicalAlgorithmId(params.get("algo") ?? params.get("algorithm") ?? ""),
+		) ?? pick(algorithms)
 	if (!current) throw new Error("No algorithm to show")
 
 	const locks = readLocks()
@@ -254,7 +255,9 @@ const start = async (): Promise<void> => {
 
 	// A choice made in a field is kept by the next "Paint again"
 	algorithmInput.addEventListener("change", () => {
-		const entry = algorithmsById.get(algorithmInput.value.trim())
+		const entry = algorithmsById.get(
+			canonicalAlgorithmId(algorithmInput.value.trim()),
+		)
 		if (!entry) return
 		setLock("algorithm", true)
 		navigate(entry.id, paletteFor(entry, keptPalette))
