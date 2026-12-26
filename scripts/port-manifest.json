@@ -145,7 +145,7 @@
 			"source": "2018/Generativos/ba_o",
 			"year": "2018",
 			"piece": "ba_o",
-			"target": "ba_o",
+			"target": "bano",
 			"tags": ["P3D", "lib:toxi"],
 			"status": "ported",
 			"reason": "Rendered on a 2D canvas, with the outlines projected through Processing's perspective camera by hand. This gives the same picture because the original turns off depth writes, so nothing hides anything. The canvas is flushed after each box for speed."
@@ -1766,7 +1766,7 @@
 			"source": "2018/Generativos/mosaic02",
 			"year": "2018",
 			"piece": "mosaic02",
-			"target": "mosaic02",
+			"target": "mosaic_dots",
 			"tags": ["P3D", "shader:post.glsl", "lib:toxi"],
 			"status": "ported",
 			"reason": "The Triangulate library is replaced by an inline Delaunay triangulation. The post.glsl filter is not copied because the original never applies it."
@@ -3489,7 +3489,7 @@
 			"source": "2019/generativos/caritas",
 			"year": "2019",
 			"piece": "caritas",
-			"target": "caritas2019",
+			"target": "caritas_frames",
 			"tags": [],
 			"status": "ported",
 			"reason": "Version 1 of caritas.ts: each tile is drawn right before its face, 20 subdivisions, older fringe."
@@ -3498,7 +3498,7 @@
 			"source": "2019/generativos/caritas002",
 			"year": "2019",
 			"piece": "caritas002",
-			"target": "caritas002",
+			"target": "caritas_mosaic",
 			"tags": [],
 			"status": "ported",
 			"reason": "Not a duplicate: 22 subdivisions, tiles drawn before faces, shaded tiles, new fringe. The three caritas pieces share one parameterized caritas.ts, copied into each folder (version 1/2/3). Hair and grain (~15M marks) are blended straight into the canvas pixels (one square dab per vertex) instead of stroked, because canvas strokes were far too slow; drawing runs over several frames."
@@ -4401,7 +4401,7 @@
 			"source": "2019/generativos/mosaic",
 			"year": "2019",
 			"piece": "mosaic",
-			"target": "mosaic2019",
+			"target": "mosaic_fans",
 			"tags": ["shader:post.glsl", "lib:toxi"],
 			"status": "ported",
 			"reason": "target mosaic2019; post shader unused; WEBGL canvas for per-vertex gradient fills"
@@ -4410,7 +4410,7 @@
 			"source": "2019/generativos/mosaic002",
 			"year": "2019",
 			"piece": "mosaic002",
-			"target": "mosaic002",
+			"target": "mosaic_shards",
 			"tags": ["shader:post.glsl", "lib:toxi"],
 			"status": "ported",
 			"reason": "post shader unused; fixed export seed not kept (random seed like the others); WEBGL canvas for per-vertex gradient fills; shares drawing code with mosaic2019"
@@ -5337,7 +5337,7 @@
 			"source": "2017/Generativos/celular2",
 			"year": "2017",
 			"piece": "celular2",
-			"target": "celular2",
+			"target": "celular_dense",
 			"tags": ["P3D"],
 			"status": "ported",
 			"reason": "Declared P3D but draws flat 2D, so P2D. Same 100k-attempt capsule packing, with a bounding-circle pre-check."
@@ -5817,7 +5817,7 @@
 			"source": "2017/Generativos/spiral",
 			"year": "2017",
 			"piece": "spiral",
-			"target": "spiral2017",
+			"target": "spiral_square",
 			"tags": ["P3D"],
 			"status": "ported",
 			"reason": "Flat P3D drawing on a 2D canvas."
@@ -5826,7 +5826,7 @@
 			"source": "2017/Generativos/spiral2",
 			"year": "2017",
 			"piece": "spiral2",
-			"target": "spiral2",
+			"target": "spiral_twist",
 			"tags": [],
 			"status": "ported",
 			"reason": "WEBGL with batched triangles so the per-vertex shadow gradient renders."
@@ -6660,7 +6660,7 @@
 			"source": "2015/Generativos/caritas",
 			"year": "2015",
 			"piece": "caritas",
-			"target": "caritas2015",
+			"target": "caritas_smileys",
 			"tags": [],
 			"status": "ported",
 			"reason": "The original added one face per key press; the port pre-runs 40. curveVertex converted to bezier by hand."
@@ -6991,7 +6991,7 @@
 			"source": "2016/Generativos/celular",
 			"year": "2016",
 			"piece": "celular",
-			"target": "celular2016",
+			"target": "celular_dots",
 			"tags": ["font"],
 			"status": "ported",
 			"reason": "The font is loaded but never drawn. Random RGB colors built in code. The radial blur runs over several frames. Seeded (the original had none)."

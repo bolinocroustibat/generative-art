@@ -246,12 +246,6 @@
 		"testedAt": "2026-12-25T11:34:35.101Z",
 		"commit": "7925ba7"
 	},
-	"ba_o": {
-		"status": "ok",
-		"fingerprint": "b4ae85fc7ceb",
-		"testedAt": "2026-12-25T11:34:34.242Z",
-		"commit": "7925ba7"
-	},
 	"bab": {
 		"status": "ok",
 		"fingerprint": "18d583328576",
@@ -293,6 +287,12 @@
 		"fingerprint": "c73c03b6125f",
 		"testedAt": "2026-12-25T11:34:41.202Z",
 		"commit": "7925ba7"
+	},
+	"bano": {
+		"status": "ok",
+		"fingerprint": "d5f7967296a1",
+		"testedAt": "2026-12-26T18:16:45.394Z",
+		"commit": "e79f54f+uncommitted"
 	},
 	"barab": {
 		"status": "ok",
@@ -600,28 +600,28 @@
 		"testedAt": "2026-12-25T11:35:43.771Z",
 		"commit": "7925ba7"
 	},
-	"caritas002": {
+	"caritas_frames": {
 		"status": "ok",
-		"fingerprint": "b7149954a80e",
-		"testedAt": "2026-12-25T11:36:44.337Z",
-		"commit": "7925ba7"
+		"fingerprint": "024f877822e1",
+		"testedAt": "2026-12-26T18:17:01.768Z",
+		"commit": "e79f54f+uncommitted"
+	},
+	"caritas_mosaic": {
+		"status": "ok",
+		"fingerprint": "cf88ca2e09d7",
+		"testedAt": "2026-12-26T18:17:14.282Z",
+		"commit": "e79f54f+uncommitted"
+	},
+	"caritas_smileys": {
+		"status": "ok",
+		"fingerprint": "b7abd4b994c8",
+		"testedAt": "2026-12-26T18:17:17.168Z",
+		"commit": "e79f54f+uncommitted"
 	},
 	"caritas003": {
 		"status": "ok",
 		"fingerprint": "b5d36970b6b5",
 		"testedAt": "2026-12-25T09:54:45.718Z",
-		"commit": "7925ba7"
-	},
-	"caritas2015": {
-		"status": "ok",
-		"fingerprint": "51e2719245f5",
-		"testedAt": "2026-12-25T11:37:47.021Z",
-		"commit": "7925ba7"
-	},
-	"caritas2019": {
-		"status": "ok",
-		"fingerprint": "839112e867c8",
-		"testedAt": "2026-12-25T11:36:04.204Z",
 		"commit": "7925ba7"
 	},
 	"carnaza": {
@@ -726,17 +726,17 @@
 		"testedAt": "2026-12-25T09:54:16.043Z",
 		"commit": "7925ba7"
 	},
-	"celular2": {
+	"celular_dense": {
 		"status": "ok",
-		"fingerprint": "022b7eee1708",
-		"testedAt": "2026-12-25T09:55:43.296Z",
-		"commit": "7925ba7"
+		"fingerprint": "6bc01deedc05",
+		"testedAt": "2026-12-26T18:17:20.857Z",
+		"commit": "e79f54f+uncommitted"
 	},
-	"celular2016": {
+	"celular_dots": {
 		"status": "ok",
-		"fingerprint": "7282552765fe",
-		"testedAt": "2026-12-25T10:45:26.929Z",
-		"commit": "7925ba7"
+		"fingerprint": "ec43eb304887",
+		"testedAt": "2026-12-26T18:17:28.564Z",
+		"commit": "e79f54f+uncommitted"
 	},
 	"chanels": {
 		"status": "ok",
@@ -3303,18 +3303,16 @@
 		"commit": "7925ba7"
 	},
 	"momito": {
-		"status": "fail",
-		"reason": "blank canvas",
-		"note": "sparse picture, checked by eye: not a bug",
-		"fingerprint": "0d797c368d74",
-		"testedAt": "2026-12-25T11:00:21.322Z",
-		"commit": "7925ba7"
+		"status": "ok",
+		"fingerprint": "ddd75901bac2",
+		"testedAt": "2026-12-26T18:17:31.607Z",
+		"commit": "e79f54f+uncommitted"
 	},
 	"momote": {
 		"status": "ok",
-		"fingerprint": "ead0bc0f28b2",
-		"testedAt": "2026-12-25T10:04:46.162Z",
-		"commit": "7925ba7"
+		"fingerprint": "4dfff32f91ad",
+		"testedAt": "2026-12-26T18:17:34.790Z",
+		"commit": "e79f54f+uncommitted"
 	},
 	"mondrian": {
 		"status": "ok",
@@ -3348,9 +3346,9 @@
 	},
 	"monto": {
 		"status": "ok",
-		"fingerprint": "85957527cc31",
-		"testedAt": "2026-12-25T10:25:19.948Z",
-		"commit": "7925ba7"
+		"fingerprint": "1bf3e41a75b3",
+		"testedAt": "2026-12-26T18:17:37.788Z",
+		"commit": "e79f54f+uncommitted"
 	},
 	"mosaic": {
 		"status": "ok",
@@ -3358,28 +3356,28 @@
 		"testedAt": "2026-12-25T10:24:06.003Z",
 		"commit": "7925ba7"
 	},
-	"mosaic002": {
+	"mosaic_dots": {
 		"status": "ok",
-		"fingerprint": "43c1ee5bddcb",
-		"testedAt": "2026-12-25T10:04:52.601Z",
-		"commit": "7925ba7"
+		"fingerprint": "5dab6adf66c3",
+		"testedAt": "2026-12-26T18:17:40.800Z",
+		"commit": "e79f54f+uncommitted"
 	},
-	"mosaic02": {
+	"mosaic_fans": {
 		"status": "ok",
-		"fingerprint": "77e67dff6a76",
-		"testedAt": "2026-12-25T10:21:12.604Z",
-		"commit": "7925ba7"
+		"fingerprint": "db2559d2e61e",
+		"testedAt": "2026-12-26T18:17:43.972Z",
+		"commit": "e79f54f+uncommitted"
+	},
+	"mosaic_shards": {
+		"status": "ok",
+		"fingerprint": "a7846176ef03",
+		"testedAt": "2026-12-26T18:17:47.219Z",
+		"commit": "e79f54f+uncommitted"
 	},
 	"mosaic03": {
 		"status": "ok",
 		"fingerprint": "eb27e4bf9b7f",
 		"testedAt": "2026-12-25T10:25:22.899Z",
-		"commit": "7925ba7"
-	},
-	"mosaic2019": {
-		"status": "ok",
-		"fingerprint": "62e166723db9",
-		"testedAt": "2026-12-25T10:24:09.332Z",
 		"commit": "7925ba7"
 	},
 	"moscas": {
@@ -5379,29 +5377,29 @@
 		"testedAt": "2026-12-26T10:15:28.694Z",
 		"commit": "4df1390+uncommitted"
 	},
+	"spiral_square": {
+		"status": "ok",
+		"fingerprint": "e21d8b281577",
+		"testedAt": "2026-12-26T18:17:50.167Z",
+		"commit": "e79f54f+uncommitted"
+	},
+	"spiral_twist": {
+		"status": "ok",
+		"fingerprint": "3c97f260e8e6",
+		"testedAt": "2026-12-26T18:17:57.848Z",
+		"commit": "e79f54f+uncommitted"
+	},
+	"spiral_twist/spiral_twist_motion": {
+		"status": "ok",
+		"fingerprint": "3c97f260e8e6",
+		"testedAt": "2026-12-26T18:17:54.045Z",
+		"commit": "e79f54f+uncommitted"
+	},
 	"spiral/spiral_motion": {
 		"status": "ok",
 		"fingerprint": "16c05e745c0f",
 		"testedAt": "2026-12-26T10:14:30.040Z",
 		"commit": "4df1390+uncommitted"
-	},
-	"spiral2": {
-		"status": "ok",
-		"fingerprint": "5d9f106f090f",
-		"testedAt": "2026-12-26T10:35:21.092Z",
-		"commit": "412114b+uncommitted"
-	},
-	"spiral2/spiral2_motion": {
-		"status": "ok",
-		"fingerprint": "5d9f106f090f",
-		"testedAt": "2026-12-26T10:34:51.840Z",
-		"commit": "412114b+uncommitted"
-	},
-	"spiral2017": {
-		"status": "ok",
-		"fingerprint": "6b00731ac942",
-		"testedAt": "2026-12-25T10:35:56.313Z",
-		"commit": "7925ba7"
 	},
 	"spiralquads": {
 		"status": "ok",

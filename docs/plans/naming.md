@@ -1,6 +1,6 @@
 # Normalize algorithm names
 
-Status: in progress. Done: steps 1-4, 7, 8. Left: 5 (needs the user's list of reworked ports), 6 (needs the user's approval of each new name), then 9.
+Status: in progress. Done: steps 1-4, 6, 7, 8. Left: 5 (needs the user's list of reworked ports), then 9.
 
 ## Context
 
@@ -54,6 +54,7 @@ Some ports were changed deeply enough to count as original pieces. Probably only
 Ports keep Manoloide's titles, obscure ones included (`pelolos`, `tratra`, `griddssssdsd`): they are his work, and the manifest tells where each comes from. Only the worst cases are renamed.
 - Candidates: names broken by a lost character (`ba_o`, probably "baño"), names that differ only in the number format of an unrelated sketch (`mosaic02` vs `mosaic002`), and the names we made up to keep sketches apart when they are confusing (`spiral` vs `spiral2` vs `spiral2017`).
 - Propose the list with a new name for each, and rename only what the user approves. Same rename steps as above; the manifest's `source` keeps the original title.
+- Done: `ba_o` → `bano`, `mosaic02` → `mosaic_dots`, `mosaic002` → `mosaic_shards`, `mosaic2019` → `mosaic_fans`, `spiral2` → `spiral_twist`, `spiral2017` → `spiral_square`, `caritas002` → `caritas_mosaic`, `caritas2019` → `caritas_frames`, `caritas2015` → `caritas_smileys`, `celular2` → `celular_dense`, `celular2016` → `celular_dots`; `helpers/rectMosaic2019.ts` → `helpers/rectMosaic.ts`.
 
 ### 7. Rules in `scripts/check-names.ts` (part of `bun run check`)
 - Folder names and entry stems: `^[a-z0-9]+(_[a-z0-9]+)*$`.

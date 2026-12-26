@@ -10,7 +10,7 @@ import {
 	randomPaletteColor,
 	subdivideRects,
 	withAlpha,
-} from "../../helpers/rectMosaic2019.ts"
+} from "../../helpers/rectMosaic.ts"
 
 // Triangulated mosaic over quad-subdivided rectangles, turned 45 degrees and zoomed in.
 // Drawn in a 960 x 960 space, scaled to the canvas.

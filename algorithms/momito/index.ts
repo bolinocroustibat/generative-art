@@ -4,7 +4,7 @@ import {
 	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
-import { drawTowers } from "../../helpers/rectMosaic2019.ts"
+import { drawTowers } from "../../helpers/rectMosaic.ts"
 
 const sketch = (p: p5) => {
 	let seed: number

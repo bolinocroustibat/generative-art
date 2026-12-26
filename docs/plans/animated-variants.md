@@ -40,7 +40,7 @@ Start from a reference: `spiral/spiral_motion.ts` (2D, stored shapes), `circulos
 ## Done
 
 - **Batch 0** (the 18 existing variants): same picture as the still for spiral (gradient back), order3, cybergrids, forms, pliegues, oleone; loops for spiral, order3, cybergrids, forms, tris, pliegues, oleone, hexa, soles, cintas, rayos; cintas, montains, rayos and cybergrids sped up; pliegues' panel cuts slide.
-- **Batch 1**: circulosdentrocirculos2, circulosdentrocirculos, spiral2, vavo, nomaten, el_arlequin_y_la_zebra, fachada, linesspacerects.
+- **Batch 1**: circulosdentrocirculos2, circulosdentrocirculos, spiral_twist, vavo, nomaten, el_arlequin_y_la_zebra, fachada, linesspacerects.
 - **Batch 2**: tennis, mountain2, horizontes, ostracity, neonlights2017, neoncircles.
 - **Batch 3**: arcos, arcss, discos, puntas, op, opop, taptap, gusanos, consta, patio, plasma, gricula, sand.
 
