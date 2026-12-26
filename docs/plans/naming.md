@@ -9,7 +9,7 @@ The ~1,020 algorithm ids mostly come from Processing sketch names. Most of them 
 - **Duplicate ports.** `circulos/circulos2`, `circulos/circulosdentrocirculos`, `circulos/circulosdentrocirculos2`, `circulos/circulosdete` and `circulos/circulosFormas` port the same sketches as the top-level folders `circulos2`, `circulosdentrocirculos`… (same code, older style). There may be more: `minim/arcos` vs `arcos`, `eyes/spiral` vs `spiral`. Also `minim` is `skipped` in the manifest but present in `algorithms/`.
 - **Animations as top-level folders**, against the rule in AGENTS.md: `burbujas_ani`, `quadis_ani`, `capasani`, `quadflotantesanimados`, `datatata_animation`, `prueba2video`.
 - **Variant file names** that break snake_case: `circulos/circulosFormas`, `eyes/crt-screens`.
-- **Origin.** Today `nu_` marks the original pieces. The originals will grow while the ports are a closed set (906 targets in `scripts/port-manifest.json`), so the prefix ends up on what will become the majority. Decision: **drop `nu_`**. The origin comes from the existing manifest: a folder that is a `ported` target in `scripts/port-manifest.json` is a port; any other folder is an original. No new metadata file. Checked: no `nu_x` → `x` rename collides with an existing folder.
+- **Origin.** Today `nu_` marks the original pieces. The originals will grow while the ports are a closed set (906 targets in `scripts/port-manifest.json`), so the prefix ends up on what will become the majority. Decision: **drop `nu_`**. The origin comes from the existing manifest: a folder that is a `ported` target in `scripts/port-manifest.json` is a port; any other folder is an original, including a port reworked enough to become its own piece (`reworked` in the manifest). No new metadata file. Checked: no `nu_x` → `x` rename collides with an existing folder.
 - **Versions and styles**: keep the folder layout. A piece is a folder, and a version or style is `<folder>/<stem>.ts` with a snake_case stem.
 
 The project has hardly been published and links have not circulated yet, so old ids get **no aliases**: a rename is a plain rename. The `<stem>Motion` compatibility in `helpers/loadAlgorithm.ts` goes as well.
@@ -33,21 +33,27 @@ For every rename or move: `git mv`, `algorithmName`, `data/palettes/<folder>.ts`
 - A script in the scratchpad does it, run once over every `algorithms/nu_*` folder (the renames listed above).
 - README line 11: the originals are the algorithms not listed in `scripts/port-manifest.json`. Name a few (`turing`, `truchet`).
 
-### 4. Rules in `scripts/check-names.ts` (part of `bun run check`)
+### 4. Reworked ports
+Some ports were changed deeply enough to count as original pieces. Probably only a few, and git history does not find them: the churn per folder comes from bulk passes (shared helpers, lint, formatting), and only "rework circulos" names a rework.
+- The user lists the candidates. For each one, compare the port with its Processing sketch (`source` in the manifest) and confirm the rework.
+- A confirmed one gets a name of its own: rename its folder (same steps as any rename), and set its manifest entry to `status: "reworked"`, with `target` the new id and a one-line `reason` saying what changed. The entry keeps `source`, so the piece's origin stays on record. The README's credit to Manoloide still covers it.
+- `scripts/build-manifest.ts`: add `reworked` to `Status`, and keep it like the other statuses on a rebuild.
+
+### 5. Rules in `scripts/check-names.ts` (part of `bun run check`)
 - Folder names and entry stems: `^[a-z0-9]+(_[a-z0-9]+)*$`.
 - No folder named `*_ani`, `*ani`, `*animados`, `*_animation` or `*video`: a moving version is `<stem>_motion.ts` or a variant.
-- An original (a folder that is not a `ported` target in the manifest) does not reuse a `skipped` target's name.
+- An original (a folder that is not a `ported` target in the manifest, reworked pieces included) does not reuse the name of a `skipped` target or the old name of a `reworked` one.
 - Print `originals: N / total (P%)` to track the 50% goal.
 - New numbered versions: `<folder>/<folder>_<NNN>` (`plasma/plasma_002`), and a named style takes a word (`word/halftone`). This goes in AGENTS.md only: existing stems (`order/order2`, `tesse/tesse001`) are not renamed.
 
-### 5. Documentation and memory
-- AGENTS.md "Algorithms": the naming rules above, the origin rule (manifest), and no `nu_` prefix on new pieces.
+### 6. Documentation and memory
+- AGENTS.md "Algorithms": the naming rules above, the origin rule (manifest, `reworked` included), and no `nu_` prefix on new pieces.
 - Update the memory `nu-share-goal`: the originals are the folders that are not ported targets in the manifest.
 - Regenerate the gallery: `uv run --project tools tools/gallery/main.py`.
 
 ## Critical files
 - `helpers/loadAlgorithm.ts`, `explorer.ts`, `main.ts`
-- `scripts/check-names.ts`, `scripts/port-manifest.json`, `scripts/smoke-results.json`
+- `scripts/check-names.ts`, `scripts/port-manifest.json`, `scripts/build-manifest.ts`, `scripts/smoke-results.json`
 - `algorithms/circulos/*`, `algorithms/nu_*`, the six animation folders, the `data/palettes/*.ts` files with the same names
 - `README.md`, `AGENTS.md`, `docs/gallery/README.md`
 
