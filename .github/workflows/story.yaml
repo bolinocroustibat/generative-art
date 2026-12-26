@@ -8,8 +8,8 @@ name: Daily Instagram story
 
 on:
   schedule:
-    # UTC. GitHub can start a scheduled run some minutes late.
-    - cron: "0 7 * * *"
+    # UTC, off the top of the hour: GitHub delays, and sometimes drops, runs due at minute 0.
+    - cron: "23 6 * * *"
   workflow_dispatch:
     inputs:
       algorithm:

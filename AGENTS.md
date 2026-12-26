@@ -95,7 +95,7 @@ new p5(sketch)
 
 ## Daily Instagram story
 
-- `.github/workflows/story.yaml` posts a random algorithm as an Instagram story every day at 07:00 UTC. A manual run takes `algorithm` (empty for a random one) and `dry_run` (render, upload and create the media container, but do not publish): `gh workflow run story.yaml -f dry_run=true`.
+- `.github/workflows/story.yaml` posts a random algorithm as an Instagram story every day at 06:23 UTC (a minute off the top of the hour, when GitHub drops more scheduled runs). A manual run takes `algorithm` (empty for a random one) and `dry_run` (render, upload and create the media container, but do not publish): `gh workflow run story.yaml -f dry_run=true`.
 - `bun scripts/story.ts [--algorithm <id>] [--site <url>]` renders the 1080 x 1920 JPEG to `output/_story/<date>.jpg`: an algorithm whose last smoke test passed, rendered at 540 x 960 with a device scale factor of 2, with a band at the bottom ("Algorithm of the day #N" and the explorer URL). `START_DATE` in the script is the day of story #1. `scripts/render.ts` holds the headless rendering shared with the smoke check.
 - Instagram does not take an uploaded image: it downloads it from a public URL. The workflow copies the JPEG to the site's `/stories/` with rsync and deletes images older than 7 days. The deploy's rsync in `ci.yaml` excludes `/stories/`: keep the exclude, or each deploy deletes the images.
 - `scripts/publish-story.ts` publishes through the Instagram API with Unified Login (`graph.facebook.com`): `POST /<IG_USER_ID>/media` with `media_type=STORIES`, wait for `FINISHED`, then `POST /<IG_USER_ID>/media_publish`. The API takes neither a link sticker nor a caption on a story, so the text is drawn into the image.
