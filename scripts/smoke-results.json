@@ -168,11 +168,17 @@
 		"testedAt": "2026-12-26T11:05:27.681Z",
 		"commit": "861034b+uncommitted"
 	},
+	"arcos/arcos_motion": {
+		"status": "ok",
+		"fingerprint": "7e6398fac145",
+		"testedAt": "2026-12-26T11:05:31.279Z",
+		"commit": "861034b+uncommitted"
+	},
 	"arcos/thin": {
 		"status": "ok",
-		"fingerprint": "339573efa48b",
-		"testedAt": "2026-12-25T11:34:43.684Z",
-		"commit": "7925ba7"
+		"fingerprint": "7e6398fac145",
+		"testedAt": "2026-12-26T11:11:55.542Z",
+		"commit": "ea0b305"
 	},
 	"arcoscampestres": {
 		"status": "ok",
@@ -184,6 +190,12 @@
 		"status": "ok",
 		"fingerprint": "39dd13394683",
 		"testedAt": "2026-12-26T11:05:34.271Z",
+		"commit": "861034b+uncommitted"
+	},
+	"arcss/arcss_motion": {
+		"status": "ok",
+		"fingerprint": "39dd13394683",
+		"testedAt": "2026-12-26T11:05:46.687Z",
 		"commit": "861034b+uncommitted"
 	},
 	"arcttt": {
@@ -874,9 +886,9 @@
 	},
 	"circulos": {
 		"status": "ok",
-		"fingerprint": "2d2a5442830e",
-		"testedAt": "2026-12-25T22:14:06.728Z",
-		"commit": "f2a4d55+uncommitted"
+		"fingerprint": "284e7ae53d54",
+		"testedAt": "2026-12-26T10:03:47.481Z",
+		"commit": "40da549+uncommitted"
 	},
 	"circulos/circulos2": {
 		"status": "ok",
@@ -886,15 +898,15 @@
 	},
 	"circulos/circulosdentrocirculos": {
 		"status": "ok",
-		"fingerprint": "3b52fd6226c0",
-		"testedAt": "2026-12-25T16:23:26.279Z",
-		"commit": "8d7b2a9+uncommitted"
+		"fingerprint": "284e7ae53d54",
+		"testedAt": "2026-12-26T10:03:35.175Z",
+		"commit": "40da549+uncommitted"
 	},
 	"circulos/circulosdentrocirculos2": {
 		"status": "ok",
-		"fingerprint": "3b52fd6226c0",
-		"testedAt": "2026-12-25T16:24:25.954Z",
-		"commit": "8d7b2a9+uncommitted"
+		"fingerprint": "284e7ae53d54",
+		"testedAt": "2026-12-26T10:03:50.406Z",
+		"commit": "40da549+uncommitted"
 	},
 	"circulos/circulosdete": {
 		"status": "ok",
@@ -904,9 +916,9 @@
 	},
 	"circulos/circulosFormas": {
 		"status": "ok",
-		"fingerprint": "3b52fd6226c0",
-		"testedAt": "2026-12-25T16:23:34.116Z",
-		"commit": "8d7b2a9+uncommitted"
+		"fingerprint": "284e7ae53d54",
+		"testedAt": "2026-12-26T10:03:42.787Z",
+		"commit": "40da549+uncommitted"
 	},
 	"circulos2": {
 		"status": "ok",
@@ -920,10 +932,22 @@
 		"testedAt": "2026-12-26T10:35:17.351Z",
 		"commit": "412114b+uncommitted"
 	},
+	"circulosdentrocirculos/circulosdentrocirculos_motion": {
+		"status": "ok",
+		"fingerprint": "13daa04f5646",
+		"testedAt": "2026-12-26T10:34:47.934Z",
+		"commit": "412114b+uncommitted"
+	},
 	"circulosdentrocirculos2": {
 		"status": "ok",
 		"fingerprint": "c6c3cc567ed4",
 		"testedAt": "2026-12-26T10:35:14.489Z",
+		"commit": "412114b+uncommitted"
+	},
+	"circulosdentrocirculos2/circulosdentrocirculos2_motion": {
+		"status": "ok",
+		"fingerprint": "c6c3cc567ed4",
+		"testedAt": "2026-12-26T10:34:44.815Z",
 		"commit": "412114b+uncommitted"
 	},
 	"circulosdete": {
@@ -1135,6 +1159,12 @@
 		"status": "ok",
 		"fingerprint": "6c1fbd1055a6",
 		"testedAt": "2026-12-26T11:06:36.853Z",
+		"commit": "861034b+uncommitted"
+	},
+	"consta/consta_motion": {
+		"status": "ok",
+		"fingerprint": "6c1fbd1055a6",
+		"testedAt": "2026-12-26T11:06:39.704Z",
 		"commit": "861034b+uncommitted"
 	},
 	"corbata": {
@@ -1551,6 +1581,12 @@
 		"testedAt": "2026-12-26T11:05:49.576Z",
 		"commit": "861034b+uncommitted"
 	},
+	"discos/discos_motion": {
+		"status": "ok",
+		"fingerprint": "1e13be2958d0",
+		"testedAt": "2026-12-26T11:05:52.881Z",
+		"commit": "861034b+uncommitted"
+	},
 	"disppp": {
 		"status": "ok",
 		"fingerprint": "1976bcf34083",
@@ -1609,6 +1645,12 @@
 		"status": "ok",
 		"fingerprint": "74f7aaa08e6b",
 		"testedAt": "2026-12-26T10:35:29.930Z",
+		"commit": "412114b+uncommitted"
+	},
+	"el_arlequin_y_la_zebra/el_arlequin_y_la_zebra_motion": {
+		"status": "ok",
+		"fingerprint": "74f7aaa08e6b",
+		"testedAt": "2026-12-26T10:35:01.807Z",
 		"commit": "412114b+uncommitted"
 	},
 	"elbol": {
@@ -1753,6 +1795,12 @@
 		"status": "ok",
 		"fingerprint": "ad5ef61b3e3f",
 		"testedAt": "2026-12-26T10:35:35.173Z",
+		"commit": "412114b+uncommitted"
+	},
+	"fachada/fachada_motion": {
+		"status": "ok",
+		"fingerprint": "ad5ef61b3e3f",
+		"testedAt": "2026-12-26T10:35:05.991Z",
 		"commit": "412114b+uncommitted"
 	},
 	"fachada2": {
@@ -1947,35 +1995,35 @@
 		"testedAt": "2026-12-26T10:14:58.462Z",
 		"commit": "4df1390+uncommitted"
 	},
-	"forms/forms001": {
-		"status": "ok",
-		"fingerprint": "dd7cd66ceeca",
-		"testedAt": "2026-12-25T10:04:07.909Z",
-		"commit": "7925ba7"
-	},
-	"forms/forms002b": {
-		"status": "ok",
-		"fingerprint": "dd7cd66ceeca",
-		"testedAt": "2026-12-25T10:11:51.841Z",
-		"commit": "7925ba7"
-	},
-	"forms/forms002d": {
-		"status": "ok",
-		"fingerprint": "dd7cd66ceeca",
-		"testedAt": "2026-12-25T10:54:35.159Z",
-		"commit": "7925ba7"
-	},
-	"forms/forms003": {
-		"status": "ok",
-		"fingerprint": "dd7cd66ceeca",
-		"testedAt": "2026-12-25T10:10:57.930Z",
-		"commit": "7925ba7"
-	},
 	"forms/forms_motion": {
 		"status": "ok",
 		"fingerprint": "c6317c7524a5",
 		"testedAt": "2026-12-26T10:13:42.007Z",
 		"commit": "4df1390+uncommitted"
+	},
+	"forms/forms001": {
+		"status": "ok",
+		"fingerprint": "c6317c7524a5",
+		"testedAt": "2026-12-26T11:11:33.329Z",
+		"commit": "ea0b305"
+	},
+	"forms/forms002b": {
+		"status": "ok",
+		"fingerprint": "c6317c7524a5",
+		"testedAt": "2026-12-26T11:11:36.449Z",
+		"commit": "ea0b305"
+	},
+	"forms/forms002d": {
+		"status": "ok",
+		"fingerprint": "c6317c7524a5",
+		"testedAt": "2026-12-26T11:11:39.630Z",
+		"commit": "ea0b305"
+	},
+	"forms/forms003": {
+		"status": "ok",
+		"fingerprint": "c6317c7524a5",
+		"testedAt": "2026-12-26T11:11:42.814Z",
+		"commit": "ea0b305"
 	},
 	"forms2": {
 		"status": "ok",
@@ -2175,6 +2223,12 @@
 		"testedAt": "2026-12-26T11:07:01.132Z",
 		"commit": "861034b+uncommitted"
 	},
+	"gricula/gricula_motion": {
+		"status": "ok",
+		"fingerprint": "fd1444e527d8",
+		"testedAt": "2026-12-26T11:07:04.090Z",
+		"commit": "861034b+uncommitted"
+	},
 	"gridandpoints": {
 		"status": "ok",
 		"fingerprint": "6f05a556a47d",
@@ -2301,6 +2355,12 @@
 		"testedAt": "2026-12-26T11:06:27.833Z",
 		"commit": "861034b+uncommitted"
 	},
+	"gusanos/gusanos_motion": {
+		"status": "ok",
+		"fingerprint": "d2d349dc23a2",
+		"testedAt": "2026-12-26T11:06:33.909Z",
+		"commit": "861034b+uncommitted"
+	},
 	"gusi": {
 		"status": "ok",
 		"fingerprint": "638f15c10464",
@@ -2383,6 +2443,12 @@
 		"status": "ok",
 		"fingerprint": "f7feca063568",
 		"testedAt": "2026-12-26T10:44:46.753Z",
+		"commit": "312f462+uncommitted"
+	},
+	"horizontes/horizontes_motion": {
+		"status": "ok",
+		"fingerprint": "f7feca063568",
+		"testedAt": "2026-12-26T10:44:49.728Z",
 		"commit": "312f462+uncommitted"
 	},
 	"hotpoints": {
@@ -2722,6 +2788,12 @@
 		"status": "ok",
 		"fingerprint": "20b607fddbc8",
 		"testedAt": "2026-12-26T10:35:38.654Z",
+		"commit": "412114b+uncommitted"
+	},
+	"linesspacerects/linesspacerects_motion": {
+		"status": "ok",
+		"fingerprint": "20b607fddbc8",
+		"testedAt": "2026-12-26T10:35:11.374Z",
 		"commit": "412114b+uncommitted"
 	},
 	"linesssll": {
@@ -3160,6 +3232,12 @@
 		"testedAt": "2026-12-26T10:44:37.466Z",
 		"commit": "312f462+uncommitted"
 	},
+	"mountain2/mountain2_motion": {
+		"status": "ok",
+		"fingerprint": "7660b3c5ba9d",
+		"testedAt": "2026-12-26T10:44:43.765Z",
+		"commit": "312f462+uncommitted"
+	},
 	"mountain3": {
 		"status": "ok",
 		"fingerprint": "6b9ec389126a",
@@ -3282,6 +3360,12 @@
 		"testedAt": "2026-12-26T10:45:07.087Z",
 		"commit": "312f462+uncommitted"
 	},
+	"neoncircles/neoncircles_motion": {
+		"status": "ok",
+		"fingerprint": "d965b64cc635",
+		"testedAt": "2026-12-26T10:45:10.350Z",
+		"commit": "312f462+uncommitted"
+	},
 	"neonlights": {
 		"status": "ok",
 		"fingerprint": "18f5dabc42d2",
@@ -3292,6 +3376,12 @@
 		"status": "ok",
 		"fingerprint": "9de50613e860",
 		"testedAt": "2026-12-26T10:44:59.983Z",
+		"commit": "312f462+uncommitted"
+	},
+	"neonlights2017/neonlights2017_motion": {
+		"status": "ok",
+		"fingerprint": "9de50613e860",
+		"testedAt": "2026-12-26T10:45:04.113Z",
 		"commit": "312f462+uncommitted"
 	},
 	"neopla": {
@@ -3430,6 +3520,12 @@
 		"status": "ok",
 		"fingerprint": "5b6a5e7d3c15",
 		"testedAt": "2026-12-26T10:35:27.034Z",
+		"commit": "412114b+uncommitted"
+	},
+	"nomaten/nomaten_motion": {
+		"status": "ok",
+		"fingerprint": "5b6a5e7d3c15",
+		"testedAt": "2026-12-26T10:34:58.107Z",
 		"commit": "412114b+uncommitted"
 	},
 	"notdata": {
@@ -3890,39 +3986,45 @@
 	},
 	"op/op_011": {
 		"status": "ok",
-		"fingerprint": "c42fe16b2e1e",
-		"testedAt": "2026-12-25T10:27:20.019Z",
-		"commit": "7925ba7"
+		"fingerprint": "20ea4aa827d8",
+		"testedAt": "2026-12-26T11:12:08.290Z",
+		"commit": "ea0b305"
 	},
 	"op/op_012": {
 		"status": "ok",
-		"fingerprint": "c42fe16b2e1e",
-		"testedAt": "2026-12-25T10:25:45.454Z",
-		"commit": "7925ba7"
+		"fingerprint": "20ea4aa827d8",
+		"testedAt": "2026-12-26T11:12:01.258Z",
+		"commit": "ea0b305"
 	},
 	"op/op_013": {
 		"status": "ok",
-		"fingerprint": "c42fe16b2e1e",
-		"testedAt": "2026-12-25T10:27:17.093Z",
-		"commit": "7925ba7"
+		"fingerprint": "20ea4aa827d8",
+		"testedAt": "2026-12-26T11:11:58.413Z",
+		"commit": "ea0b305"
 	},
 	"op/op_014": {
 		"status": "ok",
-		"fingerprint": "c42fe16b2e1e",
-		"testedAt": "2026-12-25T10:07:01.812Z",
-		"commit": "7925ba7"
+		"fingerprint": "20ea4aa827d8",
+		"testedAt": "2026-12-26T11:12:15.420Z",
+		"commit": "ea0b305"
 	},
 	"op/op_015": {
 		"status": "ok",
-		"fingerprint": "c42fe16b2e1e",
-		"testedAt": "2026-12-25T10:25:48.653Z",
-		"commit": "7925ba7"
+		"fingerprint": "20ea4aa827d8",
+		"testedAt": "2026-12-26T11:12:12.481Z",
+		"commit": "ea0b305"
 	},
 	"op/op_016": {
 		"status": "ok",
-		"fingerprint": "c42fe16b2e1e",
-		"testedAt": "2026-12-25T10:06:58.843Z",
-		"commit": "7925ba7"
+		"fingerprint": "20ea4aa827d8",
+		"testedAt": "2026-12-26T11:12:05.380Z",
+		"commit": "ea0b305"
+	},
+	"op/op_motion": {
+		"status": "ok",
+		"fingerprint": "20ea4aa827d8",
+		"testedAt": "2026-12-26T11:06:09.895Z",
+		"commit": "861034b+uncommitted"
 	},
 	"opena": {
 		"status": "ok",
@@ -3936,6 +4038,12 @@
 		"testedAt": "2026-12-26T11:06:13.615Z",
 		"commit": "861034b+uncommitted"
 	},
+	"opop/opop_motion": {
+		"status": "ok",
+		"fingerprint": "a04443bcbf38",
+		"testedAt": "2026-12-26T11:06:17.283Z",
+		"commit": "861034b+uncommitted"
+	},
 	"opop2020": {
 		"status": "ok",
 		"fingerprint": "875e06ad53b2",
@@ -3944,15 +4052,15 @@
 	},
 	"order": {
 		"status": "ok",
-		"fingerprint": "a9f3939f731d",
-		"testedAt": "2026-12-25T10:07:10.286Z",
-		"commit": "7925ba7"
+		"fingerprint": "d05ca996eb52",
+		"testedAt": "2026-12-26T11:11:45.865Z",
+		"commit": "ea0b305"
 	},
 	"order/order2": {
 		"status": "ok",
-		"fingerprint": "a9f3939f731d",
-		"testedAt": "2026-12-25T10:25:57.221Z",
-		"commit": "7925ba7"
+		"fingerprint": "d05ca996eb52",
+		"testedAt": "2026-12-26T11:11:48.987Z",
+		"commit": "ea0b305"
 	},
 	"order/order3": {
 		"status": "ok",
@@ -3968,9 +4076,9 @@
 	},
 	"order/order4": {
 		"status": "ok",
-		"fingerprint": "a9f3939f731d",
-		"testedAt": "2026-12-25T10:24:41.880Z",
-		"commit": "7925ba7"
+		"fingerprint": "d05ca996eb52",
+		"testedAt": "2026-12-26T11:11:52.024Z",
+		"commit": "ea0b305"
 	},
 	"orderco": {
 		"status": "ok",
@@ -4024,6 +4132,12 @@
 		"status": "ok",
 		"fingerprint": "3cd5192ccdca",
 		"testedAt": "2026-12-26T10:44:53.378Z",
+		"commit": "312f462+uncommitted"
+	},
+	"ostracity/ostracity_motion": {
+		"status": "ok",
+		"fingerprint": "3cd5192ccdca",
+		"testedAt": "2026-12-26T10:44:57.003Z",
 		"commit": "312f462+uncommitted"
 	},
 	"ostracity02": {
@@ -4156,6 +4270,12 @@
 		"status": "ok",
 		"fingerprint": "32eb05830954",
 		"testedAt": "2026-12-26T11:06:42.647Z",
+		"commit": "861034b+uncommitted"
+	},
+	"patio/patio_motion": {
+		"status": "ok",
+		"fingerprint": "32eb05830954",
+		"testedAt": "2026-12-26T11:06:50.960Z",
 		"commit": "861034b+uncommitted"
 	},
 	"patopato": {
@@ -4555,6 +4675,12 @@
 		"testedAt": "2026-12-26T11:06:54.010Z",
 		"commit": "861034b+uncommitted"
 	},
+	"plasma/plasma_motion": {
+		"status": "ok",
+		"fingerprint": "4f679fb805b1",
+		"testedAt": "2026-12-26T11:06:58.136Z",
+		"commit": "861034b+uncommitted"
+	},
 	"plasma002": {
 		"status": "ok",
 		"fingerprint": "c6a45a728404",
@@ -4795,6 +4921,12 @@
 		"status": "ok",
 		"fingerprint": "83758e8b3a11",
 		"testedAt": "2026-12-26T11:05:55.927Z",
+		"commit": "861034b+uncommitted"
+	},
+	"puntas/puntas_motion": {
+		"status": "ok",
+		"fingerprint": "83758e8b3a11",
+		"testedAt": "2026-12-26T11:06:03.982Z",
 		"commit": "861034b+uncommitted"
 	},
 	"puntis": {
@@ -5193,6 +5325,12 @@
 		"testedAt": "2026-12-26T11:07:07.085Z",
 		"commit": "861034b+uncommitted"
 	},
+	"sand/sand_motion": {
+		"status": "ok",
+		"fingerprint": "fbac189a1117",
+		"testedAt": "2026-12-26T11:07:10.079Z",
+		"commit": "861034b+uncommitted"
+	},
 	"sandi": {
 		"status": "ok",
 		"fingerprint": "48fd6c2b24c4",
@@ -5403,6 +5541,12 @@
 		"testedAt": "2026-12-26T10:35:21.092Z",
 		"commit": "412114b+uncommitted"
 	},
+	"spiral2/spiral2_motion": {
+		"status": "ok",
+		"fingerprint": "5d9f106f090f",
+		"testedAt": "2026-12-26T10:34:51.840Z",
+		"commit": "412114b+uncommitted"
+	},
 	"spiral2017": {
 		"status": "ok",
 		"fingerprint": "6b00731ac942",
@@ -5511,6 +5655,12 @@
 		"testedAt": "2026-12-26T11:06:20.204Z",
 		"commit": "861034b+uncommitted"
 	},
+	"taptap/taptap_motion": {
+		"status": "ok",
+		"fingerprint": "ffc9dbe12668",
+		"testedAt": "2026-12-26T11:06:24.773Z",
+		"commit": "861034b+uncommitted"
+	},
 	"tata": {
 		"status": "ok",
 		"fingerprint": "82e2b1185dea",
@@ -5557,6 +5707,12 @@
 		"status": "ok",
 		"fingerprint": "124628c7426f",
 		"testedAt": "2026-12-26T10:44:31.725Z",
+		"commit": "312f462+uncommitted"
+	},
+	"tennis/tennis_motion": {
+		"status": "ok",
+		"fingerprint": "124628c7426f",
+		"testedAt": "2026-12-26T10:44:34.563Z",
 		"commit": "312f462+uncommitted"
 	},
 	"terraincollage": {
@@ -5973,6 +6129,12 @@
 		"testedAt": "2026-12-26T10:35:24.035Z",
 		"commit": "412114b+uncommitted"
 	},
+	"vavo/vavo_motion": {
+		"status": "ok",
+		"fingerprint": "099e46c0acf3",
+		"testedAt": "2026-12-26T10:34:55.122Z",
+		"commit": "412114b+uncommitted"
+	},
 	"venalas": {
 		"status": "ok",
 		"fingerprint": "7e086ed053e6",
@@ -6080,167 +6242,5 @@
 		"fingerprint": "7f7ea1c2a7ad",
 		"testedAt": "2026-12-25T10:39:11.430Z",
 		"commit": "7925ba7"
-	},
-	"circulosdentrocirculos2/circulosdentrocirculos2_motion": {
-		"status": "ok",
-		"fingerprint": "c6c3cc567ed4",
-		"testedAt": "2026-12-26T10:34:44.815Z",
-		"commit": "412114b+uncommitted"
-	},
-	"circulosdentrocirculos/circulosdentrocirculos_motion": {
-		"status": "ok",
-		"fingerprint": "13daa04f5646",
-		"testedAt": "2026-12-26T10:34:47.934Z",
-		"commit": "412114b+uncommitted"
-	},
-	"spiral2/spiral2_motion": {
-		"status": "ok",
-		"fingerprint": "5d9f106f090f",
-		"testedAt": "2026-12-26T10:34:51.840Z",
-		"commit": "412114b+uncommitted"
-	},
-	"vavo/vavo_motion": {
-		"status": "ok",
-		"fingerprint": "099e46c0acf3",
-		"testedAt": "2026-12-26T10:34:55.122Z",
-		"commit": "412114b+uncommitted"
-	},
-	"nomaten/nomaten_motion": {
-		"status": "ok",
-		"fingerprint": "5b6a5e7d3c15",
-		"testedAt": "2026-12-26T10:34:58.107Z",
-		"commit": "412114b+uncommitted"
-	},
-	"el_arlequin_y_la_zebra/el_arlequin_y_la_zebra_motion": {
-		"status": "ok",
-		"fingerprint": "74f7aaa08e6b",
-		"testedAt": "2026-12-26T10:35:01.807Z",
-		"commit": "412114b+uncommitted"
-	},
-	"fachada/fachada_motion": {
-		"status": "ok",
-		"fingerprint": "ad5ef61b3e3f",
-		"testedAt": "2026-12-26T10:35:05.991Z",
-		"commit": "412114b+uncommitted"
-	},
-	"linesspacerects/linesspacerects_motion": {
-		"status": "ok",
-		"fingerprint": "20b607fddbc8",
-		"testedAt": "2026-12-26T10:35:11.374Z",
-		"commit": "412114b+uncommitted"
-	},
-	"tennis/tennis_motion": {
-		"status": "ok",
-		"fingerprint": "124628c7426f",
-		"testedAt": "2026-12-26T10:44:34.563Z",
-		"commit": "312f462+uncommitted"
-	},
-	"mountain2/mountain2_motion": {
-		"status": "ok",
-		"fingerprint": "7660b3c5ba9d",
-		"testedAt": "2026-12-26T10:44:43.765Z",
-		"commit": "312f462+uncommitted"
-	},
-	"horizontes/horizontes_motion": {
-		"status": "ok",
-		"fingerprint": "f7feca063568",
-		"testedAt": "2026-12-26T10:44:49.728Z",
-		"commit": "312f462+uncommitted"
-	},
-	"ostracity/ostracity_motion": {
-		"status": "ok",
-		"fingerprint": "3cd5192ccdca",
-		"testedAt": "2026-12-26T10:44:57.003Z",
-		"commit": "312f462+uncommitted"
-	},
-	"neonlights2017/neonlights2017_motion": {
-		"status": "ok",
-		"fingerprint": "9de50613e860",
-		"testedAt": "2026-12-26T10:45:04.113Z",
-		"commit": "312f462+uncommitted"
-	},
-	"neoncircles/neoncircles_motion": {
-		"status": "ok",
-		"fingerprint": "d965b64cc635",
-		"testedAt": "2026-12-26T10:45:10.350Z",
-		"commit": "312f462+uncommitted"
-	},
-	"arcos/arcos_motion": {
-		"status": "ok",
-		"fingerprint": "7e6398fac145",
-		"testedAt": "2026-12-26T11:05:31.279Z",
-		"commit": "861034b+uncommitted"
-	},
-	"arcss/arcss_motion": {
-		"status": "ok",
-		"fingerprint": "39dd13394683",
-		"testedAt": "2026-12-26T11:05:46.687Z",
-		"commit": "861034b+uncommitted"
-	},
-	"discos/discos_motion": {
-		"status": "ok",
-		"fingerprint": "1e13be2958d0",
-		"testedAt": "2026-12-26T11:05:52.881Z",
-		"commit": "861034b+uncommitted"
-	},
-	"puntas/puntas_motion": {
-		"status": "ok",
-		"fingerprint": "83758e8b3a11",
-		"testedAt": "2026-12-26T11:06:03.982Z",
-		"commit": "861034b+uncommitted"
-	},
-	"op/op_motion": {
-		"status": "ok",
-		"fingerprint": "20ea4aa827d8",
-		"testedAt": "2026-12-26T11:06:09.895Z",
-		"commit": "861034b+uncommitted"
-	},
-	"opop/opop_motion": {
-		"status": "ok",
-		"fingerprint": "a04443bcbf38",
-		"testedAt": "2026-12-26T11:06:17.283Z",
-		"commit": "861034b+uncommitted"
-	},
-	"taptap/taptap_motion": {
-		"status": "ok",
-		"fingerprint": "ffc9dbe12668",
-		"testedAt": "2026-12-26T11:06:24.773Z",
-		"commit": "861034b+uncommitted"
-	},
-	"gusanos/gusanos_motion": {
-		"status": "ok",
-		"fingerprint": "d2d349dc23a2",
-		"testedAt": "2026-12-26T11:06:33.909Z",
-		"commit": "861034b+uncommitted"
-	},
-	"consta/consta_motion": {
-		"status": "ok",
-		"fingerprint": "6c1fbd1055a6",
-		"testedAt": "2026-12-26T11:06:39.704Z",
-		"commit": "861034b+uncommitted"
-	},
-	"patio/patio_motion": {
-		"status": "ok",
-		"fingerprint": "32eb05830954",
-		"testedAt": "2026-12-26T11:06:50.960Z",
-		"commit": "861034b+uncommitted"
-	},
-	"plasma/plasma_motion": {
-		"status": "ok",
-		"fingerprint": "4f679fb805b1",
-		"testedAt": "2026-12-26T11:06:58.136Z",
-		"commit": "861034b+uncommitted"
-	},
-	"gricula/gricula_motion": {
-		"status": "ok",
-		"fingerprint": "fd1444e527d8",
-		"testedAt": "2026-12-26T11:07:04.090Z",
-		"commit": "861034b+uncommitted"
-	},
-	"sand/sand_motion": {
-		"status": "ok",
-		"fingerprint": "fbac189a1117",
-		"testedAt": "2026-12-26T11:07:10.079Z",
-		"commit": "861034b+uncommitted"
 	}
 }
