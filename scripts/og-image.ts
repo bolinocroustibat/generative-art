@@ -10,11 +10,11 @@ import { chromium } from "playwright"
 import { root } from "./render.ts"
 
 const DEFAULT = [
-	"nu_sandturing",
-	"nu_halftone",
-	"nu_spiralquads",
-	"nu_trimap",
-	"nu_pelospack",
+	"sandturing",
+	"halftone",
+	"spiralquads",
+	"trimap",
+	"pelospack",
 	"florchi",
 ]
 const names = process.argv.length > 2 ? process.argv.slice(2) : DEFAULT

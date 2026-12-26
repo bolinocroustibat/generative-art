@@ -58,13 +58,13 @@ Start from a reference: `spiral/spiral_motion.ts` (2D, stored shapes), `circulos
 | ttttt | tile heights move with looping noise, like a city wave | up to 800k subdivisions: needs a cap, which changes the picture |
 | fieldop | the moiré's noise slice moves | about 1M noise calls a frame: fewer samples or a shader |
 | repasador *or* toalla | the warped mesh ripples like cloth | 200k noise calls a frame; pick one of the two |
-| nu_moire | the screens drift so the fringes move | per-pixel grain pass: bake it once |
+| moire | the screens drift so the fringes move | per-pixel grain pass: bake it once |
 
 Run it like batches 1 to 3: agents in parallel, two or three ids each, then a review, the smoke check and one commit.
 
 ### Later, if wanted
 
-amoaluciana, cubenoises, circnoi, sheldon, spacee, violetica, telfi, popo, dricula, gridscircles, nu_spiralquads, nu_truchet, petalos.
+amoaluciana, cubenoises, circnoi, sheldon, spacee, violetica, telfi, popo, dricula, gridscircles, spiralquads, truchet, petalos.
 
 ### Follow-ups on the existing variants
 
@@ -79,9 +79,9 @@ amoaluciana, cubenoises, circnoi, sheldon, spacee, violetica, telfi, popo, dricu
 
 These families get no motion variant; do not sort them again:
 
-- Pixels, grain, watercolour, layered painting (`loadPixels`, `drawingContext` dots, `createGraphics` stacks): acid, bluurrr, dondon*, magik2-5, naif*, sogri*, texturas*, venas*, nu_marbling, nu_turing, nu_dither, nu_pixelsort…
-- Simulations and slow accumulation, whose interest is the end state: nu_dla, nu_growth, nu_cracks, nu_rivers, nu_physarum, pelotas, the lavita family…
-- Figurative scenes and text: caritas*, cuerpos, persons02/03, nu_ukiyo, nu_word, tokioo, sol…
+- Pixels, grain, watercolour, layered painting (`loadPixels`, `drawingContext` dots, `createGraphics` stacks): acid, bluurrr, dondon*, magik2-5, naif*, sogri*, texturas*, venas*, marbling, turing, dither, pixelsort…
+- Simulations and slow accumulation, whose interest is the end state: dla, growth, cracks, rivers, physarum, pelotas, the lavita family…
+- Figurative scenes and text: caritas*, cuerpos, persons02/03, ukiyo, word, tokioo, sol…
 - Dense subdivisions and collages whose interest is fine detail: quadis*, qqqud*, mosaic*, buibui*, carto*, subdivisionrect…
 - Trees, fur and hair: arbolito*, arboles, bolaspeludas…
 

@@ -1,6 +1,6 @@
 # Normalize algorithm names
 
-Status: todo
+Status: in progress. Done: steps 1-4, 7, 8. Left: 5 (needs the user's list of reworked ports), 6 (needs the user's approval of each new name), then 9.
 
 ## Context
 
@@ -15,8 +15,6 @@ The ~1,020 algorithm ids mostly come from Processing sketch names. Most of them 
 The project has hardly been published and links have not circulated yet, so old ids get **no aliases**: a rename is a plain rename. The `<stem>Motion` compatibility in `helpers/loadAlgorithm.ts` goes as well.
 
 ## Approach
-
-Before starting, the working tree holds uncommitted work (8 new `_motion` files, gallery sheets, smoke results). Commit it or leave it out first: one commit per step below.
 
 For every rename or move, one script in the scratchpad does all of it, so nothing is left with an old id:
 - `git mv` of the folder or file, and `algorithmName` in it;
@@ -50,8 +48,7 @@ Every rename below relies on the manifest to keep a port's origin, so it comes f
 ### 5. Reworked ports
 Some ports were changed deeply enough to count as original pieces. Probably only a few, and git history does not find them: the churn per folder comes from bulk passes (shared helpers, lint, formatting), and only "rework circulos" names a rework.
 - The user lists the candidates. For each one, compare the port with its Processing sketch (`source` in the manifest) and confirm the rework.
-- A confirmed one gets a name of its own: rename its folder (same steps as any rename), and set its manifest entry to `status: "reworked"`, with `target` the new id and a one-line `reason` saying what changed. The entry keeps `source`, so the piece's origin stays on record. The README's credit to Manoloide still covers it.
-- `scripts/build-manifest.ts`: add `reworked` to `Status`, and keep it like the other statuses on a rebuild.
+- A confirmed one gets a name of its own: rename its folder (same steps as any rename), and set its manifest entry to `status: "reworked"`, with `target` the new id, `formerTarget` the old one, and a one-line `reason` saying what changed. The entry keeps `source`, so the piece's origin stays on record. The README's credit to Manoloide still covers it.
 
 ### 6. Problem names
 Ports keep Manoloide's titles, obscure ones included (`pelolos`, `tratra`, `griddssssdsd`): they are his work, and the manifest tells where each comes from. Only the worst cases are renamed.
@@ -73,7 +70,7 @@ Ports keep Manoloide's titles, obscure ones included (`pelolos`, `tratra`, `grid
 ### 9. Remove the local Processing clone
 Once steps 2 and 5 no longer need it (the porting is done: every `Generativos` sketch is ported or skipped):
 - Delete `processing/` and its line in `.gitignore`.
-- Delete `scripts/build-manifest.ts`: the manifest becomes a record kept by hand, checked by `scripts/check-names.ts`.
+- (Done in step 2) `scripts/build-manifest.ts` is deleted: the manifest is a record kept by hand, checked by `scripts/check-names.ts`.
 - AGENTS.md: replace the lines about `processing/` (the sources of the ports are in the manifest, linked to the upstream repository; the porting is done). A future port works from the upstream repository of the sketch it ports, cloned outside this repository.
 - `docs/plans/nipponflower-flowers.md`: turn its `processing/…` paths into upstream paths.
 - Keep the `port-processing` skill, for future ports.

@@ -8,7 +8,7 @@ Plans of work to do. This folder is the project's TODO list.
 | [Upgrade p5 to 2.4](p5-2-4.md) | todo, waiting for p5 2.4.1 |
 | [nipponflower: unused flower(), and a duplicate port](nipponflower-flowers.md) | todo |
 | [Animated variants for more algorithms](animated-variants.md) | in progress: batch 4 and follow-ups left |
-| [Normalize algorithm names](naming.md) | todo |
+| [Normalize algorithm names](naming.md) | in progress |
 
 ## Convention
 

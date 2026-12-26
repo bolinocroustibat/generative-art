@@ -84,7 +84,7 @@ const paletteHelpers = async (root: string): Promise<Set<string>> => {
 }
 
 // Whether a file calls getColorPalette, imports a helper that does, or imports a file of its
-// own folder that does (wordField.ts in nu_word)
+// own folder that does (wordField.ts in word)
 const usesPalette = async (
 	file: string,
 	helpers: Set<string>,

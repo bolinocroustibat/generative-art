@@ -8,7 +8,7 @@ A collection of generative art algorithms implemented in TypeScript using [p5.js
 
 Most of these algorithms are p5.js versions of [Manoloide](https://github.com/manoloide)'s Processing sketches, from his [AllSketchs](https://github.com/manoloide/AllSketchs) repository (see [Credits](#credits)).
 
-Algorithms whose name starts with `nu_` (`nu_turing`, `nu_truchet`…) are original pieces of this collection: some cross ideas from the others, some try techniques the others do not use.
+The others (`turing`, `truchet`, `word`…) are original pieces of this collection: some cross ideas from the ports, some try techniques the ports do not use.
 
 Each algorithm creates its own kind of visual pattern or composition, and draws a new variation from a random seed every time it runs. Each one lives in its own folder under `algorithms/`, with an `index.ts` entry point. Some folders also hold variants as other files (`algorithms/paper/paper2.ts`).
 
