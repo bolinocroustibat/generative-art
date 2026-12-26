@@ -32,7 +32,7 @@ Start from a reference: `spiral/spiral_motion.ts` (2D, stored shapes), `circulos
 ## Verification (per batch)
 
 - `bun run fix`, then `bun run check`.
-- Still match and loop: render the still and the variant with `performance.now` driven by the test (Playwright `addInitScript`), capture the variant at 0, 4 and 8 s, and compare the PNGs: still vs 0 s near 0 %, 0 vs 4 s clearly above 0, 0 vs 8 s exactly 0 %. Look at the frames. The scripts used so far lived in a scratch folder (see "Remaining").
+- Still match and loop: render the still and the variant with `performance.now` driven by the test (Playwright `addInitScript`), capture the variant at 0, 4 and 8 s, and compare the PNGs: still vs 0 s near 0 %, 0 vs 4 s clearly above 0, 0 vs 8 s exactly 0 %. Look at the frames. `bun scripts/motion-check.ts --fps <ids>` does both this and the speed check below.
 - Speed: page frame rate in a GPU Chromium (`--use-angle=metal`) at 1500 x 960, over a few seeds when the picture's size depends on the seed. The smoke check's software WebGL is too slow to judge.
 - `bun scripts/smoke.ts` on the new variants and their stills (the folder's fingerprint changes). Commit only these entries of `scripts/smoke-results.json`.
 - After the batch: `uv run --project tools tools/gallery/main.py`, and one commit per batch (`feat: animate <ids>`).
@@ -73,7 +73,6 @@ amoaluciana, cubenoises, circnoi, sheldon, spacee, violetica, telfi, popo, dricu
 - **cintas**: its running lights show at time 0, on top of the still's picture, so the switch in the explorer is not invisible. Fade them in from zero if it matters.
 - **Frame rate over seeds**: consta (up to about 2,900 boxes for long spokes) and opop (50 to 60 fps depending on the seed) were measured on few seeds.
 - **p5 2.4**: linesspacerects and gricula use p5 internals (stroke colours of a built geometry, and a raw shader on p5's WebGL context). Their checks are listed in `docs/plans/p5-2-4.md`.
-- **Keep the check scripts**: the still-match/loop comparison and the GPU frame rate measure live outside the repository. Add them as `scripts/motion-check.ts` (render, compare, frame rate) so the next batch does not rewrite them.
 
 ## Not animated
 

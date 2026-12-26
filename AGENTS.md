@@ -10,6 +10,7 @@ TypeScript sketches with p5.js. One piece per folder under `algorithms/`. Shared
 - `bun run check` — Biome without writing, the type check, then `scripts/check-names.ts` (snake_case names, motion pairs, `algorithmName`, manifest targets; prints the share of original pieces); exits non-zero on any error
 - `bun run typecheck` — the type check alone (`tsc --noEmit`)
 - `bun scripts/smoke.ts <name> [<name> ...]` — renders each algorithm headless in a 1500 x 960 window (the canvas takes the window's size unless `CANVAS_WIDTH` and `CANVAS_HEIGHT` are set in `settings.ts`), fails on page errors or a blank canvas, and writes a thumbnail to `output/_smoke/`. Run it on the algorithms you changed; `bun scripts/smoke.ts --changed` picks the ones whose files changed since their last test.
+- `bun scripts/motion-check.ts [--seed <n>] [--fps] <id>_motion ...` — checks moving versions against their stills with the clock driven by the script: prints the share of differing pixels between the still and the frame at 0 s (near 0 %), between 0 and 4 s (above 0: it moves), and between 0 and 8 s (0 %: it loops), and writes the frames to `output/_motion/`. `--fps` also measures the page frame rate at 1500 x 960 in a Chromium with the GPU.
 - Python tools live in `tools/` (own `pyproject.toml`): `uv run --project tools tools/<tool>/main.py` from the repository root. Ruff runs with its defaults (import sorting included).
 
 Compiler flags live in `tsconfig.json`. Do not copy them into instructions.
