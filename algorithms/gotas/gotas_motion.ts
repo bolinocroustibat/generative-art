@@ -2,25 +2,31 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	LOOP_SECONDS,
+	loopPhase,
+	loopSpin,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
 type Drop = {
 	x: number
 	y: number
-	vx: number
-	vy: number
+	heading: number
+	// Radius of the circle the drop follows once per loop
+	orbit: number
 	sprite: p5.Graphics
 }
 
 type Burst = {
 	angle: number
 	distance: number
+	// loopSpin level: ±2 a full turn per loop, ±1 a swing, 0 still
 	spin: number
 	sprite: p5.Graphics
 }
 
-// Moving version of gotas: the drops drift, and the bursts orbit and spin
+// Moving version of gotas: the drops drift around small circles, the bursts sway around the
+// center and spin. At time 0 everything is where the still has it; it loops over 8 seconds.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -56,8 +62,8 @@ const sketch = (p: p5) => {
 			nextDrops.push({
 				x,
 				y,
-				vx: p.cos(heading) * speed,
-				vy: p.sin(heading) * speed,
+				heading,
+				orbit: (speed * LOOP_SECONDS) / p.TWO_PI,
 				sprite: bakeDrop(s, rcol(), rcol()),
 			})
 		}
@@ -215,32 +221,28 @@ const sketch = (p: p5) => {
 		return p.color(colors[p.floor(p.random(colors.length))])
 	}
 
-	const wrap = (value: number, limit: number, size: number): number => {
-		const span = limit + size
-		const shifted = value + size / 2
-		const wrapped = ((shifted % span) + span) % span
-		return wrapped - size / 2
-	}
-
 	p.draw = (): void => {
 		if (!ready) return
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
 		p.background(0)
 		p.imageMode(p.CENTER)
 		for (const drop of drops) {
-			p.image(
-				drop.sprite,
-				wrap(drop.x + drop.vx * time, p.width, drop.sprite.width),
-				wrap(drop.y + drop.vy * time, p.height, drop.sprite.height),
-			)
+			// A circle that starts at the drop and leaves it along its heading
+			const dx =
+				drop.orbit * (Math.sin(loop + drop.heading) - Math.sin(drop.heading))
+			const dy =
+				drop.orbit * (Math.cos(drop.heading) - Math.cos(loop + drop.heading))
+			p.image(drop.sprite, drop.x + dx, drop.y + dy)
 		}
+		// The whole ring sways around the center
+		const sway = Math.sin(loop) * 0.2
 		for (const burst of bursts) {
-			const ang = burst.angle + time * 0.12
+			const ang = burst.angle + sway
 			const x = p.width * 0.5 + p.cos(ang) * burst.distance
 			const y = p.height * 0.5 + p.sin(ang) * burst.distance
 			p.push()
 			p.translate(x, y)
-			p.rotate(time * burst.spin * 0.4)
+			p.rotate(loopSpin(loop, burst.spin))
 			p.image(burst.sprite, 0, 0)
 			p.pop()
 		}

@@ -2,6 +2,7 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -15,7 +16,8 @@ type Segment = {
 
 type Vine = {
 	segments: Segment[]
-	speed: number
+	// Whole laps of the light per loop
+	laps: number
 	phase: number
 }
 
@@ -27,7 +29,8 @@ type Dot = {
 	phase: number
 }
 
-// Moving version of enredaderas: the same vines, with a light running along each path
+// Moving version of enredaderas: the same vines, which dim while a light runs along each path,
+// and dots that breathe. At time 0 the picture is the still's; it loops over 8 seconds.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -62,13 +65,8 @@ const sketch = (p: p5) => {
 			let yy = p.random(p.width + cell)
 			xx -= xx % cell
 			yy -= yy % cell
-			dots.push({
-				x: xx,
-				y: yy,
-				s: p.int(p.random(1, 3)) * cell,
-				color: rcol(),
-				phase: p.random(p.TWO_PI),
-			})
+			const s = p.int(p.random(1, 3)) * cell
+			dots.push({ x: xx, y: yy, s, color: rcol(), phase: 0 })
 		}
 
 		for (let j = 0; j < 40; j++) {
@@ -102,6 +100,8 @@ const sketch = (p: p5) => {
 			}
 
 			rcol()
+			// The first point's color is drawn and unused, as in the still
+			rcol()
 			const segments: Segment[] = []
 			for (let i = 1; i < points.length; i++) {
 				const previous = points[i - 1]
@@ -114,11 +114,14 @@ const sketch = (p: p5) => {
 					color: rcol(),
 				})
 			}
-			vines.push({
-				segments,
-				speed: p.random(12, 32),
-				phase: p.random(segments.length),
-			})
+			vines.push({ segments, laps: 1, phase: 0 })
+		}
+
+		// Motion-only values, drawn after all of the still's
+		for (const dot of dots) dot.phase = p.random(p.TWO_PI)
+		for (const vine of vines) {
+			vine.laps = p.int(p.random(1, 3))
+			vine.phase = p.random(vine.segments.length)
 		}
 
 		ready = true
@@ -131,7 +134,9 @@ const sketch = (p: p5) => {
 	p.draw = (): void => {
 		if (!ready) return
 
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
+		// 0 at the start and end of the loop: the vines dim and the lights show in between
+		const fade = (1 - Math.cos(loop)) / 2
 		p.background(190)
 		p.rectMode(p.CENTER)
 		p.noStroke()
@@ -143,7 +148,9 @@ const sketch = (p: p5) => {
 		}
 
 		for (const dot of dots) {
-			const pulse = 0.82 + 0.18 * Math.sin(time * 1.6 + dot.phase)
+			// A swing that is zero at time 0
+			const pulse =
+				1 + 0.09 * (Math.sin(2 * loop + dot.phase) - Math.sin(dot.phase))
 			p.fill(dot.color)
 			p.ellipse(dot.x, dot.y, dot.s * pulse, dot.s * pulse)
 		}
@@ -152,12 +159,13 @@ const sketch = (p: p5) => {
 		p.strokeWeight(3 * unit)
 		for (const vine of vines) {
 			const count = vine.segments.length
-			const head = (time * vine.speed + vine.phase) % count
+			const head = (vine.phase + (loop / p.TWO_PI) * vine.laps * count) % count
 			for (let i = 0; i < count; i++) {
 				const segment = vine.segments[i]
 				const behind = (head - i + count) % count
 				const trail = 22
-				const alpha = behind < trail ? p.map(behind, 0, trail, 255, 28) : 28
+				const lit = behind < trail ? p.map(behind, 0, trail, 255, 28) : 28
+				const alpha = p.lerp(255, lit, fade)
 				p.stroke(
 					p.red(segment.color),
 					p.green(segment.color),

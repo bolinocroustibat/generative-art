@@ -3,6 +3,7 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -17,10 +18,13 @@ type Tile = {
 	ss: number
 	man: number
 	marks: Mark[]
-	spin: number
+	// Turn per loop, in radians: whole quarter turns when the marks look the same after a quarter
+	// turn, else whole turns
+	turn: number
 }
 
-// Moving version of circity: the same tiles, with the inner marks slowly turning
+// Moving version of circity: the same tiles, with the inner marks slowly turning. At time 0 the
+// marks are the still's; it loops over 8 seconds.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -120,13 +124,14 @@ const sketch = (p: p5) => {
 				base.fill(p.red(wash), p.green(wash), p.blue(wash), p.random(10))
 				base.ellipse(xx, yy, ss * 2, ss * 2)
 
+				const marks = makeMarks(ss, man)
 				next.push({
 					x: xx,
 					y: yy,
 					ss,
 					man,
-					marks: makeMarks(ss, man),
-					spin: ((i + j * columns) % 5) - 2,
+					marks,
+					turn: tileTurn(((i + j * columns) % 5) - 2, marks),
 				})
 			}
 		}
@@ -149,25 +154,29 @@ const sketch = (p: p5) => {
 			if (kind === 0 || kind === 1 || kind === 2) {
 				marks.push({ kind, color: rcol() })
 			}
+			// Random values in the still's order: the color comes last
 			if (kind === 3) {
-				marks.push({
-					kind: 3,
-					color: rcol(),
-					ia: p.int(p.random(4)) + 0.5,
-				})
+				const ia = p.int(p.random(4)) + 0.5
+				marks.push({ kind: 3, color: rcol(), ia })
 			}
 			if (kind === 4) {
 				const count = p.int(p.random(2, 10))
 				const sss = (ss * man) / count
-				marks.push({
-					kind: 4,
-					color: rcol(),
-					count,
-					size: p.int(sss * p.random(0.1, 0.9)),
-				})
+				const size = p.int(sss * p.random(0.1, 0.9))
+				marks.push({ kind: 4, color: rcol(), count, size })
 			}
 		}
 		return marks
+	}
+
+	// Circles, diamonds, and square grids repeat after a quarter turn; the triangle does not. Level
+	// ±1 turns a quarter per loop, ±2 three quarters (a whole turn with a triangle), 0 stays put.
+	const tileTurn = (level: number, marks: Mark[]): number => {
+		if (level === 0) return 0
+		if (marks.some((mark) => mark.kind === 3))
+			return Math.sign(level) * p.TWO_PI
+		const quarters = Math.abs(level) === 2 ? 3 : 1
+		return Math.sign(level) * quarters * p.HALF_PI
 	}
 
 	const drawMarks = (tile: Tile): void => {
@@ -267,14 +276,14 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready || !base) return
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
 		p.image(base, 0, 0)
 		p.noStroke()
 		p.rectMode(p.CENTER)
 		for (const tile of tiles) {
 			p.push()
 			p.translate(tile.x, tile.y)
-			p.rotate(time * tile.spin * 0.3)
+			p.rotate((loop / p.TWO_PI) * tile.turn)
 			drawMarks(tile)
 			p.pop()
 		}

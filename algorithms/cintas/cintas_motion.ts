@@ -25,8 +25,8 @@ type Ribbon = {
 const LIGHT_GAP = 260
 const LIGHT_LENGTH = 140
 
-// Moving version of cintas: the same ribbons, tumbling, with lights running along them. At time 0
-// the ribbons are the still's; it loops seamlessly.
+// Moving version of cintas: the same ribbons, tumbling, with lights running along them that fade
+// in and out. At time 0 the picture is the still's; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -144,13 +144,16 @@ const sketch = (p: p5) => {
 		gl.disable(gl.CULL_FACE)
 
 		const shift = Math.floor((loop / p.TWO_PI) * LIGHT_GAP)
+		// 0 at the start and end of the loop, so the lights are not there at time 0
+		const glow = (1 - Math.cos(loop)) / 2
 		for (const ribbon of ribbons) {
 			if (!ribbon.mesh) continue
 			const count = ribbon.points.length
 			p.fill(ribbon.color)
 			p.model(ribbon.mesh)
+			if (glow < 0.01) continue
 
-			p.fill(p.lerpColor(ribbon.color, p.color(255), 0.55))
+			p.fill(p.lerpColor(ribbon.color, p.color(255), 0.55 * glow))
 			const offset =
 				(((shift * ribbon.direction) % LIGHT_GAP) + LIGHT_GAP) % LIGHT_GAP
 			for (let start = offset - LIGHT_GAP; start < count; start += LIGHT_GAP) {

@@ -2,6 +2,7 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 import {
@@ -21,10 +22,12 @@ type Sprite = {
 	cx: number
 	cy: number
 	rot: number
-	spin: number
+	// Whole turns per loop, the sign gives the direction
+	turns: number
 }
 
-// Moving version of candy: the same circles, with speckles turning inside them
+// Moving version of candy: the same circles, with speckles turning inside them, one turn per
+// loop in alternating directions
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -107,7 +110,7 @@ const sketch = (p: p5) => {
 			cx: center.x,
 			cy: center.y,
 			rot: cluster.rot,
-			spin: (index % 2 === 0 ? 1 : -1) * (0.35 + (index % 5) * 0.1),
+			turns: index % 2 === 0 ? 1 : -1,
 		}
 	}
 
@@ -117,7 +120,7 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready || !base) return
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
 		const ctx = p.drawingContext as CanvasRenderingContext2D
 		const density = p.pixelDensity()
 		ctx.save()
@@ -126,7 +129,7 @@ const sketch = (p: p5) => {
 		for (const sprite of sprites) {
 			ctx.save()
 			ctx.translate(sprite.cx, sprite.cy)
-			ctx.rotate(sprite.rot + time * sprite.spin)
+			ctx.rotate(sprite.rot + loop * sprite.turns)
 			ctx.drawImage(sprite.canvas, -sprite.pivot, -sprite.pivot)
 			ctx.restore()
 		}

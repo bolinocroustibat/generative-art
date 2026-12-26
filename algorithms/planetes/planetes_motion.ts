@@ -2,6 +2,7 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -18,11 +19,14 @@ type Planet = {
 	rx: number
 	ry: number
 	rz: number
+	// Swing amplitude, in radians, and phase of the planet's tumble
 	spin: number
+	phase: number
 	rings: Ring[]
 }
 
-// Moving version of planetes: the same wire spheres, tumbling as a cloud
+// Moving version of planetes: the same wire spheres, each rocking on its own phase while the cloud
+// sways. Every swing is zero at time 0, so the first frame is the still's; it loops over 8 seconds.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -72,7 +76,8 @@ const sketch = (p: p5) => {
 			rx: p.random(p.TWO_PI),
 			ry: p.random(p.TWO_PI),
 			rz: p.random(p.TWO_PI),
-			spin: (index % 5) - 2,
+			spin: ((index % 5) - 2) * 0.2,
+			phase: index * 2.4,
 			rings: lathe(draft.s),
 		}))
 		ready = true
@@ -96,7 +101,7 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready) return
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
 		p.background(backgroundColor)
 		const span = p.min(p.width, p.height)
 		const zoom = 2.4
@@ -108,14 +113,18 @@ const sketch = (p: p5) => {
 			-span * 8,
 			span * 8,
 		)
-		p.rotateX(Math.sin(time * 0.28) * 0.22)
-		p.rotateY(time * 0.16)
+		p.rotateX((1 - Math.cos(loop)) * 0.18)
+		p.rotateY(Math.sin(loop) * 0.3)
 		p.noFill()
 		p.strokeWeight(1.4)
 		for (const planet of planets) {
 			p.push()
 			p.translate(planet.x, planet.y, planet.z)
-			p.rotateX(planet.rx + time * planet.spin * 0.15)
+			p.rotateX(
+				planet.rx +
+					planet.spin *
+						(Math.sin(loop + planet.phase) - Math.sin(planet.phase)),
+			)
 			p.rotateY(planet.ry)
 			p.rotateZ(planet.rz)
 			for (const ring of planet.rings) {

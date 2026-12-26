@@ -1,10 +1,10 @@
 # Animated variants for more algorithms
 
-Status: in progress (batches 0 to 3 done; batch 4 and the follow-ups below remain)
+Status: in progress (batches 0 to 4 done; a look in a real browser and a few checks remain)
 
 ## Context
 
-An algorithm can have a moving version, `<stem>_motion.ts` next to the file it animates (`spiral/spiral_motion.ts` for `spiral/index.ts`). There are 45 today: the 18 that existed before this plan, reworked in batch 0, and 27 added by batches 1 to 3. The goal is about 54 after batch 4, and up to 67 with the "later" list. About 90 other algorithms already move or draw over several frames. The rest stay static, and some families are excluded on purpose (see "Not animated").
+An algorithm can have a moving version, `<stem>_motion.ts` next to the file it animates (`spiral/spiral_motion.ts` for `spiral/index.ts`). There are 54 today: the 18 that existed before this plan, reworked in batch 0, and 36 added by batches 1 to 4. Up to 67 with the "later" list. About 90 other algorithms already move or draw over several frames. The rest stay static, and some families are excluded on purpose (see "Not animated").
 
 The candidates come from a sort of the gallery sheets (`docs/gallery/`) with a look at their code, scored for ease and interest.
 
@@ -12,7 +12,8 @@ The candidates come from a sort of the gallery sheets (`docs/gallery/`) with a l
 
 - **Naming and pairing**: `<stem>_motion.ts` pairs with `<stem>` (`index.ts` when `<stem>` is the folder). `vite.config.mts` (`listAlgorithms`) gives each entry `animated` and `counterpart` (`vite-env.d.ts`). The explorer shows "▶ Animated" or "■ Still" to switch between the two with the same palette and seed. `bun run check` runs `scripts/check-names.ts`, which fails on a `*Motion` file, on a `_motion` file without its still, and on an `algorithmName` that is not the id.
 - **`helpers/loopTime.ts`**: `LOOP_SECONDS` (8, also the MP4's length), `loopPhase(p)` (0 to 2π, read from `p.millis()`, which recording pins), `loopNoise`, and `loopSpin` (a full turn or a swing, for shapes with no symmetry).
-- **Every variant committed so far** gives its still's picture at time 0 (within a few % of pixels from antialiasing), loops seamlessly over 8 s except montains (free drift), and keeps 30 fps at 1500 x 960 in Chromium with the GPU.
+- **Every variant committed so far** gives its still's picture at time 0 (within a few % of pixels from antialiasing; cubegrid 10 to 16 %, its 1 px strokes at pixel density 1; candy 3.8 %, speckles drawn over circles the still paints over them), loops seamlessly over 8 s except montains (free drift), and keeps 30 fps at 1500 x 960 in Chromium with the GPU.
+- **`helpers/p5NoiseShader.ts`**: p5's `noise()` in GLSL, from the same table as `p.noiseSeed`, for sketches that sample noise at hundreds of thousands of vertices a frame (ttttt, fieldop).
 - **Stills fixed along the way**: tris and gusanos read `millis()` while generating (a seed was not one picture); mountain2 threw on a LINES band with an odd vertex count.
 
 ## Approach: one variant
@@ -43,24 +44,10 @@ Start from a reference: `spiral/spiral_motion.ts` (2D, stored shapes), `circulos
 - **Batch 1**: circulosdentrocirculos2, circulosdentrocirculos, spiral_twist, vavo, nomaten, el_arlequin_y_la_zebra, fachada, linesspacerects.
 - **Batch 2**: tennis, mountain2, horizontes, ostracity, neonlights2017, neoncircles.
 - **Batch 3**: arcos, arcss, discos, puntas, op, opop, taptap, gusanos, consta, patio, plasma, gricula, sand.
+- **Batch 4**: cubegrid (the camera turns inside the cube), citys (the city turns, the camera swings), cilindros (stripes slide along the cylinders), escaleritas (the stack turns), starmod (each lattice group turns), ttttt (tile heights wave, on the GPU), fieldop (the moiré flows, on the GPU), toalla (the cloth ripples; repasador, almost the same sketch, stays still), moire (the screens circle).
+- **Loops**: candy, diags, gotas, enredaderas, circity and planetes now loop through `loopPhase`; circity and enredaderas also start on the still's picture (their random order differed). cintas' lights fade in from zero.
 
 ## Remaining
-
-### Batch 4: worth it, but needs performance work
-
-| id | idea | risk |
-|---|---|---|
-| cubegrid | the camera inside the cube turns | up to 20k splits × 6 walls: build once with `buildGeometry` |
-| citys | the camera orbits or dollies through the wireframe city | many floor slabs: build once |
-| cilindros | each cylinder spins on its axis, or its stripes slide along it | hand-built meshes: cache the vertex arrays |
-| escaleritas | the camera orbits the striped planes | up to 300 planes × 1000 subdivisions: build once |
-| starmod | each lattice group turns, or the camera moves through the tunnel | rebuilds a geometry every frame today: build once |
-| ttttt | tile heights move with looping noise, like a city wave | up to 800k subdivisions: needs a cap, which changes the picture |
-| fieldop | the moiré's noise slice moves | about 1M noise calls a frame: fewer samples or a shader |
-| repasador *or* toalla | the warped mesh ripples like cloth | 200k noise calls a frame; pick one of the two |
-| moire | the screens drift so the fringes move | per-pixel grain pass: bake it once |
-
-Run it like batches 1 to 3: agents in parallel, two or three ids each, then a review, the smoke check and one commit.
 
 ### Later, if wanted
 
@@ -68,11 +55,12 @@ amoaluciana, cubenoises, circnoi, sheldon, spacee, violetica, telfi, popo, dricu
 
 ### Follow-ups on the existing variants
 
-- **Look in a real browser** at the variants whose motion measures small, and decide if it is enough: circulosdentrocirculos, horizontes (raise `LOOP_RADIUS` for more), tennis, neoncircles, consta. Also confirm two choices that differ from the first idea: arcos (a ripple through the radii on top of the rotation) and discos (half rings pulse instead of counter-rotating).
-- **Loops still missing**: candy, diags, gotas, enredaderas, circity and planetes read `p.millis()` without `loopPhase`, so their MP4 does not loop. montains drifts freely on purpose.
-- **cintas**: its running lights show at time 0, on top of the still's picture, so the switch in the explorer is not invisible. Fade them in from zero if it matters.
-- **Frame rate over seeds**: consta (up to about 2,900 boxes for long spokes) and opop (50 to 60 fps depending on the seed) were measured on few seeds.
-- **p5 2.4**: linesspacerects and gricula use p5 internals (stroke colours of a built geometry, and a raw shader on p5's WebGL context). Their checks are listed in `docs/plans/p5-2-4.md`.
+- **Look in a real browser** at the variants whose motion measures small or has a known quirk, and decide if it is enough:
+  - small motion: circulosdentrocirculos, horizontes (raise `LOOP_RADIUS` for more), tennis, neoncircles, consta, cilindros (only the stripes slide; the big plain cylinders stay still: kept as is for now);
+  - quirks: escaleritas (around 4 s the walls turn away and the screen is mostly black), starmod (every group is half a turn round at 4 s, a visible beat), cintas (its lights lie in their ribbon's plane and flicker as stripes where they overlap);
+  - two choices that differ from the first idea: arcos (a ripple through the radii on top of the rotation) and discos (half rings pulse instead of counter-rotating).
+- **Frame rate over seeds**: consta (up to about 2,900 boxes for long spokes) and opop (50 to 60 fps depending on the seed) were measured on few seeds: `bun scripts/motion-check.ts --fps --seed <n>`.
+- **p5 2.4**: linesspacerects, gricula, ttttt, fieldop and cilindros use p5 internals. Their checks are listed in `docs/plans/p5-2-4.md`.
 
 ## Not animated
 

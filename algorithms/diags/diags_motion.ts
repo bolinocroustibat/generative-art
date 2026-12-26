@@ -2,6 +2,8 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
+	loopSpin,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -15,6 +17,7 @@ type Wedge = {
 	missing: number
 	color: p5.Color
 	alpha: number
+	// loopSpin level: ±2 a full turn per loop, ±1 a swing, 0 still
 	spin: number
 }
 
@@ -33,7 +36,8 @@ type Cell = {
 	phase: number
 }
 
-// Moving version of diags: the same tiles, with washes, wedges, and marks breathing
+// Moving version of diags: the same tiles, with washes, wedges, and marks breathing. Every motion
+// is zero at time 0, so the first frame is the still's picture, and it loops over 8 seconds.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -130,7 +134,7 @@ const sketch = (p: p5) => {
 			missing,
 			color: col,
 			alpha: alpha / Math.max(1, count),
-			spin: ((p.floor(phase) % 5) - 2) * 0.35,
+			spin: (p.floor(phase) % 5) - 2,
 		}
 	}
 
@@ -201,7 +205,9 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready) return
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
+		// The washes shrink in from the still's and back, each tile on its own phase
+		const fade = (1 - Math.cos(loop)) / 2
 		p.background("#BAB9B6")
 		p.rectMode(p.CENTER)
 		p.noStroke()
@@ -209,7 +215,8 @@ const sketch = (p: p5) => {
 			p.fill(240)
 			p.rect(tile.cx, tile.cy, tile.inner, tile.inner)
 			if (tile.wash) {
-				const pulse = 0.62 + 0.38 * Math.sin(time * 0.8 + tile.wash.phase)
+				const pulse =
+					1 - 0.38 * fade * (0.5 + 0.5 * Math.sin(loop + tile.wash.phase))
 				wash(tile.x, tile.y, tile.inner, tile.wash.h * pulse, tile.wash.color)
 			}
 			for (const shape of tile.wedges) {
@@ -221,10 +228,12 @@ const sketch = (p: p5) => {
 					shape.missing,
 					shape.color,
 					shape.alpha,
-					time * shape.spin,
+					loopSpin(loop, shape.spin),
 				)
 			}
-			const scale = 0.82 + 0.22 * Math.sin(time * 1.1 + tile.phase)
+			// A swing that is zero at time 0
+			const scale =
+				1 + 0.11 * (Math.sin(loop + tile.phase) - Math.sin(tile.phase))
 			p.fill(tile.markColor)
 			if (tile.box)
 				p.rect(tile.cx, tile.cy, tile.mark * scale, tile.mark * scale)
