@@ -880,9 +880,9 @@
 	},
 	"circulos/circulos2": {
 		"status": "ok",
-		"fingerprint": "3b52fd6226c0",
-		"testedAt": "2026-12-25T16:23:46.203Z",
-		"commit": "8d7b2a9+uncommitted"
+		"fingerprint": "284e7ae53d54",
+		"testedAt": "2026-12-26T08:40:23.805Z",
+		"commit": "433ec60+uncommitted"
 	},
 	"circulos/circulosdentrocirculos": {
 		"status": "ok",
@@ -898,9 +898,9 @@
 	},
 	"circulos/circulosdete": {
 		"status": "ok",
-		"fingerprint": "3b52fd6226c0",
-		"testedAt": "2026-12-25T16:24:16.766Z",
-		"commit": "8d7b2a9+uncommitted"
+		"fingerprint": "284e7ae53d54",
+		"testedAt": "2026-12-26T08:40:26.839Z",
+		"commit": "433ec60+uncommitted"
 	},
 	"circulos/circulosFormas": {
 		"status": "ok",

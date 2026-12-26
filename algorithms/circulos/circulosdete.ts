@@ -2,8 +2,12 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	getRandomColor,
 	setupKeyboardControls,
 } from "../../helpers"
+
+// A grid of pie charts, each cut into two to eleven equal slices of random palette colors.
+// Their size follows the canvas: from a fine texture of tiny pies to a few large ones.
 
 const sketch = (p: p5) => {
 	let seed: number
@@ -20,12 +24,17 @@ const sketch = (p: p5) => {
 	const generate = () => {
 		p.randomSeed(seed)
 		p.background(getRandomColor(p, colors))
-		const bordes = p.floor(p.random(4, 12)) * 2
-		const tam = p.floor(p.random(4, 10))
-		const cx = (p.width - bordes * 2) / tam
-		const sw = (p.width - bordes * 2 - cx * tam) / (cx - 1)
-		const cy = (p.height - bordes * 2) / tam
-		const sh = (p.height - bordes * 2 - cy * tam) / (cy - 1)
+		const short = p.min(p.width, p.height)
+		const bordes = short * p.random(0.01, 0.06)
+		// Pie size from about 1 % to 20 % of the short side, small sizes more likely
+		const tam = short * p.lerp(0.01, 0.2, p.random(1) ** 2)
+		// Gap between pies, from touching to half a pie
+		const gap = tam * p.random(1) * p.random(0.5)
+		const cx = p.max(1, p.floor((p.width - bordes * 2 + gap) / (tam + gap)))
+		const cy = p.max(1, p.floor((p.height - bordes * 2 + gap) / (tam + gap)))
+		// The leftover space is shared between the gaps, so the grid reaches the borders
+		const sw = cx > 1 ? (p.width - bordes * 2 - cx * tam) / (cx - 1) : 0
+		const sh = cy > 1 ? (p.height - bordes * 2 - cy * tam) / (cy - 1) : 0
 		p.noStroke()
 		for (let j = 0; j < cy; j++) {
 			for (let i = 0; i < cx; i++) {
@@ -40,10 +49,6 @@ const sketch = (p: p5) => {
 				}
 			}
 		}
-	}
-
-	const getRandomColor = (p: p5, colors: string[]): p5.Color => {
-		return p.color(colors[p.floor(p.random(colors.length))])
 	}
 
 	// Set up keyboard controls

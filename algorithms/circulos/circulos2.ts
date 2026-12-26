@@ -146,6 +146,7 @@ const createSquare = (
 const sketch = (p: p5) => {
 	let colors: string[]
 	let cubes: Cube[]
+	let ground: p5.Color
 	let rotX = p.PI / 4
 	let rotY = p.PI / 4
 
@@ -156,14 +157,20 @@ const sketch = (p: p5) => {
 		p.pixelDensity(2)
 		colors = await getColorPalette()
 		p.textureMode(p.NORMAL)
+		build()
+	}
+
+	// Forty cubes faced with ring tiles, in a cloud centered in front of the camera
+	const build = (): void => {
+		ground = p.color(colors[p.floor(p.random(colors.length))])
 		cubes = []
 		for (let i = 0; i < 40; i++) {
 			cubes.push(
 				new Cube(
 					p,
-					p.random(p.width),
-					p.random(p.height),
-					p.random(1000),
+					p.random(-p.width / 2, p.width / 2),
+					p.random(-p.height / 2, p.height / 2),
+					p.random(-600, 300),
 					colors,
 				),
 			)
@@ -171,7 +178,7 @@ const sketch = (p: p5) => {
 	}
 
 	p.draw = () => {
-		p.background(p.color(colors[2]))
+		p.background(ground)
 		p.noStroke()
 		p.translate(0, 0, -100)
 		p.rotateX(rotX)
@@ -190,20 +197,7 @@ const sketch = (p: p5) => {
 
 	// Set up keyboard controls
 	p.keyPressed = setupKeyboardControls(p, {
-		generateFn: () => {
-			cubes = []
-			for (let i = 0; i < 40; i++) {
-				cubes.push(
-					new Cube(
-						p,
-						p.random(p.width),
-						p.random(p.height),
-						p.random(1000),
-						colors,
-					),
-				)
-			}
-		},
+		generateFn: build,
 		algorithmName: "circulos/circulos2",
 	})
 }

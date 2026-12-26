@@ -42,7 +42,11 @@ export const readPageSeed = (): number => {
  * Replaces Math.random with a generator (mulberry32) that starts from the seed.
  */
 export const installSeededRandom = (seed: number): void => {
+	// Scrambled first (murmur3 finalizer), or close seeds start with close draws
 	let state = seed >>> 0
+	state = Math.imul(state ^ (state >>> 16), 0x85ebca6b) >>> 0
+	state = Math.imul(state ^ (state >>> 13), 0xc2b2ae35) >>> 0
+	state = (state ^ (state >>> 16)) >>> 0
 	Math.random = (): number => {
 		state = (state + 0x6d2b79f5) >>> 0
 		let t = state
