@@ -9,14 +9,14 @@ with a center, but nothing calls it. `generate()` only draws 20,000 noise-colore
 larger toward the bottom. Biome reports it: `flower` unused, and `petal`'s `dc1` / `dc2` parameters
 unused. These are the last 3 warnings of `bun run check`.
 
-It is not a porting gap: in the original (`processing/2018/Generativos/niponFLower/niponFLower.pde`),
+It is not a porting gap: in the original ([`2018/Generativos/niponFLower/niponFLower.pde`](https://github.com/manoloide/AllSketchs/tree/69bdd85/2018/Generativos/niponFLower/niponFLower.pde)),
 `flower()` is never called either.
 
 ### What is already known about where this port comes from
 
 - There are **two ports of the same original**:
   - `algorithms/niponflower/` — made later through the port manifest. `scripts/port-manifest.json`
-    (entry `processing/2018/Generativos/niponFLower`, target `niponflower`) notes: "The flower and
+    (entry `2018/Generativos/niponFLower`, target `niponflower`) notes: "The flower and
     petalo functions are never called in the original, so they are not ported." It has its palette
     in `data/palettes/niponflower.ts`.
   - `algorithms/nipponflower/` — an earlier hand port, added in `5f18465` (2025-05-12, "feat: add
@@ -24,7 +24,7 @@ It is not a porting gap: in the original (`processing/2018/Generativos/niponFLow
     the unused `flower()` / `petal()`, has no palette file of its own and isn't in the manifest.
     `nipponflower/variation1.ts` (100,000 dots, different noise detail) is an addition with no
     original.
-- `algorithms/nipon/` is a different piece (`processing/2017/Generativos/nipon`).
+- `algorithms/nipon/` is a different piece ([`2017/Generativos/nipon`](https://github.com/manoloide/AllSketchs/tree/69bdd85/2017/Generativos/nipon)).
 - All of them appear in the gallery (`nipon`, `niponflower`, `nipponflower`,
   `nipponflower/variation1`).
 
@@ -36,7 +36,7 @@ It is not a porting gap: in the original (`processing/2018/Generativos/niponFLow
    - Look at the 14 other algorithms of `5f18465` (`arboles`, `cables`, `caretonga`, `circulos*`,
      `curdiculasdecuadrados`, `helados`, `oleone`, …): are some of them also ported a second time
      under another name through the manifest? Match each against `scripts/port-manifest.json` by
-     `source` and against `processing/` by distinctive code.
+     `source` and against the upstream sketches by distinctive code.
    - Check whether the manifest build (`scripts/build-manifest.ts`) knows about those hand ports, and
      why it didn't detect `nipponflower` as an existing port of `niponFLower` (name spelled
      differently: double p, hyphen in the original folder name).
@@ -57,5 +57,5 @@ It is not a porting gap: in the original (`processing/2018/Generativos/niponFLow
 - `bun run check` with no warning, `bun run typecheck`.
 - `bun scripts/smoke.ts` on the algorithms kept or moved; look at the thumbnails.
 - `uv run --project tools tools/gallery/main.py`: the gallery lists each piece once.
-- `grep -rn "nipponflower" .` (outside `processing/` and `node_modules/`) returns nothing left over
+- `grep -rn "nipponflower" .` (outside `node_modules/`) returns nothing left over
   if the folder is removed.

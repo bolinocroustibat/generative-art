@@ -20,9 +20,6 @@ __pycache__/
 data/pictures
 data/videos
 
-# Local clone of the original sketches
-processing/
-
 # Smoke test output, story images and porting batches
 output/_smoke/
 output/_story/

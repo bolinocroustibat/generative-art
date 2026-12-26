@@ -1,6 +1,6 @@
 # Normalize algorithm names
 
-Status: in progress. Done: steps 1-4, 6, 7, 8. Left: 5 (needs the user's list of reworked ports), then 9.
+Status: in progress. Done: steps 1-4, 6-9. Left: 5, which waits for the user's list of reworked ports and compares them with the upstream sketches on GitHub.
 
 ## Context
 
@@ -47,7 +47,7 @@ Every rename below relies on the manifest to keep a port's origin, so it comes f
 
 ### 5. Reworked ports
 Some ports were changed deeply enough to count as original pieces. Probably only a few, and git history does not find them: the churn per folder comes from bulk passes (shared helpers, lint, formatting), and only "rework circulos" names a rework.
-- The user lists the candidates. For each one, compare the port with its Processing sketch (`source` in the manifest) and confirm the rework.
+- The user lists the candidates. For each one, compare the port with its sketch on GitHub (`<repo>/tree/<commit>/<source>` from the manifest) and confirm the rework.
 - A confirmed one gets a name of its own: rename its folder (same steps as any rename), and set its manifest entry to `status: "reworked"`, with `target` the new id, `formerTarget` the old one, and a one-line `reason` saying what changed. The entry keeps `source`, so the piece's origin stays on record. The README's credit to Manoloide still covers it.
 
 ### 6. Problem names
@@ -69,7 +69,7 @@ Ports keep Manoloide's titles, obscure ones included (`pelolos`, `tratra`, `grid
 - Regenerate the gallery: `uv run --project tools tools/gallery/main.py`.
 
 ### 9. Remove the local Processing clone
-Once steps 2 and 5 no longer need it (the porting is done: every `Generativos` sketch is ported or skipped):
+Done, before step 5, which reads the sketches on GitHub instead (the porting is done: every `Generativos` sketch is ported or skipped):
 - Delete `processing/` and its line in `.gitignore`.
 - (Done in step 2) `scripts/build-manifest.ts` is deleted: the manifest is a record kept by hand, checked by `scripts/check-names.ts`.
 - AGENTS.md: replace the lines about `processing/` (the sources of the ports are in the manifest, linked to the upstream repository; the porting is done). A future port works from the upstream repository of the sketch it ports, cloned outside this repository.
