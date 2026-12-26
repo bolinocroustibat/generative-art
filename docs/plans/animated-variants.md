@@ -44,17 +44,7 @@ Today a motion variant is an ordinary entry of `virtual:algorithms` (`spiral/spi
 
 ## Batches (in order)
 
-**Batch 1: rotations and existing angles (ease 3, interest 3)**
-| id | motion |
-|---|---|
-| circulosdentrocirculos2 | each ring's `ang` + t·speed_i, the direction alternating from ring to ring (loop) |
-| circulosdentrocirculos | same, rings turning against each other (loop) |
-| spiral2 | each disc spins (a1/a2 + t·speed), the colour index slides (loop) |
-| vavo | time in the 3rd `simplexNoise` argument of the jacks' rotations: a tumbling wave (loop through a circle) |
-| nomaten | the 3 additive ray rings turn in opposite directions (loop) |
-| el_arlequin_y_la_zebra | the bulge exponent breathes, plus a twist that fades with distance (loop) |
-| fachada | rotation of the facade, already built with `buildGeometry` (loop) |
-| linesspacerects | replace the fake `time = random()` with real time, geometry cached (loop) |
+**Batch 1 — done**: circulosdentrocirculos2 and circulosdentrocirculos (rings turn against each other, a whole number of symmetry steps per loop), spiral2 (each disc spins until its colours repeat; discs built once with `buildGeometry`), vavo (the jacks' rotation noise follows a circle that starts at the still's value), nomaten (the three ray rings turn in alternating directions, three ray periods per loop), el_arlequin_y_la_zebra (the bulge breathes and the lens twists), fachada (the facade rocks on its tilt axis), linesspacerects (the lines rock on three axes, geometry built once). All match their still at time 0, loop seamlessly and keep 30 fps.
 
 **Batch 2: noise and phase (ease 3, interest 3)**
 tennis (wind in the grid of rectangles; cache the jitter, since `drawGrid` re-seeds), mountain2, horizontes (step `j` by 3-4), ostracity (fans spin), neonlights2017 (bands slide down the tube), neoncircles (rings spin; replace `p.filter(BLUR)` with a `ctx.filter`/`shadowBlur` pass).
