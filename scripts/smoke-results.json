@@ -3575,21 +3575,15 @@
 	},
 	"niponflower": {
 		"status": "ok",
-		"fingerprint": "bf6f334440a0",
-		"testedAt": "2026-12-25T10:26:49.130Z",
-		"commit": "7925ba7"
+		"fingerprint": "db516de4a1c9",
+		"testedAt": "2026-12-26T22:32:10.660Z",
+		"commit": "fe4d4b5+uncommitted"
 	},
-	"nipponflower": {
+	"niponflower/haze": {
 		"status": "ok",
-		"fingerprint": "e7ecf0135581",
-		"testedAt": "2026-12-25T14:19:03.286Z",
-		"commit": "4bcacba"
-	},
-	"nipponflower/variation1": {
-		"status": "ok",
-		"fingerprint": "e7ecf0135581",
-		"testedAt": "2026-12-25T10:25:16.600Z",
-		"commit": "7925ba7"
+		"fingerprint": "db516de4a1c9",
+		"testedAt": "2026-12-26T22:32:06.825Z",
+		"commit": "fe4d4b5+uncommitted"
 	},
 	"nodines": {
 		"status": "ok",
