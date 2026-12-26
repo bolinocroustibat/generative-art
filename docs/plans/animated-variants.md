@@ -1,81 +1,88 @@
 # Animated variants for more algorithms
 
-Status: in progress
+Status: in progress (batches 0 to 3 done; batch 4 and the follow-ups below remain)
 
 ## Context
 
-18 algorithms have an animated variant (`<folder>/<folder>_motion.ts`: spiral, order3, forms, montains…). About 90 more already move, or draw over several frames. About 820 are static, so `v` (an 8-second MP4) records a still picture for them. The goal: add motion variants in batches, starting with the ones that are cheap to write and look best moving, and write down which families will not get one, so nobody sorts them again. Count: 18 today, 18 + 36 = 54 after batches 1-4, and 67 if the "later" list is done too.
+An algorithm can have a moving version, `<stem>_motion.ts` next to the file it animates (`spiral/spiral_motion.ts` for `spiral/index.ts`). There are 45 today: the 18 that existed before this plan, reworked in batch 0, and 27 added by batches 1 to 3. The goal is about 54 after batch 4, and up to 67 with the "later" list. About 90 other algorithms already move or draw over several frames. The rest stay static, and some families are excluded on purpose (see "Not animated").
 
-The 28 gallery sheets (`docs/gallery/`) were sorted and the candidates' code read; the batches below come from scores: ease 1-3 and interest 1-3.
+The candidates come from a sort of the gallery sheets (`docs/gallery/`) with a look at their code, scored for ease and interest.
+
+## What is in place
+
+- **Naming and pairing**: `<stem>_motion.ts` pairs with `<stem>` (`index.ts` when `<stem>` is the folder). `vite.config.mts` (`listAlgorithms`) gives each entry `animated` and `counterpart` (`vite-env.d.ts`). The explorer shows "▶ Animated" or "■ Still" to switch between the two with the same palette and seed. `bun run check` runs `scripts/check-names.ts`, which fails on a `*Motion` file, on a `_motion` file without its still, and on an `algorithmName` that is not the id.
+- **`helpers/loopTime.ts`**: `LOOP_SECONDS` (8, also the MP4's length), `loopPhase(p)` (0 to 2π, read from `p.millis()`, which recording pins), `loopNoise`, and `loopSpin` (a full turn or a swing, for shapes with no symmetry).
+- **Every variant committed so far** gives its still's picture at time 0 (within a few % of pixels from antialiasing), loops seamlessly over 8 s except montains (free drift), and keeps 30 fps at 1500 x 960 in Chromium with the GPU.
+- **Stills fixed along the way**: tris and gusanos read `millis()` while generating (a seed was not one picture); mountain2 threw on a LINES band with an odd vertex count.
 
 ## Approach: one variant
 
-Start from `algorithms/spiral/spiral_motion.ts`, the reference variant:
+Start from a reference: `spiral/spiral_motion.ts` (2D, stored shapes), `circulosdentrocirculos2/circulosdentrocirculos2_motion.ts` (re-seeding each frame), `vavo/vavo_motion.ts` (looping noise), `montains/montains_motion.ts` (canvas 2D paths for speed), `spiral2/spiral2_motion.ts` (WEBGL geometry built once).
 
-1. New file `algorithms/<folder>/<folder>_motion.ts` (`<stem>_motion.ts` for a variant file, as the explorer pairs them), a copy of `index.ts`. Never import from `index.ts`: it starts its own sketch with `new p5(sketch)`.
-2. Split `generate()` into `build()`, which spends every `random()` call once, in the same order as the still (so a seed gives the same picture in both) and stores the shapes (angles, radii, colours, noise offsets) in arrays, and `p.draw`, which redraws the shapes from those arrays plus a time term and makes no random calls. Where the picture is complex, re-seeding with `p.randomSeed(seed)` at the start of every frame is an acceptable shortcut, as long as time is added only after the random draws.
-3. Time comes from `p.millis() / 1000`, which `helpers/recordAnimation.ts` pins while recording, so the MP4 has the same motion on any machine. Use `p.pixelDensity(1)` and `p.frameRate(30)`, as in spiral_motion.
-4. The kind of motion is chosen per algorithm:
-   - **Seamless loop** for rotations, phases and pulses: the period is 8 s (the MP4's length) and every speed is a whole number of turns per period. A ring with N-fold symmetry only needs to turn by 2π/N in one period.
-   - **Free drift** for noise fields (mountain2, horizontes, fieldop): time becomes a third noise coordinate. If a loop is easy to get, move the noise sample along a circle instead: `noise(x, y, r·cos φ, r·sin φ)`, or the 3D form.
-5. Shared helper (new, because several variants need it): `helpers/loopTime.ts`, exported from `helpers/index.ts`, with `loopPhase(p, seconds = 8)` (0 to 2π) and `loopNoise(...)` (a circular path in `simplexNoise`). Reuse the existing `simplexNoise` and `boxRenderer`.
-6. Heavy 3D (cubegrid, citys, fachada, escaleritas, starmod): build the geometry once with `p.buildGeometry` in `build()`, and only move the camera or the model in `draw`.
-7. `generateFn` re-runs `build()` with a new seed. `algorithmName: "<folder>/<folder>_motion"`. The palette falls back to the folder's own one in `data/palettes/<folder>.ts`, so no palette change is needed.
-8. Each variant should keep at least 30 fps at 1500 x 960. If it cannot, lower the sampling (vertex step, subdivision cap) rather than drop the variant.
+1. Copy the still's logic into `<stem>_motion.ts`; never import from `index.ts` (it starts its own sketch).
+2. `build()` spends the random calls in exactly the still's order and stores the shapes; motion-only random values (speeds, phases, directions) are drawn after all of the still's. `p.draw` redraws from the stored shapes plus a time term. Re-seeding with `p.randomSeed(seed)` every frame is fine when storing is impractical, as long as time is added after the random draws.
+3. Time only through `loopPhase(p)`:
+   - Rotations: whole turns per loop, or whole symmetry steps when the shape repeats after one, colours included. Swings `(sin(loop + φ) − sin(φ)) · amp` are zero at time 0.
+   - Noise: move the sample along a circle that starts at the still's point, `p.noise(x + sin(loop)·r, y, (cos(loop) − 1)·r)` (p5's `noise(x, y)` is `noise(x, y, 0)`).
+   - Avoid a motion whose frame at 4 s equals the one at 0 (a shift of exactly half a period), or it reads as standing still.
+4. `p.pixelDensity(1)`, `p.frameRate(30)`, `algorithmName: "<folder>/<stem>_motion"`, a header comment that describes the motion, and `new p5(sketch)` at the end.
+5. Speed: cache what does not move (`p.buildGeometry`, a framebuffer, typed arrays of noise that does not change), draw many vertices with canvas 2D paths instead of `vertex()`, and mix colours as numbers instead of building `p5.Color` objects. Lower the sampling only as a last resort, since it changes the picture.
+6. A bug found in a still is fixed in the still, in the same commit as its variant.
 
-## Explorer: switch between still and animated
+## Verification (per batch)
 
-Today a motion variant is an ordinary entry of `virtual:algorithms` (`spiral/spiral_motion`), drawn at random like any other. Nothing marks it as animated, and nothing links it to its still.
+- `bun run fix`, then `bun run check`.
+- Still match and loop: render the still and the variant with `performance.now` driven by the test (Playwright `addInitScript`), capture the variant at 0, 4 and 8 s, and compare the PNGs: still vs 0 s near 0 %, 0 vs 4 s clearly above 0, 0 vs 8 s exactly 0 %. Look at the frames. The scripts used so far lived in a scratch folder (see "Remaining").
+- Speed: page frame rate in a GPU Chromium (`--use-angle=metal`) at 1500 x 960, over a few seeds when the picture's size depends on the seed. The smoke check's software WebGL is too slow to judge.
+- `bun scripts/smoke.ts` on the new variants and their stills (the folder's fingerprint changes). Commit only these entries of `scripts/smoke-results.json`.
+- After the batch: `uv run --project tools tools/gallery/main.py`, and one commit per batch (`feat: animate <ids>`).
 
-- **Pairing rule**: in a folder, `<stem>_motion.ts` is the animated version of `<stem>`: the folder's `index.ts` when `<stem>` is the folder name (`spiral/spiral_motion` ↔ `spiral`), else `<folder>/<stem>` (`order/order3_motion` ↔ `order/order3`). All 18 existing variants follow it. A new variant must follow it too (see the recipe above and AGENTS.md, under Algorithms).
-- `vite.config.mts`, `listAlgorithms`: after listing, pair the entries. `AlgorithmEntry` (`vite-env.d.ts`) gains `animated: boolean` (true for a `*_motion` file) and `counterpart?: string` (the other version's id). A `*_motion` file without a matching still is still listed, with `animated: true` and no counterpart.
-- `index.html`: a button `explorer-motion` in the Algorithm field, hidden when there is no counterpart. Its label is "▶ Animated" on a still and "■ Still" on a motion variant (`aria-pressed`).
-- `explorer.ts`: the button calls `navigate(current.counterpart, palette, seed)`, keeping the palette and the seed. Random draws and "Paint again" do not change: both versions stay in the draw.
-- The seed only gives the same picture if the motion variant spends its random calls in the same order as the still (see Batch 0). The recipe's `build()` must keep the still's order of random calls, so the switch shows the same picture, now moving.
-- Check: `bun run check`; in `bun run dev`, the button shows on `spiral` and on `order/order3` but not on `order`, the switch keeps `palette` and `seed` in the URL, and a direct link to `?algo=spiral/spiral_motion` shows "■ Still".
+## Done
 
-## Batch 0: the 18 existing variants — done
+- **Batch 0** (the 18 existing variants): same picture as the still for spiral (gradient back), order3, cybergrids, forms, pliegues, oleone; loops for spiral, order3, cybergrids, forms, tris, pliegues, oleone, hexa, soles, cintas, rayos; cintas, montains, rayos and cybergrids sped up; pliegues' panel cuts slide.
+- **Batch 1**: circulosdentrocirculos2, circulosdentrocirculos, spiral2, vavo, nomaten, el_arlequin_y_la_zebra, fachada, linesspacerects.
+- **Batch 2**: tennis, mountain2, horizontes, ostracity, neonlights2017, neoncircles.
+- **Batch 3**: arcos, arcss, discos, puntas, op, opop, taptap, gusanos, consta, patio, plasma, gricula, sand.
 
-- `helpers/loopTime.ts`: `LOOP_SECONDS` (also the MP4's length), `loopPhase`, `loopNoise`, `loopSpin`.
-- Same picture as the still at time 0: spiral (6-step gradient back), order3, cybergrids, forms, pliegues and oleone (noise read in canvas coordinates) now spend their random calls in the still's order. tris: the still itself read `millis()` while generating, so a seed was not one picture; it now uses the seed. cintas adds its running lights over the still's picture.
-- Seamless loops: spiral, order3, cybergrids, forms, tris, pliegues, oleone, hexa, soles, cintas, rayos. montains drifts freely.
-- Speed, at 1500 x 960 in Chromium with the GPU: every variant keeps 30 fps. cintas builds its ribbons once (`buildGeometry`), montains reads each ridge once and draws with canvas paths, rayos skips the off-canvas copies, cybergrids mixes colors as numbers.
-- pliegues: the cuts between panels slide, instead of a 4-pixel dot moving.
+## Remaining
 
-## Batches (in order)
+### Batch 4: worth it, but needs performance work
 
-**Batch 1 — done**: circulosdentrocirculos2 and circulosdentrocirculos (rings turn against each other, a whole number of symmetry steps per loop), spiral2 (each disc spins until its colours repeat; discs built once with `buildGeometry`), vavo (the jacks' rotation noise follows a circle that starts at the still's value), nomaten (the three ray rings turn in alternating directions, three ray periods per loop), el_arlequin_y_la_zebra (the bulge breathes and the lens twists), fachada (the facade rocks on its tilt axis), linesspacerects (the lines rock on three axes, geometry built once). All match their still at time 0, loop seamlessly and keep 30 fps.
+| id | idea | risk |
+|---|---|---|
+| cubegrid | the camera inside the cube turns | up to 20k splits × 6 walls: build once with `buildGeometry` |
+| citys | the camera orbits or dollies through the wireframe city | many floor slabs: build once |
+| cilindros | each cylinder spins on its axis, or its stripes slide along it | hand-built meshes: cache the vertex arrays |
+| escaleritas | the camera orbits the striped planes | up to 300 planes × 1000 subdivisions: build once |
+| starmod | each lattice group turns, or the camera moves through the tunnel | rebuilds a geometry every frame today: build once |
+| ttttt | tile heights move with looping noise, like a city wave | up to 800k subdivisions: needs a cap, which changes the picture |
+| fieldop | the moiré's noise slice moves | about 1M noise calls a frame: fewer samples or a shader |
+| repasador *or* toalla | the warped mesh ripples like cloth | 200k noise calls a frame; pick one of the two |
+| nu_moire | the screens drift so the fringes move | per-pixel grain pass: bake it once |
 
-**Batch 2 — done**: tennis (wind sways and resizes the rectangles), mountain2 (the bands ripple sideways; the still no longer throws on a LINES band with an odd vertex count), horizontes (the ridges rise and fall; the noise that does not move is read once), ostracity (each fan makes one turn per loop, built once with `buildGeometry`), neonlights2017 (the colour bands slide toward the tip, squares make a quarter turn), neoncircles (rings turn or swing; the glow is a canvas blur of a ring layer instead of `filter(BLUR)`). Noise loops along a circle that starts at the still's sample.
+Run it like batches 1 to 3: agents in parallel, two or three ids each, then a review, the smoke check and one commit.
 
-**Batch 3 — done**: arcos (rings turn, alternating, with a ripple through the radii), arcss (segment rings spin, opacity pulses), discos (each half ring pulses in diameter), puntas (colours slide outward), op (corner squares flip in rolling patches), opop (tiles breathe in a diagonal wave; rings drawn once into a framebuffer), taptap (loaders fill and bars progress), gusanos (the worms writhe; the still no longer reads `millis()`), consta (the star turns, dash waves run outward), patio (the courtyard turns a quarter turn per loop), plasma (spheres bob, the view swings), gricula (the fans open and close; quads in one static WebGL buffer moved by a vertex shader), sand (the ridge ripples, its width breathes).
+### Later, if wanted
 
-**Batch 4: worth it, but needs performance work (ease 2, interest 3)**
-cubegrid, citys, cilindros, escaleritas, starmod, ttttt (cap the subdivisions around 10k), fieldop (fewer noise samples), repasador *or* toalla (one of the two meshes, sampled every 3-4 px), nu_moire (bake the grain once).
+amoaluciana, cubenoises, circnoi, sheldon, spacee, violetica, telfi, popo, dricula, gridscircles, nu_spiralquads, nu_truchet, petalos.
 
-Later, if wanted: amoaluciana, cubenoises, circnoi, sheldon, spacee, violetica, telfi, popo, dricula, gridscircles, nu_spiralquads, nu_truchet, petalos.
+### Follow-ups on the existing variants
+
+- **Look in a real browser** at the variants whose motion measures small, and decide if it is enough: circulosdentrocirculos, horizontes (raise `LOOP_RADIUS` for more), tennis, neoncircles, consta. Also confirm two choices that differ from the first idea: arcos (a ripple through the radii on top of the rotation) and discos (half rings pulse instead of counter-rotating).
+- **Loops still missing**: candy, diags, gotas, enredaderas, circity and planetes read `p.millis()` without `loopPhase`, so their MP4 does not loop. montains drifts freely on purpose.
+- **cintas**: its running lights show at time 0, on top of the still's picture, so the switch in the explorer is not invisible. Fade them in from zero if it matters.
+- **Frame rate over seeds**: consta (up to about 2,900 boxes for long spokes) and opop (50 to 60 fps depending on the seed) were measured on few seeds.
+- **p5 2.4**: linesspacerects and gricula use p5 internals (stroke colours of a built geometry, and a raw shader on p5's WebGL context). Their checks are listed in `docs/plans/p5-2-4.md`.
+- **Keep the check scripts**: the still-match/loop comparison and the GPU frame rate measure live outside the repository. Add them as `scripts/motion-check.ts` (render, compare, frame rate) so the next batch does not rewrite them.
 
 ## Not animated
 
 These families get no motion variant; do not sort them again:
+
 - Pixels, grain, watercolour, layered painting (`loadPixels`, `drawingContext` dots, `createGraphics` stacks): acid, bluurrr, dondon*, magik2-5, naif*, sogri*, texturas*, venas*, nu_marbling, nu_turing, nu_dither, nu_pixelsort…
 - Simulations and slow accumulation, whose interest is the end state: nu_dla, nu_growth, nu_cracks, nu_rivers, nu_physarum, pelotas, the lavita family…
 - Figurative scenes and text: caritas*, cuerpos, persons02/03, nu_ukiyo, nu_word, tokioo, sol…
 - Dense subdivisions and collages whose interest is fine detail: quadis*, qqqud*, mosaic*, buibui*, carto*, subdivisionrect…
 - Trees, fur and hair: arbolito*, arboles, bolaspeludas…
 
-## Critical files
-
-- New: `algorithms/<folder>/<folder>_motion.ts` (one per id), `helpers/loopTime.ts`
-- Changed: `vite.config.mts` (`listAlgorithms`), `vite-env.d.ts` (`AlgorithmEntry`), `index.html`, `explorer.ts`, `AGENTS.md` (pairing rule), `helpers/index.ts` (export), `scripts/smoke-results.json`, `docs/gallery/*`
-- Reference: `algorithms/spiral/spiral_motion.ts`, `helpers/recordAnimation.ts`, `helpers/simplexNoise` (via `helpers/index.ts`)
-
-## Verification (per batch)
-
-- `bun run fix` then `bun run check`.
-- `bun scripts/smoke.ts <folder>/<folder>_motion ...` on the new ids only (or `--changed`). Look at the thumbnails in `output/_smoke/`.
-- Open `/dev.html?algorithm=<folder>/<folder>_motion&seed=<n>`. Check that it moves smoothly, at about 30 fps (p5's `frameRate()` in the console), and that Space gives a new picture.
-- For a loop variant: press `v`, then play the MP4 on repeat; there should be no jump at the seam.
-- After each batch: `uv run --project tools tools/gallery/main.py`, then one commit per batch, `smoke-results.json` included (`feat: animate <ids>`).
-
-Tick off each id as it lands; delete this plan when the four batches are done.
+Delete this plan when batch 4 and the follow-ups are done or dropped.
