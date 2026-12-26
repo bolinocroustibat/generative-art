@@ -11,7 +11,7 @@ export const CURRENT_ALGORITHM = "oleone/oleone_motion"
 
 // Color palette to use everywhere, overriding each algorithm's own palette.
 // Commented out, each algorithm uses its palette from data/palettes/<algorithm>.ts.
-// export const COLOR_PALETTE = "eyes001"
+// export const COLOR_PALETTE = "eyes2017/eyes001"
 
 export const MOVIES_PALETTES_API_URL =
 	"https://cinematheque.adriencarpentier.com/api"

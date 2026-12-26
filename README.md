@@ -100,10 +100,10 @@ Each algorithm draws with its own palette, from `data/palettes/<algorithm>.ts`. 
 To use one palette everywhere on `dev.html`, set `COLOR_PALETTE` in `settings.ts`. It is commented out by default:
 
 ```typescript
-// export const COLOR_PALETTE = "eyes001"
+// export const COLOR_PALETTE = "eyes2017/eyes001"
 ```
 
-It can name any palette: a hand-made one from `data/colorsPalettes.ts`, or any algorithm's palette. A name that is not found locally is looked up in the movies palettes API (`MOVIES_PALETTES_API_URL` in `settings.ts`).
+It can name any palette: a hand-made one from `data/colorsPalettes.ts`, or any algorithm's palette by its id (`halftone`, or `word/halftone` for a variant's). A name that is not found locally is looked up in the movies palettes API (`MOVIES_PALETTES_API_URL` in `settings.ts`).
 
 ## Writing an algorithm
 

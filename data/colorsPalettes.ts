@@ -212,12 +212,6 @@ const handMadePalettes: Record<string, string[]> = {
 	],
 }
 
-export const colorPalettes: Record<string, string[]> = Object.assign(
-	{},
-	handMadePalettes,
-	...Object.values(piecePalettes),
-)
-
 // Each algorithm's own palettes, keyed by its folder name (data/palettes/<folder>.ts)
 export const algorithmPalettes: Record<
 	string,
@@ -228,3 +222,18 @@ export const algorithmPalettes: Record<
 		palettes,
 	]),
 )
+
+// Every palette by name: the hand-made ones, then each algorithm's under its id ("halftone" for
+// the folder's palette, "word/halftone" for a variant's), so that two folders cannot hide each
+// other's palettes
+export const colorPalettes: Record<string, string[]> = {
+	...handMadePalettes,
+	...Object.fromEntries(
+		Object.entries(algorithmPalettes).flatMap(([folder, palettes]) =>
+			Object.entries(palettes).map(([key, colors]) => [
+				key === folder ? folder : `${folder}/${key}`,
+				colors,
+			]),
+		),
+	),
+}
