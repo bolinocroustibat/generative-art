@@ -27,7 +27,7 @@ For every rename or move: `git mv`, `algorithmName`, `data/palettes/<folder>.ts`
 ### 2. Keep the trace of every port
 Every rename below relies on the manifest to keep a port's origin, so it comes first.
 - Add the missing entries: the ports from before the bulk port (`mondrian`, `nipponflower`, `op_prob1`, `order/order2`…`order4`, `paper/paper2`, `eyes/*`, `iii/*`, `circulos/*`), with their `source` found in `processing/`.
-- Record the upstream: `github.com/manoloide/AllSketchs` at commit `69bdd85` (2021-03-31), in the manifest (a top-level field, or a note `scripts/build-manifest.ts` keeps) so that `source` paths make sense without the local clone.
+- Point the manifest at the upstream repository, not at the local clone: it becomes `{ upstream: { repo: "https://github.com/manoloide/AllSketchs", commit: "69bdd85" }, entries: [...] }`, and each `source` loses its `processing/` prefix (`2018/Generativos/aakk`). `repo/tree/<commit>/<source>` is then the sketch's link. Update the readers of the manifest (`scripts/build-manifest.ts`, `scripts/check-names.ts`, anything `git grep port-manifest` finds).
 - `scripts/check-names.ts`: every `ported` or `reworked` target is an existing id, so a rename that forgets the manifest fails `bun run check`.
 - Renames use `git mv`, so `git log --follow` also finds the old name.
 
@@ -63,11 +63,19 @@ Ports keep Manoloide's titles, obscure ones included (`pelolos`, `tratra`, `grid
 - Update the memory `nu-share-goal`: the originals are the folders that are not ported targets in the manifest.
 - Regenerate the gallery: `uv run --project tools tools/gallery/main.py`.
 
+### 9. Remove the local Processing clone
+Once steps 2 and 5 no longer need it (the porting is done: every `Generativos` sketch is ported or skipped):
+- Delete `processing/` and its line in `.gitignore`.
+- Delete `scripts/build-manifest.ts`: the manifest becomes a record kept by hand, checked by `scripts/check-names.ts`.
+- AGENTS.md: replace the lines about `processing/` (the sources of the ports are in the manifest, linked to the upstream repository; the porting is done). A future port works from the upstream repository of the sketch it ports, cloned outside this repository.
+- `docs/plans/nipponflower-flowers.md`: turn its `processing/…` paths into upstream paths.
+- Keep the `port-processing` skill, for future ports.
+
 ## Critical files
 - `helpers/loadAlgorithm.ts`, `explorer.ts`, `main.ts`
 - `scripts/check-names.ts`, `scripts/port-manifest.json`, `scripts/build-manifest.ts`, `scripts/smoke-results.json`
 - `algorithms/circulos/*`, `algorithms/nu_*`, the six animation folders, the `data/palettes/*.ts` files with the same names
-- `README.md`, `AGENTS.md`, `docs/gallery/README.md`
+- `README.md`, `AGENTS.md`, `docs/gallery/README.md`, `.gitignore`
 
 ## Verification
 - `bun run check` passes (Biome, tsc, the new naming rules).
@@ -75,3 +83,4 @@ Ports keep Manoloide's titles, obscure ones included (`pelolos`, `tratra`, `grid
 - `/?algo=turing&seed=1` on `bun run dev` matches `output/_smoke/nu_turing.png` from before the rename. The explorer's search lists `turing` and no `nu_` id, and the motion toggle still pairs the stills with their `_motion` files.
 - `bun scripts/story.ts --algorithm turing` renders.
 - `git grep -n "nu_"` matches nothing outside the manifest and git history.
+- After step 9, `git grep -n "processing/"` finds no local path (p5.js links aside), and `bun run check` passes without the clone.
