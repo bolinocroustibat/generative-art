@@ -4139,10 +4139,9 @@
 	},
 	"pelolos": {
 		"status": "ok",
-		"fingerprint": "331977b9de72",
-		"testedAt": "2026-12-25T12:01:09.761Z",
-		"commit": "7925ba7",
-		"note": "draws everything in one frame, 160 to 6400 random rows: the canvas shows after 10 s to several minutes: test with SMOKE_CANVAS_WAIT_MS=600000"
+		"fingerprint": "05c6955e8bab",
+		"testedAt": "2026-12-26T22:00:38.352Z",
+		"commit": "9dbb71c+uncommitted"
 	},
 	"pelolos002": {
 		"status": "ok",
