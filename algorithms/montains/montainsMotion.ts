@@ -127,26 +127,36 @@ const sketch = (p: p5) => {
 
 		const shift = (p.millis() / 1000) * p.width * 0.03
 		p.image(blocks, 0, 0)
-		p.noStroke()
+		// Each ribbon edge is shared by two ribbons: its ridge is read once per frame
+		const edges: number[][] = []
+		for (let j = 0; j <= ribbons.length; j++) {
+			const y = j < ribbons.length ? ribbons[j].y1 : ribbons[j - 1].y2
+			edges.push(samples.map((x) => ridge(x, y, shift) + y))
+		}
+		// Canvas paths directly: about 100k vertices a frame are too many for p5's vertex()
+		const ctx = p.drawingContext as CanvasRenderingContext2D
 		const bands = 3
-		for (const ribbon of ribbons) {
+		for (let j = 0; j < ribbons.length; j++) {
+			const ribbon = ribbons[j]
+			const tops = edges[j]
+			const bottoms = edges[j + 1]
 			for (let s = 0; s < bands; s++) {
 				const t0 = s / bands
 				const t1 = (s + 1) / bands
-				p.fill(p.lerpColor(ribbon.top, ribbon.bottom, (t0 + t1) / 2))
-				p.beginShape()
-				for (const x of samples) {
-					const top = ridge(x, ribbon.y1, shift) + ribbon.y1
-					const bottom = ridge(x, ribbon.y2, shift) + ribbon.y2
-					p.vertex(x, p.lerp(top, bottom, t0))
+				ctx.fillStyle = p
+					.lerpColor(ribbon.top, ribbon.bottom, (t0 + t1) / 2)
+					.toString()
+				ctx.beginPath()
+				for (let i = 0; i < samples.length; i++) {
+					const y = tops[i] + (bottoms[i] - tops[i]) * t0
+					if (i === 0) ctx.moveTo(samples[i], y)
+					else ctx.lineTo(samples[i], y)
 				}
 				for (let i = samples.length - 1; i >= 0; i--) {
-					const x = samples[i]
-					const top = ridge(x, ribbon.y1, shift) + ribbon.y1
-					const bottom = ridge(x, ribbon.y2, shift) + ribbon.y2
-					p.vertex(x, p.lerp(top, bottom, t1))
+					ctx.lineTo(samples[i], tops[i] + (bottoms[i] - tops[i]) * t1)
 				}
-				p.endShape(p.CLOSE)
+				ctx.closePath()
+				ctx.fill()
 			}
 		}
 	}

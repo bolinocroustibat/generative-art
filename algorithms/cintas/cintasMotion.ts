@@ -2,6 +2,7 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -14,10 +15,18 @@ type Ribbon = {
 	points: Point[]
 	color: p5.Color
 	thickness: number
-	speed: number
+	// Which way the lights run along the ribbon
+	direction: number
+	// The ribbon, built once: drawing 2000 points a frame in immediate mode is too slow
+	mesh?: p5.Geometry
 }
 
-// Moving version of cintas: the same ribbons, tumbling, with a light running along them
+// A light every LIGHT_GAP points, LIGHT_LENGTH points long, moving one gap per loop
+const LIGHT_GAP = 260
+const LIGHT_LENGTH = 140
+
+// Moving version of cintas: the same ribbons, tumbling, with lights running along them. At time 0
+// the ribbons are the still's; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -39,6 +48,9 @@ const sketch = (p: p5) => {
 
 	const build = (): void => {
 		ready = false
+		for (const ribbon of ribbons) {
+			if (ribbon.mesh) p.freeGeometry(ribbon.mesh)
+		}
 		p.randomSeed(seed)
 		p.noiseSeed(seed)
 		p.noiseDetail(1)
@@ -78,10 +90,15 @@ const sketch = (p: p5) => {
 				points,
 				color: rcol(),
 				thickness,
-				speed: 40 + i * 8,
+				direction: i % 2 === 0 ? 1 : -1,
 			})
 		}
 
+		for (const ribbon of next) {
+			ribbon.mesh = p.buildGeometry(() => {
+				strip(ribbon.points, 0, ribbon.points.length, 0, ribbon.thickness)
+			})
+		}
 		ribbons = next
 		ready = true
 	}
@@ -109,7 +126,7 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready) return
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
 		p.background("#181818")
 		p.ortho(
 			-p.width / 2,
@@ -119,29 +136,29 @@ const sketch = (p: p5) => {
 			-p.max(p.width, p.height) * 4,
 			p.max(p.width, p.height) * 8,
 		)
-		p.rotateX(tiltX + Math.sin(time * 0.35) * 0.28)
-		p.rotateY(tiltY + Math.sin(time * 0.22) * 0.45)
+		// Both swings are zero at time 0
+		p.rotateX(tiltX + Math.sin(loop) * 0.28)
+		p.rotateY(tiltY + (Math.cos(loop) - 1) * 0.4)
 		p.noStroke()
 		const gl = p.drawingContext as WebGLRenderingContext
 		gl.disable(gl.CULL_FACE)
 
+		const shift = Math.floor((loop / p.TWO_PI) * LIGHT_GAP)
 		for (const ribbon of ribbons) {
+			if (!ribbon.mesh) continue
 			const count = ribbon.points.length
 			p.fill(ribbon.color)
-			strip(ribbon.points, 0, count, 0, ribbon.thickness)
+			p.model(ribbon.mesh)
 
-			const window = 140
-			const span = Math.max(1, count - window)
-			const cycle = (time * ribbon.speed) % (span * 2)
-			const start = Math.floor(cycle < span ? cycle : span * 2 - cycle)
 			p.fill(p.lerpColor(ribbon.color, p.color(255), 0.55))
-			strip(
-				ribbon.points,
-				start,
-				Math.min(count, start + window),
-				-2,
-				ribbon.thickness + 2,
-			)
+			const offset =
+				(((shift * ribbon.direction) % LIGHT_GAP) + LIGHT_GAP) % LIGHT_GAP
+			for (let start = offset - LIGHT_GAP; start < count; start += LIGHT_GAP) {
+				const from = Math.max(0, start)
+				const to = Math.min(count, start + LIGHT_LENGTH)
+				if (to - from > 1)
+					strip(ribbon.points, from, to, -2, ribbon.thickness + 2)
+			}
 		}
 	}
 

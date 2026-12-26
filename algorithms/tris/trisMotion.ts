@@ -3,11 +3,13 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 import { Form } from "./form.ts"
 
-// Moving version of tris: the same shards, with the dark wash sliding around each face
+// Moving version of tris: the same shards, with the dark wash sliding around each face three
+// times per loop. At time 0 it is the still's picture; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -68,7 +70,8 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready) return
-		const time = p.millis() * 0.001
+		// show() turns its wash by time * 2: three turns per loop
+		const time = loopPhase(p) * 1.5
 		p.background(20)
 		p.stroke(80, 5)
 		for (const form of forms) {

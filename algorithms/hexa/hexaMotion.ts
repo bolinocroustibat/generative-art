@@ -3,6 +3,8 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
+	loopSpin,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -25,7 +27,8 @@ type HexCell = {
 	spin: number
 }
 
-// Moving version of hexa: the same hex tiles, with each nest slowly turning
+// Moving version of hexa: the same hex tiles, with each nest turning or rocking. It loops
+// seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -136,7 +139,7 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready) return
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
 		p.background("#1E211C")
 		p.noStroke()
 		p.push()
@@ -144,7 +147,7 @@ const sketch = (p: p5) => {
 		for (const cell of cells) {
 			p.push()
 			p.translate(cell.x, cell.y)
-			p.rotate(time * cell.spin * 0.25)
+			p.rotate(loopSpin(loop, cell.spin))
 			for (const nest of cell.nest) {
 				p.fill(nest.color)
 				hex(0, 0, nest.s)

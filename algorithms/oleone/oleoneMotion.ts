@@ -3,15 +3,19 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
 type Ring = {
 	sprite: p5.Graphics
-	spin: number
+	// The widest turn of the ring, in radians, either way
+	swing: number
 }
 
-// Moving version of oleone: the same oil trails, with each ring turning at its own pace
+// Moving version of oleone: the same oil trails, with each ring swinging back and forth by its own
+// amount, the inner and outer rings against each other. The trails line up again at the start of
+// each loop, the still's picture; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -60,13 +64,17 @@ const sketch = (p: p5) => {
 				let x = xx
 				let y = yy
 				const dif =
-					ang - ((p.noise(des + x * det, des + y * det) * max) % p.TWO_PI)
+					ang -
+					((p.noise(des + (x - ox) * det, des + (y - oy) * det) * max) %
+						p.TWO_PI)
 				const pathColor = rcol()
 				sprite.fill(p.red(pathColor), p.green(pathColor), p.blue(pathColor), 40)
 				sprite.beginShape()
 				for (let j = 0; j < 1200; j++) {
 					const dd = dif * (1 - p.constrain(j * 0.01, 0, 1))
-					const na = dd + p.noise(des + x * det, des + y * det) * max
+					// The sprite is larger than the canvas: noise is read in canvas coordinates, as in the still
+					const na =
+						dd + p.noise(des + (x - ox) * det, des + (y - oy) * det) * max
 					sprite.vertex(x, y)
 					x += p.cos(na)
 					y += p.sin(na)
@@ -75,7 +83,7 @@ const sketch = (p: p5) => {
 			}
 			next.push({
 				sprite,
-				spin: (k - 4) * 0.08,
+				swing: (k - 4) * 0.1,
 			})
 		}
 
@@ -90,14 +98,14 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready) return
-		const time = p.millis() / 1000
+		const sway = Math.sin(loopPhase(p))
 		p.background(255)
 		p.imageMode(p.CENTER)
 		p.push()
 		p.translate(p.width / 2, p.height / 2)
 		for (const ring of rings) {
 			p.push()
-			p.rotate(time * ring.spin)
+			p.rotate(sway * ring.swing)
 			p.image(ring.sprite, 0, 0)
 			p.pop()
 		}

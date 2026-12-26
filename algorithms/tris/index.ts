@@ -25,7 +25,8 @@ const sketch = (p: p5) => {
 	p.draw = (): void => {}
 
 	const generate = (): void => {
-		const time = p.millis() * 0.001
+		// The subdivisions read noise at a time drawn from the seed, so a seed is one picture
+		const time = seed * 0.001
 		p.background(20)
 		p.randomSeed(seed)
 		p.noiseSeed(seed)
@@ -58,7 +59,7 @@ const sketch = (p: p5) => {
 
 		p.stroke(80, 5)
 		for (const form of forms) {
-			form.show(time)
+			form.show(0)
 		}
 	}
 

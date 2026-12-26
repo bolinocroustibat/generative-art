@@ -2,6 +2,7 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -17,7 +18,8 @@ type Grid = {
 	dch: number
 }
 
-// Moving version of cybergrids: the same cells, with color drifting across them
+// Moving version of cybergrids: the same cells, with color drifting across them, one turn of the
+// palette per loop. At time 0 it is the still's picture; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -25,6 +27,8 @@ const sketch = (p: p5) => {
 	let backgroundColor: p5.Color
 	let unit = 1
 	let grids: Grid[] = []
+	// The palette as RGB, so a frame mixes numbers instead of making thousands of p5.Color
+	let rgb: [number, number, number][] = []
 
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
@@ -63,8 +67,10 @@ const sketch = (p: p5) => {
 		}
 
 		grids = rects.map((block) => {
+			// The same random calls, in the same order, as the still
 			const cw = cellCount(block.w)
 			const ch = cellCount(block.h)
+			const ic = p.random(colors.length)
 			const ang = p.random(p.TWO_PI)
 			const des =
 				p.random(colors.length * p.random(1) * p.random(8)) * p.random(0.1, 1)
@@ -75,10 +81,14 @@ const sketch = (p: p5) => {
 				ch,
 				sw: block.w / cw,
 				sh: block.h / ch,
-				ic: p.random(colors.length),
+				ic,
 				dcw: p.cos(ang) * des,
 				dch: p.sin(ang) * des,
 			}
+		})
+		rgb = colors.map((c) => {
+			const color = p.color(c)
+			return [p.red(color), p.green(color), p.blue(color)]
 		})
 		ready = true
 	}
@@ -91,24 +101,31 @@ const sketch = (p: p5) => {
 		return p.color(colors[p.floor(p.random(colors.length))])
 	}
 
-	const getColor = (v: number): p5.Color => {
-		let value = v % colors.length
-		if (value < 0) value += colors.length
-		const c1 = p.color(colors[p.floor(value) % colors.length])
-		const c2 = p.color(colors[p.floor(value + 1) % colors.length])
-		return p.lerpColor(c1, c2, value % 1)
+	// Fills with the palette color at v, blended with the next one by v's fraction
+	const fillColor = (v: number): void => {
+		const n = rgb.length
+		let value = v % n
+		if (value < 0) value += n
+		const c1 = rgb[Math.floor(value) % n]
+		const c2 = rgb[Math.floor(value + 1) % n]
+		const t = value % 1
+		p.fill(
+			c1[0] + (c2[0] - c1[0]) * t,
+			c1[1] + (c2[1] - c1[1]) * t,
+			c1[2] + (c2[2] - c1[2]) * t,
+		)
 	}
 
 	p.draw = (): void => {
 		if (!ready) return
-		const shift = (p.millis() / 1000) * 0.45
+		const shift = (loopPhase(p) / p.TWO_PI) * colors.length
 		p.background(backgroundColor)
 		p.stroke(0)
 		p.strokeWeight(unit)
 		for (const grid of grids) {
 			for (let j = 0; j < grid.ch; j++) {
 				for (let i = 0; i < grid.cw; i++) {
-					p.fill(getColor(grid.ic + grid.dcw * i + grid.dch * j + shift))
+					fillColor(grid.ic + grid.dcw * i + grid.dch * j + shift)
 					p.rect(grid.x + grid.sw * i, grid.y + grid.sh * j, grid.sw, grid.sh)
 				}
 			}

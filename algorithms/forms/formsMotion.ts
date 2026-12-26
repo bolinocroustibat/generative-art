@@ -2,6 +2,7 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -47,7 +48,8 @@ type GridMark = {
 
 type Mark = LineMark | ArcMark | GridMark
 
-// Moving version of forms: the same marks, spinning and drifting in place
+// Moving version of forms: the same marks, swinging and drifting in place. At time 0 it is the
+// still's picture; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -83,8 +85,9 @@ const sketch = (p: p5) => {
 			const s = p.random(60, 260) * unit
 			const a = p.random(p.TWO_PI)
 			const rnd = p.int(p.random(3))
-			const spin = p.random(0.15, 0.55) * (p.random(1) < 0.5 ? -1 : 1)
-			const phase = p.random(p.TWO_PI)
+			// Set after the still's random calls, below
+			const spin = 0
+			const phase = 0
 			if (rnd === 0) {
 				const strokeColor = rcol()
 				const fillColor = rcol()
@@ -111,12 +114,13 @@ const sketch = (p: p5) => {
 				const ss = p.random(80, p.random(200, 500)) * unit
 				const d = (ss / ccc) * p.random(0.1, 0.4)
 				const des = ss / ccc
+				const diamonds = p.random(1) < 0.5
 				marks.push({
 					kind: "grid",
 					x,
 					y,
 					rot: p.HALF_PI * 0.5 * p.int(p.random(4)),
-					diamonds: p.random(1) < 0.5,
+					diamonds,
 					d,
 					des,
 					dx: -ss * 0.5,
@@ -128,6 +132,11 @@ const sketch = (p: p5) => {
 				})
 			}
 		}
+		// The motion's own random calls come after all of the still's, so the picture is the same
+		for (const mark of marks) {
+			mark.spin = p.random(0.4, 1.2) * (p.random(1) < 0.5 ? -1 : 1)
+			mark.phase = p.random(p.TWO_PI)
+		}
 		ready = true
 	}
 
@@ -135,24 +144,29 @@ const sketch = (p: p5) => {
 		return p.color(colors[p.floor(p.random(colors.length))])
 	}
 
-	const drift = (time: number, phase: number): { x: number; y: number } => {
+	// Zero at time 0, and back to zero at the end of each loop
+	const drift = (loop: number, phase: number): { x: number; y: number } => {
 		return {
-			x: Math.sin(time * 0.35 + phase) * unit * 18,
-			y: Math.cos(time * 0.28 + phase) * unit * 18,
+			x: (Math.sin(loop + phase) - Math.sin(phase)) * unit * 18,
+			y: (Math.cos(loop + phase) - Math.cos(phase)) * unit * 18,
 		}
 	}
+
+	// The swing of a mark's angle, in radians, also zero at time 0
+	const swing = (loop: number, mark: Mark): number =>
+		(Math.sin(loop + mark.phase) - Math.sin(mark.phase)) * mark.spin
 
 	p.draw = (): void => {
 		if (!ready) return
 
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
 		p.background(backgroundColor)
 		p.rectMode(p.CORNER)
 
 		for (const mark of marks) {
-			const offset = drift(time, mark.phase)
+			const offset = drift(loop, mark.phase)
 			if (mark.kind === "line") {
-				const a = mark.a + time * mark.spin
+				const a = mark.a + swing(loop, mark)
 				p.stroke(mark.strokeColor)
 				p.strokeWeight(mark.s)
 				p.strokeCap(p.SQUARE)
@@ -166,7 +180,7 @@ const sketch = (p: p5) => {
 				p.fill(mark.fillColor)
 				p.ellipse(mark.x + offset.x, mark.y + offset.y, mark.s, mark.s)
 			} else if (mark.kind === "arc") {
-				const a = mark.a + time * mark.spin
+				const a = mark.a + swing(loop, mark)
 				p.noStroke()
 				p.fill(mark.c1)
 				p.arc(
@@ -193,7 +207,7 @@ const sketch = (p: p5) => {
 				p.fill(mark.fillColor)
 				p.push()
 				p.translate(mark.x + offset.x, mark.y + offset.y)
-				p.rotate(mark.rot + time * mark.spin)
+				p.rotate(mark.rot + swing(loop, mark))
 				for (let j = 0; j < mark.count; j++) {
 					for (let i = 0; i < mark.count; i++) {
 						if (mark.diamonds) {

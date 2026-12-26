@@ -2,6 +2,8 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
+	loopSpin,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -12,7 +14,8 @@ type Sun = {
 	spin: number
 }
 
-// Moving version of soles: the same suns, with each face slowly turning
+// Moving version of soles: the same suns, with each face turning or rocking. It loops
+// seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -221,13 +224,13 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready || !base) return
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
 		p.image(base, 0, 0)
 		p.imageMode(p.CENTER)
 		for (const sun of suns) {
 			p.push()
 			p.translate(sun.x, sun.y)
-			p.rotate(time * sun.spin * 0.35)
+			p.rotate(loopSpin(loop, sun.spin))
 			p.image(sun.sprite, 0, 0)
 			p.pop()
 		}

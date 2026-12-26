@@ -34,14 +34,13 @@ Today a motion variant is an ordinary entry of `virtual:algorithms` (`spiral/spi
 - The seed only gives the same picture if the motion variant spends its random calls in the same order as the still (see Batch 0). The recipe's `build()` must keep the still's order of random calls, so the switch shows the same picture, now moving.
 - Check: `bun run check`; in `bun run dev`, the button shows on `spiral` and on `order/order3` but not on `order`, the switch keeps `palette` and `seed` in the URL, and a direct link to `?algo=spiral/spiralMotion` shows "■ Still".
 
-## Batch 0: check the 18 existing variants
+## Batch 0: the 18 existing variants — done
 
-Headless check (same seed for the still and the motion version, two captures 2 s apart): all 18 move, none throws, and all have passed the smoke check. To fix or confirm:
-- **Speed**: circity (4 fps), cybergrids (4), montains (5) and rayos (2.5) are slow in headless Chromium, and they draw in 2D, so software WebGL is not the reason. Measure them in a real browser. If they stay under about 25 fps, cache the static parts (`createGraphics` for the background, fewer vertices). The figures for the WEBGL variants (cintas, order3, planetes) mean little headless; check them in a browser too.
-- **Different from the still**: spiralMotion draws flat two-colour wedges, while the still has 6-step gradients; restore the gradient if the frame rate allows. cintas, forms, gotas, hexa, order3 and tris build a different picture from the same seed, because they spend random calls in a different order. Put the calls back in the still's order, so that the explorer's switch shows the same picture moving. Where that is not possible, say so in the file's header comment.
-- **pliegues**: the motion is barely visible from one capture to the next; make it larger.
-- **oleone**: drifts into a tangle after a few seconds; check that this is wanted, or bound the spin.
-- No existing variant loops; convert the ones where it is natural (spiral, hexa, soles, tris) once `helpers/loopTime.ts` exists.
+- `helpers/loopTime.ts`: `LOOP_SECONDS` (also the MP4's length), `loopPhase`, `loopNoise`, `loopSpin`.
+- Same picture as the still at time 0: spiral (6-step gradient back), order3, cybergrids, forms, pliegues and oleone (noise read in canvas coordinates) now spend their random calls in the still's order. tris: the still itself read `millis()` while generating, so a seed was not one picture; it now uses the seed. cintas adds its running lights over the still's picture.
+- Seamless loops: spiral, order3, cybergrids, forms, tris, pliegues, oleone, hexa, soles, cintas, rayos. montains drifts freely.
+- Speed, at 1500 x 960 in Chromium with the GPU: every variant keeps 30 fps. cintas builds its ribbons once (`buildGeometry`), montains reads each ridge once and draws with canvas paths, rayos skips the off-canvas copies, cybergrids mixes colors as numbers.
+- pliegues: the cuts between panels slide, instead of a 4-pixel dot moving.
 
 ## Batches (in order)
 

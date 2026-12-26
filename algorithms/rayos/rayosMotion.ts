@@ -2,6 +2,7 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -12,10 +13,11 @@ type Ring = {
 	s: number
 	amp: number
 	color: p5.Color
+	// Thirds of a turn per loop, signed: a ring of three is the same picture after a third
 	spin: number
 }
 
-// Moving version of rayos: the same triangle rings, turning in place
+// Moving version of rayos: the same triangle rings, turning in place. It loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -46,7 +48,7 @@ const sketch = (p: p5) => {
 				s: p.width * p.random(0.6) * p.random(0.1, 1),
 				amp: p.random(0.7, 0.9),
 				color: rcol(),
-				spin: (i % 2 === 0 ? 1 : -1) * (0.15 + (i % 5) * 0.05),
+				spin: (i % 2 === 0 ? 1 : -1) * (1 + (Math.floor(i / 2) % 2)),
 			})
 		}
 		ready = true
@@ -85,14 +87,20 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready) return
-		const time = p.millis() / 1000
+		const loop = loopPhase(p)
 		p.background(backgroundColor)
 		p.stroke(0)
 		p.strokeWeight(p.width / 960)
 		for (const ring of rings) {
-			const angle = ring.a + time * ring.spin
+			const angle = ring.a + (loop * ring.spin) / 3
+			const r = ring.s * 0.5
+			// The picture wraps around its edges: only the copies that reach the canvas are drawn
 			for (let yy = -1; yy <= 1; yy++) {
+				const y = ring.y + yy * p.height
+				if (y + r < 0 || y - r > p.height) continue
 				for (let xx = -1; xx <= 1; xx++) {
+					const x = ring.x + xx * p.width
+					if (x + r < 0 || x - r > p.width) continue
 					drawRing(ring, xx * p.width, yy * p.height, angle)
 				}
 			}

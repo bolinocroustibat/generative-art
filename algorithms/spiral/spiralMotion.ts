@@ -2,6 +2,7 @@ import p5 from "p5"
 import {
 	getCanvasDimensions,
 	getColorPalette,
+	loopPhase,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
@@ -15,7 +16,8 @@ type Wedge = {
 	ring: number
 }
 
-// Moving version of spiral: the same wedges, with outer rings turning faster
+// Moving version of spiral: the same wedges turn one full turn per loop, and the outer rings
+// swing ahead and back, so the spiral winds and unwinds. Loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -68,40 +70,55 @@ const sketch = (p: p5) => {
 		return p.color(colors[p.floor(p.random(colors.length))])
 	}
 
-	const quad = (
+	// Each wedge fades from c1 to c2 in 6 steps, as in the still
+	const drawWedge = (
 		cx: number,
 		cy: number,
 		r1: number,
 		r2: number,
 		a1: number,
 		a2: number,
-		color: p5.Color,
+		c1: p5.Color,
+		c2: p5.Color,
 	): void => {
-		p.fill(color)
-		p.beginShape()
-		p.vertex(cx + p.cos(a1) * r1, cy + p.sin(a1) * r1)
-		p.vertex(cx + p.cos(a1) * r2, cy + p.sin(a1) * r2)
-		p.vertex(cx + p.cos(a2) * r2, cy + p.sin(a2) * r2)
-		p.vertex(cx + p.cos(a2) * r1, cy + p.sin(a2) * r1)
-		p.endShape(p.CLOSE)
+		const steps = 6
+		for (let s = 0; s < steps; s++) {
+			const t0 = s / steps
+			const t1 = (s + 1) / steps
+			const aa1 = p.lerp(a1, a2, t0)
+			const aa2 = p.lerp(a1, a2, t1)
+			p.fill(p.lerpColor(c1, c2, (t0 + t1) / 2))
+			p.beginShape()
+			p.vertex(cx + p.cos(aa1) * r1, cy + p.sin(aa1) * r1)
+			p.vertex(cx + p.cos(aa1) * r2, cy + p.sin(aa1) * r2)
+			p.vertex(cx + p.cos(aa2) * r2, cy + p.sin(aa2) * r2)
+			p.vertex(cx + p.cos(aa2) * r1, cy + p.sin(aa2) * r1)
+			p.endShape(p.CLOSE)
+		}
 	}
 
 	p.draw = (): void => {
 		if (!ready) return
 
-		const time = p.millis() / 1000
+		const phase = loopPhase(p)
+		const swing = Math.sin(phase)
 		const cx = p.width * 0.5
 		const cy = p.height * 0.5
 		p.background(backgroundColor)
 		p.noStroke()
 
 		for (const wedge of wedges) {
-			const spin = time * (0.18 + wedge.ring * 0.004)
-			const a1 = wedge.a1 + spin
-			const a2 = wedge.a2 + spin
-			const mid = (a1 + a2) / 2
-			quad(cx, cy, wedge.r1, wedge.r2, a1, mid, wedge.c1)
-			quad(cx, cy, wedge.r1, wedge.r2, mid, a2, wedge.c2)
+			const spin = phase + swing * wedge.ring * 0.006
+			drawWedge(
+				cx,
+				cy,
+				wedge.r1,
+				wedge.r2,
+				wedge.a1 + spin,
+				wedge.a2 + spin,
+				wedge.c1,
+				wedge.c2,
+			)
 		}
 	}
 

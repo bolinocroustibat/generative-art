@@ -6,10 +6,11 @@ import {
 	Output,
 } from "mediabunny"
 import type p5 from "p5"
+import { LOOP_SECONDS } from "./loopTime"
 import { saveStem } from "./outputPath"
 
-// Fixed length so a slow frame does not stretch the motion.
-const RECORD_SECONDS = 8
+// Fixed length so a slow frame does not stretch the motion: one loop of a looping sketch.
+const RECORD_SECONDS = LOOP_SECONDS
 const RECORD_FPS = 30
 
 const FRAME_COUNT = RECORD_SECONDS * RECORD_FPS
