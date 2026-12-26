@@ -1,0 +1,59 @@
+# Normalize algorithm names
+
+Status: todo
+
+## Context
+
+The ~1,020 algorithm ids mostly come from Processing sketch names. Most of them are fine: year suffixes (`spiral2017`) and numbered folders (`plasma002`, `mosaic02`) keep apart sketches that share a name, and we keep them. The plan fixes the real defects and sets rules for the future:
+
+- **Duplicate ports.** `circulos/circulos2`, `circulos/circulosdentrocirculos`, `circulos/circulosdentrocirculos2`, `circulos/circulosdete` and `circulos/circulosFormas` port the same sketches as the top-level folders `circulos2`, `circulosdentrocirculos`… (same code, older style). There may be more: `minim/arcos` vs `arcos`, `eyes/spiral` vs `spiral`. Also `minim` is `skipped` in the manifest but present in `algorithms/`.
+- **Animations as top-level folders**, against the rule in AGENTS.md: `burbujas_ani`, `quadis_ani`, `capasani`, `quadflotantesanimados`, `datatata_animation`, `prueba2video`.
+- **Variant file names** that break snake_case: `circulos/circulosFormas`, `eyes/crt-screens`.
+- **Origin.** Today `nu_` marks the original pieces. The originals will grow while the ports are a closed set (906 targets in `scripts/port-manifest.json`), so the prefix ends up on what will become the majority. Decision: **drop `nu_`**. The origin comes from the existing manifest: a folder that is a `ported` target in `scripts/port-manifest.json` is a port; any other folder is an original. No new metadata file. Checked: no `nu_x` → `x` rename collides with an existing folder.
+- **Versions and styles**: keep the folder layout. A piece is a folder, and a version or style is `<folder>/<stem>.ts` with a snake_case stem.
+
+The project has hardly been published and links have not circulated yet, so old ids get **no aliases**: a rename is a plain rename. The `<stem>Motion` compatibility in `helpers/loadAlgorithm.ts` goes as well.
+
+## Approach
+
+Before starting, the working tree holds uncommitted work (8 new `_motion` files, gallery sheets, smoke results). Commit it or leave it out first: one commit per step below.
+
+For every rename or move: `git mv`, `algorithmName`, `data/palettes/<folder>.ts` (file name and key), the `scripts/smoke-results.json` key, the `target` in `scripts/port-manifest.json`, `output/_smoke/<id>.png`, and references in `README.md`, `AGENTS.md`, `docs/plans/`, `settings.ts` (`git grep` the old id).
+
+### 1. Remove the old-link compatibility
+- `helpers/loadAlgorithm.ts`: drop `OLD_MOTION_ID` and `canonicalAlgorithmId`, and their calls (`grep -rn canonicalAlgorithmId`).
+- AGENTS.md: drop "Old `<stem>Motion` ids in links still load".
+
+### 2. Defects (about 15 ids)
+- **Duplicates**: for each pair, keep the better port (usually the top-level folder, which has the newer header comments and the `_motion` variants) and delete the other. Compare thumbnails before deciding. Check `minim/arcos` vs `arcos` and `eyes/spiral` vs `spiral` the same way, and fix the `minim` status in the manifest. Leave `nipponflower` to its own plan (`docs/plans/nipponflower-flowers.md`).
+- **Animation folders**: move each one into the folder of its still. If the same seed gives the same picture as the still (same random calls in the same order), name it `<stem>_motion.ts`; otherwise give it a snake_case variant name (`burbujas/burbujas_flow`). Merge its palette into the still's palette file, under its variant file name.
+- **Variant stems**: `eyes/crt-screens` → `eyes/crt_screens`, and any other entry stem with capitals or a hyphen. Modules such as `forms/formsTiles.ts` are not ids and stay.
+
+### 3. Drop `nu_` (67 ids, ~60 folders)
+- A script in the scratchpad does it, run once over every `algorithms/nu_*` folder (the renames listed above).
+- README line 11: the originals are the algorithms not listed in `scripts/port-manifest.json`. Name a few (`turing`, `truchet`).
+
+### 4. Rules in `scripts/check-names.ts` (part of `bun run check`)
+- Folder names and entry stems: `^[a-z0-9]+(_[a-z0-9]+)*$`.
+- No folder named `*_ani`, `*ani`, `*animados`, `*_animation` or `*video`: a moving version is `<stem>_motion.ts` or a variant.
+- An original (a folder that is not a `ported` target in the manifest) does not reuse a `skipped` target's name.
+- Print `originals: N / total (P%)` to track the 50% goal.
+- New numbered versions: `<folder>/<folder>_<NNN>` (`plasma/plasma_002`), and a named style takes a word (`word/halftone`). This goes in AGENTS.md only: existing stems (`order/order2`, `tesse/tesse001`) are not renamed.
+
+### 5. Documentation and memory
+- AGENTS.md "Algorithms": the naming rules above, the origin rule (manifest), and no `nu_` prefix on new pieces.
+- Update the memory `nu-share-goal`: the originals are the folders that are not ported targets in the manifest.
+- Regenerate the gallery: `uv run --project tools tools/gallery/main.py`.
+
+## Critical files
+- `helpers/loadAlgorithm.ts`, `explorer.ts`, `main.ts`
+- `scripts/check-names.ts`, `scripts/port-manifest.json`, `scripts/smoke-results.json`
+- `algorithms/circulos/*`, `algorithms/nu_*`, the six animation folders, the `data/palettes/*.ts` files with the same names
+- `README.md`, `AGENTS.md`, `docs/gallery/README.md`
+
+## Verification
+- `bun run check` passes (Biome, tsc, the new naming rules).
+- `bun scripts/smoke.ts --changed` runs only on the renamed or moved ids (~80), because a folder's path is part of its fingerprint. No full run.
+- `/?algo=turing&seed=1` on `bun run dev` matches `output/_smoke/nu_turing.png` from before the rename. The explorer's search lists `turing` and no `nu_` id, and the motion toggle still pairs the stills with their `_motion` files.
+- `bun scripts/story.ts --algorithm turing` renders.
+- `git grep -n "nu_"` matches nothing outside the manifest and git history.
