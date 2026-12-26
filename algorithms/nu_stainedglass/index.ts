@@ -4,10 +4,10 @@ import {
 	getColorPalette,
 	setupKeyboardControls,
 	simplexNoise,
-	triangulate,
 } from "../../helpers/index.ts"
 import { type Disc, packDiscs } from "../../helpers/packedTree.ts"
 import { paletteToRgb, type Rgb } from "../../helpers/paletteGradient.ts"
+import { voronoiCells } from "../../helpers/voronoi.ts"
 
 // A stained glass window cut along a Voronoi diagram. The seeds are packed discs whose size
 // follows a noise field, so the panes are small in some areas and large in others; a ring of
@@ -16,8 +16,6 @@ import { paletteToRgb, type Rgb } from "../../helpers/paletteGradient.ts"
 // related colors; each pane is filled with a radial gradient, light at the middle and dark at
 // the rim, and streaked with faint lines. Thick dark leading with round joins and a thin
 // highlight join the panes, and light falls on the window from one side.
-
-type Cell = { x: number; y: number; poly: Array<[number, number]> }
 
 const sketch = (p: p5) => {
 	let seed: number
@@ -44,46 +42,6 @@ const sketch = (p: p5) => {
 	]
 	const WHITE: Rgb = [255, 255, 255]
 	const BLACK: Rgb = [0, 0, 0]
-
-	const buildCells = (points: Disc[], inner: number): Cell[] => {
-		const triangles = triangulate(points)
-		const centers: Array<[number, number]> = []
-		const byPoint: number[][] = points.map(() => [])
-		triangles.forEach((t, i) => {
-			const a = points[t[0]]
-			const b = points[t[1]]
-			const c = points[t[2]]
-			const d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y))
-			if (Math.abs(d) < 1e-9) {
-				centers.push([(a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3])
-			} else {
-				const a2 = a.x * a.x + a.y * a.y
-				const b2 = b.x * b.x + b.y * b.y
-				const c2 = c.x * c.x + c.y * c.y
-				centers.push([
-					(a2 * (b.y - c.y) + b2 * (c.y - a.y) + c2 * (a.y - b.y)) / d,
-					(a2 * (c.x - b.x) + b2 * (a.x - c.x) + c2 * (b.x - a.x)) / d,
-				])
-			}
-			for (const k of t) byPoint[k].push(i)
-		})
-		const cells: Cell[] = []
-		// Only the packed seeds: the ring outside the frame has open cells
-		for (let i = 0; i < inner; i++) {
-			const pt = points[i]
-			const list = byPoint[i]
-			if (list.length < 3) continue
-			const poly = list
-				.map((ti) => centers[ti])
-				.sort(
-					(u, v) =>
-						Math.atan2(u[1] - pt.y, u[0] - pt.x) -
-						Math.atan2(v[1] - pt.y, v[0] - pt.x),
-				)
-			cells.push({ x: pt.x, y: pt.y, poly })
-		}
-		return cells
-	}
 
 	const tracePoly = (poly: Array<[number, number]>): void => {
 		context.moveTo(poly[0][0], poly[0][1])
@@ -130,7 +88,8 @@ const sketch = (p: p5) => {
 				s: 0,
 			})
 		}
-		const cells = buildCells(discs, inner)
+		// Only the packed seeds: the ring outside the frame has open cells
+		const cells = voronoiCells(discs, inner)
 
 		// Background behind the leading
 		context.fillStyle = css(lead)
