@@ -56,9 +56,24 @@ export const installSeededRandom = (seed: number): void => {
 	}
 }
 
+// Set by a page that makes a new artwork its own way (the explorer, which follows its locks)
+let newArtworkHandler: (() => void) | undefined
+
+/**
+ * Makes reloadWithNewSeed call the handler instead of only writing a new seed.
+ */
+export const setNewArtworkHandler = (handler: () => void): void => {
+	newArtworkHandler = handler
+}
+
 /**
  * Writes a new seed in the URL and reloads the page, which draws a new picture.
+ * A page that set a handler (setNewArtworkHandler) decides what changes instead.
  */
 export const reloadWithNewSeed = (): void => {
+	if (newArtworkHandler) {
+		newArtworkHandler()
+		return
+	}
 	window.location.search = queryWithSeed(randomSeed())
 }

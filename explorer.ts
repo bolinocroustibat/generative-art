@@ -1,12 +1,19 @@
 // Entry point of index.html: a random algorithm with a random palette, and a panel to choose them.
 // One sketch per page load: every choice rewrites the query (?algo=&palette=&seed=) and reloads.
-// A new palette keeps the seed; a new algorithm draws a new one.
+// "Paint again" (and Space) changes the algorithm, the composition (the seed) and the colors,
+// except those the user locked. Locking the composition locks the algorithm: a seed only means
+// something for its own algorithm. The locks and the last palette are kept in localStorage.
+// A palette chosen in the field keeps the seed; an algorithm chosen in the field draws a new one.
 // ?algorithm= is still read, so older links keep working.
 import { type AlgorithmEntry, algorithms } from "virtual:algorithms"
 import { colorPalettes } from "./data/colorsPalettes.ts"
 import { OWN_PALETTE } from "./helpers/colorUtils.ts"
 import { loadAlgorithm } from "./helpers/loadAlgorithm.ts"
-import { installSeededRandom, readPageSeed } from "./helpers/pageSeed.ts"
+import {
+	installSeededRandom,
+	readPageSeed,
+	setNewArtworkHandler,
+} from "./helpers/pageSeed.ts"
 
 const paletteNames = Object.keys(colorPalettes).sort((a, b) =>
 	a.toLowerCase().localeCompare(b.toLowerCase()),
@@ -25,6 +32,12 @@ const pick = <T>(items: readonly T[], exclude?: T): T | undefined => {
 const randomPalette = (exclude?: string): string | undefined =>
 	pick(paletteNames, exclude)
 
+// The name the panel shows for OWN_PALETTE ("own" stays in the URL)
+const OWN_PALETTE_LABEL = "Original colors"
+
+const paletteLabel = (name: string): string =>
+	name === OWN_PALETTE ? OWN_PALETTE_LABEL : name
+
 const isPalette = (name: string): boolean =>
 	name === OWN_PALETTE || Object.hasOwn(colorPalettes, name)
 
@@ -35,6 +48,62 @@ const paletteFor = (
 ): string | undefined => {
 	if (!entry.usesPalette) return undefined
 	return palette ?? randomPalette()
+}
+
+type Locks = { algorithm: boolean; composition: boolean; colors: boolean }
+type LockName = keyof Locks
+
+const LOCKS_KEY = "explorer-locks"
+const PALETTE_KEY = "explorer-palette"
+// Nothing locked: the first press shows a new algorithm, picture and palette
+const DEFAULT_LOCKS: Locks = {
+	algorithm: false,
+	composition: false,
+	colors: false,
+}
+
+// localStorage can throw (disabled storage, private mode): the explorer works without it
+const readStorage = (key: string): string | null => {
+	try {
+		return window.localStorage.getItem(key)
+	} catch {
+		return null
+	}
+}
+
+const writeStorage = (key: string, value: string): void => {
+	try {
+		window.localStorage.setItem(key, value)
+	} catch {
+		// Not kept for the next page: nothing else depends on it
+	}
+}
+
+const readLocks = (): Locks => {
+	const stored = readStorage(LOCKS_KEY)
+	if (!stored) return { ...DEFAULT_LOCKS }
+	try {
+		const value: unknown = JSON.parse(stored)
+		if (typeof value !== "object" || value === null) return { ...DEFAULT_LOCKS }
+		const flag = (name: LockName): boolean => {
+			const field = Object.getOwnPropertyDescriptor(value, name)?.value
+			return typeof field === "boolean" ? field : DEFAULT_LOCKS[name]
+		}
+		const composition = flag("composition")
+		return {
+			algorithm: flag("algorithm") || composition,
+			composition,
+			colors: flag("colors"),
+		}
+	} catch {
+		return { ...DEFAULT_LOCKS }
+	}
+}
+
+// The palette kept by a Colors lock, also across a sketch with fixed colors
+const readStoredPalette = (): string | undefined => {
+	const stored = readStorage(PALETTE_KEY)
+	return stored && isPalette(stored) ? stored : undefined
 }
 
 const queryFor = (
@@ -80,12 +149,17 @@ const start = async (): Promise<void> => {
 		pick(algorithms)
 	if (!current) throw new Error("No algorithm to show")
 
+	const locks = readLocks()
+	const storedPalette = readStoredPalette()
 	const requested = params.get("palette")
 	const palette = current.usesPalette
 		? requested && isPalette(requested)
 			? requested
-			: randomPalette()
+			: ((locks.colors ? storedPalette : undefined) ?? randomPalette())
 		: undefined
+	// The palette a Colors lock keeps, even while a sketch with fixed colors is shown
+	const keptPalette = palette ?? storedPalette
+	if (palette) writeStorage(PALETTE_KEY, palette)
 
 	// The URL shows what is on screen before the sketch reads it (getColorPalette, `s`, `v`)
 	window.history.replaceState(
@@ -103,51 +177,78 @@ const start = async (): Promise<void> => {
 		algorithms.map((entry) => entry.id),
 	)
 	fillList(element("explorer-palettes", HTMLDataListElement), [
-		OWN_PALETTE,
+		OWN_PALETTE_LABEL,
 		...paletteNames,
 	])
 
 	// The fields stay empty so their list shows every choice; the placeholder tells what is shown
 	algorithmInput.placeholder = current.id
-	paletteInput.placeholder = palette ?? "fixed palette"
+	paletteInput.placeholder = palette ? paletteLabel(palette) : "fixed palette"
 
-	algorithmInput.addEventListener("change", () => {
-		const entry = algorithmsById.get(algorithmInput.value.trim())
-		if (entry) navigate(entry.id, paletteFor(entry, palette))
-	})
-	paletteInput.addEventListener("change", () => {
-		const name = paletteInput.value.trim()
-		if (isPalette(name)) navigate(current.id, name, seed)
-	})
-
-	const randomPaletteButton = element(
-		"explorer-random-palette",
-		HTMLButtonElement,
-	)
-	const ownPaletteButton = element("explorer-own-palette", HTMLButtonElement)
-	for (const control of [paletteInput, randomPaletteButton, ownPaletteButton]) {
+	const lockButtons: Record<LockName, HTMLButtonElement> = {
+		algorithm: element("explorer-lock-algorithm", HTMLButtonElement),
+		composition: element("explorer-lock-composition", HTMLButtonElement),
+		colors: element("explorer-lock-colors", HTMLButtonElement),
+	}
+	const paintAgainButton = element("explorer-paint-again", HTMLButtonElement)
+	for (const control of [paletteInput, lockButtons.colors]) {
 		control.disabled = !current.usesPalette
 	}
 
-	element("explorer-random-algorithm", HTMLButtonElement).addEventListener(
-		"click",
-		() => {
-			const entry = pick(algorithms, current)
-			if (entry) navigate(entry.id, paletteFor(entry, palette))
-		},
-	)
-	randomPaletteButton.addEventListener("click", () => {
-		navigate(current.id, randomPalette(palette), seed)
+	const showLocks = (): void => {
+		for (const name of Object.keys(lockButtons) as LockName[]) {
+			const button = lockButtons[name]
+			button.setAttribute("aria-pressed", String(locks[name]))
+			button.textContent = locks[name] ? "🔒" : "🔓"
+		}
+		// Nothing would change: same algorithm, same shapes, and colors kept or fixed
+		paintAgainButton.disabled =
+			locks.algorithm &&
+			locks.composition &&
+			(locks.colors || !current.usesPalette)
+	}
+
+	const setLock = (name: LockName, locked: boolean): void => {
+		locks[name] = locked
+		// A composition only exists for its own algorithm
+		if (name === "composition" && locked) locks.algorithm = true
+		if (name === "algorithm" && !locked) locks.composition = false
+		writeStorage(LOCKS_KEY, JSON.stringify(locks))
+		showLocks()
+	}
+
+	for (const name of Object.keys(lockButtons) as LockName[]) {
+		lockButtons[name].addEventListener("click", () => {
+			setLock(name, !locks[name])
+		})
+	}
+	showLocks()
+
+	const paintAgain = (): void => {
+		const entry = locks.algorithm ? current : pick(algorithms, current)
+		if (!entry) return
+		const nextPalette = !entry.usesPalette
+			? undefined
+			: locks.colors && keptPalette
+				? keptPalette
+				: randomPalette(palette)
+		navigate(entry.id, nextPalette, locks.composition ? seed : undefined)
+	}
+	paintAgainButton.addEventListener("click", paintAgain)
+
+	// A choice made in a field is kept by the next "Paint again"
+	algorithmInput.addEventListener("change", () => {
+		const entry = algorithmsById.get(algorithmInput.value.trim())
+		if (!entry) return
+		setLock("algorithm", true)
+		navigate(entry.id, paletteFor(entry, keptPalette))
 	})
-	element("explorer-random-both", HTMLButtonElement).addEventListener(
-		"click",
-		() => {
-			const entry = pick(algorithms, current)
-			if (entry) navigate(entry.id, paletteFor(entry, undefined))
-		},
-	)
-	ownPaletteButton.addEventListener("click", () => {
-		navigate(current.id, OWN_PALETTE, seed)
+	paletteInput.addEventListener("change", () => {
+		const typed = paletteInput.value.trim()
+		const name = typed === OWN_PALETTE_LABEL ? OWN_PALETTE : typed
+		if (!isPalette(name)) return
+		setLock("colors", true)
+		navigate(current.id, name, seed)
 	})
 
 	element("explorer-version", HTMLElement).textContent =
@@ -158,6 +259,9 @@ const start = async (): Promise<void> => {
 	for (const type of ["keydown", "keyup", "keypress"]) {
 		panel.addEventListener(type, (event) => event.stopPropagation())
 	}
+
+	// Space in the sketch does what the button does
+	setNewArtworkHandler(paintAgain)
 
 	// The algorithm and the palette are picked: from here on, randomness follows the seed
 	installSeededRandom(seed)

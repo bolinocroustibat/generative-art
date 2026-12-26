@@ -9,7 +9,8 @@ import { saveImage } from "./saveImage"
 // - 's': Save canvas as image
 // - 'v': Save an 8 second MP4 of the animation
 // - ' ' (space): New artwork, for a sketch that can make one (generateFn): writes a new ?seed=
-//   in the URL and reloads the page, so that the URL always draws the picture on screen
+//   in the URL and reloads the page, so that the URL always draws the picture on screen.
+//   In the explorer, Space does what its "Paint again" button does (new colors too, unless locked)
 export const setupKeyboardControls = (
 	p: p5,
 	config: {
