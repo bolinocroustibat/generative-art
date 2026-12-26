@@ -11,15 +11,6 @@ const modulePath = (id: string): string => {
 		: `../algorithms/${id}/index.ts`
 }
 
-// Moving versions were named <stem>Motion.ts before <stem>_motion.ts: old links still work
-const OLD_MOTION_ID = /^([a-z0-9_]+\/[A-Za-z0-9_]+)Motion$/
-
-/**
- * The current id of an algorithm: "spiral/spiralMotion" → "spiral/spiral_motion".
- */
-export const canonicalAlgorithmId = (id: string): string =>
-	id.replace(OLD_MOTION_ID, "$1_motion")
-
 /**
  * Imports an algorithm's entry file, which starts its sketch.
  * @throws Error if no file matches the id

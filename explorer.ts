@@ -9,7 +9,7 @@
 import { type AlgorithmEntry, algorithms } from "virtual:algorithms"
 import { colorPalettes } from "./data/colorsPalettes.ts"
 import { OWN_PALETTE } from "./helpers/colorUtils.ts"
-import { canonicalAlgorithmId, loadAlgorithm } from "./helpers/loadAlgorithm.ts"
+import { loadAlgorithm } from "./helpers/loadAlgorithm.ts"
 import {
 	installSeededRandom,
 	readPageSeed,
@@ -146,9 +146,8 @@ const fillList = (list: HTMLDataListElement, values: string[]): void => {
 const start = async (): Promise<void> => {
 	const params = new URLSearchParams(window.location.search)
 	const current =
-		algorithmsById.get(
-			canonicalAlgorithmId(params.get("algo") ?? params.get("algorithm") ?? ""),
-		) ?? pick(algorithms)
+		algorithmsById.get(params.get("algo") ?? params.get("algorithm") ?? "") ??
+		pick(algorithms)
 	if (!current) throw new Error("No algorithm to show")
 
 	const locks = readLocks()
@@ -255,9 +254,7 @@ const start = async (): Promise<void> => {
 
 	// A choice made in a field is kept by the next "Paint again"
 	algorithmInput.addEventListener("change", () => {
-		const entry = algorithmsById.get(
-			canonicalAlgorithmId(algorithmInput.value.trim()),
-		)
+		const entry = algorithmsById.get(algorithmInput.value.trim())
 		if (!entry) return
 		setLock("algorithm", true)
 		navigate(entry.id, paletteFor(entry, keptPalette))
