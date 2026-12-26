@@ -4773,8 +4773,8 @@
 		"piece": "points",
 		"target": "points",
 		"tags": ["P3D", "lib:toxi"],
-		"status": "ported",
-		"reason": "Flat 2D drawing so P2D instead of WEBGL; 1.2M additive dots drawn as tiny rects in 60k chunks per frame. First smoke run failed under load (element detached), rerun alone ok."
+		"status": "skipped",
+		"reason": "Removed after porting: a ring of 1.2M dots sampled from one fixed distribution; seeds change only the noise, never the picture."
 	},
 	{
 		"source": "processing/2019/generativos/polos",
@@ -7024,8 +7024,8 @@
 		"piece": "cross2",
 		"target": "cross2",
 		"tags": ["image:kevin.png", "font"],
-		"status": "ported",
-		"reason": "The font is only in commented code. kevin.png is copied for brightness sampling. Drawn over several frames."
+		"status": "skipped",
+		"reason": "Removed after porting: a fixed photo portrait drawn with white crosses; no palette, and seeds change only the texture."
 	},
 	{
 		"source": "processing/2016/Generativos/formitas",
