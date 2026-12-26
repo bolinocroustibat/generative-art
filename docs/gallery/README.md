@@ -17,9 +17,9 @@ Thumbnails of all 1032 algorithms, sorted by name. Each sheet is a 6-column grid
 
 ![aros to boxes](sheet-2.jpg)
 
-1. `aros`, `attractor`, `aure001`, `aure002`, `azulejos`, `ba_o`
-2. `bab`, `bababa`, `baclares`, `bahu`, `balco`, `balcon`
-3. `balls`, `barab`, `basic`, `basins`, `bbballs`, `bbnn`
+1. `aros`, `attractor`, `aure001`, `aure002`, `azulejos`, `bab`
+2. `bababa`, `baclares`, `bahu`, `balco`, `balcon`, `balls`
+3. `bano`, `barab`, `basic`, `basins`, `bbballs`, `bbnn`
 4. `bebo`, `belzo`, `berlin001`, `blando`, `blendcircles`, `blobs`
 5. `blue`, `bluevel`, `bluurrr`, `bolapantone`, `bolaparticulas`, `bolaspeludas`
 6. `boludo`, `bord`, `bordis`, `botons`, `boxdepth`, `boxes`
@@ -32,8 +32,8 @@ Thumbnails of all 1032 algorithms, sorted by name. Each sheet is a 6-column grid
 2. `buibui002`, `buibui002b`, `buibui003`, `buiiin`, `burbujas`, `burbujas/burbujas_ani`
 3. `byes`, `cables`, `cactiflow`, `cactus`, `cactus2d`, `cafa`
 4. `candela`, `candy`, `candy/candy_motion`, `capas`, `capas/capasani`, `caramel`
-5. `caramelo`, `cardu`, `caretonga`, `caritas`, `caritas002`, `caritas003`
-6. `caritas2015`, `caritas2019`, `carnaza`, `carto001`, `carto002`, `carto003`
+5. `caramelo`, `cardu`, `caretonga`, `caritas`, `caritas003`, `caritas_frames`
+6. `caritas_mosaic`, `caritas_smileys`, `carnaza`, `carto001`, `carto002`, `carto003`
 
 ## carto004 – circles
 
@@ -41,7 +41,7 @@ Thumbnails of all 1032 algorithms, sorted by name. Each sheet is a 6-column grid
 
 1. `carto004`, `casca`, `cascada`, `casis`, `casitarbol`, `caustics`
 2. `cc`, `cccxnn`, `ccshd`, `ccss`, `cece`, `cells`
-3. `celular`, `celular2`, `celular2016`, `chanels`, `chea`, `chea02`
+3. `celular`, `celular_dense`, `celular_dots`, `chanels`, `chea`, `chea02`
 4. `chea03`, `chea04`, `chea05`, `chicos`, `chime`, `chinasseforms`
 5. `chinchin`, `chladni`, `cilindros`, `cintas`, `cintas/cintas_motion`, `cirbuil`
 6. `circir`, `circity`, `circity/circity_motion`, `circity2`, `circle_quad`, `circles`
@@ -174,7 +174,7 @@ Thumbnails of all 1032 algorithms, sorted by name. Each sheet is a 6-column grid
 1. `minimal`, `minimalcirculines`, `mmggmm`, `mmmta`, `mmxxmm`, `moire`
 2. `moisai`, `moje`, `moley`, `momito`, `momote`, `mondrian`
 3. `monta`, `montains`, `montains/montains_motion`, `montanon`, `monto`, `mosaic`
-4. `mosaic002`, `mosaic02`, `mosaic03`, `mosaic2019`, `moscas`, `mota`
+4. `mosaic03`, `mosaic_dots`, `mosaic_fans`, `mosaic_shards`, `moscas`, `mota`
 5. `mountain`, `mountain2`, `mountain2/mountain2_motion`, `mountain3`, `mountain4`, `mtn`
 6. `muerte`, `muritos`, `nabta`, `naif`, `naifselva`, `nana`
 
@@ -275,7 +275,7 @@ Thumbnails of all 1032 algorithms, sorted by name. Each sheet is a 6-column grid
 3. `shatree`, `sheldon`, `skys`, `sogri`, `sogrid`, `sogrido`
 4. `sogridor`, `sol`, `solebo`, `solele`, `soles`, `soles/soles_motion`
 5. `sorna`, `sorte`, `spacee`, `sphhhh`, `spiedo`, `spiral`
-6. `spiral/spiral_motion`, `spiral2`, `spiral2/spiral2_motion`, `spiral2017`, `spiralquads`, `spirit`
+6. `spiral/spiral_motion`, `spiral_square`, `spiral_twist`, `spiral_twist/spiral_twist_motion`, `spiralquads`, `spirit`
 
 ## stainedglass – tesse/tesse005
 
