@@ -18,7 +18,14 @@ The project has hardly been published and links have not circulated yet, so old 
 
 Before starting, the working tree holds uncommitted work (8 new `_motion` files, gallery sheets, smoke results). Commit it or leave it out first: one commit per step below.
 
-For every rename or move: `git mv`, `algorithmName`, `data/palettes/<folder>.ts` (file name and key), the `scripts/smoke-results.json` key, the `target` in `scripts/port-manifest.json`, `output/_smoke/<id>.png`, and references in `README.md`, `AGENTS.md`, `docs/plans/`, `settings.ts` (`git grep` the old id).
+For every rename or move, one script in the scratchpad does all of it, so nothing is left with an old id:
+- `git mv` of the folder or file, and `algorithmName` in it;
+- `data/palettes/<folder>.ts`: file name and key;
+- `scripts/smoke-results.json`: the key. The folder's path is part of the fingerprint, so `--changed` tests the renamed ids again. Such a test drops a `note` (kept only while the fingerprint matches; 9 notes today): the script keeps the notes of renamed ids aside and puts them back after the test when the failure they explain still happens;
+- `scripts/port-manifest.json`: the `target`;
+- `output/<folder>/`: the saved PNGs, tracked in git for some folders (`git mv`); `output/_smoke/<id>.png`: the thumbnail, ignored by git (plain `mv`);
+- references in `README.md`, `AGENTS.md`, `docs/plans/`, `settings.ts` and the other algorithms' comments: `git grep -w` the old id, then the folder name alone;
+- `docs/gallery/`: regenerated at the end (step 8), not edited by hand.
 
 ### 1. Remove the old-link compatibility
 - `helpers/loadAlgorithm.ts`: drop `OLD_MOTION_ID` and `canonicalAlgorithmId`, and their calls (`grep -rn canonicalAlgorithmId`).
@@ -82,5 +89,6 @@ Once steps 2 and 5 no longer need it (the porting is done: every `Generativos` s
 - `bun scripts/smoke.ts --changed` runs only on the renamed or moved ids (~80), because a folder's path is part of its fingerprint. No full run.
 - `/?algo=turing&seed=1` on `bun run dev` matches `output/_smoke/nu_turing.png` from before the rename. The explorer's search lists `turing` and no `nu_` id, and the motion toggle still pairs the stills with their `_motion` files.
 - `bun scripts/story.ts --algorithm turing` renders.
-- `git grep -n "nu_"` matches nothing outside the manifest and git history.
+- `git grep -n "nu_"` matches nothing outside the manifest and git history; the same `git grep -w` on a sample of old ids (`circulos/circulosdete`, `burbujas_ani`, `eyes/crt-screens`) finds nothing.
+- Every key of `scripts/smoke-results.json` is an existing id, and every renamed id has a fresh result.
 - After step 9, `git grep -n "processing/"` finds no local path (p5.js links aside), and `bun run check` passes without the clone.
