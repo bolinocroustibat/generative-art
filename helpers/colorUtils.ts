@@ -1,8 +1,8 @@
 import type p5 from "p5"
-import { algorithmPalettes, colorPalettes } from "../data/colorsPalettes.ts"
 import * as settings from "../settings.ts"
 import { getMoviePalette } from "./moviesPalettesApi"
 import { pageAlgorithm } from "./outputPath.ts"
+import { algorithmPalettes, colorPalettes } from "./palettes.ts"
 
 export const rgbToHex = (rgb: [number, number, number]): string => {
 	return `#${rgb
@@ -28,7 +28,7 @@ const configuredPalette = (): string | undefined => {
 	return value || undefined
 }
 
-// The palette of the algorithm on screen: data/palettes/<folder>.ts, under the variant's
+// The palette of the algorithm on screen: data/palettes/algorithms/<folder>.ts, under the variant's
 // file name for a variant, else under the folder name
 const algorithmPalette = (): string[] | undefined => {
 	const [folder, variant] = pageAlgorithm().split("/")

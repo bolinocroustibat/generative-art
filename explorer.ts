@@ -7,7 +7,6 @@
 // ?algorithm= is still read, so older links keep working.
 // A piece with a moving version (<stem>_motion.ts) gets a button that switches between the two.
 import { type AlgorithmEntry, algorithms } from "virtual:algorithms"
-import { colorPalettes } from "./data/colorsPalettes.ts"
 import { OWN_PALETTE } from "./helpers/colorUtils.ts"
 import { loadAlgorithm } from "./helpers/loadAlgorithm.ts"
 import {
@@ -15,6 +14,7 @@ import {
 	readPageSeed,
 	setNewArtworkHandler,
 } from "./helpers/pageSeed.ts"
+import { colorPalettes } from "./helpers/palettes.ts"
 
 const paletteNames = Object.keys(colorPalettes).sort((a, b) =>
 	a.toLowerCase().localeCompare(b.toLowerCase()),

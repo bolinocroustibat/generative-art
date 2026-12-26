@@ -18,7 +18,7 @@ It is not a porting gap: in the original ([`2018/Generativos/niponFLower/niponFL
   - `algorithms/niponflower/` — made later through the port manifest. `scripts/port-manifest.json`
     (entry `2018/Generativos/niponFLower`, target `niponflower`) notes: "The flower and
     petalo functions are never called in the original, so they are not ported." It has its palette
-    in `data/palettes/niponflower.ts`.
+    in `data/palettes/algorithms/niponflower.ts`.
   - `algorithms/nipponflower/` — an earlier hand port, added in `5f18465` (2025-05-12, "feat: add
     new algorithms", with 14 other algorithms) as `nippon-flower/`, renamed in `ee8519b`. It keeps
     the unused `flower()` / `petal()`, has no palette file of its own and isn't in the manifest.

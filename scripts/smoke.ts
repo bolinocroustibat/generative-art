@@ -2,7 +2,7 @@
 // Usage: bun scripts/smoke.ts <algorithm> [<algorithm> ...]
 //        bun scripts/smoke.ts --changed   (only algorithms new or changed since their last test)
 // Each result goes to scripts/smoke-results.json with the date and a fingerprint of the
-// algorithm's files (its folder and data/palettes/<folder>.ts) at test time.
+// algorithm's files (its folder and data/palettes/algorithms/<folder>.ts) at test time.
 // Thumbnails go to output/_smoke/<algorithm>.png.
 // Set SMOKE_URL to reuse a running dev server instead of starting one.
 // A sketch that draws over several frames sets canvas.dataset.done = "false" while drawing
@@ -70,7 +70,13 @@ const fingerprint = (id: string): string => {
 		.sort()
 		.map((f) => path.join(dir, f))
 		.filter((f) => statSync(f).isFile())
-	const palette = path.join(root, "data", "palettes", `${folder}.ts`)
+	const palette = path.join(
+		root,
+		"data",
+		"palettes",
+		"algorithms",
+		`${folder}.ts`,
+	)
 	if (existsSync(palette)) files.push(palette)
 	const hash = createHash("sha256")
 	for (const file of files) {
@@ -91,7 +97,7 @@ const commit = (() => {
 			.toString()
 			.trim()
 		const dirty = execSync(
-			"git status --porcelain -- algorithms data/palettes",
+			"git status --porcelain -- algorithms data/palettes/algorithms",
 			{
 				cwd: root,
 			},

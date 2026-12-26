@@ -1,5 +1,5 @@
 import p5 from "p5"
-import palettes from "../../data/palettes/sandsean.ts"
+import palettes from "../../data/palettes/algorithms/sandsean.ts"
 import {
 	getCanvasDimensions,
 	getColorPalette,
