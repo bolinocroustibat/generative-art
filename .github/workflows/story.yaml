@@ -5,11 +5,11 @@ name: Daily Instagram story
 # Needs the production environment (SSH_PRIVATE_KEY, SSH_HOST, SSH_USER, SERVER_PATH), the repository
 # variable SITE_URL, and the secrets IG_USER_ID and IG_ACCESS_TOKEN (a system user access token
 # from the Instagram API with Unified Login, which does not expire).
+# Started every day at 07:00 UTC by a systemd timer on the web host, through the workflow_dispatch
+# API (set up in the infrastructure repository): GitHub never ran this workflow's own schedule.
+# No schedule trigger here, so that GitHub starting to honour one cannot post a second story.
 
 on:
-  schedule:
-    # UTC, off the top of the hour: GitHub delays, and sometimes drops, runs due at minute 0.
-    - cron: "23 6 * * *"
   workflow_dispatch:
     inputs:
       algorithm:

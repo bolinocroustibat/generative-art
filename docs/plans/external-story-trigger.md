@@ -1,6 +1,13 @@
 # Trigger the daily story from the server
 
-Status: todo
+Status: in progress (trigger in place; waiting for its first run, 2026-12-28 at 07:00 UTC)
+
+## Where it stands
+
+- Done in the infrastructure repository instead of `ops/story-trigger/` here: the `websites` role deploys a trigger script (curl with retries, token from an encrypted vars file) and a systemd timer through its `systemd_timer` role, at `*-*-* 07:00:00 UTC`.
+- Done here: `schedule:` removed from `story.yaml`, header comment and `AGENTS.md` updated.
+- Not done: the guard against a second story on the same day (step 5, optional) and the failure alert (Later).
+- Left: check the first run (see Verification), then delete this plan.
 
 ## Context
 
