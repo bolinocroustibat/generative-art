@@ -271,7 +271,12 @@ const start = async (): Promise<void> => {
 		`Version ${__APP_VERSION__}`
 
 	// Keys typed in the panel don't reach the sketch: "s" saves, space regenerates
-	const panel = element("explorer-panel", HTMLElement)
+	const panel = element("explorer-panel", HTMLDetailsElement)
+	// Folded stays folded across reloads
+	panel.open = readStorage("explorer-open") !== "false"
+	panel.addEventListener("toggle", () => {
+		writeStorage("explorer-open", String(panel.open))
+	})
 	for (const type of ["keydown", "keyup", "keypress"]) {
 		panel.addEventListener(type, (event) => event.stopPropagation())
 	}
