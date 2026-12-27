@@ -6,6 +6,7 @@ Plans of work to do. This folder is the project's TODO list.
 |---|---|
 | [Upgrade p5 to 2.4](p5-2-4.md) | todo, waiting for p5 2.4.1 |
 | [Animated variants for more algorithms](animated-variants.md) | in progress: a look in a real browser and a few checks left |
+| [Trigger the daily story from the server](external-story-trigger.md) | todo |
 
 ## Convention
 
