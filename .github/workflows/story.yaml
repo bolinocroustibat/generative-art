@@ -65,6 +65,7 @@ jobs:
           echo "file=$(echo "$result" | jq -r .file)" >> "$GITHUB_OUTPUT"
           echo "name=$(echo "$result" | jq -r .date).jpg" >> "$GITHUB_OUTPUT"
           echo "algorithm=$(echo "$result" | jq -r .algorithm)" >> "$GITHUB_OUTPUT"
+          echo "number=$(echo "$result" | jq -r .number)" >> "$GITHUB_OUTPUT"
 
       - name: Keep the image as an artifact
         uses: actions/upload-artifact@v4
@@ -90,7 +91,7 @@ jobs:
       - name: Check that the image is public
         run: curl --fail --silent --show-error --head "${{ vars.SITE_URL }}/stories/${{ steps.render.outputs.name }}"
 
-      - name: Publish the story (${{ steps.render.outputs.algorithm }})
+      - name: "Publish story #${{ steps.render.outputs.number }} (${{ steps.render.outputs.algorithm }})"
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
