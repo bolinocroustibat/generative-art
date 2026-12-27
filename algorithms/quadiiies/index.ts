@@ -10,10 +10,24 @@ type Rgb = [number, number, number]
 // The original tried 10 000 000 random rects; trying stops once every cell is taken
 const ATTEMPTS = 10000000
 
+// The linear congruential generator of p5's random(), inlined: the attempts and the grain draw
+// tens of millions of numbers, and p.random() costs several times more per call
+const LCG_M = 4294967296
+const LCG_A = 1664525
+const LCG_C = 1013904223
+
 // A grid packed with non-overlapping rects, each filled with a finer grid of blended colors
 const sketch = (p: p5) => {
 	let seed: number
 	let rgbColors: Rgb[] = []
+	let state = 0
+	// Same sequence as p.random() after p.randomSeed(seed)
+	const rand = (): number => {
+		state = (LCG_A * state + LCG_C) % LCG_M
+		return state / LCG_M
+	}
+	const randRange = (min: number, max: number): number =>
+		rand() * (max - min) + min
 
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
@@ -29,13 +43,12 @@ const sketch = (p: p5) => {
 	}
 
 	const generate = (): void => {
-		p.randomSeed(seed)
-		p.noiseSeed(seed)
+		state = seed >>> 0
 		p.background(240)
 		noisee(5)
 
 		// The grid counts sub cells along the short side, and as many as fit along the long one
-		const sub = p.floor(p.random(3, 50))
+		const sub = Math.floor(randRange(3, 50))
 		const ss = p.min(p.width, p.height) / sub
 		const cols = p.ceil(p.width / ss)
 		const rows = p.ceil(p.height / ss)
@@ -61,30 +74,43 @@ const sketch = (p: p5) => {
 			return true
 		}
 
-		p.noStroke()
+		// Hundreds of thousands of cells: filled on the 2D context, without p5's per-call overhead
+		const ctx = p.drawingContext as CanvasRenderingContext2D
+		// A closed path, as p.rect() draws it: ctx.fillRect() antialiases the edges differently
+		const fillRect = (x: number, y: number, w: number, h: number): void => {
+			ctx.beginPath()
+			ctx.moveTo(x, y)
+			ctx.lineTo(x + w, y)
+			ctx.lineTo(x + w, y + h)
+			ctx.lineTo(x, y + h)
+			ctx.closePath()
+			ctx.fill()
+		}
 		for (let c = 0; c < ATTEMPTS && free > 0; c++) {
-			const x = p.floor(p.random(cols))
-			const y = p.floor(p.random(rows))
-			const w = p.floor(p.random(1, cols - x))
-			const h = p.floor(p.random(1, rows - y))
+			const x = Math.floor(rand() * cols)
+			const y = Math.floor(rand() * rows)
+			const w = Math.floor(randRange(1, cols - x))
+			const h = Math.floor(randRange(1, rows - y))
 			// random(1, 1) is 1: the last row and column still get 1-cell rects
-			const rw = p.max(1, w)
-			const rh = p.max(1, h)
+			const rw = Math.max(1, w)
+			const rh = Math.max(1, h)
 			if (!isFree(x, y, rw, rh)) continue
 
 			for (let j = y; j < y + rh; j++) {
 				for (let i = x; i < x + rw; i++) taken[j * cols + i] = 1
 			}
 			free -= rw * rh
-			p.fill(p.random(256), 40)
-			p.rect(ss * x, ss * y, rw * ss, rh * ss)
+			// p5 truncates color channels
+			const gray = Math.floor(rand() * 256)
+			ctx.fillStyle = `rgba(${gray}, ${gray}, ${gray}, ${40 / 255})`
+			fillRect(ss * x, ss * y, rw * ss, rh * ss)
 
-			const subb = p.floor(p.random(3, 10))
+			const subb = Math.floor(randRange(3, 10))
 			const sss = ss / subb
 			for (let j = 0; j < rh * subb; j++) {
 				for (let i = 0; i < rw * subb; i++) {
-					p.fill(getColor(p.random(4)))
-					p.rect(ss * x + i * sss, ss * y + j * sss, sss, sss)
+					ctx.fillStyle = getColor(rand() * 4)
+					fillRect(ss * x + i * sss, ss * y + j * sss, sss, sss)
 				}
 			}
 		}
@@ -98,7 +124,7 @@ const sketch = (p: p5) => {
 		p.loadPixels()
 		const px = p.pixels
 		for (let i = 0; i < px.length; i += 4) {
-			const bri = p.random(-v, v)
+			const bri = randRange(-v, v)
 			px[i] += bri
 			px[i + 1] += bri
 			px[i + 2] += bri
@@ -106,18 +132,14 @@ const sketch = (p: p5) => {
 		p.updatePixels()
 	}
 
-	// Palette color at a fractional position, blending neighbors
-	const getColor = (value: number): p5.Color => {
+	// Palette color at a fractional position, blending neighbors; channels truncated, as p5 does
+	const getColor = (value: number): string => {
 		const n = rgbColors.length
 		const v = value % n
 		const c1 = rgbColors[Math.floor(v) % n]
 		const c2 = rgbColors[Math.floor(v + 1) % n]
 		const t = v % 1
-		return p.color(
-			c1[0] + (c2[0] - c1[0]) * t,
-			c1[1] + (c2[1] - c1[1]) * t,
-			c1[2] + (c2[2] - c1[2]) * t,
-		)
+		return `rgb(${Math.floor(c1[0] + (c2[0] - c1[0]) * t)}, ${Math.floor(c1[1] + (c2[1] - c1[1]) * t)}, ${Math.floor(c1[2] + (c2[2] - c1[2]) * t)})`
 	}
 
 	p.keyPressed = setupKeyboardControls(p, {
