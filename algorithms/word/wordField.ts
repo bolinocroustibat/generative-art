@@ -3,6 +3,7 @@ import {
 	getCanvasDimensions,
 	getColorPalette,
 	getRandomWord,
+	inventWord,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 import { paletteToRgb, type Rgb } from "../../helpers/paletteGradient.ts"
@@ -42,23 +43,6 @@ const FONTS: [string, string][] = [
 	["bold", '"Courier New", Courier, monospace'],
 	["italic bold", 'Georgia, "Times New Roman", serif'],
 ]
-const ONSETS = [
-	"b",
-	"br",
-	"c",
-	"cl",
-	"d",
-	"f",
-	"fr",
-	"g",
-	"gl",
-	"h",
-	"j",
-	"k",
-].concat(["l", "m", "n", "p", "pl", "qu", "r", "s", "st", "t", "tr", "v", "z"])
-const VOWELS = ["a", "e", "i", "o", "u", "ai", "ou", "y"]
-const CODAS = ["", "", "", "n", "r", "s", "l", "x", "ng", "ck"]
-
 export const css = (c: Rgb, alpha = 1): string =>
 	`rgba(${c[0] | 0}, ${c[1] | 0}, ${c[2] | 0}, ${alpha})`
 
@@ -156,14 +140,6 @@ const distanceTo = (
 		for (let x = 0; x < w; x++) grid[y * w + x] = Math.sqrt(d[x])
 	}
 	return grid
-}
-
-const inventWord = (p: p5): string => {
-	const pick = (list: string[]): string => list[p.floor(p.random(list.length))]
-	let word = ""
-	const syllables = p.floor(p.random(2, 5))
-	for (let i = 0; i < syllables; i++) word += pick(ONSETS) + pick(VOWELS)
-	return word + pick(CODAS)
 }
 
 const randomCase = (p: p5, word: string): string => {

@@ -1,27 +1,20 @@
 import p5 from "p5"
 import {
 	getCanvasDimensions,
+	getRandomWord,
+	inventWord,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
-import songsSource from "./songs.json?raw"
 import tapaUrl from "./tapa.jpg?url"
 
-type Song = { name: string; lyric: string }
+const WORD_COUNT = 10
 
-const isSong = (value: unknown): value is Song =>
-	typeof value === "object" &&
-	value !== null &&
-	"lyric" in value &&
-	typeof value.lyric === "string"
-
-const parsed: unknown = JSON.parse(songsSource)
-const songs: Song[] = Array.isArray(parsed) ? parsed.filter(isSong) : []
-
-// Quadtree tiles tinted from The Piper at the Gates of Dawn cover, scattered lyric
-// words, small white arcs and grain
+// Quadtree tiles tinted from the colours of a cover image, invented words from the word
+// generator scattered over them, small white arcs and grain
 const sketch = (p: p5) => {
 	let seed: number
 	let tapa: p5.Image
+	let generation = 0
 
 	p.setup = async (): Promise<void> => {
 		const dimensions = getCanvasDimensions(p)
@@ -32,7 +25,7 @@ const sketch = (p: p5) => {
 		// Playfair Display is not bundled; a system serif stands in
 		p.textFont("Georgia")
 		seed = p.floor(p.random(999999))
-		generate()
+		void generate()
 	}
 
 	const tapaColor = (): p5.Color => {
@@ -43,7 +36,20 @@ const sketch = (p: p5) => {
 		return p.color(tapa.pixels[i], tapa.pixels[i + 1], tapa.pixels[i + 2])
 	}
 
-	const generate = (): void => {
+	// Fetches the words first, then draws; a newer call drops an older one's words
+	const generate = async (): Promise<void> => {
+		const current = ++generation
+		const canvas = p.drawingContext.canvas as HTMLCanvasElement
+		canvas.dataset.done = "false"
+		const fetched = await Promise.all(
+			Array.from({ length: WORD_COUNT }, () => getRandomWord("en")),
+		)
+		if (current !== generation) return
+		draw(fetched)
+		canvas.dataset.done = "true"
+	}
+
+	const draw = (fetched: (string | null)[]): void => {
 		p.randomSeed(seed)
 		p.noiseSeed(seed)
 		const u = p.max(p.width, p.height) / 960
@@ -78,22 +84,16 @@ const sketch = (p: p5) => {
 			p.rect(qx, qy, qs, qs)
 		}
 
-		const song = songs[p.floor(p.random(songs.length))]
-		const words = song ? song.lyric.split(" ") : []
-		if (words.length > 0) {
-			p.fill(250, 250)
-			ss *= 0.5
-			p.textAlign(p.CENTER, p.CENTER)
-			for (let i = 0; i < 10; i++) {
-				p.random(quads.length)
-				// Integer division as in the original
-				p.textSize(
-					Math.trunc(320 / Math.trunc(p.random(p.random(1, 5), 6))) * u,
-				)
-				const x = (ss / 8) * Math.trunc(p.random(-8, 8))
-				const y = (ss / 8) * Math.trunc(p.random(-8, 8))
-				p.text(words[p.floor(p.random(words.length))], x, y)
-			}
+		p.fill(250, 250)
+		ss *= 0.5
+		p.textAlign(p.CENTER, p.CENTER)
+		for (let i = 0; i < WORD_COUNT; i++) {
+			p.random(quads.length)
+			// Integer division keeps the sizes to a few steps
+			p.textSize(Math.trunc(320 / Math.trunc(p.random(p.random(1, 5), 6))) * u)
+			const x = (ss / 8) * Math.trunc(p.random(-8, 8))
+			const y = (ss / 8) * Math.trunc(p.random(-8, 8))
+			p.text(fetched[i] ?? inventWord(p), x, y)
 		}
 		p.pop()
 
@@ -125,7 +125,7 @@ const sketch = (p: p5) => {
 	p.keyPressed = setupKeyboardControls(p, {
 		generateFn: () => {
 			seed = p.floor(p.random(999999))
-			generate()
+			void generate()
 		},
 		algorithmName: "thepiper",
 	})

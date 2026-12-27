@@ -7127,9 +7127,9 @@
 			"year": "2016",
 			"piece": "ThePiper",
 			"target": "thepiper",
-			"tags": ["image:tapa.jpg", "font", "data-file"],
+			"tags": ["image:tapa.jpg", "font"],
 			"status": "ported",
-			"reason": "tapa.jpg and songs.json are copied. Playfair Display is not bundled, so Georgia stands in. Some songs have empty lyrics, as in the original."
+			"reason": "tapa.jpg is copied. The song lyrics of songs.json are replaced with invented words from the word generator. Playfair Display is not bundled, so Georgia stands in."
 		},
 		{
 			"source": "2016/Generativos/triangleRamp",

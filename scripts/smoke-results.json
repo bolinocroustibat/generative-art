@@ -5707,9 +5707,9 @@
 	},
 	"thepiper": {
 		"status": "ok",
-		"fingerprint": "0cd1ad3bfb7a",
-		"testedAt": "2026-12-25T10:20:30.984Z",
-		"commit": "7925ba7"
+		"fingerprint": "d549d49deee2",
+		"testedAt": "2026-12-27T09:10:24.807Z",
+		"commit": "2eb9117+uncommitted"
 	},
 	"tider": {
 		"status": "ok",
@@ -6181,51 +6181,51 @@
 	},
 	"word": {
 		"status": "ok",
-		"fingerprint": "b3c80498ceaa",
-		"testedAt": "2026-12-26T11:26:39.688Z",
-		"commit": "3b5a925+uncommitted"
+		"fingerprint": "da14581ff53a",
+		"testedAt": "2026-12-27T09:10:27.760Z",
+		"commit": "2eb9117+uncommitted"
 	},
 	"word/conformal": {
 		"status": "ok",
-		"fingerprint": "b3c80498ceaa",
-		"testedAt": "2026-12-26T11:26:42.564Z",
-		"commit": "3b5a925+uncommitted"
+		"fingerprint": "da14581ff53a",
+		"testedAt": "2026-12-27T09:10:53.312Z",
+		"commit": "2eb9117+uncommitted"
 	},
 	"word/erosion": {
 		"status": "ok",
-		"fingerprint": "b3c80498ceaa",
-		"testedAt": "2026-12-26T11:26:21.158Z",
-		"commit": "3b5a925+uncommitted"
+		"fingerprint": "da14581ff53a",
+		"testedAt": "2026-12-27T09:10:37.361Z",
+		"commit": "2eb9117+uncommitted"
 	},
 	"word/filaments": {
 		"status": "ok",
-		"fingerprint": "b3c80498ceaa",
-		"testedAt": "2026-12-26T11:26:24.063Z",
-		"commit": "3b5a925+uncommitted"
+		"fingerprint": "da14581ff53a",
+		"testedAt": "2026-12-27T09:10:40.379Z",
+		"commit": "2eb9117+uncommitted"
 	},
 	"word/growth": {
 		"status": "ok",
-		"fingerprint": "b3c80498ceaa",
-		"testedAt": "2026-12-26T11:26:36.800Z",
-		"commit": "3b5a925+uncommitted"
+		"fingerprint": "da14581ff53a",
+		"testedAt": "2026-12-27T09:10:50.149Z",
+		"commit": "2eb9117+uncommitted"
 	},
 	"word/halftone": {
 		"status": "ok",
-		"fingerprint": "b3c80498ceaa",
-		"testedAt": "2026-12-26T11:26:27.031Z",
-		"commit": "3b5a925+uncommitted"
+		"fingerprint": "da14581ff53a",
+		"testedAt": "2026-12-27T09:10:30.708Z",
+		"commit": "2eb9117+uncommitted"
 	},
 	"word/reaction": {
 		"status": "ok",
-		"fingerprint": "b3c80498ceaa",
-		"testedAt": "2026-12-26T11:26:18.072Z",
-		"commit": "3b5a925+uncommitted"
+		"fingerprint": "da14581ff53a",
+		"testedAt": "2026-12-27T09:10:34.210Z",
+		"commit": "2eb9117+uncommitted"
 	},
 	"word/warp": {
 		"status": "ok",
-		"fingerprint": "b3c80498ceaa",
-		"testedAt": "2026-12-26T11:26:29.904Z",
-		"commit": "3b5a925+uncommitted"
+		"fingerprint": "da14581ff53a",
+		"testedAt": "2026-12-27T09:10:43.636Z",
+		"commit": "2eb9117+uncommitted"
 	},
 	"zapping": {
 		"status": "ok",
