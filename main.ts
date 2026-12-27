@@ -1,5 +1,6 @@
 // Entry point of dev.html, the page settings.ts drives
 import { loadAlgorithm } from "./helpers/loadAlgorithm.ts"
+import { showLoadingDuringSetup } from "./helpers/loader.ts"
 import { installSeededRandom, readPageSeed } from "./helpers/pageSeed.ts"
 import { CURRENT_ALGORITHM } from "./settings.ts"
 
@@ -15,6 +16,7 @@ installSeededRandom(seed)
 
 console.log(`Loading algorithm: "${algorithm}" (seed ${seed})`)
 
+showLoadingDuringSetup()
 loadAlgorithm(algorithm)
 	.then(() => {
 		console.log(`Algorithm "${algorithm}" loaded successfully.`)

@@ -4844,8 +4844,8 @@
 	"quadiiies": {
 		"status": "ok",
 		"fingerprint": "50aba1dae963",
-		"testedAt": "2026-12-27T09:12:47.536Z",
-		"commit": "221f2dc+uncommitted"
+		"testedAt": "2026-12-27T09:22:30.233Z",
+		"commit": "b08e7d4"
 	},
 	"quadinquads": {
 		"status": "ok",
@@ -5228,8 +5228,8 @@
 	"sansiedad": {
 		"status": "ok",
 		"fingerprint": "7943ed02d184",
-		"testedAt": "2026-12-25T10:32:52.249Z",
-		"commit": "7925ba7"
+		"testedAt": "2026-12-27T09:13:00.253Z",
+		"commit": "221f2dc+uncommitted"
 	},
 	"saturnos": {
 		"status": "ok",
@@ -5401,9 +5401,9 @@
 	},
 	"spiral": {
 		"status": "ok",
-		"fingerprint": "820e6fc19ae1",
-		"testedAt": "2026-12-26T10:15:28.694Z",
-		"commit": "4df1390+uncommitted"
+		"fingerprint": "b2d8c875aff2",
+		"testedAt": "2026-12-27T09:22:36.694Z",
+		"commit": "b08e7d4"
 	},
 	"spiral_square": {
 		"status": "ok",
@@ -5708,8 +5708,8 @@
 	"thepiper": {
 		"status": "ok",
 		"fingerprint": "d549d49deee2",
-		"testedAt": "2026-12-27T09:10:24.807Z",
-		"commit": "2eb9117+uncommitted"
+		"testedAt": "2026-12-27T09:22:33.745Z",
+		"commit": "b08e7d4"
 	},
 	"tider": {
 		"status": "ok",

@@ -9,6 +9,7 @@
 import { type AlgorithmEntry, algorithms } from "virtual:algorithms"
 import { OWN_PALETTE } from "./helpers/colorUtils.ts"
 import { loadAlgorithm } from "./helpers/loadAlgorithm.ts"
+import { showLoadingDuringSetup } from "./helpers/loader.ts"
 import {
 	installSeededRandom,
 	readPageSeed,
@@ -286,6 +287,7 @@ const start = async (): Promise<void> => {
 
 	// The algorithm and the palette are picked: from here on, randomness follows the seed
 	installSeededRandom(seed)
+	showLoadingDuringSetup()
 	await loadAlgorithm(current.id)
 }
 
