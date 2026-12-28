@@ -1,6 +1,6 @@
 # Animated variants for more algorithms
 
-Status: in progress (batches 0 to 4 and the fixes done; a look in a real browser remains)
+Status: in progress (batches 0 to 4, the fixes and the look in a browser done; the "later" list remains, if wanted)
 
 ## Context
 
@@ -46,6 +46,7 @@ Start from a reference: `spiral/spiral_motion.ts` (2D, stored shapes), `circulos
 - **Batch 3**: arcos, arcss, discos, puntas, op, opop, taptap, gusanos, consta, patio, plasma, gricula, sand.
 - **Batch 4**: cubegrid (the camera turns inside the cube), citys (the city turns, the camera swings), cilindros (stripes slide along the cylinders), escaleritas (the stack sways), starmod (each lattice group turns), ttttt (tile heights wave, on the GPU), fieldop (the moiré flows, on the GPU), toalla (the cloth ripples; repasador, almost the same sketch, stays still), moire (the screens circle).
 - **Follow-ups**: opop draws its still parts once and its moving squares on a 2D layer (24 fps on some seeds before, 60 now); escaleritas sways and tilts instead of turning (its walls open to one side, so a full turn showed an empty screen at 4 s); starmod's groups turn once or twice per loop (all at a half turn at 4 s before); cintas' lights win the depth test through a polygon offset (they flickered as stripes). consta keeps 60 fps over seeds 1 to 6.
+- **Look in a browser**: the slow motions (circulosdentrocirculos, horizontes, tennis, neoncircles, consta, cilindros) are kept as they are: a slow motion is preferred. discos keeps its pulsing half rings, arcos its ripple.
 - **Loops**: candy, diags, gotas, enredaderas, circity and planetes now loop through `loopPhase`; circity and enredaderas also start on the still's picture (their random order differed). cintas' lights fade in from zero.
 
 ## Remaining
@@ -56,7 +57,6 @@ amoaluciana, cubenoises, circnoi, sheldon, spacee, violetica, telfi, popo, dricu
 
 ### Follow-ups on the existing variants
 
-- **Look in a real browser** at the variants whose motion measures small, and decide if it is enough: circulosdentrocirculos, horizontes (raise `LOOP_RADIUS` for more), tennis, neoncircles, consta, cilindros (only the stripes slide; the big plain cylinders stay still: kept as is for now); and two choices that differ from the first idea: arcos (a ripple through the radii on top of the rotation) and discos (half rings pulse instead of counter-rotating).
 - **p5 2.4**: linesspacerects, gricula, ttttt, fieldop and cilindros use p5 internals. Their checks are listed in `docs/plans/p5-2-4.md`.
 
 ## Not animated
