@@ -1,6 +1,10 @@
 import type p5 from "p5"
 import { reloadWithNewSeed } from "./pageSeed"
-import { isRecordingAnimation, recordAnimation } from "./recordAnimation"
+import {
+	isRecordingAnimation,
+	recordAnimation,
+	stepAnimation,
+} from "./recordAnimation"
 import { saveImage } from "./saveImage"
 
 // Sets up common keyboard controls for p5 sketches
@@ -26,6 +30,13 @@ export const setupKeyboardControls = (
 		saveFn = (p) => saveImage(p, algorithmName),
 		customHandlers = {},
 	} = config
+
+	// For scripts/story.ts, which records a moving version headless, frame by frame
+	Reflect.set(
+		window,
+		"__stepAnimation",
+		(onFrame: Parameters<typeof stepAnimation>[1]) => stepAnimation(p, onFrame),
+	)
 
 	return (): void => {
 		if (isRecordingAnimation()) return

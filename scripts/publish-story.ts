@@ -1,14 +1,15 @@
-// Publishes an image as an Instagram story through the Instagram API with Unified Login.
+// Publishes an image or a video as an Instagram story through the Instagram API with Unified Login.
 // Usage: bun scripts/publish-story.ts [--dry-run]
 // Environment: IG_USER_ID (the Instagram account id, from /me/assigned_instagram_accounts),
-// IG_ACCESS_TOKEN (a system user access token, which does not expire), and STORY_IMAGE_URL, a
-// public HTTPS URL of a JPEG: Instagram downloads the image itself.
+// IG_ACCESS_TOKEN (a system user access token, which does not expire), and STORY_MEDIA_URL, a
+// public HTTPS URL of a JPEG or an MP4: Instagram downloads the file itself.
 // --dry-run creates the media container and waits until it is ready, but does not publish it.
 // Prints the published media id.
 
 const API = "https://graph.facebook.com/v27.0"
 const POLL_MS = 5000
-const TIMEOUT_MS = 120_000
+// Instagram takes longer to process a video than an image
+const TIMEOUT_MS = 300_000
 
 const required = (name: string): string => {
 	const value = process.env[name]
@@ -21,7 +22,8 @@ const required = (name: string): string => {
 
 const userId = required("IG_USER_ID")
 const token = required("IG_ACCESS_TOKEN")
-const imageUrl = required("STORY_IMAGE_URL")
+const mediaUrl = required("STORY_MEDIA_URL")
+const isVideo = new URL(mediaUrl).pathname.endsWith(".mp4")
 const dryRun = process.argv.includes("--dry-run")
 
 const call = async (
@@ -42,7 +44,7 @@ const call = async (
 
 const container = await call("POST", `${userId}/media`, {
 	media_type: "STORIES",
-	image_url: imageUrl,
+	...(isVideo ? { video_url: mediaUrl } : { image_url: mediaUrl }),
 })
 const containerId = String(container.id)
 console.error(`Container ${containerId}`)
@@ -57,7 +59,9 @@ for (;;) {
 		throw new Error(`Container ${containerId}: ${status}`)
 	}
 	if (Date.now() > deadline) {
-		throw new Error(`Container ${containerId} still ${status} after 2 min`)
+		throw new Error(
+			`Container ${containerId} still ${status} after ${TIMEOUT_MS / 60_000} min`,
+		)
 	}
 	await new Promise((resolve) => setTimeout(resolve, POLL_MS))
 }

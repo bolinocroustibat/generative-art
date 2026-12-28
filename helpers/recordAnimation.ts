@@ -61,14 +61,9 @@ const writeAnimation = async (
 	const config = await supportedConfig(source.width, source.height)
 	if (!config) throw new EncodeUnsupported()
 
-	const wasLooping = sketch.isLooping()
-	await pauseSketch(sketch)
-	const clock = installClock(sketch)
 	let encoder: VideoEncoder | null = null
 	let output: Output | null = null
 	try {
-		if (isUserDraw(sketch)) throw new Error("The sketch was still drawing")
-
 		const target = new BufferTarget()
 		output = new Output({
 			format: new Mp4OutputFormat({ fastStart: "in-memory" }),
@@ -82,7 +77,7 @@ const writeAnimation = async (
 		// packets keep their order and a failure surfaces before finalize().
 		let packets: Promise<void> = Promise.resolve()
 		let encoderFailure: Error | null = null
-		encoder = new VideoEncoder({
+		const videoEncoder = new VideoEncoder({
 			output: (chunk, meta) => {
 				const packet = EncodedPacket.fromEncodedChunk(chunk)
 				packets = packets.then(() => track.add(packet, meta))
@@ -92,40 +87,65 @@ const writeAnimation = async (
 					error instanceof Error ? error : new Error(String(error))
 			},
 		})
-		encoder.configure(config)
+		encoder = videoEncoder
+		videoEncoder.configure(config)
 
-		for (let frameIndex = 0; frameIndex < FRAME_COUNT; frameIndex++) {
+		await stepAnimation(sketch, async (_canvas, frameIndex) => {
 			if (encoderFailure) throw encoderFailure
-			clock.seek(frameIndex)
-			await sketch.redraw()
-
 			const timestamp = timestampUs(frameIndex)
 			const frame = new VideoFrame(source.paint(), {
 				timestamp,
 				duration: timestampUs(frameIndex + 1) - timestamp,
 			})
 			try {
-				encoder.encode(frame, { keyFrame: frameIndex % RECORD_FPS === 0 })
+				videoEncoder.encode(frame, {
+					keyFrame: frameIndex % RECORD_FPS === 0,
+				})
 			} finally {
 				frame.close()
 			}
 
 			status.textContent = `Recording ${frameIndex + 1}/${FRAME_COUNT}`
-			if (encoder.encodeQueueSize > 2) await waitForDequeue(encoder)
+			if (videoEncoder.encodeQueueSize > 2) await waitForDequeue(videoEncoder)
 			if (frameIndex % 10 === 0) await nextFrame()
-		}
+		})
 
-		await encoder.flush()
+		await videoEncoder.flush()
 		if (encoderFailure) throw encoderFailure
 		await packets
 		await output.finalize()
 		if (!target.buffer) throw new Error("The video is empty")
 		downloadMp4(target.buffer, downloadName(sketch, algorithmName))
 	} finally {
-		clock.restore()
 		if (encoder && encoder.state !== "closed") encoder.close()
 		if (output && output.state !== "finalized")
 			await output.cancel().catch(() => {})
+	}
+}
+
+/**
+ * Steps the sketch through one loop, frame by frame, with millis() pinned to each frame's time,
+ * and hands each drawn canvas to onFrame. Used by the `v` recording, and by scripts/story.ts
+ * through window.__stepAnimation.
+ */
+export const stepAnimation = async (
+	sketch: p5,
+	onFrame: (canvas: HTMLCanvasElement, frameIndex: number) => Promise<void>,
+): Promise<void> => {
+	const canvas = readCanvas(sketch)
+	if (!canvas) throw new Error("Canvas is not ready")
+	const wasLooping = sketch.isLooping()
+	await pauseSketch(sketch)
+	const clock = installClock(sketch)
+	try {
+		if (isUserDraw(sketch)) throw new Error("The sketch was still drawing")
+		for (let frameIndex = 0; frameIndex < FRAME_COUNT; frameIndex++) {
+			clock.seek(frameIndex)
+			await sketch.redraw()
+			await onFrame(canvas, frameIndex)
+		}
+	} finally {
+		clock.restore()
 		if (wasLooping) sketch.loop()
 	}
 }

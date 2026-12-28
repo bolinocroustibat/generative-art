@@ -1,15 +1,26 @@
-// Renders the picture of the day for an Instagram story: a random algorithm, 1080 x 1920 JPEG,
-// with a band at the bottom ("Algorithm of the day #N" and the explorer's URL for it).
-// Usage: bun scripts/story.ts [--algorithm <id>] [--site <url>]
-// The site defaults to the SITE_URL environment variable. Prints a JSON line on stdout:
-// { "algorithm", "number", "date", "file" }.
-// Picks among the algorithms whose last smoke test passed (scripts/smoke-results.json), and tries
-// another one when a render fails, up to three times.
+// Renders the story of the day for Instagram: a random algorithm, 1080 x 1920, with a band at the
+// bottom ("Algorithm of the day #N" and the explorer's URL for it). When the algorithm has a moving
+// version, the story is an 8-second MP4 of it (H.264, through ffmpeg), else a JPEG of the still.
+// Usage: bun scripts/story.ts [--algorithm <id>] [--still] [--site <url>]
+// --algorithm takes a still (animated when it has a moving version) or a moving version's id;
+// --still keeps to a picture. The site defaults to the SITE_URL environment variable. Prints a
+// JSON line on stdout: { "algorithm", "number", "date", "file", "kind": "image" | "video" }.
+// Picks among the stills whose last smoke test passed (scripts/smoke-results.json), and tries
+// another one when a render fails, up to three times. A moving version that fails to record falls
+// back to its still's picture.
 
+import { spawn, spawnSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
-import { launchBrowser, renderAlgorithm, root, startServer } from "./render.ts"
+import type { Browser, Page } from "playwright"
+import {
+	CANVAS_WAIT_MS,
+	launchBrowser,
+	renderAlgorithm,
+	root,
+	startServer,
+} from "./render.ts"
 
 // Story #1 is the one posted on this day
 const START_DATE = "2026-12-25"
@@ -18,6 +29,12 @@ const ATTEMPTS = 3
 const VIEWPORT = { width: 540, height: 960 }
 const SCALE = 2
 const STORY = { width: 1080, height: 1920 }
+// A moving version is recorded at the story's size directly: most set a pixel density of 1
+const FPS = 30
+const FRAMES = 8 * FPS
+// Software WebGL is slow: a heavy moving version can take a few seconds a frame
+const VIDEO_TIMEOUT_MS = 20 * 60_000
+const MOTION_SUFFIX = "_motion"
 
 // TeX Gyre Heros (a free Helvetica clone, GUST Font License in scripts/fonts/), embedded so the
 // story looks the same on every machine
@@ -44,23 +61,46 @@ const number = Math.max(
 	Math.round((Date.parse(date) - Date.parse(START_DATE)) / 86_400_000) + 1,
 )
 
-const passing = (): string[] => {
+const passing = (): Set<string> => {
 	const results = JSON.parse(
 		readFileSync(path.join(root, "scripts", "smoke-results.json"), "utf8"),
 	) as Record<string, { status: string }>
-	return Object.entries(results)
-		.filter(([, record]) => record.status === "ok")
-		.map(([id]) => id)
+	return new Set(
+		Object.entries(results)
+			.filter(([, record]) => record.status === "ok")
+			.map(([id]) => id),
+	)
 }
 
+// "spiral" → "spiral/spiral_motion", "order/order3" → "order/order3_motion"
+const motionOf = (id: string): string => {
+	const [folder, file] = id.split("/")
+	return `${folder}/${file ?? folder}${MOTION_SUFFIX}`
+}
+
+const stillOnly = process.argv.includes("--still")
 const forced = option("--algorithm")
-const pool = passing()
+const ok = passing()
+// The moving versions are not drawn on their own: a still brings its moving version along
+const pool = [...ok].filter((id) => !id.endsWith(MOTION_SUFFIX))
 const candidates = forced
 	? [forced]
 	: Array.from(
 			{ length: ATTEMPTS },
 			() => pool[Math.floor(Math.random() * pool.length)] ?? "",
 		)
+
+// The story of a candidate: its moving version when it has one that passed its smoke test
+const plan = (id: string): { still: string; motion?: string } => {
+	if (id.endsWith(MOTION_SUFFIX)) {
+		const [folder, file = ""] = id.split("/")
+		const stem = file.slice(0, -MOTION_SUFFIX.length)
+		const still = stem === folder ? folder : `${folder}/${stem}`
+		return stillOnly ? { still } : { still, motion: id }
+	}
+	const motion = motionOf(id)
+	return !stillOnly && ok.has(motion) ? { still: id, motion } : { still: id }
+}
 
 const escapeHtml = (text: string): string =>
 	text
@@ -102,35 +142,189 @@ const storyHtml = (png: Buffer, algorithm: string): string => {
 </body></html>`
 }
 
+// The story page, around a first picture; setPicture swaps the picture for a video's next frame
+const openStory = async (png: Buffer, algorithm: string): Promise<Page> => {
+	const page = await browser.newPage({ viewport: STORY })
+	await page.setContent(storyHtml(png, algorithm), { waitUntil: "load" })
+	await page.evaluate(() => document.fonts.ready)
+	return page
+}
+
+const setPicture = (page: Page, png: Buffer): Promise<void> =>
+	page.evaluate(
+		async (src) => {
+			const images = [...document.querySelectorAll("img")]
+			for (const image of images) image.src = src
+			await Promise.all(images.map((image) => image.decode()))
+		},
+		`data:image/png;base64,${png.toString("base64")}`,
+	)
+
+const storyFile = async (extension: string): Promise<string> => {
+	const dir = path.join(root, "output", "_story")
+	await mkdir(dir, { recursive: true })
+	return path.join(dir, `${date}.${extension}`)
+}
+
+const imageStory = async (algorithm: string): Promise<string | null> => {
+	const render = await renderAlgorithm(
+		browser,
+		baseUrl,
+		algorithm,
+		VIEWPORT,
+		SCALE,
+	)
+	if (!render.ok) {
+		console.error(`FAIL  ${algorithm}: ${render.reason}`)
+		return null
+	}
+	const page = await openStory(render.png, algorithm)
+	const jpeg = await page.screenshot({ type: "jpeg", quality: 90 })
+	await page.close()
+	const file = await storyFile("jpg")
+	await writeFile(file, jpeg)
+	return file
+}
+
+// Steps the moving version through its loop with its clock pinned to each frame (as the `v`
+// recording does), lays each frame into the story page, and pipes the screenshots to ffmpeg
+const videoStory = async (
+	browser: Browser,
+	algorithm: string,
+): Promise<string> => {
+	if (spawnSync("ffmpeg", ["-version"]).status !== 0) {
+		throw new Error("ffmpeg is not installed")
+	}
+	const file = await storyFile("mp4")
+	const ffmpeg = spawn(
+		"ffmpeg",
+		[
+			"-y",
+			"-loglevel",
+			"error",
+			"-f",
+			"image2pipe",
+			"-framerate",
+			String(FPS),
+			"-c:v",
+			"mjpeg",
+			"-i",
+			"-",
+			"-c:v",
+			"libx264",
+			"-profile:v",
+			"high",
+			"-pix_fmt",
+			"yuv420p",
+			"-crf",
+			"18",
+			"-movflags",
+			"+faststart",
+			file,
+		],
+		{ stdio: ["pipe", "inherit", "inherit"] },
+	)
+	const encoded = new Promise<void>((resolve, reject) => {
+		ffmpeg.on("error", reject)
+		ffmpeg.on("close", (code) =>
+			code === 0 ? resolve() : reject(new Error(`ffmpeg exited with ${code}`)),
+		)
+	})
+	encoded.catch(() => {})
+	// A failure shows through `encoded`; without a listener, a closed pipe would crash the script
+	ffmpeg.stdin.on("error", () => {})
+
+	const sketch = await browser.newPage({ viewport: STORY })
+	const errors: string[] = []
+	sketch.on("pageerror", (error) => errors.push(error.message))
+	let story: Page | null = null
+	let frames = 0
+	try {
+		await sketch.goto(
+			`${baseUrl}dev.html?algorithm=${encodeURIComponent(algorithm)}`,
+		)
+		await sketch.locator("canvas").first().waitFor({ timeout: CANVAS_WAIT_MS })
+		await sketch.waitForFunction(
+			() =>
+				document.querySelector("canvas")?.dataset.done !== "false" &&
+				"__stepAnimation" in window,
+			undefined,
+			{ timeout: CANVAS_WAIT_MS },
+		)
+		await sketch.waitForTimeout(2500)
+
+		await sketch.exposeFunction(
+			"__storyFrame",
+			async (frameIndex: number, dataUrl: string) => {
+				const png = Buffer.from(dataUrl.split(",")[1] ?? "", "base64")
+				story ??= await openStory(png, algorithm)
+				await setPicture(story, png)
+				const jpeg = await story.screenshot({ type: "jpeg", quality: 92 })
+				if (!ffmpeg.stdin.write(jpeg)) {
+					await new Promise((resolve) => ffmpeg.stdin.once("drain", resolve))
+				}
+				frames = frameIndex + 1
+				if (frames % 30 === 0) console.error(`frame ${frames}/${FRAMES}`)
+			},
+		)
+		const recording = sketch.evaluate(async () => {
+			type Step = (
+				onFrame: (canvas: HTMLCanvasElement, index: number) => Promise<void>,
+			) => Promise<void>
+			type Send = (index: number, dataUrl: string) => Promise<void>
+			const step = Reflect.get(window, "__stepAnimation") as Step
+			const send = Reflect.get(window, "__storyFrame") as Send
+			await step((canvas, index) => send(index, canvas.toDataURL("image/png")))
+		})
+		let timer: ReturnType<typeof setTimeout> | undefined
+		const timeout = new Promise<never>((_, reject) => {
+			timer = setTimeout(
+				() => reject(new Error("recording timed out")),
+				VIDEO_TIMEOUT_MS,
+			)
+		})
+		try {
+			await Promise.race([recording, timeout])
+		} finally {
+			clearTimeout(timer)
+		}
+		if (errors.length > 0) throw new Error(errors.slice(0, 3).join(" | "))
+		if (frames !== FRAMES) throw new Error(`${frames} frames of ${FRAMES}`)
+		ffmpeg.stdin.end()
+		await encoded
+		return file
+	} catch (error) {
+		ffmpeg.kill()
+		throw error
+	} finally {
+		await sketch.close()
+		await (story as Page | null)?.close()
+	}
+}
+
 const { baseUrl, server } = await startServer()
 const browser = await launchBrowser()
-let output: { algorithm: string; file: string } | undefined
+let output:
+	| { algorithm: string; file: string; kind: "image" | "video" }
+	| undefined
 try {
-	for (const algorithm of candidates) {
-		const render = await renderAlgorithm(
-			browser,
-			baseUrl,
-			algorithm,
-			VIEWPORT,
-			SCALE,
-		)
-		if (!render.ok) {
-			console.error(`FAIL  ${algorithm}: ${render.reason}`)
-			continue
+	for (const candidate of candidates) {
+		const { still, motion } = plan(candidate)
+		if (motion) {
+			try {
+				const file = await videoStory(browser, motion)
+				output = { algorithm: motion, file, kind: "video" }
+				break
+			} catch (error) {
+				const message = error instanceof Error ? error.message : String(error)
+				console.error(`FAIL  ${motion}: ${message}; falling back to the still`)
+			}
 		}
-		const page = await browser.newPage({ viewport: STORY })
-		await page.setContent(storyHtml(render.png, algorithm), {
-			waitUntil: "load",
-		})
-		await page.evaluate(() => document.fonts.ready)
-		const jpeg = await page.screenshot({ type: "jpeg", quality: 90 })
-		await page.close()
-		const dir = path.join(root, "output", "_story")
-		await mkdir(dir, { recursive: true })
-		const file = path.join(dir, `${date}.jpg`)
-		await writeFile(file, jpeg)
-		output = { algorithm, file }
-		break
+		const file = await imageStory(still)
+		if (file) {
+			output = { algorithm: still, file, kind: "image" }
+			break
+		}
 	}
 } finally {
 	await browser.close()
