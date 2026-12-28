@@ -6,9 +6,7 @@ A collection of generative art algorithms implemented in TypeScript using [p5.js
 
 ## Algorithms
 
-Most of these algorithms are p5.js versions of [Manoloide](https://github.com/manoloide)'s Processing sketches, from his [AllSketchs](https://github.com/manoloide/AllSketchs) repository (see [Credits](#credits)).
-
-The others (`turing`, `truchet`, `word`…) are original pieces of this collection: some cross ideas from the ports, some try techniques the ports do not use.
+Many of these algorithms are p5.js versions of [Manoloide](https://github.com/manoloide)'s Processing sketches, from his [AllSketchs](https://github.com/manoloide/AllSketchs) repository (see [Credits](#credits)). Others are original pieces of this collection.
 
 Each algorithm creates its own kind of visual pattern or composition, and draws a new variation from a random seed every time it runs. Each one lives in its own folder under `algorithms/`, with an `index.ts` entry point. Some folders also hold variants as other files (`algorithms/paper/paper2.ts`).
 
@@ -22,7 +20,7 @@ You need [Bun](https://bun.sh/) and a modern web browser.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/generative-art.git
+   git clone https://github.com/bolinocroustibat/generative-art.git
    cd generative-art
    ```
 
@@ -95,7 +93,7 @@ export const CANVAS_HEIGHT = 960
 
 ### Color palettes
 
-Each algorithm draws with its own palette, from `data/palettes/<algorithm>.ts`. A variant uses the palette named after its file (`eyes2017/eyes001` uses `eyes001` in `data/palettes/eyes2017.ts`), or its algorithm's palette if it has none. An algorithm without a palette uses `default`, from `data/colorsPalettes.ts`.
+Each algorithm draws with its own palette, from `data/palettes/algorithms/<algorithm>.ts`. A variant uses the palette named after its file (`eyes2017/eyes001` uses `eyes001` in `data/palettes/algorithms/eyes2017.ts`), or its algorithm's palette if it has none. An algorithm without a palette uses `default`, from `data/palettes/misc.ts`.
 
 To use one palette everywhere on `dev.html`, set `COLOR_PALETTE` in `settings.ts`. It is commented out by default:
 
@@ -103,7 +101,7 @@ To use one palette everywhere on `dev.html`, set `COLOR_PALETTE` in `settings.ts
 // export const COLOR_PALETTE = "eyes2017/eyes001"
 ```
 
-It can name any palette: a hand-made one from `data/colorsPalettes.ts`, or any algorithm's palette by its id (`halftone`, or `word/halftone` for a variant's). A name that is not found locally is looked up in the movies palettes API (`MOVIES_PALETTES_API_URL` in `settings.ts`).
+It can name any palette: a shared one from `data/palettes/art.ts`, `films.ts` or `misc.ts`, or any algorithm's palette by its id (`halftone`, or `word/halftone` for a variant's). A name that is not found locally is looked up in the movies palettes API (`MOVIES_PALETTES_API_URL` in `settings.ts`).
 
 ## Writing an algorithm
 
@@ -111,9 +109,14 @@ It can name any palette: a hand-made one from `data/colorsPalettes.ts`, or any a
 generative-art/
 ├── algorithms/              # One folder per algorithm
 ├── data/
-│   ├── colorsPalettes.ts    # Hand-made color palettes
-│   └── palettes/            # Each algorithm's own palettes
-├── helpers/                 # Shared utility functions
+│   ├── images/              # Images some algorithms draw from
+│   ├── videos/              # Videos some algorithms draw from
+│   └── palettes/
+│       ├── algorithms/      # Each algorithm's own palettes, one file per folder
+│       ├── art.ts           # Shared palettes after painters and art movements
+│       ├── films.ts         # Shared palettes after films
+│       └── misc.ts          # Other shared palettes, `default` included
+├── helpers/                 # Code shared by several algorithms
 │   ├── boxRenderer.ts       # Batched WebGL boxes for very large counts
 │   ├── canvasDimensions.ts  # Canvas sizing utilities
 │   ├── colorUtils.ts        # Color manipulation utilities
@@ -122,19 +125,28 @@ generative-art/
 │   ├── index.ts             # Central export file for all helpers
 │   ├── keyboardControls.ts  # Keyboard interaction utilities
 │   ├── loadAlgorithm.ts     # Loads an algorithm by id, in dev and in the build
+│   ├── loopTime.ts          # Loop period of moving versions and length of the MP4
 │   ├── moviesPalettesApi.ts # Palettes from the movies palettes API
 │   ├── outputPath.ts        # File names for saved images and videos
+│   ├── pageSeed.ts          # The page's seed (?seed=), which seeds Math.random
+│   ├── palettes.ts          # Loads every palette from data/palettes/
 │   ├── processingShader.ts  # Processing texture shaders as p5 filters
 │   ├── recordAnimation.ts   # MP4 recording of an animation
 │   ├── saveImage.ts         # Image saving utilities
 │   ├── simplexNoise.ts      # Simplex noise matching toxiclibs
-│   └── webgl.ts             # Shader compiling and matrix utilities for raw WebGL
+│   ├── webgl.ts             # Shader compiling and matrix utilities for raw WebGL
+│   └── …                    # Shapes, textures and palettes shared by a few algorithms
+├── scripts/                 # Checks, smoke test, rendering and the daily story
+├── tools/                   # Python tools (gallery, color and still extraction)
+├── docs/                    # Gallery and plans
+├── public/                  # Icons and the social preview image
 ├── settings.ts              # Global settings (algorithm selection, canvas dimensions, palette)
 ├── main.ts                  # Entry point of dev.html: loads the algorithm chosen in settings.ts
 ├── dev.html                 # Page that shows the algorithm chosen in settings.ts
 ├── index.html               # The explorer: random algorithm and palette, with a panel
 ├── explorer.ts              # Entry point of the explorer
 ├── explorer.css             # Styles of the explorer's panel
+├── vite.config.mts          # Vite config: algorithm list, dev proxies, build
 ├── vite-env.d.ts            # Types of the values vite.config.mts provides (algorithm list, version)
 └── style.css                # Global styles
 ```

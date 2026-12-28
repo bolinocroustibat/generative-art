@@ -48,7 +48,7 @@ Processing sketches have a fixed size (often 960×960). Ports take the size from
 
 Replace `int colors[] = {#...}` with the active palette:
 
-- Write the sketch's palettes to `data/palettes/<piece>.ts`. The key is the target name: the active `int colors[]` goes under `<piece>`, and each commented-out `//int colors[]` goes under `<piece>_alt1`, `<piece>_alt2`, … in source order. A variant file `<piece>/<variant>.ts` uses the key `<variant>` in the same piece file.
+- Write the sketch's palettes to `data/palettes/algorithms/<piece>.ts`. The key is the target name: the active `int colors[]` goes under `<piece>`, and each commented-out `//int colors[]` goes under `<piece>_alt1`, `<piece>_alt2`, … in source order. A variant file `<piece>/<variant>.ts` uses the key `<variant>` in the same piece file.
 
   ```typescript
   export default {
@@ -57,7 +57,7 @@ Replace `int colors[] = {#...}` with the active palette:
   } satisfies Record<string, string[]>
   ```
 
-- Never edit `data/colorsPalettes.ts`: it merges `data/palettes/*.ts` on its own.
+- Do not register a new palette file anywhere: `helpers/palettes.ts` loads every file of `data/palettes/` on its own.
 - In the sketch, read colors from `getColorPalette()` in setup and pick with `getRandomColor(p, colors)` or `colors[i % colors.length]`. A palette may have fewer colors than the original: never index past its length.
 - A sketch that builds its colors in code (HSB, fixed `color(...)` values) keeps them and gets no palette file.
 
@@ -86,7 +86,7 @@ The helper renames `texture`, `texOffset`, `vertTexCoord` and `vertColor`. WebGL
 ## Checks
 
 ```bash
-bunx biome check --write algorithms/<piece> data/palettes/<piece>.ts
+bunx biome check --write algorithms/<piece> data/palettes/algorithms/<piece>.ts
 bunx tsc --noEmit -p .        # helpers/canvasDimensions.ts and helpers/saveImage.ts already have 2 errors; nothing else should fail
 bun scripts/smoke.ts <piece>   # headless render; thumbnail in output/_smoke/<piece>.png
 ```
