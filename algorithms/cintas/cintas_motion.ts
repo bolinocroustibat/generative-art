@@ -154,14 +154,18 @@ const sketch = (p: p5) => {
 			if (glow < 0.01) continue
 
 			p.fill(p.lerpColor(ribbon.color, p.color(255), 0.55 * glow))
+			// The lights cover their ribbon exactly: pulled toward the camera, they win the depth
+			// test over it without poking through the ribbons in front
+			gl.enable(gl.POLYGON_OFFSET_FILL)
+			gl.polygonOffset(-1, -4)
 			const offset =
 				(((shift * ribbon.direction) % LIGHT_GAP) + LIGHT_GAP) % LIGHT_GAP
 			for (let start = offset - LIGHT_GAP; start < count; start += LIGHT_GAP) {
 				const from = Math.max(0, start)
 				const to = Math.min(count, start + LIGHT_LENGTH)
-				if (to - from > 1)
-					strip(ribbon.points, from, to, -2, ribbon.thickness + 2)
+				if (to - from > 1) strip(ribbon.points, from, to, 0, ribbon.thickness)
 			}
+			gl.disable(gl.POLYGON_OFFSET_FILL)
 		}
 	}
 

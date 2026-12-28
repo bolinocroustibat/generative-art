@@ -53,11 +53,13 @@ type Group = {
 	ry: number
 	rz: number
 	geometry: p5.Geometry | null
+	// Whole turns per loop, signed
 	direction: number
 }
 
-// Moving version of starmod: the same lattices of cubes, each turning a whole turn per loop around
-// the line of sight, clockwise or counterclockwise, so the tunnel they form twists through itself.
+// Moving version of starmod: the same lattices of cubes, each turning one or two whole turns per
+// loop around the line of sight, clockwise or counterclockwise, so the tunnel they form twists
+// through itself. The mixed speeds keep the groups from all reaching a half turn together.
 // At time 0 it is the still's picture; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
@@ -92,6 +94,9 @@ const sketch = (p: p5) => {
 		// Motion only, after every draw of the still
 		for (const group of groups) {
 			group.direction = p.random(1) < 0.5 ? -1 : 1
+		}
+		for (const group of groups) {
+			group.direction *= p.random(1) < 0.5 ? 1 : 2
 		}
 	}
 

@@ -5,9 +5,14 @@ import {
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
-// Moving version of escaleritas: the same stack of striped V-shaped walls turns around the axis it
-// is stacked along, a full turn per loop, as if the camera circled it. Black and white only. At
-// time 0 it is the still's picture; it loops seamlessly.
+// How far the stack swings around its axis, and how far it tilts, in radians. The walls all open
+// to one side of the axis, so a full turn would show the empty side for half the loop.
+const SWING = 0.8
+const TILT = 0.1
+
+// Moving version of escaleritas: the same stack of striped V-shaped walls sways around the axis it
+// is stacked along while tilting, so the view traces an ellipse around its starting point. Black
+// and white only. At time 0 it is the still's picture; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let geometry: p5.Geometry | undefined
@@ -109,9 +114,9 @@ const sketch = (p: p5) => {
 		p.push()
 		p.translate(0, 0, 400 * (p.height / 960))
 		p.rotateX(-p.HALF_PI)
-		p.rotateX(tiltX)
+		p.rotateX(tiltX + TILT * (Math.cos(loop) - 1))
 		p.rotateY(tiltY)
-		p.rotateZ(direction * loop)
+		p.rotateZ(direction * SWING * Math.sin(loop))
 		p.noStroke()
 		p.model(geometry)
 		p.pop()
