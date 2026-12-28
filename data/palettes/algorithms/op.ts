@@ -1,6 +1,6 @@
 export default {
 	op: ["#E70012", "#D3A100", "#017160", "#00A0E9", "#072B45"],
-	op_012: [
+	op_12: [
 		"#FFFFFF",
 		"#011731",
 		"#A12677",
@@ -11,7 +11,7 @@ export default {
 		"#3DB98A",
 		"#16A5DF",
 	],
-	op_012_alt1: [
+	op_12_alt1: [
 		"#FE4D9F",
 		"#EE1C25",
 		"#2F3293",
@@ -20,8 +20,8 @@ export default {
 		"#BDCBD5",
 		"#FEFEFE",
 	],
-	op_012_alt2: ["#FFFFFF", "#02F602", "#0056E9"],
-	op_013: [
+	op_12_alt2: ["#FFFFFF", "#02F602", "#0056E9"],
+	op_13: [
 		"#FFFFFF",
 		"#011731",
 		"#A12677",
@@ -32,7 +32,7 @@ export default {
 		"#3DB98A",
 		"#16A5DF",
 	],
-	op_013_alt1: [
+	op_13_alt1: [
 		"#FE4D9F",
 		"#EE1C25",
 		"#2F3293",
@@ -41,5 +41,5 @@ export default {
 		"#BDCBD5",
 		"#FEFEFE",
 	],
-	op_013_alt2: ["#FFFFFF", "#02F602", "#0056E9"],
+	op_13_alt2: ["#FFFFFF", "#02F602", "#0056E9"],
 } satisfies Record<string, string[]>

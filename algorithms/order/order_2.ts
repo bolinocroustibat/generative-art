@@ -31,8 +31,30 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "order/order3",
+		algorithmName: "order/order_2",
 	})
+
+	// Custom trembling box function that creates a sketchy effect
+	const tremblingBox = (w: number, h: number, d: number, tremble = 0.05) => {
+		const trembleAmount = 1 + tremble
+
+		// Draw multiple boxes with slight variations
+		for (let i = 0; i < 3; i++) {
+			p.push()
+			// Apply random scaling for trembling effect
+			p.scale(
+				p.random(1 / trembleAmount, trembleAmount),
+				p.random(1 / trembleAmount, trembleAmount),
+				p.random(1 / trembleAmount, trembleAmount),
+			)
+			// Add slight rotation for more organic feel
+			p.rotateX(p.random(-tremble, tremble))
+			p.rotateY(p.random(-tremble, tremble))
+			p.rotateZ(p.random(-tremble, tremble))
+			p.box(w, h, d)
+			p.pop()
+		}
+	}
 
 	const generate = () => {
 		p.background(getRandomColor(p, colors))
@@ -85,65 +107,15 @@ const sketch = (p: p5) => {
 			rects.splice(ind, 1)
 		}
 
-		// Draw rectangles and cylinders
+		// Draw rectangles
 		for (let i = 0; i < rects.length; i++) {
 			const r = rects[i]
 
 			p.push()
 			p.translate(r.x, r.y)
 
-			const rnd = p.floor(p.random(4)) // 0 for cylinders, any other number for boxes
+			const rnd = p.floor(p.random(1))
 			if (rnd === 0) {
-				// Cylinder pattern
-				const sub = p.floor(p.random(3, 13))
-				const sss = r.z / sub
-				const hh = sss * p.random(0.1, 1.2) // Height range from 10% to 120% of subdivision size
-				const radius = sss * p.random(0.1, 0.4) // Radius range from 10% to 40% of subdivision size
-				const hor = p.random(1) < 0.5
-
-				for (let j = 0; j < sub; j++) {
-					const col = getRandomColor(p, colors)
-					p.push()
-
-					if (hor) {
-						p.push()
-						const hhh = hh * p.random(1)
-						p.translate((j + 0.5) * sss, r.z * 0.5, hhh * 0.5)
-						p.rotateX(p.HALF_PI) // Rotate to stand upright
-						p.noStroke()
-						p.fill(col)
-						p.cylinder(radius, hhh, 24)
-						p.pop()
-
-						p.push()
-						p.translate((j + 0.5) * sss, r.z * 0.5, hh * 0.5)
-						p.rotateX(p.HALF_PI) // Rotate to stand upright
-						p.stroke(col)
-						p.noFill()
-						p.cylinder(radius, hh, 24)
-						p.pop()
-					} else {
-						const hhh = hh * p.random(1)
-						p.push()
-						p.translate(r.z * 0.5, (j + 0.5) * sss, hhh * 0.5)
-						p.rotateX(p.HALF_PI) // Rotate to stand upright
-						p.noStroke()
-						p.fill(col)
-						p.cylinder(radius, hhh, 24)
-						p.pop()
-
-						p.push()
-						p.translate(r.z * 0.5, (j + 0.5) * sss, hh * 0.5)
-						p.rotateX(p.HALF_PI) // Rotate to stand upright
-						p.stroke(col)
-						p.noFill()
-						p.cylinder(radius, hh, 24)
-						p.pop()
-					}
-
-					p.pop()
-				}
-			} else {
 				const sub = p.floor(p.random(3, 13))
 				const sss = r.z / sub
 				const hh = sss * p.random(0.1, 2.5)
@@ -167,7 +139,8 @@ const sketch = (p: p5) => {
 						p.translate((j + 0.5) * sss, r.z * 0.5, hh * 0.5)
 						p.stroke(col)
 						p.noFill()
-						p.box(dd, r.z, hh)
+						// Use trembling box instead of regular box
+						tremblingBox(dd, r.z, hh)
 						p.pop()
 					} else {
 						const hhh = hh * p.random(1)
@@ -182,7 +155,8 @@ const sketch = (p: p5) => {
 						p.translate(r.z * 0.5, (j + 0.5) * sss, hh * 0.5)
 						p.stroke(col)
 						p.noFill()
-						p.box(r.z, dd, hh)
+						// Use trembling box instead of regular box
+						tremblingBox(r.z, dd, hh)
 						p.pop()
 					}
 

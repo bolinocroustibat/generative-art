@@ -4,7 +4,7 @@
 // algorithm it shows. The pattern is literal so that `vite build` sees and bundles every file.
 const modules = import.meta.glob("../algorithms/*/*.ts")
 
-// "paper" → algorithms/paper/index.ts, "paper/paper2" → algorithms/paper/paper2.ts
+// "paper" → algorithms/paper/index.ts, "paper/paper_2" → algorithms/paper/paper_2.ts
 const modulePath = (id: string): string => {
 	return id.includes("/")
 		? `../algorithms/${id}.ts`

@@ -887,7 +887,7 @@
 			"source": "2018/Generativos/Eyes/eyes_004",
 			"year": "2018",
 			"piece": "Eyes",
-			"target": "eyes/eyes_004",
+			"target": "eyes/eyes_4",
 			"tags": [],
 			"status": "ported",
 			"reason": "algorithms/eyes existed before the bulk port"
@@ -1018,7 +1018,7 @@
 			"source": "2018/Generativos/flowwers/flowwers_001",
 			"year": "2018",
 			"piece": "flowwers",
-			"target": "flowwers/flowwers_001",
+			"target": "flowwers/flowwers_1",
 			"tags": [],
 			"status": "ported",
 			"reason": "Keeps the original's double-offset leaf placement (translate(x,y), then draws at x,y). Drawn over several frames on a CPU-backed canvas."
@@ -1027,7 +1027,7 @@
 			"source": "2018/Generativos/flowwers/flowwers_002",
 			"year": "2018",
 			"piece": "flowwers",
-			"target": "flowwers/flowwers_002",
+			"target": "flowwers/flowwers_2",
 			"tags": [],
 			"status": "ported"
 		},
@@ -1053,7 +1053,7 @@
 			"source": "2018/Generativos/Forms/forms001",
 			"year": "2018",
 			"piece": "Forms",
-			"target": "forms/forms001",
+			"target": "forms/forms_1",
 			"tags": ["image:../forms.png"],
 			"status": "ported",
 			"reason": "Tiles come from a 4096x512 downscale of the two rows of forms.png the sketch uses (formsTiles.png). The 960 space is scaled to cover the canvas, so non-square canvases crop it."
@@ -1062,7 +1062,7 @@
 			"source": "2018/Generativos/Forms/forms002",
 			"year": "2018",
 			"piece": "Forms",
-			"target": "forms/forms002",
+			"target": "forms/forms_2",
 			"tags": ["image:../forms.png"],
 			"status": "skipped",
 			"reason": "Byte-identical duplicate of forms001."
@@ -1071,7 +1071,7 @@
 			"source": "2018/Generativos/Forms/forms002b",
 			"year": "2018",
 			"piece": "Forms",
-			"target": "forms/forms002b",
+			"target": "forms/forms_2b",
 			"tags": ["image:../forms.png"],
 			"status": "ported",
 			"reason": "The O(n^2) spacing check is replaced by an equivalent spatial grid."
@@ -1080,7 +1080,7 @@
 			"source": "2018/Generativos/Forms/forms002c",
 			"year": "2018",
 			"piece": "Forms",
-			"target": "forms/forms002c",
+			"target": "forms/forms_2c",
 			"tags": ["image:../forms.png"],
 			"status": "skipped",
 			"reason": "Work-in-progress test: the tile drawing is commented out, and all that remains is a grid of arcs under 1 px wide, bunched near one corner because of a reused variable. Nothing visible to port."
@@ -1089,7 +1089,7 @@
 			"source": "2018/Generativos/Forms/forms002d",
 			"year": "2018",
 			"piece": "Forms",
-			"target": "forms/forms002d",
+			"target": "forms/forms_2d",
 			"tags": ["image:../forms.png"],
 			"status": "ported"
 		},
@@ -1097,7 +1097,7 @@
 			"source": "2018/Generativos/Forms/forms003",
 			"year": "2018",
 			"piece": "Forms",
-			"target": "forms/forms003",
+			"target": "forms/forms_3",
 			"tags": ["image:../forms.png"],
 			"status": "ported",
 			"reason": "Uses WEBGL with GPU tint and progressive drawing (4000 shapes per frame, dataset.done), because tinting 50k shapes one by one on a 2D canvas timed out. Smoke passed on the second try after the WEBGL change."
@@ -1914,7 +1914,7 @@
 			"source": "2018/Generativos/noisub/noisub001",
 			"year": "2018",
 			"piece": "noisub",
-			"target": "noisub/noisub001",
+			"target": "noisub/noisub_1",
 			"tags": [],
 			"status": "ported",
 			"reason": "Square cells (5 across the short side) are tiled to cover the non-square canvas, so there are more starting cells than the original 25."
@@ -1923,7 +1923,7 @@
 			"source": "2018/Generativos/noisub/noisub002",
 			"year": "2018",
 			"piece": "noisub",
-			"target": "noisub/noisub002",
+			"target": "noisub/noisub_2",
 			"tags": [],
 			"status": "ported",
 			"reason": "Same code as noisub001, ported the same way: square cells tiled over the canvas."
@@ -1932,7 +1932,7 @@
 			"source": "2018/Generativos/noisub/noisub003",
 			"year": "2018",
 			"piece": "noisub",
-			"target": "noisub/noisub003",
+			"target": "noisub/noisub_3",
 			"tags": [],
 			"status": "ported",
 			"reason": "WEBGL canvas for the per-vertex gradients and shadows. A parent cell is removed by swapping it with the last cell instead of a splice, so the 1M-iteration loop stays fast. This keeps the same uniform random picks but not the same list order. Cells are tiled over the non-square canvas."
@@ -1941,7 +1941,7 @@
 			"source": "2018/Generativos/noisub/noisub004",
 			"year": "2018",
 			"piece": "noisub",
-			"target": "noisub/noisub004",
+			"target": "noisub/noisub_4",
 			"tags": [],
 			"status": "ported",
 			"reason": "Same code as noisub003, ported the same way: WEBGL gradients, swap-remove, cells tiled over the canvas."
@@ -2012,7 +2012,7 @@
 			"source": "2018/Generativos/OP/op_011",
 			"year": "2018",
 			"piece": "OP",
-			"target": "op/op_011",
+			"target": "op/op_11",
 			"tags": [],
 			"status": "ported",
 			"reason": "The circle size is the canvas diagonal, so it still fills a non-square canvas. A seed was added (the original reseeds nothing)."
@@ -2021,7 +2021,7 @@
 			"source": "2018/Generativos/OP/op_012",
 			"year": "2018",
 			"piece": "OP",
-			"target": "op/op_012",
+			"target": "op/op_12",
 			"tags": [],
 			"status": "ported"
 		},
@@ -2029,7 +2029,7 @@
 			"source": "2018/Generativos/OP/op_013",
 			"year": "2018",
 			"piece": "OP",
-			"target": "op/op_013",
+			"target": "op/op_13",
 			"tags": [],
 			"status": "ported",
 			"reason": "Cells stay square (rows = ceil(height / cell)) to keep the circles round on a non-square canvas."
@@ -2038,7 +2038,7 @@
 			"source": "2018/Generativos/OP/op_014",
 			"year": "2018",
 			"piece": "OP",
-			"target": "op/op_014",
+			"target": "op/op_14",
 			"tags": [],
 			"status": "ported",
 			"reason": "Rewritten on a P2D canvas: each square is a canvas linear gradient along one axis, which matches the original's P2D quads. The canvas is now opaque (every pixel alpha 255). The WEBGL vertex-color quads also produced flat opaque (67,67,67) cells, so fixing alpha alone was not enough. Unvisited cells now render pure black. A few cells still look evenly dim gray. By hand calculation (not measured), these are gradient cells darkened on their bright side by a neighbor's later shadow (about 50-68 gray), which the original draws the same way."
@@ -2047,7 +2047,7 @@
 			"source": "2018/Generativos/OP/op_015",
 			"year": "2018",
 			"piece": "OP",
-			"target": "op/op_015",
+			"target": "op/op_15",
 			"tags": [],
 			"status": "ported",
 			"reason": "Uses WEBGL for the vertex gradients. Each band is drawn as a TRIANGLE_STRIP (top edge black, bottom edge white) instead of one tessellated polygon."
@@ -2056,7 +2056,7 @@
 			"source": "2018/Generativos/OP/op_016",
 			"year": "2018",
 			"piece": "OP",
-			"target": "op/op_016",
+			"target": "op/op_16",
 			"tags": [],
 			"status": "ported",
 			"reason": "Rendered once in generate() instead of being redrawn every frame. Noise is now seeded."
@@ -5064,7 +5064,7 @@
 			"source": "2019/generativos/tesse/tesse001",
 			"year": "2019",
 			"piece": "tesse",
-			"target": "tesse/tesse001",
+			"target": "tesse/tesse_1",
 			"tags": [],
 			"status": "ported"
 		},
@@ -5072,7 +5072,7 @@
 			"source": "2019/generativos/tesse/tesse002",
 			"year": "2019",
 			"piece": "tesse",
-			"target": "tesse/tesse002",
+			"target": "tesse/tesse_2",
 			"tags": [],
 			"status": "ported"
 		},
@@ -5080,7 +5080,7 @@
 			"source": "2019/generativos/tesse/tesse003",
 			"year": "2019",
 			"piece": "tesse",
-			"target": "tesse/tesse003",
+			"target": "tesse/tesse_3",
 			"tags": [],
 			"status": "ported",
 			"reason": "first smoke run failed with 'Element is not attached to the DOM' under load; ok when rerun alone"
@@ -5089,7 +5089,7 @@
 			"source": "2019/generativos/tesse/tesse004",
 			"year": "2019",
 			"piece": "tesse",
-			"target": "tesse/tesse004",
+			"target": "tesse/tesse_4",
 			"tags": [],
 			"status": "ported"
 		},
@@ -5097,7 +5097,7 @@
 			"source": "2019/generativos/tesse/tesse005",
 			"year": "2019",
 			"piece": "tesse",
-			"target": "tesse/tesse005",
+			"target": "tesse/tesse_5",
 			"tags": [],
 			"status": "ported"
 		},
@@ -5105,7 +5105,7 @@
 			"source": "2019/generativos/tesse/tesse006",
 			"year": "2019",
 			"piece": "tesse",
-			"target": "tesse/tesse006",
+			"target": "tesse/tesse_6",
 			"tags": [],
 			"status": "ported",
 			"reason": "work-in-progress sketch kept as is: a vertical two-color gradient with small numbered corner markers (its grid and line drawing were commented out). Port draws the gradient with a canvas linear gradient"
@@ -6762,7 +6762,7 @@
 			"source": "2015/Generativos/Kaiovodo/kaiovodo00",
 			"year": "2015",
 			"piece": "Kaiovodo",
-			"target": "kaiovodo/kaiovodo00",
+			"target": "kaiovodo/kaiovodo_0",
 			"tags": ["lib:pdf"],
 			"status": "ported",
 			"reason": "The square print version with the white frame. Slow: about 2.5 min headless."
@@ -6806,7 +6806,7 @@
 			"source": "2015/Generativos/naves/naves00",
 			"year": "2015",
 			"piece": "naves",
-			"target": "naves/naves00",
+			"target": "naves/naves_0",
 			"tags": ["P3D"],
 			"status": "ported"
 		},

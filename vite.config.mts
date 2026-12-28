@@ -39,7 +39,7 @@ type AlgorithmEntry = {
 	counterpart?: string
 }
 
-// "spiral/spiral_motion" → "spiral", "order/order3_motion" → "order/order3": a variant file
+// "spiral/spiral_motion" → "spiral", "order/order_3_motion" → "order/order_3": a variant file
 // <stem>_motion.ts is the moving version of <stem>, the folder's index.ts when <stem> is the folder
 const MOTION_SUFFIX = "_motion"
 

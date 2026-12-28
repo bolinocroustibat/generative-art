@@ -25,39 +25,44 @@ const sketch = (p: p5) => {
 
 	const rcol = (): string => colors[p.floor(p.random(colors.length))]
 
-	// Stroke sizes are drawn for a 960 px canvas, scaled to the canvas
-	const unit = (): number => p.min(p.width, p.height) / 960
-
-	// Rows of bands bounded by a wavy line above and below, mirrored on alternate rows
+	// Slanted rows of tiles with wavy edges, shifted by a random offset
 	const generate = (): void => {
 		p.randomSeed(seed)
 		p.noiseSeed(seed)
+		p.resetMatrix()
 		p.background(rcol())
 
-		const sw = p.floor(p.random(8, 20))
+		const sw = p.floor(p.random(6, 16))
 		const ww = p.width / sw
-		const sh = p.floor(p.random(8, 20) * 2)
+		const sh = p.floor(p.random(6, 16) * 2)
 		const hh = p.height / sh
 
-		p.noiseDetail(2, 0.5)
-		const opts = { detMax: 0.2, ampMin: 0.6, ampMul: 2.2 }
-		const line1 = createLine(p, 0, 0, ww, 0, 120, opts)
-		createLine(p, 0, 0, ww, 0, 120, opts)
+		p.translate(p.random(-ww), p.random(-hh))
 
-		p.stroke(0, 10)
-		p.strokeWeight(unit())
+		p.noiseDetail(2, 0.5)
+		const opts = { detMax: 0.1, ampMin: 0.8, ampMul: 2.6 }
+		const line1 = createLine(p, 0, 0, ww, 0, 40, opts)
+		const line2 = createLine(p, 0, 0, ww, 0, 40, opts)
+
+		p.noStroke()
 		for (let j = -2; j < sh + 2; j++) {
 			for (let i = -2; i < sw + 2; i++) {
-				const x = (i + 0.5) * ww - ww * 0.5
-				const y = (j + 0.5) * hh - hh * 0.5
-				p.fill(getColor(Math.abs((i + j) % 4) + (j % 2)))
+				const x = i * ww
+				const y = j * hh
+				p.fill(getColor(Math.abs(((i + j) % 4) + Math.trunc(j / 2))))
+				let dx = ww * 0.2
 				p.beginShape()
 				if (j % 2 >= 1) {
+					vline(p, x, y, x + dx, y + hh, line2, false, true)
 					vline(p, x, y, x + ww, y, line1, false, false)
-					vline(p, x + ww, y + hh, x, y + hh, line1, true, false)
+					vline(p, x + ww, y, x + ww + dx, y + hh, line2, false, false)
+					vline(p, x + ww + dx, y + hh, x + dx, y + hh, line1, true, false)
 				} else {
-					vline(p, x + ww, y, x, y, line1, true, false)
+					dx *= -1
+					vline(p, x + ww - dx, y, x - dx, y, line1, true, false)
+					vline(p, x - dx, y, x, y + hh, line2, true, false)
 					vline(p, x, y + hh, x + ww, y + hh, line1, false, false)
+					vline(p, x + ww - dx, y, x + ww, y + hh, line2, true, true)
 				}
 				p.endShape()
 			}
@@ -69,7 +74,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "tesse/tesse003",
+		algorithmName: "tesse/tesse_4",
 	})
 }
 

@@ -8,7 +8,7 @@ A collection of generative art algorithms implemented in TypeScript using [p5.js
 
 Many of these algorithms are p5.js versions of [Manoloide](https://github.com/manoloide)'s Processing sketches, from his [AllSketchs](https://github.com/manoloide/AllSketchs) repository (see [Credits](#credits)). Others are original pieces of this collection.
 
-Each algorithm creates its own kind of visual pattern or composition, and draws a new variation from a random seed every time it runs. Each one lives in its own folder under `algorithms/`, with an `index.ts` entry point. Some folders also hold variants as other files (`algorithms/paper/paper2.ts`).
+Each algorithm creates its own kind of visual pattern or composition, and draws a new variation from a random seed every time it runs. Each one lives in its own folder under `algorithms/`, with an `index.ts` entry point. Some folders also hold variants as other files (`algorithms/paper/paper_2.ts`).
 
 [Browse all the algorithms in the gallery](docs/gallery/README.md). Each thumbnail is labeled with the name that runs it (see [Choosing an algorithm](#choosing-an-algorithm)).
 
@@ -47,7 +47,7 @@ You need [Bun](https://bun.sh/) and a modern web browser.
 
 ### Exploring
 
-The root page, `index.html`, is the explorer. Each load draws a random algorithm with a random palette and a random seed, and writes all three in the URL (`/?algo=paper/paper2&palette=bauhaus&seed=1234`): a URL draws the same picture again, so it can be shared or bookmarked. Changing the palette keeps the seed; changing the algorithm draws a new one. Its panel searches the algorithms and the palettes, draws either at random, or goes back to the algorithm's own palette (`?palette=own`). Algorithms with fixed colors take no palette.
+The root page, `index.html`, is the explorer. Each load draws a random algorithm with a random palette and a random seed, and writes all three in the URL (`/?algo=paper/paper_2&palette=bauhaus&seed=1234`): a URL draws the same picture again, so it can be shared or bookmarked. Changing the palette keeps the seed; changing the algorithm draws a new one. Its panel searches the algorithms and the palettes, draws either at random, or goes back to the algorithm's own palette (`?palette=own`). Algorithms with fixed colors take no palette.
 
 ### Choosing an algorithm
 
@@ -55,10 +55,10 @@ The root page, `index.html`, is the explorer. Each load draws a random algorithm
 
 ```typescript
 export const CURRENT_ALGORITHM = "paper"        // algorithms/paper/index.ts
-export const CURRENT_ALGORITHM = "paper/paper2" // algorithms/paper/paper2.ts
+export const CURRENT_ALGORITHM = "paper/paper_2" // algorithms/paper/paper_2.ts
 ```
 
-With the development server running, you can also add `?algorithm=<name>` to the URL (`http://localhost:5173/dev.html?algorithm=paper/paper2`). It takes precedence over the setting. `&seed=<number>` draws a given picture again; without it, the page draws a seed and writes it in the URL.
+With the development server running, you can also add `?algorithm=<name>` to the URL (`http://localhost:5173/dev.html?algorithm=paper/paper_2`). It takes precedence over the setting. `&seed=<number>` draws a given picture again; without it, the page draws a seed and writes it in the URL.
 
 A seed draws the same picture with the same version of the code. Animations that depend on time can drift from one load to the next.
 

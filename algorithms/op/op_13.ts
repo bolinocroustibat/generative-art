@@ -98,7 +98,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "op/op_013",
+		algorithmName: "op/op_13",
 	})
 }
 

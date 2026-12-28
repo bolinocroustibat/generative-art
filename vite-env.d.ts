@@ -6,7 +6,7 @@ declare const __APP_VERSION__: string
 // Served by the algorithms plugin
 declare module "virtual:algorithms" {
 	export type AlgorithmEntry = {
-		// "paper" for algorithms/paper/index.ts, "paper/paper2" for algorithms/paper/paper2.ts
+		// "paper" for algorithms/paper/index.ts, "paper/paper_2" for algorithms/paper/paper_2.ts
 		id: string
 		// false for a sketch with fixed colors: a palette changes nothing
 		usesPalette: boolean

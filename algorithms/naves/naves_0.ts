@@ -9,7 +9,7 @@ import {
 const BASE_H = 600
 const ARC_DETAIL = 32
 
-// naves00 (2015): translucent half-discs standing on a floor grid, turning slowly.
+// naves_0 (2015): translucent half-discs standing on a floor grid, turning slowly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -100,7 +100,7 @@ const sketch = (p: p5) => {
 
 	p.keyPressed = setupKeyboardControls(p, {
 		generateFn: generate,
-		algorithmName: "naves/naves00",
+		algorithmName: "naves/naves_0",
 	})
 }
 

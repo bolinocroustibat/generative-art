@@ -15,7 +15,7 @@ const parseSeed = (value: string | null): number | undefined => {
 	return seed < 2 ** 32 ? seed : undefined
 }
 
-// A slash is allowed in a query: "paper/paper2" reads better than "paper%2Fpaper2"
+// A slash is allowed in a query: "paper/paper_2" reads better than "paper%2Fpaper_2"
 const readableQuery = (params: URLSearchParams): string =>
 	`?${params.toString().replaceAll("%2F", "/")}`
 

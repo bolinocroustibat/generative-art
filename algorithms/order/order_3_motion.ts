@@ -21,7 +21,7 @@ type Slab = {
 	phase: number
 }
 
-// Moving version of order3: the same blocks, with solid heights that rise and fall once per loop
+// Moving version of order_3: the same blocks, with solid heights that rise and fall once per loop
 // and a slight sway of the view. At time 0 it is the still's picture; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
@@ -47,7 +47,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "order/order3_motion",
+		algorithmName: "order/order_3_motion",
 	})
 
 	const build = (): void => {

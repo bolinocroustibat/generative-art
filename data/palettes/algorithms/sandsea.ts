@@ -1,6 +1,5 @@
 export default {
 	sandsea: ["#000000", "#000000", "#000000"],
-	sandsea_mask: ["#FCF2C9", "#FFD79C", "#F98847"],
 	sandsea_alt1: [
 		"#E1E8E0",
 		"#F5CE4B",

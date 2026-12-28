@@ -4,7 +4,7 @@ import {
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
-// Kaiovodo (2015), shared by kaiovodo01 (index.ts) and kaiovodo00: a warped
+// Kaiovodo (2015), shared by kaiovodo01 (index.ts) and kaiovodo_0: a warped
 // triangular lattice buried under millions of short noise-oriented strokes, white
 // crosses spilling over the upper right half, and white blobs with an x in them.
 // Drawn over several frames; the counts follow the canvas area.
@@ -13,7 +13,7 @@ export type KaiovodoConfig = {
 	// Size of the Processing sketch
 	baseWidth: number
 	baseHeight: number
-	// kaiovodo00 masks the edges with a white frame
+	// kaiovodo_0 masks the edges with a white frame
 	frame: boolean
 	algorithmName: string
 }

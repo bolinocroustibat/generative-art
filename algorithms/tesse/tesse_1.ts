@@ -4,7 +4,7 @@ import {
 	getColorPalette,
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
-import { createLine, type Point } from "../../helpers/tesse.ts"
+import { createLine, type Point, paletteColor } from "../../helpers/tesse.ts"
 
 const sketch = (p: p5) => {
 	let seed: number
@@ -20,12 +20,12 @@ const sketch = (p: p5) => {
 		generate()
 	}
 
+	const getColor = (v?: number): p5.Color =>
+		paletteColor(p, colors, v ?? p.random(colors.length))
+
 	const rcol = (): string => colors[p.floor(p.random(colors.length))]
 
-	// Stroke sizes are drawn for a 960 px canvas, scaled to the canvas
-	const unit = (): number => p.min(p.width, p.height) / 960
-
-	// Checkerboard of light and white tiles with wobbly noise-walk edges
+	// Grid of tiles with wobbly noise-walk edges, colored by a noise field
 	const generate = (): void => {
 		p.randomSeed(seed)
 		p.noiseSeed(seed)
@@ -41,17 +41,21 @@ const sketch = (p: p5) => {
 
 		p.noiseDetail(2, 0.5)
 		const opts = { detMax: 0.2, ampMin: 0.2, ampMul: 10.2 }
-		const line1 = createLine(p, 0, 0, ww, 0, 80, opts)
-		const line2 = createLine(p, 0, 0, 0, hh, 80, opts)
+		const line1 = createLine(p, 0, 0, ww, 0, 50, opts)
+		const line2 = createLine(p, 0, 0, 0, hh, 50, opts)
 
-		p.stroke(0, 220)
-		p.strokeWeight(unit())
-		for (let j = -2; j < sh + 2; j++) {
-			for (let i = -2; i < sw + 2; i++) {
+		const desCol = p.random(1000)
+		const detCol = p.random(0.01)
+
+		p.noStroke()
+		for (let j = -1; j < sh + 1; j++) {
+			for (let i = -1; i < sw + 1; i++) {
 				const x = (i + 0.5) * ww
 				const y = (j + 0.5) * hh
-				p.fill(210 + ((i + 2 + (j + 2)) % 2) * 50)
+				p.fill(getColor(p.noise(desCol + x * detCol, desCol + y * detCol) * 8))
 				drawMosaic(x, y, ww, hh, line1, line2)
+				p.random(0.14)
+				p.random(colors.length)
 			}
 		}
 	}
@@ -82,7 +86,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "tesse/tesse002",
+		algorithmName: "tesse/tesse_1",
 	})
 }
 

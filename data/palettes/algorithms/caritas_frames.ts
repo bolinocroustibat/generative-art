@@ -1,6 +1,6 @@
 export default {
 	caritas_frames: ["#0E304E", "#EDE6E3", "#EFC3C3", "#EF512F", "#F3AB39"],
-	caritas2019_alt1: [
+	caritas_frames_alt1: [
 		"#121B4B",
 		"#028594",
 		"#016C40",
@@ -9,7 +9,7 @@ export default {
 		"#E55E7F",
 		"#F0D5CA",
 	],
-	caritas2019_alt2: [
+	caritas_frames_alt2: [
 		"#FFFFFF",
 		"#B0E7FF",
 		"#143585",
@@ -17,7 +17,7 @@ export default {
 		"#D08714",
 		"#F98FC0",
 	],
-	caritas2019_alt3: [
+	caritas_frames_alt3: [
 		"#77ABC1",
 		"#669977",
 		"#DD9931",
@@ -29,7 +29,7 @@ export default {
 		"#CC3211",
 		"#9D6A7F",
 	],
-	caritas2019_alt4: [
+	caritas_frames_alt4: [
 		"#043387",
 		"#0199DC",
 		"#BAD474",

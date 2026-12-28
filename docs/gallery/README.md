@@ -97,7 +97,7 @@ Thumbnails of all 1053 algorithms, sorted by name. Each sheet is a 6-column grid
 1. `duros`, `edificios`, `el_arlequin_y_la_zebra`, `el_arlequin_y_la_zebra/el_arlequin_y_la_zebra_motion`, `elbol`, `enfermita`
 2. `enredaderas`, `enredaderas/enredaderas_motion`, `erosion`, `escaleras`, `escaleritas`, `escaleritas/escaleritas_motion`
 3. `esferitas`, `espirales`, `espo`, `espodi`, `esquinas`, `estanco`
-4. `eyes`, `eyes/crt_screens`, `eyes/eyes_004`, `eyes/leaf`, `eyes/spiral`, `eyes2017`
+4. `eyes`, `eyes/crt_screens`, `eyes/eyes_4`, `eyes/leaf`, `eyes/spiral`, `eyes2017`
 5. `eyes2017/eyes001`, `eyes2017/eyes002`, `eyesgrid`, `fabri`, `fachada`, `fachada/fachada_motion`
 6. `fachada2`, `festin`, `fffrrr`, `ffttfftt`, `ffttfftt2`, `fibra`
 
@@ -108,9 +108,9 @@ Thumbnails of all 1053 algorithms, sorted by name. Each sheet is a 6-column grid
 1. `ficall`, `fieeee`, `fieldlines`, `fieldop`, `fieldop/fieldop_motion`, `fields`
 2. `fields2017`, `fil`, `finas`, `firezone`, `flat`, `flocksand`
 3. `floflo`, `flofloflo`, `floflores`, `flofloresb`, `florchi`, `florecitas`
-4. `floreros`, `flores`, `floripanos`, `flowers2019`, `flowwers`, `flowwers/flowwers_001`
-5. `flowwers/flowwers_002`, `flowwers2019`, `fluid`, `foam`, `forest`, `formitas`
-6. `forms`, `forms/forms001`, `forms/forms002b`, `forms/forms002d`, `forms/forms003`, `forms/forms_motion`
+4. `floreros`, `flores`, `floripanos`, `flowers2019`, `flowwers`, `flowwers/flowwers_1`
+5. `flowwers/flowwers_2`, `flowwers2019`, `fluid`, `foam`, `forest`, `formitas`
+6. `forms`, `forms/forms_1`, `forms/forms_2b`, `forms/forms_2d`, `forms/forms_3`, `forms/forms_motion`
 
 ## forms2 – gridandpoints
 
@@ -142,7 +142,7 @@ Thumbnails of all 1053 algorithms, sorted by name. Each sheet is a 6-column grid
 2. `hsbsdde`, `huevo`, `humo`, `humus`, `hyperbolic`, `ice_citys`
 3. `iidd`, `iii`, `iii/geometric`, `iii/radial`, `inside`, `insitu`
 4. `intercep`, `interseccirclesgrid`, `inthewordl`, `irtri`, `isogrid`, `iuuio`
-5. `japon`, `juice`, `kaiovodo`, `kaiovodo/kaiovodo00`, `kidmi`, `kidmito`
+5. `japon`, `juice`, `kaiovodo`, `kaiovodo/kaiovodo_0`, `kidmi`, `kidmito`
 6. `kleinian`, `knots`, `labial`, `labios`, `laditos`, `lains`
 
 ## lalalan – lissapack
@@ -185,29 +185,29 @@ Thumbnails of all 1053 algorithms, sorted by name. Each sheet is a 6-column grid
 1. `mountain2`, `mountain2/mountain2_motion`, `mountain3`, `mountain4`, `mtn`, `muerte`
 2. `muritos`, `nabta`, `naif`, `naifselva`, `nana`, `nanaba`
 3. `nando`, `nata`, `natalaba`, `natalata`, `natan`, `naves`
-4. `naves/naves00`, `navs`, `neja`, `neoncircles`, `neoncircles/neoncircles_motion`, `neonlights`
+4. `naves/naves_0`, `navs`, `neja`, `neoncircles`, `neoncircles/neoncircles_motion`, `neonlights`
 5. `neonlights2017`, `neonlights2017/neonlights2017_motion`, `neopla`, `neto`, `nipon`, `niponflower`
 6. `niponflower/haze`, `nodines`, `noi`, `noicir`, `noide`, `noiiiii`
 
-## noisecheto – order/order3_motion
+## noisecheto – order/order_3_motion
 
-![noisecheto to order/order3_motion](sheet-18.jpg)
+![noisecheto to order/order_3_motion](sheet-18.jpg)
 
-1. `noisecheto`, `noisegrads`, `noisegrids`, `noisub`, `noisub/noisub001`, `noisub/noisub002`
-2. `noisub/noisub003`, `noisub/noisub004`, `noisub002`, `nomames`, `nomate`, `nomaten`
+1. `noisecheto`, `noisegrads`, `noisegrids`, `noisub`, `noisub/noisub_1`, `noisub/noisub_2`
+2. `noisub/noisub_3`, `noisub/noisub_4`, `noisub002`, `nomames`, `nomate`, `nomaten`
 3. `nomaten/nomaten_motion`, `notdata`, `numbers`, `oilan`, `ojosss`, `oleone`
-4. `oleone/oleone_motion`, `onduwave`, `op`, `op/op_011`, `op/op_012`, `op/op_013`
-5. `op/op_014`, `op/op_015`, `op/op_016`, `op/op_motion`, `opena`, `opop`
-6. `opop/opop_motion`, `opop2020`, `order`, `order/order2`, `order/order3`, `order/order3_motion`
+4. `oleone/oleone_motion`, `onduwave`, `op`, `op/op_11`, `op/op_12`, `op/op_13`
+5. `op/op_14`, `op/op_15`, `op/op_16`, `op/op_motion`, `opena`, `opop`
+6. `opop/opop_motion`, `opop2020`, `order`, `order/order_2`, `order/order_3`, `order/order_3_motion`
 
-## order/order4 – patio/patio_motion
+## order/order_4 – patio/patio_motion
 
-![order/order4 to patio/patio_motion](sheet-19.jpg)
+![order/order_4 to patio/patio_motion](sheet-19.jpg)
 
-1. `order/order4`, `orderco`, `orderco03`, `ordercurve`, `ordercurveop`, `orderlines`
+1. `order/order_4`, `orderco`, `orderco03`, `ordercurve`, `ordercurveop`, `orderlines`
 2. `organico`, `oscoscosc`, `ositos`, `ostracity`, `ostracity/ostracity_motion`, `ostracity02`
 3. `ostras`, `packweb`, `pajaritos`, `palpal`, `palta`, `panaderos`
-4. `papa`, `papalon`, `papariri`, `papaspas`, `paper`, `paper/paper2`
+4. `papa`, `papalon`, `papariri`, `papaspas`, `paper`, `paper/paper_2`
 5. `paperhills`, `papota`, `paraisooscuro`, `parapara`, `particulasfanny`, `pastelines`
 6. `pastisales`, `patada`, `pathfinder`, `pathss`, `patio`, `patio/patio_motion`
 
@@ -294,7 +294,7 @@ Thumbnails of all 1053 algorithms, sorted by name. Each sheet is a 6-column grid
 
 1. `tata2020`, `tatado`, `tela`, `telab`, `telfi`, `telfi/telfi_motion`
 2. `temor`, `tennis`, `tennis/tennis_motion`, `tensorcity`, `terraincollage`, `tesse`
-3. `tesse/tesse001`, `tesse/tesse002`, `tesse/tesse003`, `tesse/tesse004`, `tesse/tesse005`, `tesse/tesse006`
+3. `tesse/tesse_1`, `tesse/tesse_2`, `tesse/tesse_3`, `tesse/tesse_4`, `tesse/tesse_5`, `tesse/tesse_6`
 4. `tetan`, `tetas`, `tevebe`, `texturaspencil`, `texturaspuntitos`, `thepaper`
 5. `thepiper`, `tider`, `tiger`, `tildo`, `tinas`, `tipitos`
 6. `titas`, `toalla`, `toalla/toalla_motion`, `tokioo`, `toner`, `torta`

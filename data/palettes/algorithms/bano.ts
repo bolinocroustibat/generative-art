@@ -1,6 +1,6 @@
 export default {
 	bano: ["#DFAB56", "#E5463E", "#366A51", "#2884BC"],
-	ba_o_alt1: [
+	bano_alt1: [
 		"#043387",
 		"#0199DC",
 		"#BAD474",
@@ -14,5 +14,5 @@ export default {
 		"#242527",
 		"#FCFCFA",
 	],
-	ba_o_alt2: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
+	bano_alt2: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
 } satisfies Record<string, string[]>

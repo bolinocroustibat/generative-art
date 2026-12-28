@@ -39,7 +39,7 @@ if (ids.length === 0 || ids.some((id) => !id.endsWith("_motion"))) {
 const outDir = path.join(root, "output", "_motion")
 mkdirSync(outDir, { recursive: true })
 
-// The still of a moving version: spiral/spiral_motion -> spiral, order/order3_motion -> order/order3
+// The still of a moving version: spiral/spiral_motion -> spiral, order/order_3_motion -> order/order_3
 const stillOf = (id: string): string => {
 	const [folder, file = ""] = id.split("/")
 	const stem = file.replace(/_motion$/, "")

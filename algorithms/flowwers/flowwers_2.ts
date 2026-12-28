@@ -218,7 +218,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "flowwers/flowwers_002",
+		algorithmName: "flowwers/flowwers_2",
 	})
 }
 

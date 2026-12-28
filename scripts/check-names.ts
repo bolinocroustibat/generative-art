@@ -1,6 +1,8 @@
 // Fails when an algorithm breaks the naming rules that pages and records rely on:
 // - folder names and entry file stems are snake_case: lowercase letters and digits, words
 //   joined by single underscores
+// - a numbered version is <folder>_<N> with no leading zero (tesse/tesse_2, forms/forms_2b),
+//   never <folder><digits> (tesse/tesse2) or a padded number (tesse/tesse_002)
 // - a moving version is <stem>_motion.ts, and its still (<stem>.ts, or index.ts when <stem> is
 //   the folder) exists, so the explorer can pair them; no folder holds an animation on its own
 //   (*_ani, *animados, *_animation, *video)
@@ -9,6 +11,9 @@
 //   rename that forgets the manifest fails
 // - an original piece (a folder that is no ported target's folder) does not take the name of a
 //   skipped sketch or the former name of a reworked one
+// - each palette file of data/palettes/algorithms is named after a folder, and each of its keys
+//   is the folder or a variant's file name, optionally with _alt<N>, or a name its folder's code
+//   reads (sandsean_mask), since getColorPalette() looks the palette up by those names
 // Prints the share of original pieces among the stills.
 // Usage: bun scripts/check-names.ts (part of bun run check)
 
@@ -53,6 +58,15 @@ for (const folder of readdirSync(algorithms, { withFileTypes: true })) {
 		if (!SNAKE_CASE.test(stem)) {
 			problems.push(`${id}: a file name is snake_case`)
 		}
+		const numbered = stem.match(new RegExp(`^${folder.name}_?(\\d+)`))
+		if (
+			numbered &&
+			!new RegExp(`^${folder.name}_(0|[1-9]\\d*)(?!\\d)`).test(stem)
+		) {
+			problems.push(
+				`${id}: a numbered version is ${folder.name}_<N>, with no leading zero`,
+			)
+		}
 		if (stem.endsWith(MOTION_SUFFIX)) {
 			const still = stem.slice(0, -MOTION_SUFFIX.length)
 			const stillFile = still === folder.name ? "index.ts" : `${still}.ts`
@@ -63,10 +77,44 @@ for (const folder of readdirSync(algorithms, { withFileTypes: true })) {
 			}
 		}
 
-		const name = text.match(/algorithmName:\s*["']([^"']+)["']/)?.[1]
+		const name = (text.match(/algorithmName:\s*["']([^"']+)["']/) ??
+			text.match(/ALGORITHM_NAME\s*=\s*["']([^"']+)["']/))?.[1]
 		if (name !== undefined && name !== id) {
 			problems.push(`${id}: algorithmName is "${name}"`)
 		}
+	}
+}
+
+const palettes = path.join(root, "data", "palettes", "algorithms")
+const PALETTE_KEY = /^\t["']?([\w-]+)["']?\s*:/gm
+// Folder names as listed, since existsSync ignores case on macOS (III.ts would match iii)
+const folders = new Set(readdirSync(algorithms))
+for (const file of readdirSync(palettes)) {
+	if (!file.endsWith(".ts")) continue
+	const folder = path.basename(file, ".ts")
+	const folderPath = path.join(algorithms, folder)
+	if (!folders.has(folder)) {
+		problems.push(
+			`data/palettes/algorithms/${file}: no algorithms/${folder} folder`,
+		)
+		continue
+	}
+	const sources = readdirSync(folderPath).filter((name) => name.endsWith(".ts"))
+	const stems = new Set([
+		folder,
+		...sources.map((name) => path.basename(name, ".ts")),
+	])
+	const code = sources
+		.map((name) => readFileSync(path.join(folderPath, name), "utf8"))
+		.join("\n")
+	const text = readFileSync(path.join(palettes, file), "utf8")
+	for (const [, key] of text.matchAll(PALETTE_KEY)) {
+		if (key === undefined) continue
+		if (stems.has(key.replace(/_alt\d+$/, ""))) continue
+		if (new RegExp(`\\b${key}\\b`).test(code)) continue
+		problems.push(
+			`data/palettes/algorithms/${file}: key "${key}" is no algorithm of ${folder}`,
+		)
 	}
 }
 

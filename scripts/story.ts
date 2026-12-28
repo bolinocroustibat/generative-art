@@ -72,7 +72,7 @@ const passing = (): Set<string> => {
 	)
 }
 
-// "spiral" → "spiral/spiral_motion", "order/order3" → "order/order3_motion"
+// "spiral" → "spiral/spiral_motion", "order/order_3" → "order/order_3_motion"
 const motionOf = (id: string): string => {
 	const [folder, file] = id.split("/")
 	return `${folder}/${file ?? folder}${MOTION_SUFFIX}`

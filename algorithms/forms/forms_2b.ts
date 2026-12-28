@@ -15,7 +15,7 @@ import {
 	type Tile,
 } from "./formsTiles.ts"
 
-// Overlapping squares, each filled with small rotated shapes in patches of noise.
+// Many small rotated shapes, thinned by a second noise field.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -34,47 +34,29 @@ const sketch = (p: p5) => {
 	const generate = (): void => {
 		p.randomSeed(seed)
 		p.noiseSeed(seed)
+		p.noiseDetail(4, 0.5)
 		p.background(0)
 		p.push()
 		fitSpace(p)
-		p.translate(SPACE * 0.5, SPACE * 0.5)
-		p.scale(0.84)
-		p.translate(-SPACE * 0.5, -SPACE * 0.5)
 
-		const rects: [number, number, number][] = [[0, 0, SPACE]]
-		for (const f of [0.4, 0.6, 0.2]) {
-			const ss = SPACE * f
-			rects.push([p.random(SPACE - ss), p.random(SPACE - ss), ss])
-		}
-		for (const [x, y, s] of rects) rectPaint(x, y, s, s)
-		p.pop()
-	}
-
-	const rectPaint = (x: number, y: number, w: number, h: number): void => {
-		p.noiseDetail(4, 0.5)
 		const des = p.random(10000)
-		const det = p.random(0.06, 0.012) * 1.8
+		const det = p.random(0.06, 0.012) * 0.8
 		const des2 = p.random(10000)
 		const det2 = p.random(0.06, 0.012) * 0.2
-		const des3 = p.random(10000)
-		const det3 = p.random(0.01, 0.012) * 0.04
-		p.random(10000)
-		p.random(0.06, 0.012)
-
-		const cc = p.int((w * h) / 26)
 		const points = new PointSet(0.01, 120)
-		for (let i = 0; i < cc; i++) {
-			const xx = x + p.random(w)
-			const yy = y + p.random(h * p.pow(p.random(0, 1), 0.9))
-			let md = p.noise(des2 + xx * det2, des2 + yy * det2) * 0.8 + 0.2
-			md *= p.pow(
-				p.constrain(p.noise(des3 + xx * det3, des3 + yy * det3) * 3 - 1, 0, 1),
-				1.8,
-			)
-			const s = 120 * p.noise(des + xx * det, des + yy * det) * md
-			points.add(xx, yy, s)
+		for (let i = 0; i < 30000; i++) {
+			const x = p.random(SPACE)
+			const y = p.random(SPACE * p.pow(p.random(0, 1), 0.8))
+			const md = p.noise(des2 + x * det2, des2 + y * det2) * 0.8 + 0.2
+			const s =
+				p.noise(des + x * det, des + y * det) *
+				120 *
+				p.map(y, 0, SPACE, 0.6, 1) *
+				md
+			points.add(x, y, s)
 		}
 
+		p.noiseDetail(2, 0.5)
 		const c = [0, 1, 2, 3].map(() =>
 			p.lerpColor(
 				rcol(p, colors),
@@ -89,6 +71,7 @@ const sketch = (p: p5) => {
 			const a = p.random(p.TWO_PI)
 			drawTile(p, tiles, index, col, 180, pt.x, pt.y, a, s * 0.4, s * 8)
 		}
+		p.pop()
 	}
 
 	p.keyPressed = setupKeyboardControls(p, {
@@ -96,7 +79,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			generate()
 		},
-		algorithmName: "forms/forms002d",
+		algorithmName: "forms/forms_2b",
 	})
 }
 

@@ -6,7 +6,7 @@
 // Current algorithm to display
 // Change this value to switch between algorithms
 // Format: "algorithm" or "algorithm/file"
-// Examples: "paper" (uses paper/index.ts) or "paper/paper2" (uses paper/paper2.ts)
+// Examples: "paper" (uses paper/index.ts) or "paper/paper_2" (uses paper/paper_2.ts)
 export const CURRENT_ALGORITHM = "oleone/oleone_motion"
 
 // Color palette to use everywhere, overriding each algorithm's own palette.

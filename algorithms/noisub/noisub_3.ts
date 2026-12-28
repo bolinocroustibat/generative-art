@@ -8,7 +8,7 @@ import {
 type Rect = { x: number; y: number; w: number; h: number }
 type Rgb = [number, number, number]
 
-const ALGORITHM_NAME = "noisub/noisub003"
+const ALGORITHM_NAME = "noisub/noisub_3"
 
 const sketch = (p: p5) => {
 	let seed: number

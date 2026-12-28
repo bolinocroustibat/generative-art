@@ -10,7 +10,7 @@ export default {
 		"#606B5A",
 		"#232D29",
 	],
-	flowwers_001: [
+	flowwers_1: [
 		"#DECFB4",
 		"#C0B394",
 		"#B0AA7C",
@@ -21,7 +21,7 @@ export default {
 		"#606B5A",
 		"#232D29",
 	],
-	flowwers_002: [
+	flowwers_2: [
 		"#DECFB4",
 		"#C0B394",
 		"#B0AA7C",

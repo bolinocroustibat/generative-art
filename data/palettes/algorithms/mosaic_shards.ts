@@ -1,6 +1,6 @@
 export default {
 	mosaic_shards: ["#DFAB56", "#E5463E", "#366A51", "#2884BC"],
-	mosaic002_alt1: [
+	mosaic_shards_alt1: [
 		"#043387",
 		"#0199DC",
 		"#BAD474",
@@ -14,5 +14,5 @@ export default {
 		"#242527",
 		"#FCFCFA",
 	],
-	mosaic002_alt2: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
+	mosaic_shards_alt2: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
 } satisfies Record<string, string[]>

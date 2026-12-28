@@ -8,7 +8,7 @@ export default {
 		"#522B0F",
 		"#197F81",
 	],
-	caritas002_alt1: [
+	caritas_mosaic_alt1: [
 		"#121B4B",
 		"#028594",
 		"#016C40",
@@ -17,7 +17,7 @@ export default {
 		"#E55E7F",
 		"#F0D5CA",
 	],
-	caritas002_alt2: [
+	caritas_mosaic_alt2: [
 		"#FFFFFF",
 		"#B0E7FF",
 		"#143585",
@@ -25,7 +25,7 @@ export default {
 		"#D08714",
 		"#F98FC0",
 	],
-	caritas002_alt3: [
+	caritas_mosaic_alt3: [
 		"#77ABC1",
 		"#669977",
 		"#DD9931",
@@ -37,7 +37,7 @@ export default {
 		"#CC3211",
 		"#9D6A7F",
 	],
-	caritas002_alt4: [
+	caritas_mosaic_alt4: [
 		"#043387",
 		"#0199DC",
 		"#BAD474",
@@ -51,8 +51,8 @@ export default {
 		"#242527",
 		"#FCFCFA",
 	],
-	caritas002_alt5: ["#0E304E", "#EDE6E3", "#EFC3C3", "#EF512F", "#F3AB39"],
-	caritas002_alt6: [
+	caritas_mosaic_alt5: ["#0E304E", "#EDE6E3", "#EFC3C3", "#EF512F", "#F3AB39"],
+	caritas_mosaic_alt6: [
 		"#616AAB",
 		"#F094BB",
 		"#FCC431",
