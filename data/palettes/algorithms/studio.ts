@@ -11,5 +11,4 @@ export default {
 		"#5FA25A",
 		"#5D8EB4",
 	],
-	studio_alt1: ["#45171D", "#F03861", "#FF847C", "#FECEA8"],
 } satisfies Record<string, string[]>

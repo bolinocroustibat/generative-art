@@ -256,7 +256,7 @@
 			"target": "cactus2d",
 			"tags": ["P3D"],
 			"status": "ported",
-			"reason": "Background from the palette; the cactus greens stay hardcoded. The unused `lalala` array is stored as cactus2d_alt1. The cactus count scales with aspect ratio. WEBGL per-vertex Gouraud fill."
+			"reason": "Background from the palette; the cactus greens stay hardcoded. The unused `lalala` array is kept among the alternative palettes of data/palettes/. The cactus count scales with aspect ratio. WEBGL per-vertex Gouraud fill."
 		},
 		{
 			"source": "2018/Generativos/candela",
@@ -5694,7 +5694,7 @@
 			"target": "palta",
 			"tags": [],
 			"status": "ported",
-			"reason": "Only back[] is drawn, so it is the palta key; the unused colors[] is palta_alt1."
+			"reason": "Only back[] is drawn, so it is the palta key; the unused colors[] is kept among the alternative palettes of data/palettes/."
 		},
 		{
 			"source": "2017/Generativos/pcb",
@@ -6118,7 +6118,7 @@
 			"target": "curvas",
 			"tags": [],
 			"status": "ported",
-			"reason": "The two commented palettes are kept as curvas_alt1 and curvas_alt2."
+			"reason": "The two commented palettes are kept among the alternative palettes of data/palettes/."
 		},
 		{
 			"source": "2014/Generativos/degradefeo",
@@ -6136,7 +6136,7 @@
 			"target": "discos",
 			"tags": [],
 			"status": "ported",
-			"reason": "The original's three palettes are kept as discos, discos_alt1 and discos_alt2."
+			"reason": "The original's first palette is discos; the other two are kept among the alternative palettes of data/palettes/."
 		},
 		{
 			"source": "2014/Generativos/edificios",

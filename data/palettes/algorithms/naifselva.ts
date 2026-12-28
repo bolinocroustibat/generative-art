@@ -15,5 +15,4 @@ export default {
 		"#001C77",
 		"#001C77",
 	],
-	naifselva_alt1: ["#45171D", "#F03861", "#FF847C", "#FECEA8"],
 } satisfies Record<string, string[]>

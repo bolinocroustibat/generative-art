@@ -9,6 +9,4 @@ export default {
 		"#ff7e38",
 		"#42b1ff",
 	],
-	// https://coolors.co/280f04-e2dcd0-bf1a2b-417f5c-6898c1
-	naif_alt1: ["#280f04", "#e2dcd0", "#bf1a2b", "#417f5c", "#6898c1"],
 } satisfies Record<string, string[]>

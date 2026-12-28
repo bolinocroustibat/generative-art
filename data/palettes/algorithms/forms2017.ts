@@ -12,12 +12,4 @@ export default {
 		"#EDAC34",
 		"#FF66A5",
 	],
-	forms2017_alt1: [
-		"#E84820",
-		"#538BFC",
-		"#FCFF6D",
-		"#00B285",
-		"#8BD7D2",
-		"#022ACE",
-	],
 } satisfies Record<string, string[]>

@@ -13,11 +13,7 @@ export default {
 		"#FF66A5",
 	],
 	forms_1: ["#FF3D20", "#FC9D43", "#3998C2", "#3E56A8", "#090D0E"],
-	forms_1_alt1: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
 	forms_2b: ["#FF3D20", "#FC9D43", "#3998C2", "#3E56A8", "#090D0E"],
-	forms_2b_alt1: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
 	forms_2d: ["#FF3D20", "#FC9D43", "#3998C2", "#3E56A8", "#090D0E"],
-	forms_2d_alt1: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
 	forms_3: ["#FF3D20", "#FC9D43", "#3998C2", "#3E56A8", "#090D0E"],
-	forms_3_alt1: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
 } satisfies Record<string, string[]>

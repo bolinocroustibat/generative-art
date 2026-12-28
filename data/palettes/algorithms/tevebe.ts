@@ -9,5 +9,4 @@ export default {
 		"#FFFFFF",
 		"#412A50",
 	],
-	tevebe_alt1: ["#45171D", "#F03861", "#FF847C", "#FECEA8"],
 } satisfies Record<string, string[]>

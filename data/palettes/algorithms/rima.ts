@@ -13,17 +13,4 @@ export default {
 		"#242527",
 		"#FCFCFA",
 	],
-	rima_alt1: ["#DFAB56", "#E5463E", "#366A51", "#2884BC"],
-	rima_alt2: [
-		"#DEE2E3",
-		"#E7BD07",
-		"#DEE2E3",
-		"#4FAEE6",
-		"#0A142B",
-		"#19645D",
-		"#D07EBA",
-		"#DE5621",
-	],
-	rima_alt3: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
-	rima_alt4: ["#000000", "#FFFFFF"],
 } satisfies Record<string, string[]>

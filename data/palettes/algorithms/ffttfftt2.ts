@@ -11,5 +11,4 @@ export default {
 		"#E2D874",
 		"#DEC93E",
 	],
-	ffttfftt2_alt1: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
 } satisfies Record<string, string[]>

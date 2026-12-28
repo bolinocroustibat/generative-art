@@ -8,13 +8,4 @@ export default {
 		"#041A1B",
 		"#F7EFF4",
 	],
-	grids2017_alt1: [
-		"#FFB5CE",
-		"#3DCEB4",
-		"#DB9F51",
-		"#AA8F66",
-		"#AA363C",
-		"#000000",
-		"#FFFFFF",
-	],
 } satisfies Record<string, string[]>

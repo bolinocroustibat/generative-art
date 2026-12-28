@@ -10,5 +10,4 @@ export default {
 		"#DED9A2",
 		"#DFE4CC",
 	],
-	solebo_alt1: ["#100D93", "#DF390C"],
 } satisfies Record<string, string[]>

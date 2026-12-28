@@ -8,5 +8,4 @@ export default {
 		"#FFFFFF",
 		"#000000",
 	],
-	labial_alt1: ["#FFFFFF", "#000000"],
 } satisfies Record<string, string[]>

@@ -12,8 +12,9 @@
 // - an original piece (a folder that is no ported target's folder) does not take the name of a
 //   skipped sketch or the former name of a reworked one
 // - each palette file of data/palettes/algorithms is named after a folder, and each of its keys
-//   is the folder or a variant's file name, optionally with _alt<N>, or a name its folder's code
-//   reads (sandsean_mask), since getColorPalette() looks the palette up by those names
+//   is the folder or a variant's file name, or a name its folder's code reads (sandsean_mask),
+//   since getColorPalette() looks the palette up by those names; alternative palettes go to
+//   data/palettes/alternatives.ts, once each
 // Prints the share of original pieces among the stills.
 // Usage: bun scripts/check-names.ts (part of bun run check)
 
@@ -110,7 +111,7 @@ for (const file of readdirSync(palettes)) {
 	const text = readFileSync(path.join(palettes, file), "utf8")
 	for (const [, key] of text.matchAll(PALETTE_KEY)) {
 		if (key === undefined) continue
-		if (stems.has(key.replace(/_alt\d+$/, ""))) continue
+		if (stems.has(key)) continue
 		if (new RegExp(`\\b${key}\\b`).test(code)) continue
 		problems.push(
 			`data/palettes/algorithms/${file}: key "${key}" is no algorithm of ${folder}`,

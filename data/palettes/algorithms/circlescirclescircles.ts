@@ -6,5 +6,4 @@ export default {
 		"#A14FBE",
 		"#1D43B8",
 	],
-	circlescirclescircles_alt1: ["#45171D", "#F03861", "#FF847C", "#FECEA8"],
 } satisfies Record<string, string[]>

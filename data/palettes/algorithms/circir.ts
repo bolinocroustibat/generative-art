@@ -12,5 +12,4 @@ export default {
 		"#3CBA6E",
 		"#E2816F",
 	],
-	circir_alt1: ["#DF2601", "#7A04C4", "#1DCCBB", "#F4F4F4", "#FFD71D"],
 } satisfies Record<string, string[]>

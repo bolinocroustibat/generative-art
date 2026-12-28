@@ -48,12 +48,11 @@ Processing sketches have a fixed size (often 960×960). Ports take the size from
 
 Replace `int colors[] = {#...}` with the active palette:
 
-- Write the sketch's palettes to `data/palettes/algorithms/<piece>.ts`. The key is the target name: the active `int colors[]` goes under `<piece>`, and each commented-out `//int colors[]` goes under `<piece>_alt1`, `<piece>_alt2`, … in source order. A variant file `<piece>/<variant>.ts` uses the key `<variant>` in the same piece file.
+- Write the sketch's palettes to `data/palettes/algorithms/<piece>.ts`. The key is the target name: the active `int colors[]` goes under `<piece>`. A variant file `<piece>/<variant>.ts` uses the key `<variant>` in the same piece file. Each commented-out `//int colors[]` goes to `data/palettes/alternatives.ts` as the next `alt_<N>`, unless an identical palette is already in `data/palettes/` (`bun run check` refuses `<piece>_alt<N>` keys).
 
   ```typescript
   export default {
   	piece: ["#043387", "#0199DC"],
-  	piece_alt1: ["#687FA1", "#AFE0CD"],
   } satisfies Record<string, string[]>
   ```
 

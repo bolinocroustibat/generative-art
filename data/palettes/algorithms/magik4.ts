@@ -13,5 +13,4 @@ export default {
 		"#242527",
 		"#FCFCFA",
 	],
-	magik4_alt1: ["#687FA1", "#AFE0CD", "#FDECB4", "#F63A49", "#FE8141"],
 } satisfies Record<string, string[]>
