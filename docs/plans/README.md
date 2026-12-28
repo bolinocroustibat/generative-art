@@ -5,7 +5,6 @@ Plans of work to do. This folder is the project's TODO list.
 | Plan | Status |
 |---|---|
 | [Upgrade p5 to 2.4](p5-2-4.md) | todo, waiting for p5 2.4.1 |
-| [Animated variants for more algorithms](animated-variants.md) | in progress: the "later" list left, if wanted |
 | [Report the daily story's result to Gatus](story-gatus-check.md) | todo |
 
 ## Convention

@@ -7,12 +7,12 @@ import {
 } from "../../helpers/index.ts"
 import postSource from "./post.frag?raw"
 
-// Processing sketch was 800 x 800
+// Sizes are set in an 800 x 800 space, scaled to fit the canvas
 const BASE = 800
 
 // A grainy two-color gradient with concentric black and white rings and small checkered
 // tiles snapped to a grid, mirrored left to right, through a slight chromatic aberration,
-// scanline and vignette pass. Colors are random RGB, as in the original.
+// scanline and vignette pass. Colors are random RGB.
 const sketch = (p: p5) => {
 	let seed: number
 	let post: p5.Shader
@@ -103,7 +103,8 @@ const sketch = (p: p5) => {
 
 		applyProcessingFilter(p, post, {
 			iResolution: [p.width, p.height],
-			iGlobalTime: p.millis() / 1000,
+			// A fixed time, so a seed always gives the same scanlines
+			iGlobalTime: 0,
 		})
 	}
 
