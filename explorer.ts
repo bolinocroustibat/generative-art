@@ -37,6 +37,8 @@ const randomPalette = (exclude?: string): string | undefined =>
 // The name the panel shows for OWN_PALETTE ("own" stays in the URL)
 const OWN_PALETTE_LABEL = "Original colors"
 
+const SOURCE_URL = "https://github.com/bolinocroustibat/generative-art"
+
 const paletteLabel = (name: string): string =>
 	name === OWN_PALETTE ? OWN_PALETTE_LABEL : name
 
@@ -268,8 +270,13 @@ const start = async (): Promise<void> => {
 		navigate(current.id, name, seed)
 	})
 
-	element("explorer-version", HTMLElement).textContent =
-		`Version ${__APP_VERSION__}`
+	const versionLink = document.createElement("a")
+	versionLink.href = SOURCE_URL
+	versionLink.target = "_blank"
+	versionLink.rel = "noopener"
+	versionLink.title = "Source code"
+	versionLink.textContent = `Version ${__APP_VERSION__}`
+	element("explorer-version", HTMLElement).replaceChildren(versionLink)
 
 	// Keys typed in the panel don't reach the sketch: "s" saves, space regenerates
 	const panel = element("explorer-panel", HTMLDetailsElement)

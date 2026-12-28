@@ -112,6 +112,15 @@
 	text-align: right;
 }
 
+.explorer-version a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.explorer-version a:hover {
+	text-decoration: underline;
+}
+
 .explorer :disabled,
 .explorer .explorer-lock:disabled {
 	opacity: 0.25;
