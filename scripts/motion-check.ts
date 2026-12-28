@@ -100,6 +100,12 @@ const open = async (
 	)
 	await page.locator("canvas").first().waitFor({ timeout: CANVAS_WAIT_MS })
 	await page.waitForTimeout(SETTLE_MS)
+	// A still that draws over several frames sets canvas.dataset.done to "true" when finished
+	await page.waitForFunction(
+		() => document.querySelector("canvas")?.dataset.done !== "false",
+		undefined,
+		{ timeout: CANVAS_WAIT_MS },
+	)
 	return { page, errors }
 }
 
