@@ -9,7 +9,7 @@
 const API = "https://graph.facebook.com/v27.0"
 const POLL_MS = 5000
 // Instagram takes longer to process a video than an image
-const TIMEOUT_MS = 300_000
+const TIMEOUT_MS = 600_000
 
 const required = (name: string): string => {
 	const value = process.env[name]

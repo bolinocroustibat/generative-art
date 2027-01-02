@@ -261,6 +261,12 @@ const videoStory = async (
 			"yuv420p",
 			"-crf",
 			"18",
+			// Caps a busy piece at about 15 MB for 8 s: Instagram takes stories up to 100 MB and
+			// processes a heavy video for longer than the publisher waits
+			"-maxrate",
+			"15M",
+			"-bufsize",
+			"30M",
 			"-movflags",
 			"+faststart",
 			file,
