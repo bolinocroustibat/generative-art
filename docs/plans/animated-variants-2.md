@@ -1,6 +1,6 @@
 # Moving versions for 83 more algorithms (up to ~145)
 
-Status: in progress (batches 1 and 2 done)
+Status: in progress (batches 1 to 3 done)
 
 ## Context
 
@@ -40,7 +40,7 @@ arcos/thin, circles003, circulosdete, maja, studio, linesrects, moley, op/op_11,
 **Batch 2: shapes turning in their tiles (3/3)**: done
 arcoscampestres, cosolenguajeana, mmggmm, rhombus, rectis, trastos, triangulargradient, geogeo, marca, funester, linescirculares
 
-**Batch 3: noise moving along a circle (3/3)**
+**Batch 3: noise moving along a circle (3/3)**: done
 blue, daaa, polos, popote, ordercurve, orderlines, qudes, tristris, noiiiii, juice
 
 **Batch 4: a parameter that swings (3/3)**
