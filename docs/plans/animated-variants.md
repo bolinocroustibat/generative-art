@@ -1,6 +1,6 @@
 # Moving versions for every algorithm
 
-Status: in progress (current round: batches 1 to 7 done, 8 to do)
+Status: in progress (current round: batches 1 to 8 done; next: the reserve list)
 
 ## Context
 
@@ -58,7 +58,7 @@ piso (cache the background arcs), plasma006, plasma007, radigrafff, virus, caram
 **Batch 7: warps and noise fields (2/3)**: done
 ailan, bluevel, flat, gtgt, lelex, peligths, razones, rosas, sphhhh, shards, tesse/tesse_2, tesse/tesse_4, op/op_16
 
-**Batch 8: heavy, needs performance work (2/3)**
+**Batch 8: heavy, needs performance work (2/3)**: done
 linesordernoise (66k noise samples per frame: GPU noise or a precomputed grid), lissapack, lulu, martol (about 1M vertices), op/op_15, opena, orderco03 (via `helpers/orderco.ts`)
 
 **Reserve (ease 3, interest 2), in rough order of interest**
