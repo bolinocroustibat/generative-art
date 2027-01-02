@@ -1,6 +1,6 @@
 # Moving versions for every algorithm
 
-Status: in progress (current round: batches 1 to 6 done, 7 and 8 to do)
+Status: in progress (current round: batches 1 to 7 done, 8 to do)
 
 ## Context
 
@@ -55,7 +55,7 @@ arc (boxRenderer), boxes (cached hex layers), circlescirclescircles, circlesinci
 **Batch 6: rotations and swings that need some work (2/3)**: done
 piso (cache the background arcs), plasma006, plasma007, radigrafff, virus, caramel (the shadows sweep), trisintris, lains (rings zoom outward), espirales, datido, fieeee (camera in the tunnel)
 
-**Batch 7: warps and noise fields (2/3)**
+**Batch 7: warps and noise fields (2/3)**: done
 ailan, bluevel, flat, gtgt, lelex, peligths, razones, rosas, sphhhh, shards, tesse/tesse_2, tesse/tesse_4, op/op_16
 
 **Batch 8: heavy, needs performance work (2/3)**

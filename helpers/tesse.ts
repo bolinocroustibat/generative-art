@@ -13,26 +13,42 @@ export const paletteColor = (p: p5, colors: string[], v: number): p5.Color => {
 
 export type LineOptions = { detMax: number; ampMin: number; ampMul: number }
 
-// Noise-driven wandering walk of res steps, rotated and scaled so it ends at (x2, y2) - (x1, y1)
-export const createLine = (
+export type LineParams = { desAng: number; detAng: number; amp: number }
+
+// The random values that shape a line: where its noise starts, how fast it varies and how much it turns
+export const lineParams = (p: p5, options: LineOptions): LineParams => {
+	const desAng = p.random(1000)
+	const detAng = p.random(options.detMax)
+	const amp = p.random(options.ampMin, 1) * options.ampMul
+	return { desAng, detAng, amp }
+}
+
+/**
+ * Noise-driven wandering walk of res steps, rotated and scaled so it ends at (x2, y2) - (x1, y1).
+ * The noise is sampled at (x + driftX, y, driftZ): a moving version shifts it to get other
+ * lines of the same kind to morph towards.
+ */
+export const walkLine = (
 	p: p5,
+	params: LineParams,
 	x1: number,
 	y1: number,
 	x2: number,
 	y2: number,
 	res: number,
-	options: LineOptions,
+	driftX = 0,
+	driftZ = 0,
 ): Point[] => {
+	const { desAng, detAng, amp } = params
 	const line: Point[] = []
 	let xx = 0
 	let yy = 0
-	const desAng = p.random(1000)
-	const detAng = p.random(options.detMax)
-	const amp = p.random(options.ampMin, 1) * options.ampMul
 	for (let i = 0; i < res; i++) {
 		line.push({ x: xx, y: yy })
 		const ang =
-			p.noise(desAng + xx * detAng, desAng + yy * detAng) * p.TAU * amp
+			p.noise(desAng + xx * detAng + driftX, desAng + yy * detAng, driftZ) *
+			p.TAU *
+			amp
 		xx += Math.cos(ang)
 		yy += Math.sin(ang)
 	}
@@ -46,6 +62,17 @@ export const createLine = (
 		y: (q.x * sin + q.y * cos) * mag,
 	}))
 }
+
+// Noise-driven wandering walk of res steps, rotated and scaled so it ends at (x2, y2) - (x1, y1)
+export const createLine = (
+	p: p5,
+	x1: number,
+	y1: number,
+	x2: number,
+	y2: number,
+	res: number,
+	options: LineOptions,
+): Point[] => walkLine(p, lineParams(p, options), x1, y1, x2, y2, res)
 
 // Adds the line's vertices stretched between (x1, y1) and (x2, y2); inv mirrors it, rev walks it backwards
 export const vline = (
@@ -150,4 +177,24 @@ export const wovenQuad = (
 		{ x: x + w + dx * flip, y: y + h - dy },
 		{ x: x + dx * flip, y: y + h + dy },
 	]
+}
+
+/**
+ * A line that morphs over one loop: it starts at a, and its points go round an ellipse through
+ * a, towards b and c, scaled by k (at phase π it is 2k of the way from a to c). Returns a at
+ * phase 0 and 2π. The three lines must have as many points.
+ */
+export const morphLine = (
+	a: Point[],
+	b: Point[],
+	c: Point[],
+	phase: number,
+	k: number,
+): Point[] => {
+	const kb = k * Math.sin(phase)
+	const kc = k * (1 - Math.cos(phase))
+	return a.map((q, i) => ({
+		x: q.x + kb * (b[i].x - q.x) + kc * (c[i].x - q.x),
+		y: q.y + kb * (b[i].y - q.y) + kc * (c[i].y - q.y),
+	}))
 }

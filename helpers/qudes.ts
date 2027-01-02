@@ -96,5 +96,8 @@ export const createWarp = (p: p5, amplitude: number) => {
 		p.endShape()
 	}
 
-	return { reset, desform, vrect, circle }
+	// The noise offsets and scales of the field, for a sketch that moves it
+	const field = () => ({ desAng, detAng, desDes, detDes })
+
+	return { reset, desform, vrect, circle, field }
 }

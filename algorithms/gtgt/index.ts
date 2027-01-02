@@ -42,7 +42,6 @@ const sketch = (p: p5) => {
 
 		p.push()
 		p.scale(unit)
-		p.noStroke()
 		for (let j = 0; j < rows; j++) {
 			for (let i = 0; i < cols; i++) {
 				const xx = i * ss
@@ -50,8 +49,10 @@ const sketch = (p: p5) => {
 				const c1 = rcol()
 				let c2 = rcol()
 				while (colors.length > 1 && c1 === c2) c2 = rcol()
-				p.fill(c1)
-				p.rect(xx, yy, ss + 0.5, ss + 0.5)
+				// Set on the context: p.fill(c1) is skipped when c1 equals the last p.fill, and the
+				// square would then take the previous tile's gradient
+				ctx.fillStyle = c1
+				ctx.fillRect(xx, yy, ss + 0.5, ss + 0.5)
 
 				const mid = p.lerpColor(p.color(c2), p.color(c1), 0.5)
 				// Both triangles share the top edge in c2 and fade to the mix at the bottom
