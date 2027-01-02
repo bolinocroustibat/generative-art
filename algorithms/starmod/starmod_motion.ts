@@ -192,7 +192,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "starmod/starmod_motion",
+		algorithmName: "starmod_motion",
 	})
 }
 

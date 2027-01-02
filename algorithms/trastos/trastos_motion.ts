@@ -153,7 +153,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "trastos/trastos_motion",
+		algorithmName: "trastos_motion",
 	})
 }
 

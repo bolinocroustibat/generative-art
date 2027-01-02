@@ -288,7 +288,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "popote/popote_motion",
+		algorithmName: "popote_motion",
 	})
 }
 

@@ -165,7 +165,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "linesspacerects/linesspacerects_motion",
+		algorithmName: "linesspacerects_motion",
 	})
 }
 

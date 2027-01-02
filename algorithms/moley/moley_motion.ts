@@ -105,7 +105,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "moley/moley_motion",
+		algorithmName: "moley_motion",
 	})
 }
 

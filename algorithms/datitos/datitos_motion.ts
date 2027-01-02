@@ -284,7 +284,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "datitos/datitos_motion",
+		algorithmName: "datitos_motion",
 	})
 }
 

@@ -7,7 +7,7 @@ import {
 	setupKeyboardControls,
 } from "../../helpers/index.ts"
 
-const ALGORITHM_NAME = "fachada/fachada_motion"
+const ALGORITHM_NAME = "fachada_motion"
 
 // How far the facade rocks around its tilt axis, and how far it sways in its own plane
 const SWING = 0.35

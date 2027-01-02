@@ -76,7 +76,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "tristris/tristris_motion",
+		algorithmName: "tristris_motion",
 	})
 }
 

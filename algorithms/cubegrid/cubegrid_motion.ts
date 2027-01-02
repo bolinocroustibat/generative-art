@@ -151,7 +151,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "cubegrid/cubegrid_motion",
+		algorithmName: "cubegrid_motion",
 	})
 }
 

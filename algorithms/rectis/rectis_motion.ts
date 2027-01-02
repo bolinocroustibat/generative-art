@@ -193,7 +193,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "rectis/rectis_motion",
+		algorithmName: "rectis_motion",
 	})
 }
 

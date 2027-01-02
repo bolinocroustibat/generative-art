@@ -273,7 +273,7 @@ const sketch = (p: p5) => {
 		generateFn: () => {
 			seed = p.floor(p.random(999999))
 		},
-		algorithmName: "circulosdentrocirculos/circulosdentrocirculos_motion",
+		algorithmName: "circulosdentrocirculos_motion",
 	})
 }
 

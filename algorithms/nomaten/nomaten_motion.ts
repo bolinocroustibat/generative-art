@@ -138,7 +138,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "nomaten/nomaten_motion",
+		algorithmName: "nomaten_motion",
 	})
 }
 

@@ -12,6 +12,7 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { type Browser, chromium, type Page } from "playwright"
+import { isMotionId, stillOf } from "../helpers/algorithmId.ts"
 import { CANVAS_WAIT_MS, launchBrowser, root, startServer } from "./render.ts"
 
 const args = process.argv.slice(2)
@@ -29,22 +30,15 @@ const option = (name: string): string | undefined => {
 const measureFps = flag("--fps")
 const seed = Number(option("--seed") ?? 12345)
 const ids = args
-if (ids.length === 0 || ids.some((id) => !id.endsWith("_motion"))) {
+if (ids.length === 0 || ids.some((id) => !isMotionId(id))) {
 	console.error(
-		"Usage: bun scripts/motion-check.ts [--seed <n>] [--fps] <folder>/<stem>_motion ...",
+		"Usage: bun scripts/motion-check.ts [--seed <n>] [--fps] <still id>_motion ...",
 	)
 	process.exit(1)
 }
 
 const outDir = path.join(root, "output", "_motion")
 mkdirSync(outDir, { recursive: true })
-
-// The still of a moving version: spiral/spiral_motion -> spiral, order/order_3_motion -> order/order_3
-const stillOf = (id: string): string => {
-	const [folder, file = ""] = id.split("/")
-	const stem = file.replace(/_motion$/, "")
-	return stem === folder ? folder : `${folder}/${stem}`
-}
 
 const SETTLE_MS = 3000
 const TIMES = [4000, 8000]

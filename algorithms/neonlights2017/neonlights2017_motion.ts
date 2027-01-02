@@ -155,7 +155,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "neonlights2017/neonlights2017_motion",
+		algorithmName: "neonlights2017_motion",
 	})
 }
 

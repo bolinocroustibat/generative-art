@@ -1,8 +1,9 @@
 import type p5 from "p5"
 import { CURRENT_ALGORITHM } from "../settings.ts"
+import { algorithmFile } from "./algorithmId.ts"
 
 // output/<folder>/<file>. A dated main sketch drops the algorithm name.
-// A variant keeps its file name.
+// A variant, or a moving version, keeps its file name.
 const ALGORITHM_ID =
 	/^([A-Za-z0-9][A-Za-z0-9_-]*)(?:\/([A-Za-z0-9][A-Za-z0-9_-]*))?$/
 
@@ -39,9 +40,8 @@ export const saveStem = (sketch: p5, algorithmName?: string): string => {
 	const timestamp = fileTimestamp(sketch)
 	if (!match) return timestamp
 
-	const folder = match[1]
-	const variant = match[2]
+	const { folder, stem } = algorithmFile(match[0])
 	if (!folder) return timestamp
-	const stem = variant ? `${variant}_${timestamp}` : timestamp
-	return `output/${folder}/${stem}`
+	const name = stem === "index" ? timestamp : `${stem}_${timestamp}`
+	return `output/${folder}/${name}`
 }

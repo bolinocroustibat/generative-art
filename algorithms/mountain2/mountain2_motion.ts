@@ -132,7 +132,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "mountain2/mountain2_motion",
+		algorithmName: "mountain2_motion",
 	})
 }
 

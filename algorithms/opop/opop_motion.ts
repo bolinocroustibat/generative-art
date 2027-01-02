@@ -268,7 +268,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "opop/opop_motion",
+		algorithmName: "opop_motion",
 	})
 }
 

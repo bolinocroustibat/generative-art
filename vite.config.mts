@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 import path from "node:path"
 import type { Plugin } from "vite"
 import { defineConfig } from "vite"
+import { algorithmId, isMotionId, stillOf } from "./helpers/algorithmId.ts"
 
 // The deployed tag (APP_VERSION, set by the CI), else `git describe`, else "dev"
 const appVersion = (): string => {
@@ -39,31 +40,12 @@ type AlgorithmEntry = {
 	counterpart?: string
 }
 
-// "spiral/spiral_motion" → "spiral", "order/order_3_motion" → "order/order_3": a variant file
-// <stem>_motion.ts is the moving version of <stem>, the folder's index.ts when <stem> is the folder
-const MOTION_SUFFIX = "_motion"
-
-const stillIdFor = (motionId: string): string => {
-	const [folder, file = ""] = motionId.split("/")
-	const stem = file.slice(0, -MOTION_SUFFIX.length)
-	return stem === folder ? folder : `${folder}/${stem}`
-}
-
-const isMotionId = (id: string): boolean => {
-	const file = id.split("/")[1]
-	return (
-		file !== undefined &&
-		file.length > MOTION_SUFFIX.length &&
-		file.endsWith(MOTION_SUFFIX)
-	)
-}
-
-// Links each still and its moving version both ways
+// Links each still and its moving version (its id followed by _motion) both ways
 const pairMotion = (entries: AlgorithmEntry[]): void => {
 	const byId = new Map(entries.map((entry) => [entry.id, entry]))
 	for (const motion of entries) {
 		if (!motion.animated) continue
-		const still = byId.get(stillIdFor(motion.id))
+		const still = byId.get(stillOf(motion.id))
 		if (!still || still.animated) continue
 		motion.counterpart = still.id
 		still.counterpart = motion.id
@@ -125,7 +107,7 @@ const listAlgorithms = async (root: string): Promise<AlgorithmEntry[]> => {
 			if (!text.includes("new p5(sketch)")) continue
 			const stem = path.basename(file, ".ts")
 			entries.push({
-				id: stem === "index" ? folder.name : `${folder.name}/${stem}`,
+				id: algorithmId(folder.name, stem),
 				usesPalette: await usesPalette(path.join(folderPath, file), helpers),
 				animated: false,
 			})

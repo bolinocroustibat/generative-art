@@ -20,6 +20,7 @@ import {
 } from "node:fs"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
+import { algorithmId, folderOf } from "../helpers/algorithmId.ts"
 import { launchBrowser, renderAlgorithm, root, startServer } from "./render.ts"
 
 type Result = { name: string; ok: boolean; reason?: string }
@@ -55,7 +56,7 @@ const discoverIds = (): string[] => {
 		for (const file of readdirSync(dir).filter((f) => f.endsWith(".ts"))) {
 			const code = readFileSync(path.join(dir, file), "utf8")
 			if (!/new p5\(sketch\)\s*$/.test(code)) continue
-			ids.push(file === "index.ts" ? folder : `${folder}/${file.slice(0, -3)}`)
+			ids.push(algorithmId(folder, file.slice(0, -3)))
 		}
 	}
 	return ids
@@ -64,7 +65,7 @@ const discoverIds = (): string[] => {
 // Hash of the algorithm's folder (all its files) and its palette file.
 // Shared helpers are not included: after changing one, test the algorithms that import it.
 const fingerprint = (id: string): string => {
-	const folder = id.split("/")[0] ?? id
+	const folder = folderOf(id)
 	const dir = path.join(root, "algorithms", folder)
 	const files = (readdirSync(dir, { recursive: true }) as string[])
 		.sort()

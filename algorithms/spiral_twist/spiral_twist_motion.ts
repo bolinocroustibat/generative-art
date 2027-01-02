@@ -175,7 +175,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "spiral_twist/spiral_twist_motion",
+		algorithmName: "spiral_twist_motion",
 	})
 }
 

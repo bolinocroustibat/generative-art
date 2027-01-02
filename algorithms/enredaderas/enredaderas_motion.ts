@@ -182,7 +182,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "enredaderas/enredaderas_motion",
+		algorithmName: "enredaderas_motion",
 	})
 }
 

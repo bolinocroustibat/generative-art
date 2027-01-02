@@ -115,7 +115,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "polos/polos_motion",
+		algorithmName: "polos_motion",
 	})
 }
 

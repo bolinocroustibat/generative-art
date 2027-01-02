@@ -304,7 +304,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "moire/moire_motion",
+		algorithmName: "moire_motion",
 	})
 }
 

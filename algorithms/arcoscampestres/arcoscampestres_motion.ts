@@ -135,7 +135,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "arcoscampestres/arcoscampestres_motion",
+		algorithmName: "arcoscampestres_motion",
 	})
 }
 

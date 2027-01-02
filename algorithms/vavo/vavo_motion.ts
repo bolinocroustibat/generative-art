@@ -95,7 +95,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "vavo/vavo_motion",
+		algorithmName: "vavo_motion",
 	})
 }
 

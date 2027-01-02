@@ -19,6 +19,7 @@ import { readFileSync } from "node:fs"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import type { Browser, Page } from "playwright"
+import { isMotionId, motionOf, stillOf } from "../helpers/algorithmId.ts"
 import {
 	CANVAS_WAIT_MS,
 	launchBrowser,
@@ -39,7 +40,6 @@ const FPS = 30
 const FRAMES = 8 * FPS
 // Software WebGL is slow: a heavy moving version can take a few seconds a frame
 const VIDEO_TIMEOUT_MS = 20 * 60_000
-const MOTION_SUFFIX = "_motion"
 
 // TeX Gyre Heros (a free Helvetica clone, GUST Font License in scripts/fonts/), embedded so the
 // story looks the same on every machine
@@ -77,12 +77,6 @@ const passing = (): Set<string> => {
 	)
 }
 
-// "spiral" → "spiral/spiral_motion", "order/order_3" → "order/order_3_motion"
-const motionOf = (id: string): string => {
-	const [folder, file] = id.split("/")
-	return `${folder}/${file ?? folder}${MOTION_SUFFIX}`
-}
-
 const MODES = ["motion", "mixed"] as const
 type Mode = (typeof MODES)[number]
 const modeOption = option("--mode") ?? process.env.STORY_MODE ?? "motion"
@@ -108,7 +102,7 @@ const shuffled = <T>(items: T[]): T[] => {
 const pickCandidates = (): string[] => {
 	if (mode === "motion") {
 		if (forced) {
-			const motion = forced.endsWith(MOTION_SUFFIX) ? forced : motionOf(forced)
+			const motion = isMotionId(forced) ? forced : motionOf(forced)
 			if (!ok.has(motion)) {
 				console.error(
 					`${motion} did not pass its smoke test or does not exist (use --mode mixed or --still)`,
@@ -118,14 +112,11 @@ const pickCandidates = (): string[] => {
 			return [motion]
 		}
 		// Three different moving versions: a failed recording moves on to another piece
-		return shuffled([...ok].filter((id) => id.endsWith(MOTION_SUFFIX))).slice(
-			0,
-			ATTEMPTS,
-		)
+		return shuffled([...ok].filter((id) => isMotionId(id))).slice(0, ATTEMPTS)
 	}
 	if (forced) return [forced]
 	// The moving versions are not drawn on their own: a still brings its moving version along
-	const pool = [...ok].filter((id) => !id.endsWith(MOTION_SUFFIX))
+	const pool = [...ok].filter((id) => !isMotionId(id))
 	return Array.from(
 		{ length: ATTEMPTS },
 		() => pool[Math.floor(Math.random() * pool.length)] ?? "",
@@ -135,10 +126,8 @@ const candidates = pickCandidates()
 
 // The story of a candidate: its moving version when it has one that passed its smoke test
 const plan = (id: string): { still: string; motion?: string } => {
-	if (id.endsWith(MOTION_SUFFIX)) {
-		const [folder, file = ""] = id.split("/")
-		const stem = file.slice(0, -MOTION_SUFFIX.length)
-		const still = stem === folder ? folder : `${folder}/${stem}`
+	if (isMotionId(id)) {
+		const still = stillOf(id)
 		return stillOnly ? { still } : { still, motion: id }
 	}
 	const motion = motionOf(id)

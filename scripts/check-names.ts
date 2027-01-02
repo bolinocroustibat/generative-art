@@ -4,8 +4,9 @@
 // - a numbered version is <folder>_<N> with no leading zero (tesse/tesse_2, forms/forms_2b),
 //   never <folder><digits> (tesse/tesse2) or a padded number (tesse/tesse_002)
 // - a moving version is <stem>_motion.ts, and its still (<stem>.ts, or index.ts when <stem> is
-//   the folder) exists, so the explorer can pair them; no folder holds an animation on its own
-//   (*_ani, *animados, *_animation, *video)
+//   the folder) exists, so the explorer can pair them; its id is its still's id followed by
+//   _motion (spiral_motion, order/order_3_motion); no folder holds an animation on its own
+//   (*_ani, *animados, *_animation, *video, *_motion)
 // - setupKeyboardControls gets the algorithm's id as algorithmName
 // - every `ported` or `reworked` target of scripts/port-manifest.json is an existing id, so a
 //   rename that forgets the manifest fails
@@ -21,6 +22,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { algorithmId, folderOf, MOTION_SUFFIX } from "../helpers/algorithmId.ts"
 
 type ManifestEntry = {
 	source: string
@@ -31,7 +33,6 @@ type ManifestEntry = {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const algorithms = path.join(root, "algorithms")
-const MOTION_SUFFIX = "_motion"
 const SNAKE_CASE = /^[a-z0-9]+(_[a-z0-9]+)*$/
 const ANIMATION_FOLDER = /(_ani|animados|_animation|video)$/
 const problems: string[] = []
@@ -42,7 +43,10 @@ for (const folder of readdirSync(algorithms, { withFileTypes: true })) {
 	if (!SNAKE_CASE.test(folder.name)) {
 		problems.push(`${folder.name}: a folder name is snake_case`)
 	}
-	if (ANIMATION_FOLDER.test(folder.name)) {
+	if (
+		ANIMATION_FOLDER.test(folder.name) ||
+		folder.name.endsWith(MOTION_SUFFIX)
+	) {
 		problems.push(
 			`${folder.name}: an animation is <stem>${MOTION_SUFFIX}.ts or a variant in its still's folder`,
 		)
@@ -53,7 +57,7 @@ for (const folder of readdirSync(algorithms, { withFileTypes: true })) {
 		const text = readFileSync(path.join(folderPath, file), "utf8")
 		if (!text.includes("new p5(sketch)")) continue
 		const stem = path.basename(file, ".ts")
-		const id = stem === "index" ? folder.name : `${folder.name}/${stem}`
+		const id = algorithmId(folder.name, stem)
 		ids.add(id)
 
 		if (!SNAKE_CASE.test(stem)) {
@@ -122,7 +126,6 @@ for (const file of readdirSync(palettes)) {
 const manifest = JSON.parse(
 	readFileSync(path.join(root, "scripts", "port-manifest.json"), "utf8"),
 ) as { entries: ManifestEntry[] }
-const folderOf = (id: string): string => id.split("/")[0] ?? id
 const portFolders = new Set<string>()
 const takenNames = new Set<string>()
 for (const entry of manifest.entries) {

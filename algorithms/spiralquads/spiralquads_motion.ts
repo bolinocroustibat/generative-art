@@ -287,7 +287,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "spiralquads/spiralquads_motion",
+		algorithmName: "spiralquads_motion",
 	})
 }
 

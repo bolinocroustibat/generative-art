@@ -283,7 +283,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "toalla/toalla_motion",
+		algorithmName: "toalla_motion",
 	})
 }
 

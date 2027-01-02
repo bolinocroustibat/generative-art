@@ -279,7 +279,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "petalos/petalos_motion",
+		algorithmName: "petalos_motion",
 	})
 }
 

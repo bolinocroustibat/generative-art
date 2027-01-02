@@ -246,7 +246,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "gricula/gricula_motion",
+		algorithmName: "gricula_motion",
 	})
 }
 

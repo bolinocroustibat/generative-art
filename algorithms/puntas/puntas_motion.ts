@@ -147,7 +147,7 @@ const sketch = (p: p5) => {
 		generateFn: () => {
 			seed = p.floor(p.random(999999))
 		},
-		algorithmName: "puntas/puntas_motion",
+		algorithmName: "puntas_motion",
 	})
 }
 

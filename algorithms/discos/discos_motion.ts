@@ -144,7 +144,7 @@ const sketch = (p: p5) => {
 		generateFn: () => {
 			seed = p.floor(p.random(999999))
 		},
-		algorithmName: "discos/discos_motion",
+		algorithmName: "discos_motion",
 	})
 }
 

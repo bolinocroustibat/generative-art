@@ -166,7 +166,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "montains/montains_motion",
+		algorithmName: "montains_motion",
 	})
 }
 

@@ -166,7 +166,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(99999))
 			build()
 		},
-		algorithmName: "blue/blue_motion",
+		algorithmName: "blue_motion",
 	})
 }
 

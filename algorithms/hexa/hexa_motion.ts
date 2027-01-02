@@ -166,7 +166,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "hexa/hexa_motion",
+		algorithmName: "hexa_motion",
 	})
 }
 

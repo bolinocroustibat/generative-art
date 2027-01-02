@@ -359,7 +359,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "juice/juice_motion",
+		algorithmName: "juice_motion",
 	})
 }
 

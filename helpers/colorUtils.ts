@@ -1,5 +1,6 @@
 import type p5 from "p5"
 import * as settings from "../settings.ts"
+import { algorithmFile, isMotionId, stillOf } from "./algorithmId.ts"
 import { getMoviePalette } from "./moviesPalettesApi"
 import { pageAlgorithm } from "./outputPath.ts"
 import { algorithmPalettes, colorPalettes } from "./palettes.ts"
@@ -29,14 +30,14 @@ const configuredPalette = (): string | undefined => {
 }
 
 // The palette of the algorithm on screen: data/palettes/algorithms/<folder>.ts, under the variant's
-// file name for a variant, else under the folder name. A moving version (<stem>_motion) takes its
-// still's palette: tesse/tesse_5_motion draws with the tesse_5 key.
+// file name for a variant, else under the folder name. A moving version takes its still's
+// palette: tesse/tesse_5_motion draws with the tesse_5 key, spiral_motion with the spiral key.
 const algorithmPalette = (): string[] | undefined => {
-	const [folder, variant] = pageAlgorithm().split("/")
+	const id = pageAlgorithm()
+	const { folder, stem } = algorithmFile(isMotionId(id) ? stillOf(id) : id)
 	const palettes = folder ? algorithmPalettes[folder] : undefined
 	if (!palettes) return undefined
-	const still = variant?.replace(/_motion$/, "")
-	return (still ? palettes[still] : undefined) ?? palettes[folder]
+	return (stem === "index" ? undefined : palettes[stem]) ?? palettes[folder]
 }
 
 /**

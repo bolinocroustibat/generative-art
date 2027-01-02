@@ -25,7 +25,13 @@ def algorithm_names() -> list[str]:
         if "new p5(sketch)" not in file.read_text():
             continue
         folder = file.parent.name
-        names.append(folder if file.stem == "index" else f"{folder}/{file.stem}")
+        if file.stem == "index":
+            names.append(folder)
+        elif file.stem == f"{folder}_motion":
+            # A moving version's id is its still's id followed by _motion
+            names.append(file.stem)
+        else:
+            names.append(f"{folder}/{file.stem}")
     return sorted(names, key=str.lower)
 
 

@@ -180,7 +180,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "violetica/violetica_motion",
+		algorithmName: "violetica_motion",
 	})
 }
 

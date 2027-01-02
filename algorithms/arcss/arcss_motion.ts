@@ -166,7 +166,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "arcss/arcss_motion",
+		algorithmName: "arcss_motion",
 	})
 }
 

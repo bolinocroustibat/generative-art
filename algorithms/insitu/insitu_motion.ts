@@ -285,7 +285,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "insitu/insitu_motion",
+		algorithmName: "insitu_motion",
 	})
 }
 

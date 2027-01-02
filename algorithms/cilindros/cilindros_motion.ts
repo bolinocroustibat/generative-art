@@ -265,7 +265,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "cilindros/cilindros_motion",
+		algorithmName: "cilindros_motion",
 	})
 }
 

@@ -141,7 +141,7 @@ const sketch = (p: p5) => {
 			seed = p.floor(p.random(999999))
 			build()
 		},
-		algorithmName: "el_arlequin_y_la_zebra/el_arlequin_y_la_zebra_motion",
+		algorithmName: "el_arlequin_y_la_zebra_motion",
 	})
 }
 
