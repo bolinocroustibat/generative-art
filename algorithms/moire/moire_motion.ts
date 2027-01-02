@@ -203,7 +203,7 @@ const sketch = (p: p5) => {
 
 		// The motion: each sheet's circle, drawn after the still's random values
 		const orbits = screens.map((s) => ({
-			radius: s.spacing * p.random(1.5, 3),
+			radius: s.spacing * p.random(1, 2),
 			phase: p.random(p.TWO_PI),
 			turn: p.random([-1, 1]),
 		}))

@@ -48,7 +48,7 @@ const sketch = (p: p5) => {
 				s: p.width * p.random(0.6) * p.random(0.1, 1),
 				amp: p.random(0.7, 0.9),
 				color: rcol(),
-				spin: (i % 2 === 0 ? 1 : -1) * (1 + (Math.floor(i / 2) % 2)),
+				spin: i % 2 === 0 ? 1 : -1,
 			})
 		}
 		ready = true

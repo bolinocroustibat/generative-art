@@ -18,8 +18,8 @@ type Grid = {
 	dch: number
 }
 
-// Moving version of cybergrids: the same cells, with color drifting across them, one turn of the
-// palette per loop. At time 0 it is the still's picture; it loops seamlessly.
+// Moving version of cybergrids: the same cells, with color drifting across them, a third of the
+// palette forward and back over the loop. At time 0 it is the still's picture; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -118,7 +118,8 @@ const sketch = (p: p5) => {
 
 	p.draw = (): void => {
 		if (!ready) return
-		const shift = (loopPhase(p) / p.TWO_PI) * colors.length
+		// A third of the palette forward and back: two thirds of the travel of a whole turn
+		const shift = (colors.length * (1 - Math.cos(loopPhase(p)))) / 6
 		p.background(backgroundColor)
 		p.stroke(0)
 		p.strokeWeight(unit)

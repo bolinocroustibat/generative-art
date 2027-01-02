@@ -8,8 +8,8 @@ import {
 } from "../../helpers/index.ts"
 
 // Moving version of moley: the same five sunburst fans laid over each other. Each fan turns
-// around its center by one period of its pattern per loop (the 20 rays of one segment), some
-// clockwise, some counterclockwise, so the moiré between them keeps shifting. At time 0 it is the
+// around its center by a third of a period of its pattern (the 20 rays of one segment) and back,
+// some clockwise, some counterclockwise, so the moiré between them keeps shifting. At time 0 it is the
 // still's picture; it loops.
 
 const SEG = 20
@@ -94,7 +94,8 @@ const sketch = (p: p5) => {
 		for (const f of fans) {
 			p.push()
 			p.translate(f.cx - p.width / 2, f.cy - p.height / 2)
-			p.rotate((phase / f.div) * f.dir)
+			// A third of a pattern period out and back: two thirds of the travel of one period
+			p.rotate(((p.TAU / f.div) * (1 - Math.cos(phase)) * f.dir) / 6)
 			drawFan(f)
 			p.pop()
 		}

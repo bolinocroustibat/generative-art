@@ -13,7 +13,7 @@ import {
 } from "../../helpers/p5NoiseShader.ts"
 
 // Radius of the circle the displacement noise travels in one loop, in noise cells
-const DRIFT = 0.25
+const DRIFT = 0.167
 // Rows of each stripe: j from -580 to 578 in steps of 2
 const ROW_START = -580
 const ROWS = 580

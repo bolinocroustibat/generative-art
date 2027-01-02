@@ -9,8 +9,9 @@ import {
 
 type Rect = { x: number; y: number; w: number; h: number }
 
-// Moving version of cubegrid: the camera stays inside the same split cube and turns in place, one
-// full turn per loop around a random axis. At time 0 it is the still's picture; it loops seamlessly.
+// Moving version of cubegrid: the camera stays inside the same split cube and turns in place
+// around a random axis, 120° out and back over the loop. At time 0 it is the still's picture; it
+// loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[] = []
@@ -136,7 +137,8 @@ const sketch = (p: p5) => {
 		// Turn the world around the eye: the default camera, eyeZ in front of the origin
 		const eyeZ = p.height / 2 / Math.tan(Math.PI / 6)
 		p.translate(0, 0, eyeZ)
-		p.rotate(loop, axis)
+		// Out by 120° and back: two thirds of the travel of a whole turn
+		p.rotate((Math.PI / 3) * (1 - Math.cos(loop)), axis)
 		p.translate(0, 0, -eyeZ)
 		p.rotateX(angles[0])
 		p.rotateY(angles[1])

@@ -1,6 +1,6 @@
 # Moving versions for every algorithm
 
-Status: in progress (current round: batches 1 to 5 done)
+Status: in progress (current round: batches 1 to 6 done, 7 and 8 to do)
 
 ## Context
 
@@ -15,9 +15,9 @@ How the candidates were picked:
 
 Scores come from a quick skim. Before writing each variant, read its still properly. Drop it, and take one from the reserve, if moving it changes its structure or costs too much.
 
-## Approach: one variant (unchanged from the last plan)
+## Approach: one variant
 
-Reference files: `algorithms/truchet/truchet_motion.ts` (stored tiles, canvas 2D layers), `algorithms/spiral/spiral_motion.ts`, `algorithms/circulosdentrocirculos2/circulosdentrocirculos2_motion.ts` (re-seeding each frame), `algorithms/vavo/vavo_motion.ts` (looping noise), `algorithms/montains/montains_motion.ts` (2D paths for speed). Helpers: `helpers/loopTime.ts` (`loopPhase`, `loopNoise`, `loopSpin`, `LOOP_SECONDS`), `helpers/p5NoiseShader.ts` (p5 noise on the GPU), `helpers/boxRenderer.ts`.
+Reference files: `algorithms/geogeo/geogeo_motion.ts` (the reference pace, sprite atlas), `algorithms/truchet/truchet_motion.ts` (stored tiles, canvas 2D layers), `algorithms/spiral/spiral_motion.ts`, `algorithms/circulosdentrocirculos2/circulosdentrocirculos2_motion.ts` (re-seeding each frame), `algorithms/vavo/vavo_motion.ts` (looping noise), `algorithms/montains/montains_motion.ts` (2D paths for speed). Helpers: `helpers/loopTime.ts` (`loopPhase`, `loopNoise`, `loopSpin`, `LOOP_SECONDS`), `helpers/spriteAtlas.ts` (`packSprites`: draw each shape once into atlas pages, then turn it with `drawImage` each frame, the usual way to keep thousands of shapes at 60 fps), `helpers/spinMesh.ts` (WebGL2 triangles with a colour per corner, each group turned about its centre in the vertex shader), `helpers/p5NoiseShader.ts` (p5 noise on the GPU), `helpers/boxRenderer.ts`, `helpers/webgl.ts` (`compileShader`, `linkProgram`). Family helpers shared by a few stills (`helpers/tesse.ts`, `helpers/qudes.ts`, `helpers/orderco.ts`) are imported directly; code shared by one family goes there, not in a new file.
 
 1. New file `algorithms/<folder>/<stem>_motion.ts`, a copy of the still. Never import from the still.
 2. `build()` spends the random calls in the still's order and stores the shapes. Random values used only by the motion are drawn after all of the still's. `p.draw` redraws from the stored shapes plus time.
@@ -25,11 +25,12 @@ Reference files: `algorithms/truchet/truchet_motion.ts` (stored tiles, canvas 2D
    - Rotations: whole turns, or whole symmetry steps.
    - Swings: `(sin(loop + φ) − sin(φ))·amp`, which is 0 at t = 0.
    - Noise: sampled along a circle that starts at the still's point.
-   - Avoid a motion whose frame at 4 s equals the frame at 0.
-   - Slow motion is preferred.
-4. `p.pixelDensity(1)`, `p.frameRate(30)`, `algorithmName: "<folder>/<stem>_motion"`, a header comment that describes the motion, and `new p5(sketch)` at the end.
+   - Avoid a motion whose frame at 4 s equals the frame at 0: a plain `sin(loop)` swing of the whole picture, or a turn of exactly one symmetry step per half loop. `(1 − cos(loop)) / 2` peaks at 4 s.
+   - Something clearly visible must move: the check counts a pixel as changed only above a gray difference of 40, so a motion of faint shapes alone reads as 0 % (ciscis was dropped for this).
+   - Slow motion is preferred: `algorithms/geogeo/geogeo_motion.ts` has the reference pace (swings of 0.3 to 0.6 rad per loop for large shapes; a whole turn per loop only for small ones).
+4. `p.pixelDensity(1)` (2, like the still, with a comment, when its lines are finer than a pixel and density 1 makes still vs 0 s differ by more than about 5 %: noiiiii, fabri, lains, espirales, circlesincircles), `p.frameRate(30)`, `algorithmName` set to the moving version's id (its still's id followed by `_motion`: `spiral_motion`, `op/op_11_motion`), a header comment that describes the motion, and `new p5(sketch)` at the end.
 5. Speed: cache what doesn't move (offscreen canvas, `buildGeometry`, precomputed noise), and use canvas 2D paths for many vertices. Lower the sampling only as a last resort.
-6. A bug found in a still is fixed in the still, in the same commit as its variant.
+6. A bug found in a still is fixed in the still, in the same commit as its variant. A frequent one: `p.fill(c)` is skipped when `c` equals the last `p.fill`, so after a gradient set straight on `ctx.fillStyle` the shape takes that gradient (fixed in laditos and cocirco; datitos keeps it, barely visible).
 7. Shared code stays shared. `orderco03` is built by `helpers/orderco.ts`, so add a time parameter to that helper instead of copying it. Its picture at t = 0 must not change.
 
 ## Batches
@@ -51,7 +52,7 @@ tesse (swing the skew aw/ah), tesse/tesse_5, spiral_square (twist rt), insitu (l
 **Batch 5: rotations that need some work (2/3)**: done
 arc (boxRenderer), boxes (cached hex layers), circlescirclescircles, circlesincircles, cocirco, datitos, nipon, nodines, ostras, patopato
 
-**Batch 6: rotations and swings that need some work (2/3)**
+**Batch 6: rotations and swings that need some work (2/3)**: done
 piso (cache the background arcs), plasma006, plasma007, radigrafff, virus, caramel (the shadows sweep), trisintris, lains (rings zoom outward), espirales, datido, fieeee (camera in the tunnel)
 
 **Batch 7: warps and noise fields (2/3)**
@@ -65,15 +66,21 @@ circlesandgrids, moscas, mmxxmm, luces, minimal, linetextures, linetextures2, op
 
 Candidates at ease 2 and interest 2 (41, e.g. orderco, razon, reretete, sha, torta) are left out.
 
+## Speed
+
+- `algorithms/geogeo/geogeo_motion.ts` has the pace the user likes: large shapes swing 0.3 to 0.6 rad over the loop. On 2027-01-02, among the 129 moving versions ranked by the share of pixels that change in 0.5 s, it came 96th.
+- The ten liveliest were slowed by about 1.5 that day, keeping their 8 s loop: starmod (every group one turn), arcos (inner rings two turns, not three), rayos (one third of a turn), nomaten (one ray period), moire, telfi and fieldop (smaller circles), cubegrid, moley and cybergrids (out and back instead of a whole turn or period). The user asked not to slow others for now.
+- A moving version of a variant takes its still's palette (`tesse/tesse_5_motion` draws with the `tesse_5` key): `algorithmPalette` in `helpers/colorUtils.ts`.
+
 ## Bookkeeping
 
-- Tick off each batch here as it lands (`Done: batch N` under its title). When a round is done, replace its candidates and batches with the next round's. Delete the plan and its row in `README.md` only when every algorithm that can move has a moving version, or when the goal is dropped.
+- Tick off each batch here as it lands (`: done` after its title). Commit and push each batch; push a release tag (it deploys) only when the user asks for it. When a round is done, replace its candidates and batches with the next round's. Delete the plan and its row in `README.md` only when every algorithm that can move has a moving version, or when the goal is dropped.
 
 ## Verification (per batch)
 
 - `bun run fix`, then `bun run check` (names, motion pairs, `algorithmName`).
-- `bun scripts/motion-check.ts --fps <id>_motion ...` checks each variant. Still vs 0 s should be near 0 %. 0 vs 4 s should be above 0 (a low share is fine for slow motions). 0 vs 8 s should be 0 %. The page should hold ≥ 30 fps at 1500 x 960. Look at the frames in `output/_motion/`.
-- `bun scripts/smoke.ts --changed`, which covers the new variants and their stills, since the folder fingerprint changes. If `helpers/orderco.ts` changes, also run every algorithm that imports it (`grep -rl orderco algorithms`). Commit only those entries of `scripts/smoke-results.json`.
+- `bun scripts/motion-check.ts --fps <still id>_motion ...` (`spiral_motion`, `op/op_11_motion`) checks each variant. Still vs 0 s should be near 0 %. 0 vs 4 s should be above 0 (a low share is fine for slow motions). 0 vs 8 s should be 0 %. The page should hold ≥ 30 fps at 1500 x 960. Look at the frames in `output/_motion/`.
+- `bun scripts/smoke.ts --changed`, which covers the new variants and their stills, since the folder fingerprint changes (while other work is in progress in the tree, name the ids instead). If `helpers/orderco.ts` changes, also run every algorithm that imports it (`grep -rl orderco algorithms`). Commit only those entries of `scripts/smoke-results.json`.
 - After each batch: `uv run --project tools tools/gallery/main.py`, then commit.
 
 ## Not animated

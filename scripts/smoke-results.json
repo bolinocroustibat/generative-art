@@ -181,27 +181,27 @@
 	},
 	"arcos": {
 		"status": "ok",
-		"fingerprint": "5761e15104ab",
-		"testedAt": "2027-01-02T09:09:48.763Z",
-		"commit": "2f21c55+uncommitted"
+		"fingerprint": "fd04402f3be4",
+		"testedAt": "2027-01-02T09:41:55.199Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"arcos_motion": {
 		"status": "ok",
-		"fingerprint": "5761e15104ab",
-		"testedAt": "2027-01-02T09:09:45.741Z",
-		"commit": "2f21c55+uncommitted"
+		"fingerprint": "fd04402f3be4",
+		"testedAt": "2027-01-02T09:41:52.182Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"arcos/thin": {
 		"status": "ok",
-		"fingerprint": "5761e15104ab",
-		"testedAt": "2027-01-02T09:09:42.132Z",
-		"commit": "2f21c55+uncommitted"
+		"fingerprint": "fd04402f3be4",
+		"testedAt": "2027-01-02T09:41:48.483Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"arcos/thin_motion": {
 		"status": "ok",
-		"fingerprint": "5761e15104ab",
-		"testedAt": "2027-01-02T09:09:39.135Z",
-		"commit": "2f21c55+uncommitted"
+		"fingerprint": "fd04402f3be4",
+		"testedAt": "2027-01-02T09:41:45.482Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"arcoscampestres": {
 		"status": "ok",
@@ -613,9 +613,15 @@
 	},
 	"caramel": {
 		"status": "ok",
-		"fingerprint": "a250efc746f1",
-		"testedAt": "2026-12-25T11:35:39.260Z",
-		"commit": "7925ba7"
+		"fingerprint": "fae5bedb36f3",
+		"testedAt": "2027-01-02T09:42:26.103Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"caramel_motion": {
+		"status": "ok",
+		"fingerprint": "fae5bedb36f3",
+		"testedAt": "2027-01-02T09:42:22.861Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"caramelo": {
 		"status": "ok",
@@ -1624,9 +1630,15 @@
 	},
 	"datido": {
 		"status": "ok",
-		"fingerprint": "5682be7a9ac0",
-		"testedAt": "2026-12-25T10:04:30.499Z",
-		"commit": "7925ba7"
+		"fingerprint": "c69ef3cb01a2",
+		"testedAt": "2027-01-02T09:42:29.592Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"datido_motion": {
+		"status": "ok",
+		"fingerprint": "c69ef3cb01a2",
+		"testedAt": "2027-01-02T09:42:33.160Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"datitos": {
 		"status": "ok",
@@ -1906,9 +1918,15 @@
 	},
 	"espirales": {
 		"status": "ok",
-		"fingerprint": "65706ee0feb7",
-		"testedAt": "2026-12-25T10:02:35.711Z",
-		"commit": "7925ba7"
+		"fingerprint": "f27bb46c2ce4",
+		"testedAt": "2027-01-02T09:42:40.852Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"espirales_motion": {
+		"status": "ok",
+		"fingerprint": "f27bb46c2ce4",
+		"testedAt": "2027-01-02T09:42:37.772Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"espo": {
 		"status": "ok",
@@ -2056,9 +2074,15 @@
 	},
 	"fieeee": {
 		"status": "ok",
-		"fingerprint": "723d547a0550",
-		"testedAt": "2026-12-25T09:56:20.906Z",
-		"commit": "7925ba7"
+		"fingerprint": "c73db737de04",
+		"testedAt": "2027-01-02T09:42:58.285Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"fieeee_motion": {
+		"status": "ok",
+		"fingerprint": "c73db737de04",
+		"testedAt": "2027-01-02T09:42:53.227Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"fieldlines": {
 		"status": "ok",
@@ -2944,9 +2968,15 @@
 	},
 	"lains": {
 		"status": "ok",
-		"fingerprint": "f9a545531e76",
-		"testedAt": "2026-12-25T10:00:13.506Z",
-		"commit": "7925ba7"
+		"fingerprint": "2384ffdabc89",
+		"testedAt": "2027-01-02T09:43:10.124Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"lains_motion": {
+		"status": "ok",
+		"fingerprint": "2384ffdabc89",
+		"testedAt": "2027-01-02T09:43:06.634Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"lalalan": {
 		"status": "ok",
@@ -4674,9 +4704,15 @@
 	},
 	"piso": {
 		"status": "ok",
-		"fingerprint": "787c3a50a5f7",
-		"testedAt": "2026-12-25T10:30:14.804Z",
-		"commit": "7925ba7"
+		"fingerprint": "6be5fd7e23aa",
+		"testedAt": "2027-01-02T09:43:13.283Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"piso_motion": {
+		"status": "ok",
+		"fingerprint": "6be5fd7e23aa",
+		"testedAt": "2027-01-02T09:43:18.918Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"piso2": {
 		"status": "ok",
@@ -4788,15 +4824,27 @@
 	},
 	"plasma006": {
 		"status": "ok",
-		"fingerprint": "c825fcc6f994",
-		"testedAt": "2026-12-25T10:13:46.143Z",
-		"commit": "7925ba7"
+		"fingerprint": "54bbfb8f72f3",
+		"testedAt": "2027-01-02T09:43:21.997Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"plasma006_motion": {
+		"status": "ok",
+		"fingerprint": "54bbfb8f72f3",
+		"testedAt": "2027-01-02T09:43:25.137Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"plasma007": {
 		"status": "ok",
-		"fingerprint": "1663b3c62629",
-		"testedAt": "2026-12-25T10:27:34.330Z",
-		"commit": "7925ba7"
+		"fingerprint": "78be0df7d02f",
+		"testedAt": "2027-01-02T09:43:31.887Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"plasma007_motion": {
+		"status": "ok",
+		"fingerprint": "78be0df7d02f",
+		"testedAt": "2027-01-02T09:43:28.758Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"plasma008": {
 		"status": "ok",
@@ -5210,9 +5258,15 @@
 	},
 	"radigrafff": {
 		"status": "ok",
-		"fingerprint": "a32f57f9dd1c",
-		"testedAt": "2026-12-25T10:15:58.382Z",
-		"commit": "7925ba7"
+		"fingerprint": "a92a5f58a468",
+		"testedAt": "2027-01-02T09:43:41.105Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"radigrafff_motion": {
+		"status": "ok",
+		"fingerprint": "a92a5f58a468",
+		"testedAt": "2027-01-02T09:43:36.446Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"radius": {
 		"status": "ok",
@@ -6284,9 +6338,15 @@
 	},
 	"trisintris": {
 		"status": "ok",
-		"fingerprint": "53beb62f4054",
-		"testedAt": "2026-12-25T10:40:49.338Z",
-		"commit": "7925ba7"
+		"fingerprint": "566bb87360be",
+		"testedAt": "2027-01-02T09:43:44.220Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"trisintris_motion": {
+		"status": "ok",
+		"fingerprint": "566bb87360be",
+		"testedAt": "2027-01-02T09:43:47.387Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"trissub": {
 		"status": "ok",
@@ -6500,9 +6560,15 @@
 	},
 	"virus": {
 		"status": "ok",
-		"fingerprint": "31ce9430c1d4",
-		"testedAt": "2026-12-25T10:38:55.019Z",
-		"commit": "7925ba7"
+		"fingerprint": "909b2e1ff46f",
+		"testedAt": "2027-01-02T09:44:13.193Z",
+		"commit": "b2cb8db+uncommitted"
+	},
+	"virus_motion": {
+		"status": "ok",
+		"fingerprint": "909b2e1ff46f",
+		"testedAt": "2027-01-02T09:44:06.657Z",
+		"commit": "b2cb8db+uncommitted"
 	},
 	"vitamina": {
 		"status": "ok",

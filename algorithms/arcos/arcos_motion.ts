@@ -14,7 +14,7 @@ type Ring = {
 
 // Moving version of arcos: the same concentric rings of shaded arcs turn, each ring the
 // opposite way to the one around it, the outer rings one turn per loop and the inner ones
-// two or three, while two ripples run through the rings' radii. At time 0 it is the
+// two, while two ripples run through the rings' radii. At time 0 it is the
 // still's picture; it loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
@@ -72,7 +72,7 @@ const sketch = (p: p5) => {
 		for (let i = 0; i < count; i++) {
 			const ring = rings[i]
 			// Whole turns, since the arcs' colours never repeat around a ring
-			const turns = 1 + Math.floor((3 * i) / count)
+			const turns = 1 + Math.floor((2 * i) / count)
 			const spin = (i % 2 === 0 ? 1 : -1) * turns * phase
 			// Two ripples across the rings, faded to nothing at the outer ring (which must
 			// keep covering the corners) and at the centre

@@ -19,7 +19,7 @@ const EYE = SPACE / 2 / Math.tan(Math.PI / 6)
 const LIFT = 200
 const KKK = 0.001
 // Radius of the circle the displacement noise travels in one loop, in noise cells
-const DRIFT = 0.1
+const DRIFT = 0.067
 // Points along each stripe: from -580 to 580 in steps of 2
 const ROW_START = -580
 const ROW_STEP = 2

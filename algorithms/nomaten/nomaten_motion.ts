@@ -17,7 +17,7 @@ const SPACE = 960
 // Rays repeat every this many segments of their ring (one segment drawn in four)
 const STEP = 4
 // Ray periods each ring turns by in one loop; the rings alternate direction
-const PERIODS_PER_LOOP = 3
+const PERIODS_PER_LOOP = 1
 
 type Ring = {
 	x: number
@@ -32,7 +32,7 @@ type Ring = {
 }
 
 // Moving version of nomaten: the three additive ray rings turn in alternating directions, each
-// by three ray periods per loop, so they cross over each other. Loops seamlessly.
+// by one ray period per loop, so they cross over each other. Loops seamlessly.
 const sketch = (p: p5) => {
 	let seed: number
 	let colors: string[]
