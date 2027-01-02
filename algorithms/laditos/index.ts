@@ -28,7 +28,6 @@ const sketch = (p: p5) => {
 		p.randomSeed(seed)
 		p.noiseSeed(seed)
 		p.background(240)
-		p.noStroke()
 
 		const rects: Rect[] = [{ x: 0, y: 0, w: p.width, h: p.height }]
 		const sub = p.floor(p.random(10, 30) * 0.8)
@@ -46,8 +45,10 @@ const sketch = (p: p5) => {
 
 		for (let i = 0; i < rects.length; i++) {
 			const r = rects[i]
-			p.fill(rcol())
-			p.rect(r.x, r.y, r.w, r.h)
+			// Set on the context: p5 skips a fill() equal to its last one, and the gradients below
+			// are set on the context behind its back
+			ctx.fillStyle = rcol()
+			ctx.fillRect(r.x, r.y, r.w, r.h)
 			let alp1 = p.random(50)
 			let alp2 = 0
 			if (i % 2 === 0) {

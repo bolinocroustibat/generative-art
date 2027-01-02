@@ -120,3 +120,34 @@ export const grid = (
 		}
 	}
 }
+
+/**
+ * Corners of a cell of the woven zigzag layout of the tesse pieces: the w x h cell at (x, y),
+ * its corners pushed by dx and dy. Odd columns lean one way, even columns the other, and flip
+ * mirrors every other row, so neighbouring cells share their edges for any dx and dy.
+ */
+export const wovenQuad = (
+	x: number,
+	y: number,
+	w: number,
+	h: number,
+	dx: number,
+	dy: number,
+	oddColumn: boolean,
+	flip: number,
+): [Point, Point, Point, Point] => {
+	if (oddColumn) {
+		return [
+			{ x: x - dx * flip, y: y - dy },
+			{ x: x + dx * flip, y: y + h - dy },
+			{ x: x + w + dx * flip, y: y + h + dy },
+			{ x: x + w - dx * flip, y: y + dy },
+		]
+	}
+	return [
+		{ x: x - dx * flip, y: y + dy },
+		{ x: x + w - dx * flip, y: y - dy },
+		{ x: x + w + dx * flip, y: y + h - dy },
+		{ x: x + dx * flip, y: y + h + dy },
+	]
+}

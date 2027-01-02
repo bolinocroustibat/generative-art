@@ -1,6 +1,6 @@
 # Moving versions for 83 more algorithms (up to ~145)
 
-Status: in progress (batches 1 to 3 done)
+Status: in progress (batches 1 to 4 done)
 
 ## Context
 
@@ -43,8 +43,8 @@ arcoscampestres, cosolenguajeana, mmggmm, rhombus, rectis, trastos, triangulargr
 **Batch 3: noise moving along a circle (3/3)**: done
 blue, daaa, polos, popote, ordercurve, orderlines, qudes, tristris, noiiiii, juice
 
-**Batch 4: a parameter that swings (3/3)**
-tesse (swing the skew aw/ah), tesse/tesse_5, spiral_square (twist rt), insitu (lerp ratio), fabri (wave phase), laditos (columns slide), quadshadow (the light turns), esferitas (terminator swings), ciscis (block heights wave), tristin (3D turn)
+**Batch 4: a parameter that swings (3/3)**: done
+tesse (swing the skew aw/ah), tesse/tesse_5, spiral_square (twist rt), insitu (lerp ratio), fabri (wave phase), laditos (columns slide), quadshadow (the light turns), esferitas (terminator swings), tristin (3D turn). Dropped: ciscis (only faint wireframes move, the check sees no motion)
 
 **Batch 5: rotations that need some work (2/3)**
 arc (boxRenderer), boxes (cached hex layers), circlescirclescircles, circlesincircles, cocirco, datitos, nipon, nodines, ostras, patopato

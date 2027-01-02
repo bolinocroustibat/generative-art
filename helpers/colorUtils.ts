@@ -29,12 +29,14 @@ const configuredPalette = (): string | undefined => {
 }
 
 // The palette of the algorithm on screen: data/palettes/algorithms/<folder>.ts, under the variant's
-// file name for a variant, else under the folder name
+// file name for a variant, else under the folder name. A moving version (<stem>_motion) takes its
+// still's palette: tesse/tesse_5_motion draws with the tesse_5 key.
 const algorithmPalette = (): string[] | undefined => {
 	const [folder, variant] = pageAlgorithm().split("/")
 	const palettes = folder ? algorithmPalettes[folder] : undefined
 	if (!palettes) return undefined
-	return (variant ? palettes[variant] : undefined) ?? palettes[folder]
+	const still = variant?.replace(/_motion$/, "")
+	return (still ? palettes[still] : undefined) ?? palettes[folder]
 }
 
 /**
