@@ -198,3 +198,51 @@ export const morphLine = (
 		y: q.y + kb * (b[i].y - q.y) + kc * (c[i].y - q.y),
 	}))
 }
+
+/**
+ * Adds to a path the line's points stretched between (x1, y1) and (x2, y2), as vline does for
+ * p5 vertices; inv mirrors it, rev walks it backwards.
+ */
+export const traceLine = (
+	path: Path2D,
+	x1: number,
+	y1: number,
+	x2: number,
+	y2: number,
+	line: Point[],
+	inv: boolean,
+	rev: boolean,
+): void => {
+	const a = line[0]
+	const b = line[line.length - 1]
+	const mul = Math.hypot(x2 - x1, y2 - y1) / Math.hypot(b.x - a.x, b.y - a.y)
+	const ang = Math.atan2(y2 - y1, x2 - x1)
+	const cos = Math.cos(ang) * mul
+	const sin = Math.sin(ang) * mul
+	for (let i = 0; i < line.length; i++) {
+		const q = line[rev ? line.length - 1 - i : i]
+		const qy = inv ? -q.y : q.y
+		path.lineTo(x1 + q.x * cos - qy * sin, y1 + q.x * sin + qy * cos)
+	}
+}
+
+/**
+ * Outline of a w x h cell with its top-left corner at the origin: line1 along the top and the
+ * bottom, line2 down both sides, so neighbouring cells fit.
+ */
+export const mosaicPath = (
+	line1: Point[],
+	line2: Point[],
+	w: number,
+	h: number,
+): Path2D => {
+	const path = new Path2D()
+	path.moveTo(line1[0].x, line1[0].y)
+	for (const q of line1) path.lineTo(q.x, q.y)
+	for (const q of line2) path.lineTo(q.x + w, q.y)
+	for (let i = line1.length - 1; i >= 0; i--)
+		path.lineTo(line1[i].x, line1[i].y + h)
+	for (let i = line2.length - 1; i >= 0; i--)
+		path.lineTo(line2[i].x, line2[i].y)
+	return path
+}

@@ -8,6 +8,7 @@ import {
 import {
 	lineParams,
 	morphLine,
+	mosaicPath,
 	type Point,
 	walkLine,
 } from "../../helpers/tesse.ts"
@@ -83,19 +84,6 @@ const sketch = (p: p5) => {
 		ready = true
 	}
 
-	// Outline of the cell with its top-left corner at the origin
-	const mosaic = (line1: Point[], line2: Point[]): Path2D => {
-		const path = new Path2D()
-		path.moveTo(line1[0].x, line1[0].y)
-		for (const q of line1) path.lineTo(q.x, q.y)
-		for (const q of line2) path.lineTo(q.x + ww, q.y)
-		for (let i = line1.length - 1; i >= 0; i--)
-			path.lineTo(line1[i].x, line1[i].y + hh)
-		for (let i = line2.length - 1; i >= 0; i--)
-			path.lineTo(line2[i].x, line2[i].y)
-		return path
-	}
-
 	p.draw = (): void => {
 		if (!ready) return
 		const phase = loopPhase(p)
@@ -104,7 +92,7 @@ const sketch = (p: p5) => {
 		const line1 = morphLine(a1, b1, c1, phase, MORPH)
 		// The second line takes its targets the other way round, so the two do not bend in step
 		const line2 = morphLine(a2, c2, b2, phase, MORPH)
-		const cell = mosaic(line1, line2)
+		const cell = mosaicPath(line1, line2, ww, hh)
 
 		const ctx = p.drawingContext as CanvasRenderingContext2D
 		ctx.save()

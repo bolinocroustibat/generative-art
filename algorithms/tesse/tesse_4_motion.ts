@@ -9,6 +9,7 @@ import {
 	lineParams,
 	morphLine,
 	type Point,
+	traceLine,
 	walkLine,
 } from "../../helpers/tesse.ts"
 
@@ -97,45 +98,21 @@ const sketch = (p: p5) => {
 		ready = true
 	}
 
-	// Adds the line's points stretched between (x1, y1) and (x2, y2); inv mirrors it, rev walks it backwards
-	const vline = (
-		path: Path2D,
-		x1: number,
-		y1: number,
-		x2: number,
-		y2: number,
-		line: Point[],
-		inv: boolean,
-		rev: boolean,
-	): void => {
-		const a = line[0]
-		const b = line[line.length - 1]
-		const mul = Math.hypot(x2 - x1, y2 - y1) / Math.hypot(b.x - a.x, b.y - a.y)
-		const ang = Math.atan2(y2 - y1, x2 - x1)
-		const cos = Math.cos(ang) * mul
-		const sin = Math.sin(ang) * mul
-		for (let i = 0; i < line.length; i++) {
-			const q = line[rev ? line.length - 1 - i : i]
-			const qy = inv ? -q.y : q.y
-			path.lineTo(x1 + q.x * cos - qy * sin, y1 + q.x * sin + qy * cos)
-		}
-	}
-
 	// The tile of an odd row and of an even row, with their top-left corner at the origin
 	const tiles = (line1: Point[], line2: Point[], slant: number): Path2D[] => {
 		let dx = slant
 		const odd = new Path2D()
-		vline(odd, 0, 0, dx, hh, line2, false, true)
-		vline(odd, 0, 0, ww, 0, line1, false, false)
-		vline(odd, ww, 0, ww + dx, hh, line2, false, false)
-		vline(odd, ww + dx, hh, dx, hh, line1, true, false)
+		traceLine(odd, 0, 0, dx, hh, line2, false, true)
+		traceLine(odd, 0, 0, ww, 0, line1, false, false)
+		traceLine(odd, ww, 0, ww + dx, hh, line2, false, false)
+		traceLine(odd, ww + dx, hh, dx, hh, line1, true, false)
 		odd.closePath()
 		dx *= -1
 		const even = new Path2D()
-		vline(even, ww - dx, 0, -dx, 0, line1, true, false)
-		vline(even, -dx, 0, 0, hh, line2, true, false)
-		vline(even, 0, hh, ww, hh, line1, false, false)
-		vline(even, ww - dx, 0, ww, hh, line2, true, true)
+		traceLine(even, ww - dx, 0, -dx, 0, line1, true, false)
+		traceLine(even, -dx, 0, 0, hh, line2, true, false)
+		traceLine(even, 0, hh, ww, hh, line1, false, false)
+		traceLine(even, ww - dx, 0, ww, hh, line2, true, true)
 		even.closePath()
 		return [odd, even]
 	}
