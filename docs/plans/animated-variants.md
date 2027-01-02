@@ -1,10 +1,12 @@
-# Moving versions for 83 more algorithms (up to ~145)
+# Moving versions for every algorithm
 
-Status: in progress (batches 1 to 5 done)
+Status: in progress (current round: batches 1 to 5 done)
 
 ## Context
 
-67 algorithms have a moving version (`<stem>_motion.ts`). The last plan (`docs/plans/animated-variants.md`, deleted in 5c0550e, readable with `git show 5c0550e^:docs/plans/animated-variants.md`) finished all its batches. The user wants 50 to 100 more moving versions, starting with the easy ones.
+The project's main goal is a moving version for every algorithm where the motion is possible and makes sense (see "Not animated" for the families left out). This plan tracks it in rounds: the current round (below) adds 83 moving versions, up to ~145 with the reserve; each later round adds its batches here instead of starting a new plan. Only after that comes a further, secondary goal: new original pieces, animated, until ports are a minority of the collection. On 2027-01-02: 129 moving versions, 68 originals out of 986 stills.
+
+Current round. 67 algorithms had a moving version (`<stem>_motion.ts`) when the first round, an earlier plan under the same file name, finished all its batches (deleted in 5c0550e, readable with `git show 5c0550e^:docs/plans/animated-variants.md`). The user wants 50 to 100 more moving versions, starting with the easy ones.
 
 How the candidates were picked:
 - 919 stills have no moving version. Dropped mechanically: sketches that already move (`p.draw` without `noLoop`, or reading `frameCount` or `millis`), sketches that draw over several frames (`dataset.done`, 212 of them), pixel work, text, failed smoke tests, and the families of the old plan's "Not animated" list. **531 left.**
@@ -65,7 +67,7 @@ Candidates at ease 2 and interest 2 (41, e.g. orderco, razon, reretete, sha, tor
 
 ## Bookkeeping
 
-- Tick off each batch here as it lands (`Done: batch N` under its title). Delete the plan and its row in `README.md` when done or dropped.
+- Tick off each batch here as it lands (`Done: batch N` under its title). When a round is done, replace its candidates and batches with the next round's. Delete the plan and its row in `README.md` only when every algorithm that can move has a moving version, or when the goal is dropped.
 
 ## Verification (per batch)
 
