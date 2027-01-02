@@ -199,9 +199,15 @@
 	},
 	"arcoscampestres": {
 		"status": "ok",
-		"fingerprint": "9dd2e19edcfc",
-		"testedAt": "2026-12-25T21:43:03.431Z",
-		"commit": "ce21e11+uncommitted"
+		"fingerprint": "d2a5ef326b9c",
+		"testedAt": "2027-01-02T00:28:46.810Z",
+		"commit": "05122de+uncommitted"
+	},
+	"arcoscampestres/arcoscampestres_motion": {
+		"status": "ok",
+		"fingerprint": "d2a5ef326b9c",
+		"testedAt": "2027-01-02T00:28:43.884Z",
+		"commit": "05122de+uncommitted"
 	},
 	"arcss": {
 		"status": "ok",
@@ -1282,9 +1288,15 @@
 	},
 	"cosolenguajeana": {
 		"status": "ok",
-		"fingerprint": "1db30129ba9a",
-		"testedAt": "2026-12-25T11:38:15.367Z",
-		"commit": "7925ba7"
+		"fingerprint": "f3190b928272",
+		"testedAt": "2027-01-02T00:28:52.784Z",
+		"commit": "05122de+uncommitted"
+	},
+	"cosolenguajeana/cosolenguajeana_motion": {
+		"status": "ok",
+		"fingerprint": "f3190b928272",
+		"testedAt": "2027-01-02T00:28:49.843Z",
+		"commit": "05122de+uncommitted"
 	},
 	"cracks": {
 		"status": "ok",
@@ -2230,9 +2242,15 @@
 	},
 	"funester": {
 		"status": "ok",
-		"fingerprint": "b8b1320a88fc",
-		"testedAt": "2026-12-25T10:04:19.565Z",
-		"commit": "7925ba7"
+		"fingerprint": "b9e021e06692",
+		"testedAt": "2027-01-02T00:29:01.329Z",
+		"commit": "05122de+uncommitted"
+	},
+	"funester/funester_motion": {
+		"status": "ok",
+		"fingerprint": "b9e021e06692",
+		"testedAt": "2027-01-02T00:28:56.401Z",
+		"commit": "05122de+uncommitted"
 	},
 	"futurismo": {
 		"status": "ok",
@@ -2272,9 +2290,15 @@
 	},
 	"geogeo": {
 		"status": "ok",
-		"fingerprint": "76a344105590",
-		"testedAt": "2026-12-25T09:57:02.972Z",
-		"commit": "7925ba7"
+		"fingerprint": "8e7ab4d9f114",
+		"testedAt": "2027-01-02T00:29:07.388Z",
+		"commit": "05122de+uncommitted"
+	},
+	"geogeo/geogeo_motion": {
+		"status": "ok",
+		"fingerprint": "8e7ab4d9f114",
+		"testedAt": "2027-01-02T00:29:04.388Z",
+		"commit": "05122de+uncommitted"
 	},
 	"giragira": {
 		"status": "ok",
@@ -2995,9 +3019,15 @@
 	},
 	"linescirculares": {
 		"status": "ok",
-		"fingerprint": "13a858342b60",
-		"testedAt": "2026-12-25T10:23:27.004Z",
-		"commit": "7925ba7"
+		"fingerprint": "9a97445e81c2",
+		"testedAt": "2027-01-02T00:29:14.464Z",
+		"commit": "05122de+uncommitted"
+	},
+	"linescirculares/linescirculares_motion": {
+		"status": "ok",
+		"fingerprint": "9a97445e81c2",
+		"testedAt": "2027-01-02T00:29:11.497Z",
+		"commit": "05122de+uncommitted"
 	},
 	"linescurvis": {
 		"status": "ok",
@@ -3265,9 +3295,15 @@
 	},
 	"marca": {
 		"status": "ok",
-		"fingerprint": "81de347f6c9d",
-		"testedAt": "2026-12-25T10:15:45.269Z",
-		"commit": "7925ba7"
+		"fingerprint": "dca974823f66",
+		"testedAt": "2027-01-02T00:29:22.816Z",
+		"commit": "05122de+uncommitted"
+	},
+	"marca/marca_motion": {
+		"status": "ok",
+		"fingerprint": "dca974823f66",
+		"testedAt": "2027-01-02T00:29:19.678Z",
+		"commit": "05122de+uncommitted"
 	},
 	"mares": {
 		"status": "ok",
@@ -3369,9 +3405,15 @@
 	},
 	"mmggmm": {
 		"status": "ok",
-		"fingerprint": "637cbafc6043",
-		"testedAt": "2026-12-25T10:19:19.206Z",
-		"commit": "7925ba7"
+		"fingerprint": "3a6e411e1e2e",
+		"testedAt": "2027-01-02T00:29:28.713Z",
+		"commit": "05122de+uncommitted"
+	},
+	"mmggmm/mmggmm_motion": {
+		"status": "ok",
+		"fingerprint": "3a6e411e1e2e",
+		"testedAt": "2027-01-02T00:29:25.735Z",
+		"commit": "05122de+uncommitted"
 	},
 	"mmmta": {
 		"status": "ok",
@@ -5065,9 +5107,15 @@
 	},
 	"rectis": {
 		"status": "ok",
-		"fingerprint": "a15c314e09f2",
-		"testedAt": "2026-12-25T10:32:05.349Z",
-		"commit": "7925ba7"
+		"fingerprint": "88de00deadc5",
+		"testedAt": "2027-01-02T00:29:35.078Z",
+		"commit": "05122de+uncommitted"
+	},
+	"rectis/rectis_motion": {
+		"status": "ok",
+		"fingerprint": "88de00deadc5",
+		"testedAt": "2027-01-02T00:29:32.160Z",
+		"commit": "05122de+uncommitted"
 	},
 	"rectssss": {
 		"status": "ok",
@@ -5149,9 +5197,15 @@
 	},
 	"rhombus": {
 		"status": "ok",
-		"fingerprint": "9a28406245da",
-		"testedAt": "2026-12-25T10:32:10.077Z",
-		"commit": "7925ba7"
+		"fingerprint": "67bb2247b0e3",
+		"testedAt": "2027-01-02T00:29:41.528Z",
+		"commit": "05122de+uncommitted"
+	},
+	"rhombus/rhombus_motion": {
+		"status": "ok",
+		"fingerprint": "67bb2247b0e3",
+		"testedAt": "2027-01-02T00:29:38.252Z",
+		"commit": "05122de+uncommitted"
 	},
 	"ridges": {
 		"status": "ok",
@@ -5965,9 +6019,15 @@
 	},
 	"trastos": {
 		"status": "ok",
-		"fingerprint": "10be215be3b6",
-		"testedAt": "2026-12-25T10:20:56.508Z",
-		"commit": "7925ba7"
+		"fingerprint": "7bca79d39203",
+		"testedAt": "2027-01-02T00:29:47.835Z",
+		"commit": "05122de+uncommitted"
+	},
+	"trastos/trastos_motion": {
+		"status": "ok",
+		"fingerprint": "7bca79d39203",
+		"testedAt": "2027-01-02T00:29:44.801Z",
+		"commit": "05122de+uncommitted"
 	},
 	"tratra": {
 		"status": "ok",
@@ -6007,9 +6067,15 @@
 	},
 	"triangulargradient": {
 		"status": "ok",
-		"fingerprint": "01e215aecb98",
-		"testedAt": "2026-12-25T10:40:43.247Z",
-		"commit": "7925ba7"
+		"fingerprint": "0728c7c02694",
+		"testedAt": "2027-01-02T00:29:53.923Z",
+		"commit": "05122de+uncommitted"
+	},
+	"triangulargradient/triangulargradient_motion": {
+		"status": "ok",
+		"fingerprint": "0728c7c02694",
+		"testedAt": "2027-01-02T00:29:50.824Z",
+		"commit": "05122de+uncommitted"
 	},
 	"triangulitos2015": {
 		"status": "ok",

@@ -1,6 +1,6 @@
 # Moving versions for 83 more algorithms (up to ~145)
 
-Status: in progress (batch 1 done; the gallery comes with batch 2)
+Status: in progress (batches 1 and 2 done)
 
 ## Context
 
@@ -37,7 +37,7 @@ Each batch is about 10 variants grouped by kind of motion, with one commit per b
 **Batch 1: rings and discs that turn (3/3)**: done
 arcos/thin, circles003, circulosdete, maja, studio, linesrects, moley, op/op_11, colcha, gradcity, baclares
 
-**Batch 2: shapes turning in their tiles (3/3)**
+**Batch 2: shapes turning in their tiles (3/3)**: done
 arcoscampestres, cosolenguajeana, mmggmm, rhombus, rectis, trastos, triangulargradient, geogeo, marca, funester, linescirculares
 
 **Batch 3: noise moving along a circle (3/3)**
