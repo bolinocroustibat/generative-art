@@ -141,8 +141,7 @@ const sketch = (p: p5) => {
 
 			arc2(x, y, s, s * 1.4, 0, p.TAU, black, 60, 0)
 
-			p.fill(rcol())
-			p.ellipse(x, y, s, s)
+			pie(x, y, s, 0, p.TAU, rcol())
 
 			arc2(x, y, 0, s, 0, p.TAU, rcol(), 0, 20)
 
@@ -153,17 +152,34 @@ const sketch = (p: p5) => {
 			const c1 = rcol()
 			const c2 = rcol()
 			for (let j = 0; j < div; j++) {
-				p.fill(c1)
-				p.arc(x, y, s, s, ang + da * j, ang + da * (j + amp), p.PIE)
+				pie(x, y, s, ang + da * j, ang + da * (j + amp), c1)
 				arc2(x, y, 0, s, ang + da * j, ang + da * (j + amp), c2, 0, 20)
 			}
 
 			const ss = s * p.random(0.2)
 
 			arc2(x, y, 0, ss * p.random(2, 3), 0, p.TAU, black, 20, 0)
-			p.fill(rcol())
-			p.ellipse(x, y, ss, ss)
+			pie(x, y, ss, 0, p.TAU, rcol())
 		}
+	}
+
+	// Solid pie (a full disc from 0 to TAU) of diameter s, on the context: the gradients of arc2
+	// also go on the context, and p.fill() skips a color equal to its last one, which painted
+	// the sectors after the first with arc2's faint gradient
+	const pie = (
+		x: number,
+		y: number,
+		s: number,
+		a1: number,
+		a2: number,
+		col: p5.Color,
+	): void => {
+		ctx.fillStyle = rgba(col, 255)
+		ctx.beginPath()
+		if (a2 - a1 < p.TAU) ctx.moveTo(x, y)
+		ctx.arc(x, y, s / 2, a1, a2)
+		ctx.closePath()
+		ctx.fill()
 	}
 
 	// Ring sector whose alpha goes from alpha1 at diameter s1 to alpha2 at diameter s2

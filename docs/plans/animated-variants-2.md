@@ -1,6 +1,6 @@
 # Moving versions for 83 more algorithms (up to ~145)
 
-Status: in progress (batches 1 to 4 done)
+Status: in progress (batches 1 to 5 done)
 
 ## Context
 
@@ -46,7 +46,7 @@ blue, daaa, polos, popote, ordercurve, orderlines, qudes, tristris, noiiiii, jui
 **Batch 4: a parameter that swings (3/3)**: done
 tesse (swing the skew aw/ah), tesse/tesse_5, spiral_square (twist rt), insitu (lerp ratio), fabri (wave phase), laditos (columns slide), quadshadow (the light turns), esferitas (terminator swings), tristin (3D turn). Dropped: ciscis (only faint wireframes move, the check sees no motion)
 
-**Batch 5: rotations that need some work (2/3)**
+**Batch 5: rotations that need some work (2/3)**: done
 arc (boxRenderer), boxes (cached hex layers), circlescirclescircles, circlesincircles, cocirco, datitos, nipon, nodines, ostras, patopato
 
 **Batch 6: rotations and swings that need some work (2/3)**
