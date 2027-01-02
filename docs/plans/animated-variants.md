@@ -63,14 +63,14 @@ linesordernoise (66k noise samples per frame: GPU noise or a precomputed grid), 
 
 ### Round 3: next to do
 
-**Batch 9: shapes turning in place (3/2)**
+**Batch 9: shapes turning in place (3/2)**: done
 triangulosss, tritt, tteett (whole turns), thepaper (200 marks, whole turns), rots (80 rects swing about their centres), mmmta (polygons inside their rectangles), labial (squares and dots inside each rectangle), luces (triangles a third of a turn; crosses pulse), mmxxmm (diamonds a quarter turn; stars twinkle), moscas (starbursts one segment per loop), datata (triangulated disc, one turn, same triangulation)
 
 **Batch 10: tiles that flip or swing (3/2)**: done
 arccir, arcttt (quarter discs and fans swing about their corner pivots, phase from the grid), cirpo (quarter shapes flip in a noise wave), esquinas (corner tiles quarter turns, staggered), popop (bars and corners flip one tile at a time), troil, troilo (corner-shape fractions swing: cells open and close), valval (fan angles open and close), pecuce (nested-square offsets breathe), vaop (concentric-square amplitudes pulse by checker cell), playstop (dots pulse, phases across the grid)
 
-**Batch 11: sizes and glows that breathe or drift (3/2)**
-circlesalpha (radii breathe by position), dada (radial-gradient rings breathe), traer, traera (additive circles pulse in size and alpha), cells, circir, diez, humo (glows drift on small loops), perurumrum (spheres float in the lit room), flores (petals turn, petal distance breathes), minimal (shadow stripes turn, radii breathe)
+**Batch 11: sizes and glows that breathe or drift (3/2)**: done
+circlesalpha (radii breathe by position), dada (radial-gradient rings breathe), traer, traera (additive circles pulse in size and alpha), cells, circir, diez, humo (glows drift on small loops), perurumrum (spheres float in the lit room), minimal (shadow stripes turn, radii breathe). Dropped: flores (the flower is so pale on white that even a large motion reads as 0 % on half the seeds)
 
 **Batch 12: stripes and bars that slide (3/2)**
 linetextures, linetextures2 (dash rows slide in alternate directions), op/op_12, op/op_13 (grid slides diagonally over the checkerboard), hori01 (stripes slide vertically), hsbsdde (capsules slide along their direction and back), toys (bars slide along their 45° axes), remove (concentric stripes scroll inward), temor (strokes tremble along their axis), gradients (colour offset cycles one palette length), gradgrad (band angles swing), circlesandgrids (stripes slide one period; central rings turn)

@@ -48,6 +48,9 @@ const sketch = (p: p5) => {
 			y -= y % ss
 			const [r, g, b] = rcol()
 			p.fill(r, g, b)
+			// Also set on the context: p5 skips a fill() equal to its last one, and arc2() sets
+			// its gradient on the context behind p5's back
+			ctx.fillStyle = `rgb(${r},${g},${b})`
 			p.rect(x, y, ss, ss)
 			const sss = ss * p.floor(p.random(1, 8))
 			p.stroke(255, 20)
