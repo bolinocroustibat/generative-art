@@ -9,7 +9,7 @@ The project's main goal is a moving version for every algorithm where the motion
 Rounds so far:
 - Round 1, an earlier plan under the same file name, gave the first 67 moving versions (deleted in 5c0550e, readable with `git show 5c0550e^:docs/plans/animated-variants.md`).
 - Round 2 (batches 1 to 8, below) gave 82 more on 2027-01-02. Its candidates were picked like this: of the 919 stills without a moving version, sketches that already move, that draw over several frames (`dataset.done`), pixel work, text, failed smoke tests and the "Not animated" families were dropped, which left 531. Each was scored from its code and thumbnail on ease (1-3) and interest (1-3): 42 at 3/3, 41 at ease 2 and interest 3 (these made round 2), 62 at ease 3 and interest 2, and 41 at 2/2.
-- Round 3 (batches 9 to 15, below) gave 65 more on 2027-01-02 (215 moving versions in all; flores dropped). It took the 62 at ease 3 and interest 2, plus five at 2/2 whose family helper can now move (`helpers/orderco.ts`, `helpers/qudes.ts`, `helpers/tesse.ts`). All 67 were checked on 2027-01-02: no moving version yet, last smoke test passed.
+- Round 3 (batches 9 to 15, below) gave 66 more on 2027-01-02 (215 moving versions in all; flores dropped). It took the 62 at ease 3 and interest 2, plus five at 2/2 whose family helper can now move (`helpers/orderco.ts`, `helpers/qudes.ts`, `helpers/tesse.ts`). All 67 were checked on 2027-01-02: no moving version yet, last smoke test passed.
 
 Scores and hints come from a quick skim. Before writing each variant, read its still properly. Drop it, and take one from "Later", if moving it changes its structure, costs too much, or shows no visible motion (interest 2 pieces are often sparse: check that something clear moves).
 
