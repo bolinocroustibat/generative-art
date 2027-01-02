@@ -163,9 +163,15 @@
 	},
 	"arc": {
 		"status": "ok",
-		"fingerprint": "b514b0802ee6",
-		"testedAt": "2026-12-25T11:34:22.565Z",
-		"commit": "7925ba7"
+		"fingerprint": "cb73c7ffc058",
+		"testedAt": "2027-01-02T08:44:54.137Z",
+		"commit": "1d5d6f4+uncommitted"
+	},
+	"arc/arc_motion": {
+		"status": "ok",
+		"fingerprint": "cb73c7ffc058",
+		"testedAt": "2027-01-02T08:45:05.938Z",
+		"commit": "1d5d6f4+uncommitted"
 	},
 	"arccir": {
 		"status": "ok",
@@ -457,9 +463,15 @@
 	},
 	"boxes": {
 		"status": "ok",
-		"fingerprint": "41c0d83d0a3a",
-		"testedAt": "2026-12-25T09:53:45.637Z",
-		"commit": "7925ba7"
+		"fingerprint": "fe67444c705e",
+		"testedAt": "2027-01-02T08:45:11.140Z",
+		"commit": "1d5d6f4+uncommitted"
+	},
+	"boxes/boxes_motion": {
+		"status": "ok",
+		"fingerprint": "fe67444c705e",
+		"testedAt": "2027-01-02T08:45:14.855Z",
+		"commit": "1d5d6f4+uncommitted"
 	},
 	"brotes": {
 		"status": "ok",
@@ -937,9 +949,15 @@
 	},
 	"circlescirclescircles": {
 		"status": "ok",
-		"fingerprint": "616a04400ccb",
-		"testedAt": "2026-12-25T09:55:05.641Z",
-		"commit": "7925ba7"
+		"fingerprint": "70115304532f",
+		"testedAt": "2027-01-02T08:45:17.938Z",
+		"commit": "1d5d6f4+uncommitted"
+	},
+	"circlescirclescircles/circlescirclescircles_motion": {
+		"status": "ok",
+		"fingerprint": "70115304532f",
+		"testedAt": "2027-01-02T08:45:21.966Z",
+		"commit": "1d5d6f4+uncommitted"
 	},
 	"circlesdarknes": {
 		"status": "ok",
