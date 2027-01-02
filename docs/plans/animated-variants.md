@@ -78,7 +78,7 @@ linetextures, linetextures2 (dash rows slide in alternate directions), op/op_12,
 **Batch 13: noise fields on a loop circle (3/2)**: done
 llgg, moisai (noise colour flows across the mosaics), nabta (Delaunay mesh colours flow), culebra (dot sizes breathe), damino (band widths breathe), eyes2017/eyes001 (stripe twist winds and unwinds around the eye), circulos (rings drift and turn in their clipped tiles), gradienteees (conic-gradient balls turn; cubes stay)
 
-**Batch 14: 3D turns and camera sways (3/2)**
+**Batch 14: 3D turns and camera sways (3/2)**: done
 bbnn (box geometry built once, tumbles), cuadris (cluster turns about its random axis), conitos (cones spin; tilt swings), muritos (wall grid turns about the view axis), ojosss (sphere cloud turns), floripanos (dandelion sphere, one turn), pelines3d (camera swings around the stored flow lines), pirisporis (disc constellation turns, small tilt), balcon (camera sways in the room)
 
 **Batch 15: families whose helper now moves (2/2)**

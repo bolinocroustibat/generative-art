@@ -325,9 +325,15 @@
 	},
 	"balcon": {
 		"status": "ok",
-		"fingerprint": "35e10a7282ca",
-		"testedAt": "2026-12-25T11:35:37.574Z",
-		"commit": "7925ba7"
+		"fingerprint": "f3e02ef6086d",
+		"testedAt": "2027-01-02T13:56:46.004Z",
+		"commit": "1aa3f89+uncommitted"
+	},
+	"balcon_motion": {
+		"status": "ok",
+		"fingerprint": "f3e02ef6086d",
+		"testedAt": "2027-01-02T13:56:51.860Z",
+		"commit": "1aa3f89+uncommitted"
 	},
 	"balls": {
 		"status": "ok",
@@ -367,9 +373,15 @@
 	},
 	"bbnn": {
 		"status": "ok",
-		"fingerprint": "872e94040834",
-		"testedAt": "2026-12-25T11:34:44.690Z",
-		"commit": "7925ba7"
+		"fingerprint": "bb7d2a0ab11b",
+		"testedAt": "2027-01-02T13:55:19.154Z",
+		"commit": "1aa3f89+uncommitted"
+	},
+	"bbnn_motion": {
+		"status": "ok",
+		"fingerprint": "bb7d2a0ab11b",
+		"testedAt": "2027-01-02T13:55:22.123Z",
+		"commit": "1aa3f89+uncommitted"
 	},
 	"bebo": {
 		"status": "ok",
@@ -1330,9 +1342,15 @@
 	},
 	"conitos": {
 		"status": "ok",
-		"fingerprint": "3d0af5168cd9",
-		"testedAt": "2026-12-25T09:57:25.687Z",
-		"commit": "7925ba7"
+		"fingerprint": "58c02fa86fbb",
+		"testedAt": "2027-01-02T13:55:46.385Z",
+		"commit": "1aa3f89+uncommitted"
+	},
+	"conitos_motion": {
+		"status": "ok",
+		"fingerprint": "58c02fa86fbb",
+		"testedAt": "2027-01-02T13:55:49.664Z",
+		"commit": "1aa3f89+uncommitted"
 	},
 	"consta": {
 		"status": "ok",
@@ -1432,9 +1450,15 @@
 	},
 	"cuadris": {
 		"status": "ok",
-		"fingerprint": "8e4d701a9816",
-		"testedAt": "2026-12-25T11:38:30.807Z",
-		"commit": "7925ba7"
+		"fingerprint": "4a196429a976",
+		"testedAt": "2027-01-02T13:55:30.609Z",
+		"commit": "1aa3f89+uncommitted"
+	},
+	"cuadris_motion": {
+		"status": "ok",
+		"fingerprint": "4a196429a976",
+		"testedAt": "2027-01-02T13:55:42.143Z",
+		"commit": "1aa3f89+uncommitted"
 	},
 	"cubegrid": {
 		"status": "ok",
@@ -2296,9 +2320,15 @@
 	},
 	"floripanos": {
 		"status": "ok",
-		"fingerprint": "aa5003b3bd3f",
-		"testedAt": "2026-12-25T10:04:01.845Z",
-		"commit": "7925ba7"
+		"fingerprint": "32589f3f2b84",
+		"testedAt": "2027-01-02T13:56:18.766Z",
+		"commit": "1aa3f89+uncommitted"
+	},
+	"floripanos_motion": {
+		"status": "ok",
+		"fingerprint": "32589f3f2b84",
+		"testedAt": "2027-01-02T13:56:22.159Z",
+		"commit": "1aa3f89+uncommitted"
 	},
 	"flowers2019": {
 		"status": "ok",
@@ -3903,9 +3933,15 @@
 	},
 	"muritos": {
 		"status": "ok",
-		"fingerprint": "0c8cd8ea0efb",
-		"testedAt": "2026-12-25T10:05:04.933Z",
-		"commit": "7925ba7"
+		"fingerprint": "84e2bd65db51",
+		"testedAt": "2027-01-02T13:55:54.931Z",
+		"commit": "1aa3f89+uncommitted"
+	},
+	"muritos_motion": {
+		"status": "ok",
+		"fingerprint": "84e2bd65db51",
+		"testedAt": "2027-01-02T13:56:07.274Z",
+		"commit": "1aa3f89+uncommitted"
 	},
 	"nabta": {
 		"status": "ok",
@@ -4205,9 +4241,15 @@
 	},
 	"ojosss": {
 		"status": "ok",
-		"fingerprint": "3e659b8404a1",
-		"testedAt": "2026-12-25T10:27:14.190Z",
-		"commit": "7925ba7"
+		"fingerprint": "6e757c4aaab8",
+		"testedAt": "2027-01-02T13:56:10.335Z",
+		"commit": "1aa3f89+uncommitted"
+	},
+	"ojosss_motion": {
+		"status": "ok",
+		"fingerprint": "6e757c4aaab8",
+		"testedAt": "2027-01-02T13:56:15.446Z",
+		"commit": "1aa3f89+uncommitted"
 	},
 	"oleone": {
 		"status": "ok",
@@ -4679,9 +4721,15 @@
 	},
 	"pelines3d": {
 		"status": "ok",
-		"fingerprint": "9ea5d2f95efb",
-		"testedAt": "2026-12-25T10:28:23.162Z",
-		"commit": "7925ba7"
+		"fingerprint": "f8b3ebdb73ce",
+		"testedAt": "2027-01-02T13:56:25.992Z",
+		"commit": "1aa3f89+uncommitted"
+	},
+	"pelines3d_motion": {
+		"status": "ok",
+		"fingerprint": "f8b3ebdb73ce",
+		"testedAt": "2027-01-02T13:56:30.273Z",
+		"commit": "1aa3f89+uncommitted"
 	},
 	"pelines3d002": {
 		"status": "ok",
@@ -4937,9 +4985,15 @@
 	},
 	"pirisporis": {
 		"status": "ok",
-		"fingerprint": "8a59bd33427c",
-		"testedAt": "2026-12-25T10:27:18.606Z",
-		"commit": "7925ba7"
+		"fingerprint": "90b7c0a097b1",
+		"testedAt": "2027-01-02T13:56:36.092Z",
+		"commit": "1aa3f89+uncommitted"
+	},
+	"pirisporis_motion": {
+		"status": "ok",
+		"fingerprint": "90b7c0a097b1",
+		"testedAt": "2027-01-02T13:56:41.585Z",
+		"commit": "1aa3f89+uncommitted"
 	},
 	"pirisporisto": {
 		"status": "ok",
