@@ -75,7 +75,7 @@ circlesalpha (radii breathe by position), dada (radial-gradient rings breathe), 
 **Batch 12: stripes and bars that slide (3/2)**
 linetextures, linetextures2 (dash rows slide in alternate directions), op/op_12, op/op_13 (grid slides diagonally over the checkerboard), hori01 (stripes slide vertically), hsbsdde (capsules slide along their direction and back), toys (bars slide along their 45° axes), remove (concentric stripes scroll inward), temor (strokes tremble along their axis), gradients (colour offset cycles one palette length), gradgrad (band angles swing), circlesandgrids (stripes slide one period; central rings turn)
 
-**Batch 13: noise fields on a loop circle (3/2)**
+**Batch 13: noise fields on a loop circle (3/2)**: done
 llgg, moisai (noise colour flows across the mosaics), nabta (Delaunay mesh colours flow), culebra (dot sizes breathe), damino (band widths breathe), eyes2017/eyes001 (stripe twist winds and unwinds around the eye), circulos (rings drift and turn in their clipped tiles), gradienteees (conic-gradient balls turn; cubes stay)
 
 **Batch 14: 3D turns and camera sways (3/2)**
