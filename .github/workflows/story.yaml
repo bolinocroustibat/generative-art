@@ -1,8 +1,12 @@
 name: Daily Instagram story
 
-# Every day: render a random algorithm as a 1080 x 1920 story (an 8-second MP4 when it has a moving
-# version, else a JPEG), put it on the site under /stories/ (Instagram downloads the file from a
-# public URL), and publish it.
+# Every day: render a random algorithm as a 1080 x 1920 story, put it on the site under /stories/
+# (Instagram downloads the file from a public URL), and publish it.
+# The repository variable STORY_MODE picks what is drawn (unset: motion):
+# - motion: an 8-second MP4 of a moving version, and no story when three recordings fail
+# - mixed: any still, as an MP4 of its moving version when it has one, else a JPEG
+# Switch with `gh variable set STORY_MODE --body mixed` (or `--body motion`). The `mode` input
+# overrides it for a manual run.
 # Needs the production environment (SSH_PRIVATE_KEY, SSH_HOST, SSH_USER, SERVER_PATH), the repository
 # variable SITE_URL, and the secrets IG_USER_ID and IG_ACCESS_TOKEN (a system user access token
 # from the Instagram API with Unified Login, which does not expire).
@@ -16,6 +20,11 @@ on:
       algorithm:
         description: Algorithm id (empty for a random one)
         required: false
+        default: ""
+      mode:
+        description: motion (moving versions only) or mixed (empty for the STORY_MODE variable)
+        type: choice
+        options: ["", motion, mixed]
         default: ""
       dry_run:
         description: Render and upload, create the container, but do not publish
@@ -60,7 +69,9 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           ALGORITHM: ${{ inputs.algorithm }}
+          STORY_MODE: ${{ inputs.mode || vars.STORY_MODE || 'motion' }}
         run: |
+          echo "Mode: $STORY_MODE"
           if [ -n "$ALGORITHM" ]; then
             result=$(bun scripts/story.ts --algorithm "$ALGORITHM")
           else

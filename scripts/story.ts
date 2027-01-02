@@ -1,13 +1,18 @@
 // Renders the story of the day for Instagram: a random algorithm, 1080 x 1920, with a band at the
-// bottom ("Algorithm of the day #N" and the explorer's URL for it). When the algorithm has a moving
-// version, the story is an 8-second MP4 of it (H.264, through ffmpeg), else a JPEG of the still.
-// Usage: bun scripts/story.ts [--algorithm <id>] [--still] [--site <url>]
-// --algorithm takes a still (animated when it has a moving version) or a moving version's id;
-// --still keeps to a picture. The site defaults to the SITE_URL environment variable. Prints a
-// JSON line on stdout: { "algorithm", "number", "date", "file", "kind": "image" | "video" }.
-// Picks among the stills whose last smoke test passed (scripts/smoke-results.json), and tries
-// another one when a render fails, up to three times. A moving version that fails to record falls
-// back to its still's picture.
+// bottom ("Algorithm of the day #N" and the explorer's URL for it), as an 8-second MP4 of a moving
+// version (H.264, through ffmpeg) or a JPEG of a still.
+// Usage: bun scripts/story.ts [--mode motion|mixed] [--algorithm <id>] [--still] [--site <url>]
+// The mode defaults to the STORY_MODE environment variable, else motion:
+// - motion: picks among the moving versions whose last smoke test passed
+//   (scripts/smoke-results.json) and records one; a failed recording moves on to another moving
+//   version, up to three different ones, and the script fails when none records.
+// - mixed: picks among the passing stills; a still with a passing moving version is recorded, else
+//   (or when the recording fails) it is a JPEG of the still; a failed render tries another still,
+//   up to three times.
+// --algorithm takes a still or a moving version's id (in motion mode, a still stands for its
+// moving version); --still keeps to a picture of the still. The site defaults to the SITE_URL
+// environment variable. Prints a JSON line on stdout:
+// { "algorithm", "number", "date", "file", "kind": "image" | "video" }.
 
 import { spawn, spawnSync } from "node:child_process"
 import { readFileSync } from "node:fs"
@@ -78,17 +83,55 @@ const motionOf = (id: string): string => {
 	return `${folder}/${file ?? folder}${MOTION_SUFFIX}`
 }
 
+const MODES = ["motion", "mixed"] as const
+type Mode = (typeof MODES)[number]
+const modeOption = option("--mode") ?? process.env.STORY_MODE ?? "motion"
+if (!MODES.includes(modeOption as Mode)) {
+	console.error(`Unknown mode "${modeOption}": motion or mixed`)
+	process.exit(2)
+}
 const stillOnly = process.argv.includes("--still")
+// --still keeps to a picture, whatever the mode
+const mode: Mode = stillOnly ? "mixed" : (modeOption as Mode)
 const forced = option("--algorithm")
 const ok = passing()
-// The moving versions are not drawn on their own: a still brings its moving version along
-const pool = [...ok].filter((id) => !id.endsWith(MOTION_SUFFIX))
-const candidates = forced
-	? [forced]
-	: Array.from(
-			{ length: ATTEMPTS },
-			() => pool[Math.floor(Math.random() * pool.length)] ?? "",
+
+const shuffled = <T>(items: T[]): T[] => {
+	const copy = [...items]
+	for (let i = copy.length - 1; i > 0; i--) {
+		const j = Math.floor(Math.random() * (i + 1))
+		;[copy[i], copy[j]] = [copy[j] as T, copy[i] as T]
+	}
+	return copy
+}
+
+const pickCandidates = (): string[] => {
+	if (mode === "motion") {
+		if (forced) {
+			const motion = forced.endsWith(MOTION_SUFFIX) ? forced : motionOf(forced)
+			if (!ok.has(motion)) {
+				console.error(
+					`${motion} did not pass its smoke test or does not exist (use --mode mixed or --still)`,
+				)
+				process.exit(2)
+			}
+			return [motion]
+		}
+		// Three different moving versions: a failed recording moves on to another piece
+		return shuffled([...ok].filter((id) => id.endsWith(MOTION_SUFFIX))).slice(
+			0,
+			ATTEMPTS,
 		)
+	}
+	if (forced) return [forced]
+	// The moving versions are not drawn on their own: a still brings its moving version along
+	const pool = [...ok].filter((id) => !id.endsWith(MOTION_SUFFIX))
+	return Array.from(
+		{ length: ATTEMPTS },
+		() => pool[Math.floor(Math.random() * pool.length)] ?? "",
+	)
+}
+const candidates = pickCandidates()
 
 // The story of a candidate: its moving version when it has one that passed its smoke test
 const plan = (id: string): { still: string; motion?: string } => {
@@ -317,6 +360,10 @@ try {
 				break
 			} catch (error) {
 				const message = error instanceof Error ? error.message : String(error)
+				if (mode === "motion") {
+					console.error(`FAIL  ${motion}: ${message}`)
+					continue
+				}
 				console.error(`FAIL  ${motion}: ${message}; falling back to the still`)
 			}
 		}
