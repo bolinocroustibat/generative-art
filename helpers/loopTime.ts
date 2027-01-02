@@ -32,3 +32,27 @@ export const loopSpin = (phase: number, level: number, swing = 0.5): number => {
 	if (Math.abs(level) >= 2) return phase * Math.sign(level)
 	return Math.sin(phase) * swing * level
 }
+
+/**
+ * Eased progress, from 0 to 1, of a step that starts at `start` and lasts `length`, with `time`,
+ * `start` and `length` as shares of the loop (phase / 2π).
+ */
+export const loopStep = (
+	time: number,
+	start: number,
+	length: number,
+): number => {
+	const u = Math.min(1, Math.max(0, (time - start) / length))
+	return u * u * (3 - 2 * u)
+}
+
+/**
+ * Flip that goes out and comes back within the loop: the returned scale goes from 1 to −1 (the
+ * shape mirrored) during the step that starts at `start`, then back to 1 half a loop later.
+ * `start` must lie between 0 and 0.5 − `length` so the scale is 1 at time 0.
+ */
+export const loopFlip = (time: number, start: number, length: number): number =>
+	Math.cos(
+		Math.PI *
+			(loopStep(time, start, length) - loopStep(time, start + 0.5, length)),
+	)

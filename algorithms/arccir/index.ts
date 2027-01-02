@@ -27,7 +27,8 @@ const sketch = (p: p5) => {
 		`rgba(${p.red(c)},${p.green(c)},${p.blue(c)},${alpha / 255})`
 
 	// Ring sector fading from alpha1 at diameter s1 to alpha2 at diameter s2.
-	// Leaves the fill set to the outer color, which hides the next shapes when alpha2 is 0.
+	// The gradient is set inside save/restore so that p5 keeps track of the fill; the sector then
+	// leaves the fill set to the outer color, which hides the next shapes when alpha2 is 0.
 	const arc2 = (
 		x: number,
 		y: number,
@@ -44,12 +45,14 @@ const sketch = (p: p5) => {
 		const gradient = ctx.createRadialGradient(x, y, r1, x, y, r2)
 		gradient.addColorStop(0, withAlpha(col, alpha1))
 		gradient.addColorStop(1, withAlpha(col, alpha2))
+		ctx.save()
 		ctx.fillStyle = gradient
 		ctx.beginPath()
 		ctx.arc(x, y, r2, a1, a2)
 		ctx.arc(x, y, r1, a2, a1, true)
 		ctx.closePath()
 		ctx.fill()
+		ctx.restore()
 		p.fill(p.red(col), p.green(col), p.blue(col), alpha2)
 	}
 

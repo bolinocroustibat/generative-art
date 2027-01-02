@@ -181,9 +181,15 @@
 	},
 	"arccir": {
 		"status": "ok",
-		"fingerprint": "253727b670ee",
-		"testedAt": "2026-12-25T11:37:20.999Z",
-		"commit": "7925ba7"
+		"fingerprint": "38e5db62e5f4",
+		"testedAt": "2027-01-02T13:35:54.592Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"arccir_motion": {
+		"status": "ok",
+		"fingerprint": "38e5db62e5f4",
+		"testedAt": "2027-01-02T13:35:57.950Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"arcos": {
 		"status": "ok",
@@ -235,9 +241,15 @@
 	},
 	"arcttt": {
 		"status": "ok",
-		"fingerprint": "73d98f7bf74a",
-		"testedAt": "2026-12-25T11:34:46.714Z",
-		"commit": "7925ba7"
+		"fingerprint": "45bf4969603f",
+		"testedAt": "2027-01-02T13:36:01.053Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"arcttt_motion": {
+		"status": "ok",
+		"fingerprint": "45bf4969603f",
+		"testedAt": "2027-01-02T13:36:04.629Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"arena": {
 		"status": "ok",
@@ -1101,9 +1113,15 @@
 	},
 	"cirpo": {
 		"status": "ok",
-		"fingerprint": "326cd9b77326",
-		"testedAt": "2026-12-25T09:55:50.172Z",
-		"commit": "7925ba7"
+		"fingerprint": "06c719914a35",
+		"testedAt": "2027-01-02T13:36:07.617Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"cirpo_motion": {
+		"status": "ok",
+		"fingerprint": "06c719914a35",
+		"testedAt": "2027-01-02T13:36:10.538Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"cirsis": {
 		"status": "ok",
@@ -1954,9 +1972,15 @@
 	},
 	"esquinas": {
 		"status": "ok",
-		"fingerprint": "9689027ffd01",
-		"testedAt": "2026-12-25T09:55:58.938Z",
-		"commit": "7925ba7"
+		"fingerprint": "8ce2b7e933c7",
+		"testedAt": "2027-01-02T13:36:13.482Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"esquinas_motion": {
+		"status": "ok",
+		"fingerprint": "8ce2b7e933c7",
+		"testedAt": "2027-01-02T13:36:16.569Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"estanco": {
 		"status": "ok",
@@ -4487,9 +4511,15 @@
 	},
 	"pecuce": {
 		"status": "ok",
-		"fingerprint": "df9e188fd625",
-		"testedAt": "2026-12-25T10:28:20.219Z",
-		"commit": "7925ba7"
+		"fingerprint": "873d94705e2c",
+		"testedAt": "2027-01-02T13:36:47.344Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"pecuce_motion": {
+		"status": "ok",
+		"fingerprint": "873d94705e2c",
+		"testedAt": "2027-01-02T13:36:50.465Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"pelalos": {
 		"status": "ok",
@@ -4943,9 +4973,15 @@
 	},
 	"playstop": {
 		"status": "ok",
-		"fingerprint": "91ad55eb88f7",
-		"testedAt": "2026-12-25T10:13:49.110Z",
-		"commit": "7925ba7"
+		"fingerprint": "d71972bf0672",
+		"testedAt": "2027-01-02T13:36:59.864Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"playstop_motion": {
+		"status": "ok",
+		"fingerprint": "d71972bf0672",
+		"testedAt": "2027-01-02T13:37:03.227Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"pliegues": {
 		"status": "ok",
@@ -5027,9 +5063,15 @@
 	},
 	"popop": {
 		"status": "ok",
-		"fingerprint": "ebb26dcfa470",
-		"testedAt": "2026-12-25T10:29:36.556Z",
-		"commit": "7925ba7"
+		"fingerprint": "b3d36c40fc25",
+		"testedAt": "2027-01-02T13:36:19.816Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"popop_motion": {
+		"status": "ok",
+		"fingerprint": "b3d36c40fc25",
+		"testedAt": "2027-01-02T13:36:23.112Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"popote": {
 		"status": "ok",
@@ -6523,15 +6565,27 @@
 	},
 	"troil": {
 		"status": "ok",
-		"fingerprint": "3e22a1a9c1a5",
-		"testedAt": "2026-12-25T10:41:00.840Z",
-		"commit": "7925ba7"
+		"fingerprint": "71b957f2527e",
+		"testedAt": "2027-01-02T13:36:26.009Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"troil_motion": {
+		"status": "ok",
+		"fingerprint": "71b957f2527e",
+		"testedAt": "2027-01-02T13:36:28.916Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"troilo": {
 		"status": "ok",
-		"fingerprint": "7ffa05393dce",
-		"testedAt": "2026-12-25T10:21:56.461Z",
-		"commit": "7925ba7"
+		"fingerprint": "d52cbc108308",
+		"testedAt": "2027-01-02T13:36:31.865Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"troilo_motion": {
+		"status": "ok",
+		"fingerprint": "d52cbc108308",
+		"testedAt": "2027-01-02T13:36:35.112Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"truchet": {
 		"status": "ok",
@@ -6613,15 +6667,27 @@
 	},
 	"valval": {
 		"status": "ok",
-		"fingerprint": "1c24783dca55",
-		"testedAt": "2026-12-25T10:22:04.433Z",
-		"commit": "7925ba7"
+		"fingerprint": "8ab22055efdf",
+		"testedAt": "2027-01-02T13:36:38.612Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"valval_motion": {
+		"status": "ok",
+		"fingerprint": "8ab22055efdf",
+		"testedAt": "2027-01-02T13:36:44.429Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"vaop": {
 		"status": "ok",
-		"fingerprint": "f94454bc7f4e",
-		"testedAt": "2026-12-25T10:36:44.230Z",
-		"commit": "7925ba7"
+		"fingerprint": "d9d974c6ed3e",
+		"testedAt": "2027-01-02T13:36:53.398Z",
+		"commit": "eb1c810+uncommitted"
+	},
+	"vaop_motion": {
+		"status": "ok",
+		"fingerprint": "d9d974c6ed3e",
+		"testedAt": "2027-01-02T13:36:56.830Z",
+		"commit": "eb1c810+uncommitted"
 	},
 	"vapo": {
 		"status": "ok",

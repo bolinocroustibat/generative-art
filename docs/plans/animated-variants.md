@@ -1,6 +1,6 @@
 # Moving versions for every algorithm
 
-Status: in progress (round 3 to start: batches 9 to 15)
+Status: in progress (round 3: batches 9 to 15, started)
 
 ## Context
 
@@ -66,7 +66,7 @@ linesordernoise (66k noise samples per frame: GPU noise or a precomputed grid), 
 **Batch 9: shapes turning in place (3/2)**
 triangulosss, tritt, tteett (whole turns), thepaper (200 marks, whole turns), rots (80 rects swing about their centres), mmmta (polygons inside their rectangles), labial (squares and dots inside each rectangle), luces (triangles a third of a turn; crosses pulse), mmxxmm (diamonds a quarter turn; stars twinkle), moscas (starbursts one segment per loop), datata (triangulated disc, one turn, same triangulation)
 
-**Batch 10: tiles that flip or swing (3/2)**
+**Batch 10: tiles that flip or swing (3/2)**: done
 arccir, arcttt (quarter discs and fans swing about their corner pivots, phase from the grid), cirpo (quarter shapes flip in a noise wave), esquinas (corner tiles quarter turns, staggered), popop (bars and corners flip one tile at a time), troil, troilo (corner-shape fractions swing: cells open and close), valval (fan angles open and close), pecuce (nested-square offsets breathe), vaop (concentric-square amplitudes pulse by checker cell), playstop (dots pulse, phases across the grid)
 
 **Batch 11: sizes and glows that breathe or drift (3/2)**
