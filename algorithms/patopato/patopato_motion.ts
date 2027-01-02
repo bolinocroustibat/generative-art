@@ -163,7 +163,11 @@ const sketch = (p: p5) => {
 		const dy = Math.abs(y1 - y2) + Math.abs(x1 - x2) * 0.2
 		const cx = (x1 + x2) * 0.5
 		const cy = (y1 + y2) * 0.5 + dy * 0.5
-		const steps = p.floor(p.dist(x1, y1, cx, cy) * 3)
+		// cy equals y1 when the cable hangs straight down from the lower center: step along the
+		// whole cable instead, or t = 0 / 0 is NaN
+		const steps =
+			p.floor(p.dist(x1, y1, cx, cy) * 3) ||
+			p.max(1, p.floor(p.dist(x1, y1, x2, y2) * 3))
 		const halves: [number, number, number, number, number, number][] = [
 			[x1, x1, cx, x2, 0.2, 0.5],
 			[x1, cx, x2, x2, 0.5, 1],

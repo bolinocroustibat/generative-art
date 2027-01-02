@@ -4360,17 +4360,16 @@
 		"commit": "2f21c55+uncommitted"
 	},
 	"patopato": {
-		"status": "fail",
-		"reason": "Cannot read properties of undefined (reading '0')",
-		"fingerprint": "e968d81ebf33",
-		"testedAt": "2027-01-02T09:31:05.790Z",
-		"commit": "2f21c55+uncommitted"
+		"status": "ok",
+		"fingerprint": "9b6f63c7f6ba",
+		"testedAt": "2027-01-02T09:51:32.888Z",
+		"commit": "39470f2+uncommitted"
 	},
 	"patopato_motion": {
 		"status": "ok",
-		"fingerprint": "e968d81ebf33",
-		"testedAt": "2027-01-02T09:31:26.795Z",
-		"commit": "2f21c55+uncommitted"
+		"fingerprint": "9b6f63c7f6ba",
+		"testedAt": "2027-01-02T09:51:57.158Z",
+		"commit": "39470f2+uncommitted"
 	},
 	"patulin": {
 		"status": "ok",
